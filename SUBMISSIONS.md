@@ -205,6 +205,7 @@ into shares loses nothing; three roots imported from earlier partial runs were r
 `erdos272/check_n13_coverage.py` finds no root of any share, and no child of the split root 0, that was skipped.
 A positive control at n = 13: the same program, asked for bound 82 on the one root where the known 82-family is first reached, finds
 an 82-family in 5.5e6 nodes (it is the stored family, `erdos272/n13_poscontrol_root7.out`).
+The same program at n = 12 reports no family of 70 sets (4.7e7 nodes), matching the entry's a(12) = 69, and finds a 69-family on the one root where it is first reached.
 Suggested comment: "a(13) = 82, equal to C(13,2) + floor(12/4) + 1: exhaustive computer search finds no family of 83
 subsets (about 5e8 nodes of an exact maximum-clique search); families with a common element reach 82."
 Do not call it proved: it is one unreviewed program run, and the OEIS usually wants an independent confirmation for such terms.

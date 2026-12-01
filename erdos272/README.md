@@ -87,6 +87,10 @@ How much to trust it (one program, no replayable certificate):
   `max=82` after 5,545,197 nodes (6 min, `./clique5 13 82 1000000 7`), and the family it prints is exactly `family_n13_82.txt` (valid by
   `verify_family.py`, 3321 pairs). So at n = 13 (8191 vertices, 128-word bitsets, recursion depth 82) the program does find an 82-family where one
   exists (`n13_poscontrol_root7.out`, `.err`). It does not test the other roots; their coverage is what `check_n13_coverage.py` is for.
+* **the same program at n = 12, against a value computed by others (2026-12-01):** `./clique5 12 70` prints `none >= 70` after 47,115,374 nodes (21 min,
+  `n12_lb70.out`), which agrees with the OEIS value a(12) = 69; and the single-root control as at n = 13 (root index 6, the set {6,11,12}; `./clique5 12 69
+  1000000 6`) prints `max=69` after 1,086,113 nodes (27 s, `n12_poscontrol_root6.out`, valid by `verify_family.py`, 2346 pairs). So the program reproduces
+  a(1..12) in both directions where the whole-graph search is affordable (n = 12 only in the upper direction), and the n = 13 run is the next size of the same ladder.
 
 A fixed-size-stack bug in an earlier build (frames of 128 KB,
 overflow at recursion depth 64) was found and fixed before any result was taken from it.
