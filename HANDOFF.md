@@ -20,16 +20,20 @@ Nothing below has been submitted to the OEIS; submitting needs the owner's accou
   If a search of this kind has to be resumed: `gcc -O3 -march=native -o clique5 clique5.c`, then for r in 0..3
   `SPLIT0=1 S1M=4 S1R=$r CKPT=n13b_w$r.ckpt CKPT1=n13b_w$r.ckpt1 CKPTR=<earlier .ckpt files, colon separated> ./clique5 13 83 4 $r >> n13b_w$r.out 2>> n13b_w$r.err`,
   each as a registered background task (`run_in_background`), not with `&`: see "Why background jobs die" in `SESSIONS.md`.
-* **Kelvin enumerations**: nothing is running. `exp054` (unweighted, exact) is finished for n = 9..20 and `exp053` (second weight optimised) for n = 10..20;
-  results in `quantumalgorithms/results/`. For a larger n use `OPENBLAS_NUM_THREADS=1 python3 experiments/exp053_circulant_enumerate.py --n N --shard I/4`
-  for I = 0..3 (registered background tasks), then `--n N --merge 4`; n = 20 needs 1.6 GB per shard and about 1 h, and every added dimension roughly doubles both.
+* **Kelvin enumerations**: `exp054` (unweighted, exact) is finished for n = 9..20 and `exp053` (second weight optimised) for n = 10..20;
+  results in `quantumalgorithms/results/`. **Running (started 2026-12-01 about 07:50 UTC, after the owner's go): the weighted n = 21 search as three shards**
+  (55 pairs, about 2.7 h each, 3.4 GB each, so not four): `cd quantumalgorithms; OPENBLAS_NUM_THREADS=1 python3 experiments/exp053_circulant_enumerate.py --n 21 --shard I/3`
+  for I = 0..2, each as a registered background task. A killed shard keeps its finished pairs in `results/exp053_n21_shard<I>of3.partial.jsonl` (gitignored): run the same
+  command again and it continues. When all three `results/exp053_n21_shard{0..2}of3.json` exist: `... --n 21 --merge 3` (about 20 min; certifies the best three,
+  writes `results/exp053_n21.json`), then add n = 21 to the last addendum of Result 102 in `RESEARCH_LOG.md` (the n = 19 and n = 20 text is the model), README and NEXT_STEPS.
+  Beyond n = 21 is not practical here (n = 22 needs about 7 GB per shard and about 9 h with two shards).
 * **A402186 7-colourings**: `cd erdos160; ./ladder7.sh 7 <N> 95 40 25 <seed_offset>` (several copies with different offsets race on the same N).
 
 ## Decisions by the owner (2026-11-28)
 
 * Keep the three tracked ELF binaries (`erdos1016/arcform/arcdfs2`, `erdos1016/arcform/gentypes`, `erdos817/ternary`); do not remove them.
 * Do not attempt a(14) for A401861 (estimated 100 to 300 CPU-hours) yet.
-* Kelvin beyond n = 20: asked how many shards it would need; not yet decided (n = 21 would be 3 shards, about 3 h and 10 GB; n = 22 is not practical here).
+* Kelvin beyond n = 20: the owner said "go on" on 2026-12-01 after being told n = 21 would need 3 shards (about 3 h, 10 GB); started. n = 22 is not practical here.
 
 ## Constraints met in this environment
 
