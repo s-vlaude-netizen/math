@@ -2,7 +2,9 @@
 
 Everything below is backed by `*/certificates.json` and re-derivable with
 `*/verify_all.py`. None of these terms were present in the entries as of
-2026-11-13 (A105206 still has the 20 terms n = 3..22).
+2026-11-13 (A105206 still had the 20 terms n = 3..22).
+**Update 2026-12-01:** the live A105206 now lists 65 terms, n = 3..67 (the extension of 2026-11-13 was accepted), and they agree with
+`erdos1016/b105206.txt`; what is left to file for it is n = 68..114 (see its section).
 
 **Nothing has been submitted.** Contributing needs an OEIS account. As of
 2026-11-13 registration is the "Register" link at the top of https://oeis.org
@@ -15,7 +17,13 @@ before they appear.
 
 ## A105206 — minimum number of edges of a pancyclic graph on n vertices
 
-**New terms** (offset 3, continuing `3, 5, 6, 8, 9, 10, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26`):
+**Status 2026-12-01.** The live entry lists a(3)..a(67) (65 terms, b-file n = 3..67) and they agree with `erdos1016/b105206.txt`. Still to file:
+a(68)..a(114) = 75, 76, ..., 121 (that is n + 7), 47 terms. Concretely: replace the b-file by `erdos1016/b105206.txt` (n = 3..114; it ends with the blank
+line the OEIS asks for), add the comment "a(n) = n+7 for 68 <= n <= 114" (and, if wanted, the comments below), and let the editors decide how many of the new
+terms fit in the DATA section. The lower bound behind these terms (no cycle plus 6 chords for any n >= 68) is confirmed by two independently written
+solvers; only the claim "a(n) >= n+8 for n >= 115", which these terms do not need, rests on one program.
+
+**New terms, as drafted on 2026-11-13** (the part up to a(67) is now in the entry; offset 3, continuing `3, 5, 6, 8, 9, 10, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26`):
 
 ```
 27, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45,
