@@ -28,4 +28,23 @@ odd cycle of length ≤ L exists. About 2·L·N³·k ternary clauses (112 737 cl
 Symmetry breaking at vertex 0: its colour sequence to vertices 1..N−1 is non-decreasing, starts at 0 and rises by at most one per step (relabelling).
 Sanity checks: k = 2: L = 3 SAT, L = 5 UNSAT; k = 3: L = 3 SAT, L = 5 UNSAT; k = 4, L = 5 SAT in 0.9 s, and that colouring is confirmed by the independent `verify_colouring.py` (shortest monochromatic odd cycle 7).
 
+## k = 4: L(4) is 7 or 9 (2026-12-03; SAT-assisted, not a certified proof)
+
+Notation: "odd girth ≥ g" = no odd cycle of length < g. A 4-colouring of K₁₇ with no monochromatic odd cycle of length ≤ L has odd girth ≥ L+2 in every colour class.
+
+1. **Pigeonhole lemma.** Suppose a k-colouring of K_{2^k+1} has no monochromatic odd cycle of length ≤ L and L ≥ L(j) for all j < k. Then **every colour class is non-bipartite.**
+   Proof: let B be the set of colours whose class is bipartite, b = |B| (fix a bipartition of each such class). The 2^b sign patterns cut the vertex set into 2^b cells; two vertices in the same cell
+   cannot be joined by an edge of a colour in B, so each cell is a clique coloured with the k − b remaining colours. Some cell has at least ⌈(2^k+1)/2^b⌉ = 2^{k−b}+1 vertices, i.e. we get a (k−b)-colouring of K_{2^{k−b}+1}
+   (impossible for b = k: 17 > 16 cells), which contains a monochromatic odd cycle of length ≤ L(k−b) ≤ L by the smaller cases. For k = 4 this uses L(1) = 3, L(2) = 5 (the 5-vertex case is easy by hand) and L(3) = 5 (SAT, above).
+   As a by-product every colour class has independence number ≤ 8.
+2. **Edge bound (SAT, `edgebound.py`).** The maximum number of edges of a non-bipartite graph on n vertices with odd girth ≥ g is, in all cases computed, n − 1 + ⌊(n−g+2)²/4⌋ (blow-up of C_g in which two adjacent vertices are replaced by independent sets of sizes ⌊(n−g+2)/2⌋, ⌈(n−g+2)/2⌉);
+   computed by SAT for (n, g) = (7,5), (8,5), (9,7), (10,7), (11,7), (12,7) and (17,11); for (17,11): 32 edges exist, 33 do not (UNSAT for each possible shortest odd cycle 11, 13, 15, 17; 75 s). (An earlier attempt to compute the maximum for (17, 9) did not finish in 10 minutes; the formula gives 41 there.)
+   *Warning:* I first wrote the bound down from memory as ⌊(n−g+2)²/4⌋ + g − 2, the SAT runs for n = 9..12 contradicted it, and the table above is what the SAT runs gave.
+3. **Consequence: L(4) ≤ 9.** A 4-colouring of K₁₇ with odd girth ≥ 11 in every class would have four non-bipartite classes (item 1) of at most 32 edges each (item 2), i.e. at most 128 < 136 = C(17,2) edges. So L(4) ∈ {7, 9}, given L(3) = 5 and the SAT edge bound.
+4. For odd girth ≥ 9 the same counting gives 4 · 41 = 164 ≥ 136, so it does **not** decide L(4) = 7 versus L(4) ≥ 9 (that is the SAT instance `oddcycle_walk.py 4 7`): L(4) = 7 iff it is UNSAT.
+   Item 2 shows that in a solution at least one class has shortest odd cycle exactly 9 and the four classes together are within 28 edges of the extremal count.
+5. **Making the SAT instance easier.** The bipartite-class cases that item 1 excludes are pigeonhole-type and hard for CDCL solvers, so `oddcycle_walk.py --implied` adds them as clauses: for every set S of 2^j+1 vertices (j = 1, 2, 3) and every set J of j colours, some pair of S has a colour outside J
+   (137 088 clauses for k = 4). Valid whenever the smaller L(j) are known (they are used only for L(j) ≤ L). Sanity checks: k = 3, L = 5 stays UNSAT (0.1 s); k = 4, L = 5 stays SAT (4.4 s).
+6. `hom_cycle_sat.py n k m`: restricted search in which each colour class is required to map homomorphically to the odd cycle C_m (every pair has a colour c with φ_c(u) − φ_c(v) = ±1 mod m); SAT for (5,2,5), (9,3,5), (17,4,7) (58 s), no answer for (17,4,9) within 250 s. It decides nothing about the general question and was slower than the walk encoding, so it was not pursued.
+
 These are data points, not progress on the asymptotics: the gap between the Day–Johnson lower bound and the Janzer–Yip upper bound is enormous.

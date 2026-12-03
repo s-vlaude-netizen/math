@@ -13,6 +13,7 @@ ap.add_argument("k", type=int); ap.add_argument("L", type=int)
 ap.add_argument("--n", type=int, default=None); ap.add_argument("--solver", default="cadical153")
 ap.add_argument("--out", default=None); ap.add_argument("--nosym", action="store_true")
 ap.add_argument("--sbl", action="store_true", help="add the lex-leader constraints for all vertex transpositions: row i <=lex row j (columns other than i, j), i < j")
+ap.add_argument("--implied", action="store_true", help="add the pigeonhole consequences of the known values L(1)=3, L(2)=5, L(3)=5 (see below)")
 a = ap.parse_args()
 k, L = a.k, a.L
 N = a.n if a.n else 2 ** k + 1
@@ -49,6 +50,20 @@ for c in range(k):
     for l in range(3, L + 1, 2):
         for u in range(N):
             cl.append([-w(c, l, u, u)])
+if a.implied:
+    # Implied clauses.  If every j-colouring of K_{2^j+1} has a monochromatic odd cycle of length <= L(j) (known: L(1)=3, L(2)=5, L(3)=5, the last two by SAT)
+    # and L(j) <= L, then in a colouring without monochromatic odd cycles of length <= L no set S of 2^j+1 vertices can have all its pairs coloured with only j colours.
+    # (These are what a pigeonhole argument gives: a bipartite colour class splits the vertex set into two sides, ...; CDCL solvers find such arguments hard.)
+    KNOWN = {1: 3, 2: 5, 3: 5}
+    nimp = 0
+    for j in range(1, k):
+        if j in KNOWN and KNOWN[j] <= L and 2 ** j + 1 < N:
+            for S in itertools.combinations(range(N), 2 ** j + 1):
+                pairs = list(itertools.combinations(S, 2))
+                for J in itertools.combinations(range(k), j):
+                    rest = [c for c in range(k) if c not in J]
+                    cl.append([x(u, v, c) for (u, v) in pairs for c in rest]); nimp += 1
+    print("implied clauses:", nimp, flush=True)
 if not a.nosym:
     # colour(0,i) non-decreasing, c(0,1) = 0, step <= 1
     cl.append([x(0, 1, 0)])
