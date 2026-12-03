@@ -35,7 +35,7 @@ Suppose a 4-colouring of K_17 has odd girth >= 9 in every class (colours 0-3, th
 | L(3) = 5 | SAT with five solvers; `l3_by_counting.py` (enumerates the 1 897 triangle-free graphs on 9 vertices) | none (the counting program is code, not a certified proof) |
 | edge bounds 41 and 32 | SAT (CaDiCaL), published theorem as quoted | none |
 | lemma of step 5 | CEGAR; final CNF UNSAT for CaDiCaL, Kissat, Glucose 4, MapleChrono | DRUP proofs of CaDiCaL and Glucose 4 accepted by `drup_check.c` (my own checker) |
-| the 21 instances | CaDiCaL and Kissat, all UNSAT | DRUP proofs accepted by `drup_check.c` for 15 of 21 (table in README item 14) |
+| the 21 instances | CaDiCaL and Kissat, all UNSAT | DRUP proofs accepted by `drup_check.c` for 21 of 21 (table in README item 14) |
 | encoding of the 21 instances | calibration: the same code with 7-cycles has 38 profiles, all SAT, colourings verified by `verify_colouring.py`; k = 3 versions; `test_cube_symmetry.py`, `test_cube_walk.py`, `test_cube_cardinality.py` compare the clauses of the real instance with independent oracles (0 mismatches) | tests only |
 | the chain of steps 1-8 | by hand | none; not formalised |
 

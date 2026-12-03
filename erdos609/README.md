@@ -105,20 +105,20 @@ Notation: "odd girth ≥ g" = no odd cycle of length < g. A 4-colouring of K₁�
     | 11 | 3,3,2,2,2,1,1,1,2 | 35 | UNSAT 187 s | UNSAT 203 s | verified (2.4 M lemmas) |
     | 12 | 3,3,2,3,2,1,1,1,1 | 35 | UNSAT 235 s | UNSAT 278 s | verified (2.7 M lemmas) |
     | 13 | 4,3,1,1,1,2,2,1,2 | 35 | UNSAT 170 s | UNSAT 119 s | verified (2.1 M lemmas) |
-    | 14 | 4,3,1,1,2,2,1,1,2 | 35 | UNSAT 328 s | UNSAT 429 s | - |
+    | 14 | 4,3,1,1,2,2,1,1,2 | 35 | UNSAT 328 s | UNSAT 429 s | verified (3.0 M lemmas) |
     | 15 | 4,3,1,2,2,1,1,1,2 | 35 | UNSAT 160 s | UNSAT 251 s | verified (2.2 M lemmas) |
-    | 16 | 4,4,1,1,2,2,1,1,1 | 35 | UNSAT 372 s | UNSAT 535 s | - |
-    | 17 | 4,4,1,2,2,1,1,1,1 | 35 | UNSAT 181 s | UNSAT 426 s | - |
-    | 18 | 3,2,2,3,2,1,1,1,2 | 34 | UNSAT 198 s | UNSAT 395 s | - |
-    | 19 | 3,3,2,1,2,2,1,1,2 | 34 | UNSAT 432 s | UNSAT 522 s | - |
-    | 20 | 3,3,2,2,2,2,1,1,1 | 34 | UNSAT 288 s | UNSAT 342 s | - |
+    | 16 | 4,4,1,1,2,2,1,1,1 | 35 | UNSAT 372 s | UNSAT 535 s | verified (3.2 M lemmas) |
+    | 17 | 4,4,1,2,2,1,1,1,1 | 35 | UNSAT 181 s | UNSAT 426 s | verified (2.2 M lemmas) |
+    | 18 | 3,2,2,3,2,1,1,1,2 | 34 | UNSAT 198 s | UNSAT 395 s | verified (2.3 M lemmas) |
+    | 19 | 3,3,2,1,2,2,1,1,2 | 34 | UNSAT 432 s | UNSAT 522 s | verified (4.0 M lemmas) |
+    | 20 | 3,3,2,2,2,2,1,1,1 | 34 | UNSAT 288 s | UNSAT 342 s | verified (3.3 M lemmas) |
 
     Calibration of the encoding (cannot show that UNSAT answers are right, but would show a gross error): the same code with M = 7 (`--M 7`: 7-cycle, class bound 52, colours 1-3 only need odd girth >= 7) has 38 profiles, **all SAT** in 1-5 s, and each of the 38 colourings was accepted by the independent `verify_colouring.py` (shortest monochromatic odd cycle 7, N = 17, 4 colours).
     The k = 3 analogues: `--k 3 --N 9 --M 5` (L = 3; class bound 17; 3 profiles) is **SAT** for all three profiles in under 0.1 s, and the three colourings are accepted by `verify_colouring.py` (3 colours, N = 9, shortest monochromatic odd cycle 5); `--k 3 --N 9 --M 7` (L = 5; one profile, (2,2,1,1,1,1,1)) is **UNSAT**, as L(3) = 5 requires.
 15. **What L(4) = 7 rests on, and what has not been done.** (a) L(1) = 3 and L(2) = 5 (by hand), L(3) = 5 (SAT with five solvers, and the counting argument `l3_by_counting.py`, which is a program but not a certified proof);
     (b) the edge bounds for n = 17, 41 for odd girth >= 9 and 32 for odd girth >= 11 (SAT without certificates, and the published theorem as quoted in item 2, which I did not read in the original papers);
     (c) the lemma of item 13 (certified: the CNF is checked by a proof checker, but the checker and the encoding are my own code; the encoding of the hypotheses was tested only by the K_{16/7} self-test and by the fact that the search finds counterexamples when the edge bound is lowered);
-    (d) the 21 cubes of item 14: the case analysis itself (I checked it by hand; nobody else has) and the encoding (calibrated as above), with UNSAT answers from CaDiCaL; Kissat 4.0.4 (`--solver kissat404`) agrees on 21 of 21 cubes run (5295 s in total); for 15 of the 21 cubes the DRUP proof written by CaDiCaL (`cube_proof.py IDX`) was checked by `drup_check.c` (proof files of 315-552 MB, 2.1-2.7 million lemmas, 3.8-17.5 min of checking each, measured for 14 of them) and accepted (last column of the table). The UNSAT answers of the other cubes have no certificate.
+    (d) the 21 cubes of item 14: the case analysis itself (I checked it by hand; nobody else has) and the encoding (calibrated as above), with UNSAT answers from CaDiCaL; Kissat 4.0.4 (`--solver kissat404`) agrees on 21 of 21 cubes run (5295 s in total); for 21 of the 21 cubes the DRUP proof written by CaDiCaL (`cube_proof.py IDX`) was checked by `drup_check.c` (proof files of 315-775 MB, 2.1-4.0 million lemmas, 3.8-17.5 min of checking each, measured for 20 of them) and accepted (last column of the table). So every cube has a checked certificate.
     Not done: an independent re-implementation of the encodings by someone else, a literature check beyond the arXiv abstracts and introductions of the papers named above (Luo-Xu, arXiv:2609.17773, 15 Sep 2026, states no small values and mentions no computer search; the erdosproblems.com page for this problem could not be fetched, HTTP 403; a third-party mirror of it (primereboot.pages.dev/erdos/problem/609, "last verified January 15, 2026", read on 2026-12-03 by a fetch agent) and two web searches show only the asymptotic bounds above and no exact value of f(n) for any n, but the mirror is not the original page and its remarks were not checked against it),
     and any comparison with the OEIS. The case analysis proves nothing about L(k) for k >= 5 (the counting that gives L(4) <= 9 and the cap 41 does not carry over).
 16. **The other direction: looking for a colouring with L(k) >= 9 for some k (circulant / torus constructions). Nothing found.**
