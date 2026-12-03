@@ -55,7 +55,12 @@ balanced Cayley colourings exist on Z₃², Z₂⁴, Z₄², Z₅² and not on Z
 K₉ has balanced 3-colourings with 0, 1, 2 tight colours (edge counts 11/13/12, 9/12/15, 9/9/18); K₁₆ has balanced 4-colourings with 0, 1, 2, 3 tight colours
 (e.g. 29/30/28/33, 24/26/31/39, 24/24/41/31, 24/24/24/48). For K₂₅ the cyclic 3-net (rows, columns, symbols of the Latin square of Z₅) completes to a balanced
 5-colouring with colour sizes 50/50/50/68/82 — three tight colours and two irregular ones, so not an AG(2,5) colouring — while the other Latin square of order 5 (not a group table)
-admits no completion (`cegar/net_sat2.py`, UNSAT in 1 s). A plain CDCL run for a K₂₅ colouring with no tight colour did not finish in 12 minutes (stopped; inconclusive).
+admits no completion (`cegar/net_sat2.py`, UNSAT in 1 s). Fixing only the rows and columns of the 5×5 grid (2 tight colours) leaves a completion with colour sizes 50/50/78/63/59 (SAT in 2 s), and fixing only the rows (1 tight colour) one with 50/78/56/59/57 (SAT in 9 s);
+so K₂₅ has balanced 5-colourings with exactly 1, 2, 3 and (AG) 4 tight colours. A plain CDCL run for a K₂₅ colouring with no tight colour did not finish in 12 minutes (stopped; inconclusive).
+
+**Literature check (2026-12-03, a handful of web searches and the two MathWorld pages "Balanced Edge Coloring" and "Erdős–Gyárfás Balanced Coloring Conjecture", both updated 2 Dec 2026; not a literature review):**
+none of them says whether K₃₆ has a balanced 6-colouring (they stop at r = 5: "K₂₅ … is the largest complete graph admitting one"), none mentions balanced colourings of K_{r²}
+that are not affine-plane colourings, and none mentions SAT searches other than Xia–Szeider. So I cannot say that the K₃₆ question or the non-rigidity observation above is new, only that I did not find it stated.
 
 ## Remark on K_{r²} and affine planes (hand argument, not computer checked)
 

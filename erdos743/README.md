@@ -52,5 +52,5 @@ gcc -O3 -march=native -o tpc tpc.c && g++ -O2 -o check_tpc check_tpc.cpp
 
 * It extends the range in which the conjecture is known to hold, from n ≤ 9 (Fishburn) to n ≤ 10 (and n ≤ 11 if `RESULTS.md` says so).
   It does not prove or disprove the conjecture for general n, and it is not peer reviewed.
-* I searched for a published verification beyond n = 9 and found none, but the search was a handful of web queries, not a literature review.
+* I searched for a published verification beyond n = 9 and found none (searches on 2026-12-03: the Chalise–Clark–Gnang preprint arXiv:2410.13840, "A Proof of the Tree Packing Conjecture", has a v2 and claims the full conjecture via a polynomial certificate that must not vanish at some lattice point; I found no peer review, independent verification or refutation of it, and no 2025–2026 preprint settling the conjecture), but the search was a handful of web queries, not a literature review.
 * The result rests on this code; the checkers are independent programs but not formally verified.
