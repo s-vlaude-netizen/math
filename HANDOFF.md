@@ -31,6 +31,8 @@ Nothing below has been submitted to the OEIS; submitting needs the owner's accou
   n = 23 and beyond (about 14 GB per evaluation at n = 23: too much for this container), girth-7 cubic graphs (McGee, 24 points), non-cubic sparse graphs, an independent check of the quotient formula beyond n = 7.
 * **A402186 7-colourings**: `cd erdos160; ./ladder7.sh 7 <N> 95 40 25 <seed_offset>` (several copies with different offsets race on the same N).
 
+* **Erdős 609, next agenda (agreed 2026-12-03):** formal verification of L(4) = 7, see `erdos609/LEAN_PLAN.md` (A: LRAT + verified checker cake_lpr / Lean; B: Lean proof that the cube CNFs encode the problem; C: Lean formalisation of the hand-made chain; D: mutation tests, independent re-implementation, --nosym runs).
+
 ## Decisions by the owner (2026-11-28)
 
 * Keep the three tracked ELF binaries (`erdos1016/arcform/arcdfs2`, `erdos1016/arcform/gentypes`, `erdos817/ternary`); do not remove them.
