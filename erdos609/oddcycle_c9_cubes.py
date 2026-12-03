@@ -12,7 +12,10 @@ Cube = profile.  Instance: cycle vertices 0..8 have labels 0..8; the 8 other ver
 (chords included) are not colour 0; colours 1..3 have no odd closed walk of length <= 7 (colour 0 needs none: it is a subgraph of a pullback of C_9); |E_0| >= 34, |E_c| <= 41; pigeonhole clauses;
 lex-leader symmetry breaking (outside vertices with equal labels, colours 1..3).
 SAT of any cube => 4-colouring of K_17 with odd girth >= 9 in every class (L(4) >= 9; check with verify_colouring.py); all 21 cubes UNSAT => L(4) = 7.
-usage: python oddcycle_c9_cubes.py [--M 9] --list | --run IDX... [--solver S] [--timeout SEC] [--out FILE] | --all"""
+Calibrations: --M 7 (L = 5, 38 profiles, all SAT); --k 3 --N 9 --M 5 (L = 3: SAT) and --k 3 --N 9 --M 7 (L = 5: one profile, UNSAT as L(3) = 5).  For other k, N the constants are
+set from the options: class bound N-1+floor((N-M+2)^2/4), minimum size ceil(C(N,2)/k) of the largest class, 2^(k-1) for the vertices of an independent set of the pullback
+(valid when L(k-1) <= M-2, i.e. L(k-1) is below the odd girth tested; and the lemma of lemma_hom_cegar.py is only known for the default k = 4, N = 17, M = 9).
+usage: python oddcycle_c9_cubes.py [--k 4] [--N 17] [--M 9] --list | --run IDX... [--solver S] [--timeout SEC] [--out FILE] | --all"""
 import argparse, itertools, time, sys, threading
 from pysat.solvers import Solver
 from pysat.card import CardEnc, EncType
@@ -20,6 +23,8 @@ from pysat.card import CardEnc, EncType
 k, N, L, C = 4, 17, 7, 9
 M = 9
 CAP = 41                      # N-1+floor((N-M+2)^2/4) for M = 9; set from --M in main
+MINE = 34                     # ceil(C(N,2)/k): the largest class has at least this many edges
+AMAX = 8                      # 2^(k-1): the vertices of an independent set of the pullback use only k-1 colours
 
 def profiles():
     def comps(total, parts):
@@ -38,8 +43,8 @@ def profiles():
     seen = set()
     for p in comps(N, M):
         c = sum(p[a] * p[(a + 1) % M] for a in range(M))
-        if c < 34 or c > CAP: continue
-        if any(sum(p[a] for a in S) > 8 for S in indep): continue
+        if c < MINE or c > CAP: continue
+        if any(sum(p[a] for a in S) > AMAX for S in indep): continue
         seen.add(canon(p))
     return sorted(seen, key=lambda p: (-sum(p[a] * p[(a + 1) % M] for a in range(M)), p))
 
@@ -89,7 +94,7 @@ def build(profile, implied=True):
                 for J in itertools.combinations(range(k), j):
                     rest = [c for c in range(k) if c not in J]
                     cl.append([x(u, v, c) for (u, v) in pairs for c in rest])
-    enc = CardEnc.atleast(lits=[x(u, v, 0) for (u, v) in eid], bound=34, top_id=nxt[0], encoding=EncType.seqcounter)
+    enc = CardEnc.atleast(lits=[x(u, v, 0) for (u, v) in eid], bound=MINE, top_id=nxt[0], encoding=EncType.seqcounter)
     cl.extend(enc.clauses); nxt[0] = max(nxt[0], enc.nv + 1)
     for c in range(1, k):
         enc = CardEnc.atmost(lits=[x(u, v, c) for (u, v) in eid], bound=CAP, top_id=nxt[0], encoding=EncType.seqcounter)
@@ -146,9 +151,11 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true"); ap.add_argument("--run", type=int, nargs="*", default=None); ap.add_argument("--all", action="store_true")
     ap.add_argument("--solver", default="cadical153"); ap.add_argument("--timeout", type=float, default=0); ap.add_argument("--out", default=None)
+    ap.add_argument("--k", type=int, default=4); ap.add_argument("--N", type=int, default=17)
     ap.add_argument("--M", type=int, default=9, help="odd girth / cycle length (9 = the real instance; 7 = calibration with L = 5, where solutions exist)")
     a = ap.parse_args()
-    M = C = a.M; L = M - 2; CAP = N - 1 + (N - M + 2) ** 2 // 4
+    k, N = a.k, a.N
+    M = C = a.M; L = M - 2; CAP = N - 1 + (N - M + 2) ** 2 // 4; MINE = -(-(N * (N - 1) // 2) // k); AMAX = 2 ** (k - 1)
     P = profiles()
     if a.list:
         for i, p in enumerate(P): print(i, p, sum(p[x] * p[(x + 1) % M] for x in range(M)))
