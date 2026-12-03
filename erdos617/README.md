@@ -27,6 +27,36 @@ because it is small, reproducible, and calibrates the SAT tools.
   (K_{r²} for r = 3, 4, 5 *does* have balanced colourings — AG(2,r) with two parallel classes merged — they are just not circulant.)
   `gcc -O3 -march=native -o circ_balanced circ_balanced.c; ./circ_balanced r [N]`.
 
+## K₃₆ and r = 6: structured searches (this session, 2026-12-03)
+
+Question: does K₃₆ have a balanced 6-colouring? (K_{r²} has one for every prime power r via AG(2,r); there is no plane of order 6.)
+A balanced r-colouring of K_{r²} is the same as a decomposition into r graphs G_c each with α(G_c) ≤ r. Turán gives e(G_c) ≥ T = r²(r−1)/2 (= 90 for r = 6),
+with equality iff G_c is r disjoint K_r ("tight"); the colour classes have total slack Σ(e(G_c) − T) = T. Two tight colours are two orthogonal partitions,
+so t tight colours form a t-net of order r; for r = 6 at most t = 3 (no pair of MOLS of order 6, Tarry).
+
+**What I did not find:** a balanced 6-colouring of K₃₆. **What was ruled out** (each statement is "no balanced 6-colouring of K₃₆ with this symmetry"):
+
+| symmetry assumed | scope | method | result |
+|---|---|---|---|
+| Cayley colouring (colour of {x,y} depends only on {x⁻¹y, y⁻¹x}) | all 14 groups of order 36 | exhaustive C search `cayley/cayley_balanced.c`; independent SAT `cayley/cayley_sat.py` | none; C search complete in ≤ 61 s per group, SAT UNSAT in ≤ 4 s per group |
+| invariant under a semiregular group Γ (2 orbits) | all 5 groups of order 18 | `cayley/semireg_sat.py` | none (UNSAT, ≈ 10 s each) |
+| invariant under a semiregular group Γ (3 orbits) | Z₁₂ | `cayley/semireg_sat.py` | none (UNSAT, 282 s). Z₂×Z₆: stopped after 24 min without an answer. A₄, D₆, Dic₃ and the two groups of order 9 (4 orbits): not run yet |
+
+Cayley case in detail: Caro–Wei gives α ≥ N/(d+1), so every colour has degree ≥ r−1; the degrees sum to N−1 = r²−1, hence some colour has degree exactly r−1,
+and α ≤ r then forces it to be r disjoint K_r, i.e. H∖{1} for a subgroup H of order r (equality case of Caro–Wei). The C search therefore fixes colour 0 = H∖{1} for each
+subgroup H of order r and assigns the remaining inverse-closed classes to r−1 colours, each of degree ≤ 2r−2, pruning when a colour class *plus every unassigned class*
+still has an independent (r+1)-set. The SAT check uses none of this: variables x[class][colour], one colour per class, and for every (r+1)-set containing the identity
+(vertex-transitivity) and every colour the clause "some pair of the set has a class of that colour". Both programs reproduce the known small cases —
+balanced Cayley colourings exist on Z₃², Z₂⁴, Z₄², Z₅² and not on Z₉, Z₁₆, Z₂₅ — and every colouring found is re-checked by `cayley/verify_balanced.py`
+(brute force over all C(N, r+1) subsets, no symmetry used). The group tables (`cayley/groups.py`) were checked for the group axioms and for 14 pairwise distinct invariants
+(element-order statistics, centre size, class number).
+
+**Balanced colourings of K_{r²} are not all affine-plane colourings** (`tight_sat.py`, results in `results/`, each re-verified by brute force):
+K₉ has balanced 3-colourings with 0, 1, 2 tight colours (edge counts 11/13/12, 9/12/15, 9/9/18); K₁₆ has balanced 4-colourings with 0, 1, 2, 3 tight colours
+(e.g. 29/30/28/33, 24/26/31/39, 24/24/41/31, 24/24/24/48). For K₂₅ the cyclic 3-net (rows, columns, symbols of the Latin square of Z₅) completes to a balanced
+5-colouring with colour sizes 50/50/50/68/82 — three tight colours and two irregular ones, so not an AG(2,5) colouring — while the other Latin square of order 5 (not a group table)
+admits no completion (`cegar/net_sat2.py`, UNSAT in 1 s). A plain CDCL run for a K₂₅ colouring with no tight colour did not finish in 12 minutes (stopped; inconclusive).
+
 ## Remark on K_{r²} and affine planes (hand argument, not computer checked)
 
 If a balanced r-colouring of K_{r²} is built from AG(2,r) by merging two parallel classes, it does not extend by one vertex: a new vertex v
