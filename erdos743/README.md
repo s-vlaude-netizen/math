@@ -6,9 +6,11 @@ edge counts 1 + 2 + … + (n−1) add up to C(n,2)), then K_n is the edge-disjoi
 Known (as cited in `google-deepmind/formal-conjectures`, `ErdosProblems/743.lean`): true if all trees are stars or
 paths (Gyárfás–Lehel 1978), if all but two are stars, for bounded degree and large n (Joos–Kim–Kühn–Osthus 2019,
 Allen et al. 2021), for the largest cn trees (Janzer–Montgomery 2024), and by Fishburn (1983) for **n ≤ 9**.
-A 2024 arXiv preprint (2410.13840, Chalise–Clark–Gnang, polynomial method) claims a proof of the whole conjecture;
-I have not read it and could not find a confirmation of its status, so the conjecture is treated as open here
-(the Erdős-problems database still lists it as open).
+A 2024 arXiv preprint (2410.13840, Chalise–Clark–Gnang, polynomial method) claimed a proof of the whole conjecture, but
+**arXiv now lists it as withdrawn**: v3 of 1 Sep 2026 carries the comment "Withdrawn due to an error in the proof of Lemma 3.10
+(Composition Lemma)" (read on 2026-12-03 from the abstract page and again from the arXiv API entry, through a fetch tool that
+returns a summary of each page, so the wording was not checked against the raw page; a web search I ran afterwards still showed
+only the old v1/v2 text). The conjecture is therefore treated as open here (the Erdős-problems database also lists it as open).
 
 ## What was done
 
@@ -52,5 +54,5 @@ gcc -O3 -march=native -o tpc tpc.c && g++ -O2 -o check_tpc check_tpc.cpp
 
 * It extends the range in which the conjecture is known to hold, from n ≤ 9 (Fishburn) to n ≤ 10 (and n ≤ 11 if `RESULTS.md` says so).
   It does not prove or disprove the conjecture for general n, and it is not peer reviewed.
-* I searched for a published verification beyond n = 9 and found none (searches on 2026-12-03: the Chalise–Clark–Gnang preprint arXiv:2410.13840, "A Proof of the Tree Packing Conjecture", has a v2 and claims the full conjecture via a polynomial certificate that must not vanish at some lattice point; I found no peer review, independent verification or refutation of it, and no 2025–2026 preprint settling the conjecture), but the search was a handful of web queries, not a literature review.
+* I searched for a published verification beyond n = 9 and found none (searches on 2026-12-03: the only claimed proof of the whole conjecture, Chalise–Clark–Gnang arXiv:2410.13840, "A Proof of the Tree Packing Conjecture" (polynomial method), was withdrawn by its author on 1 Sep 2026 because of an error in Lemma 3.10; I found no 2025–2026 preprint settling the conjecture), but the search was a handful of web queries, not a literature review.
 * The result rests on this code; the checkers are independent programs but not formally verified.
