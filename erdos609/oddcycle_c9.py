@@ -10,7 +10,9 @@ under this group, so they are sound together.  Optional --implied clauses: pigeo
 
 SAT  => 4-colouring of K_17 with odd girth >= 9 in every colour (L(4) >= 9), written to --out (check with verify_colouring.py).
 UNSAT => L(4) = 7 (given L(3) = 5, the edge bound and solver correctness; no proof certificate).
-usage: python oddcycle_c9.py [--solver cadical153] [--implied] [--out file] [--k 4 --n 17 --L 7 --cyc 9] [--nosym]
+--min0 34 (k = 4, N = 17, L = 7 only): colour 0 may be chosen to be a largest class; a largest class has >= 136/4 = 34 edges, hence (edge bound 32 for shortest odd cycle >= 11) shortest odd cycle exactly 9,
+hence an induced 9-cycle; so the case split stays exhaustive when colour 0 is additionally required to have >= 34 edges (the lex-leader symmetries fix colour 0, so they remain sound).
+usage: python oddcycle_c9.py [--solver cadical153] [--implied] [--cap 41] [--min0 34] [--out file] [--k 4 --n 17 --L 7 --cyc 9] [--nosym]
 """
 import argparse, itertools, time
 from pysat.solvers import Solver
@@ -18,6 +20,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--k", type=int, default=4); ap.add_argument("--n", type=int, default=17); ap.add_argument("--L", type=int, default=7)
 ap.add_argument("--cyc", type=int, default=9); ap.add_argument("--solver", default="cadical153")
 ap.add_argument("--out", default=None); ap.add_argument("--implied", action="store_true"); ap.add_argument("--cap", type=int, default=None); ap.add_argument("--nosym", action="store_true")
+ap.add_argument("--min0", type=int, default=None, help="colour 0 (the class with the fixed induced cycle) has at least this many edges; valid with 34 for k=4, N=17: colour 0 may be taken to be the largest class")
 a = ap.parse_args()
 k, N, L, C = a.k, a.n, a.L, a.cyc
 t0 = time.time()
@@ -88,6 +91,11 @@ if a.cap is not None:
         enc = CardEnc.atmost(lits=[x(u, v, c) for (u, v) in eid], bound=a.cap, top_id=nxt, encoding=EncType.seqcounter)
         cl.extend(enc.clauses); nxt = max(nxt, enc.nv + 1)
     print("class size cap:", a.cap, flush=True)
+if a.min0 is not None:
+    from pysat.card import CardEnc, EncType
+    enc = CardEnc.atleast(lits=[x(u, v, 0) for (u, v) in eid], bound=a.min0, top_id=nxt, encoding=EncType.seqcounter)
+    cl.extend(enc.clauses); nxt = max(nxt, enc.nv + 1)
+    print("colour 0 has at least", a.min0, "edges", flush=True)
 if not a.nosym:
     ident_v = list(range(N)); ident_c = list(range(k))
     outside = list(range(C, N))
