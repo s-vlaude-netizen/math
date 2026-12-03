@@ -133,9 +133,51 @@
 [cert] cube 8: cube 8: UNSAT with cadical153 (261.2 s)
 [cert] cube 8: cube 8: proof of 5113730 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_8.drup (294.9 s)
 [cert] cube 8: formula: 256261 clauses, 19306 variables; top-level conflict after propagation: 0
+[cert] cube 8: 2527467 lemmas checked, 2586132 deletions (45792 not found)
+[cert] cube 8: s VERIFIED
+[cert] cube 8: real	7m9.520s
 [cert] cube 9: cube 9: UNSAT with cadical153 (135.5 s)
 [cert] cube 9: cube 9: proof of 4733881 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/proofs/cube_9.drup (157.4 s)
 [cert] cube 9: formula: 256262 clauses, 19306 variables; top-level conflict after propagation: 0
 [cert] cube 9: 2316603 lemmas checked, 2417175 deletions (46064 not found)
 [cert] cube 9: s VERIFIED
 [cert] cube 9: real	4m33.397s
+[cert] cube 10: cube 10: UNSAT with cadical153 (651.2 s)
+[cert] cube 10: cube 10: proof of 5516306 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_10.drup (717.7 s)
+[cert] cube 10: formula: 255663 clauses, 19246 variables; top-level conflict after propagation: 0
+[cert] cube 10: 2740636 lemmas checked, 2775620 deletions (45908 not found)
+[cert] cube 10: s VERIFIED
+[cert] cube 10: real	14m52.160s
+[cert] cube 11: cube 11: UNSAT with cadical153 (452.1 s)
+[cert] cube 11: cube 11: proof of 4851029 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_11.drup (509.7 s)
+[cert] cube 11: formula: 255663 clauses, 19246 variables; top-level conflict after propagation: 0
+[cert] cube 11: 2392963 lemmas checked, 2458006 deletions (45849 not found)
+[cert] cube 11: s VERIFIED
+[cert] cube 11: real	10m47.464s
+[cert] cube 12: cube 12: UNSAT with cadical153 (217.8 s)
+[cert] cube 12: cube 12: proof of 5392737 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_12.drup (248.6 s)
+[cert] cube 12: formula: 255963 clauses, 19276 variables; top-level conflict after propagation: 0
+[cert] cube 12: 2675534 lemmas checked, 2717176 deletions (46003 not found)
+[cert] cube 12: s VERIFIED
+[cert] cube 12: real	6m26.047s
+[cert] cube 13: cube 13: UNSAT with cadical153 (129.0 s)
+[cert] cube 13: cube 13: proof of 4272575 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_13.drup (147.9 s)
+[cert] cube 13: formula: 256263 clauses, 19306 variables; top-level conflict after propagation: 0
+[cert] cube 13: 2095158 lemmas checked, 2177374 deletions (46128 not found)
+[cert] cube 13: s VERIFIED
+[cert] cube 13: real	3m47.537s
+[cert] cube 14: cube 14: UNSAT with cadical153 (460.1 s)
+[cert] cube 14: cube 14: proof of 6064788 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_14.drup (502.6 s)
+[cert] cube 14: formula: 256263 clauses, 19306 variables; top-level conflict after propagation: 0
+[cert] cube 15: cube 15: UNSAT with cadical153 (235.7 s)
+[cert] cube 15: cube 15: proof of 4437654 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_15.drup (256.1 s)
+[cert] cube 15: formula: 256263 clauses, 19306 variables; top-level conflict after propagation: 0
+[cert] cube 15: 2183409 lemmas checked, 2254144 deletions (46048 not found)
+[cert] cube 15: s VERIFIED
+[cert] cube 15: real	3m46.652s
+[cert] cube 16: cube 16: UNSAT with cadical153 (254.8 s)
+[cert] cube 16: cube 16: proof of 6437601 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_16.drup (287.5 s)
+[cert] cube 16: formula: 256863 clauses, 19366 variables; top-level conflict after propagation: 0
+[cert] cube 17: cube 17: UNSAT with cadical153 (117.1 s)
+[cert] cube 17: cube 17: proof of 4499264 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_17.drup (139.1 s)
+[cert] cube 17: formula: 256863 clauses, 19366 variables; top-level conflict after propagation: 0
