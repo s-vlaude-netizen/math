@@ -46,3 +46,5 @@ On 2026-11-28 scipy, sympy, mpmath, a SAT solver and network installs were not a
 
 **Update 2026-12-03:** PyPI *was* reachable in this session: `python3 -m venv v && v/bin/pip install python-sat` gives CaDiCaL 1.5.3, Glucose and others (venv used here: `/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/satenv`, not persistent). The hand-written `sat/sat.c` is therefore no longer the only option; prefer CaDiCaL where a UNSAT answer matters.
 Lesson from the Erdős triage: the cached database (`survey/`, statuses as of about Sep 2026) lags the literature; check recent arXiv before investing in any 'open' problem.
+
+Scheduling lesson (2026-12-03): the kernel here uses autogroup scheduling, so `nice` has no effect between processes started from different tool calls (each call is its own group); with extra SAT jobs next to four `tpc` processes the `tpc` rate dropped by about a third. To lower the priority of a running background job write `echo 15 > /proc/<PID>/autogroup` (range -20..19). A foreground `sleep` of more than about 60 s is blocked; use a Monitor or a background `until` loop.
