@@ -67,6 +67,8 @@ for start in range(0, len(G), 100000):
             s.add_clause([1 + k * F + (c - 3) for k in ks])
         nadd += 1
     if (start // 100000) % 20 == 0: log(f"{nadd} sets loaded")
+del G, idx, uh, cnt
+import gc; gc.collect()
 log(f"loaded {nadd * F} balance clauses; solving ...")
 res = s.solve()
 log("SAT" if res else "UNSAT")
