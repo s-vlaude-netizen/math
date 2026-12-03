@@ -1,2 +1,7 @@
 k4_L*.out
 sa_oddcycle
+drup_check
+sa_vectors
+*.drup
+cube_*.cnf
+lemma.cnf

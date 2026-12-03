@@ -109,15 +109,30 @@
 [cert] cube 4: cube 4: UNSAT with cadical153 (698.1 s)
 [cert] cube 4: cube 4: proof of 4979425 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_4.drup (777.9 s)
 [cert] cube 4: formula: 256559 clauses, 19336 variables; top-level conflict after propagation: 0
+[cert] cube 4: 2427139 lemmas checked, 2552201 deletions (45628 not found)
+[cert] cube 4: s VERIFIED
+[cert] cube 4: real	17m29.028s
 [cert] cube 5: cube 5: UNSAT with cadical153 (886.1 s)
 [cert] cube 5: cube 5: proof of 5378911 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_5.drup (980.1 s)
 [cert] cube 5: formula: 256860 clauses, 19366 variables; top-level conflict after propagation: 0
+[cert] cube 5: 2645891 lemmas checked, 2733007 deletions (45778 not found)
+[cert] cube 5: s VERIFIED
+[cert] cube 5: real	17m20.432s
 [cert] cube 6: cube 6: UNSAT with cadical153 (325.9 s)
 [cert] cube 6: cube 6: proof of 4674605 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_6.drup (373.2 s)
 [cert] cube 6: formula: 255961 clauses, 19276 variables; top-level conflict after propagation: 0
 [cert] cube 6: 2307566 lemmas checked, 2366777 deletions (45662 not found)
 [cert] cube 6: s VERIFIED
 [cert] cube 6: real	7m26.769s
+[cert] cube 7: cube 7: UNSAT with cadical153 (317.5 s)
+[cert] cube 7: cube 7: proof of 4940366 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_7.drup (364.2 s)
+[cert] cube 7: formula: 256261 clauses, 19306 variables; top-level conflict after propagation: 0
+[cert] cube 7: 2464391 lemmas checked, 2475843 deletions (45793 not found)
+[cert] cube 7: s VERIFIED
+[cert] cube 7: real	7m3.453s
+[cert] cube 8: cube 8: UNSAT with cadical153 (261.2 s)
+[cert] cube 8: cube 8: proof of 5113730 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/cert/cube_8.drup (294.9 s)
+[cert] cube 8: formula: 256261 clauses, 19306 variables; top-level conflict after propagation: 0
 [cert] cube 9: cube 9: UNSAT with cadical153 (135.5 s)
 [cert] cube 9: cube 9: proof of 4733881 lines written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/proofs/cube_9.drup (157.4 s)
 [cert] cube 9: formula: 256262 clauses, 19306 variables; top-level conflict after propagation: 0
