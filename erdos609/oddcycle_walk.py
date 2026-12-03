@@ -13,6 +13,7 @@ ap.add_argument("k", type=int); ap.add_argument("L", type=int)
 ap.add_argument("--n", type=int, default=None); ap.add_argument("--solver", default="cadical153")
 ap.add_argument("--out", default=None); ap.add_argument("--nosym", action="store_true")
 ap.add_argument("--sbl", action="store_true", help="add the lex-leader constraints for all vertex transpositions: row i <=lex row j (columns other than i, j), i < j")
+ap.add_argument("--cap", type=int, default=None, help="each colour class has at most CAP edges (valid when the extremal number for non-bipartite graphs with odd girth >= L+2 on N vertices is <= CAP and, by the pigeonhole lemma, all classes are non-bipartite: 41 for k=4, L=7)")
 ap.add_argument("--implied", action="store_true", help="add the pigeonhole consequences of the known values L(1)=3, L(2)=5, L(3)=5 (see below)")
 a = ap.parse_args()
 k, L = a.k, a.L
@@ -64,6 +65,12 @@ if a.implied:
                     rest = [c for c in range(k) if c not in J]
                     cl.append([x(u, v, c) for (u, v) in pairs for c in rest]); nimp += 1
     print("implied clauses:", nimp, flush=True)
+if a.cap is not None:
+    from pysat.card import CardEnc, EncType
+    for c in range(k):
+        enc = CardEnc.atmost(lits=[x(u, v, c) for (u, v) in eid], bound=a.cap, top_id=nxt, encoding=EncType.seqcounter)
+        cl.extend(enc.clauses); nxt = max(nxt, enc.nv + 1)
+    print("class size cap:", a.cap, flush=True)
 if not a.nosym:
     # colour(0,i) non-decreasing, c(0,1) = 0, step <= 1
     cl.append([x(0, 1, 0)])

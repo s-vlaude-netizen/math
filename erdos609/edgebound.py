@@ -66,7 +66,7 @@ def exists(n, g, M, verbose=True):
         if r: return True, edges
     return False, None
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # noqa
     n, g = int(sys.argv[1]), int(sys.argv[2])
     if len(sys.argv) > 3:
         ok, edges = exists(n, g, int(sys.argv[3]))

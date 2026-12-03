@@ -17,7 +17,7 @@ from pysat.solvers import Solver
 ap = argparse.ArgumentParser()
 ap.add_argument("--k", type=int, default=4); ap.add_argument("--n", type=int, default=17); ap.add_argument("--L", type=int, default=7)
 ap.add_argument("--cyc", type=int, default=9); ap.add_argument("--solver", default="cadical153")
-ap.add_argument("--out", default=None); ap.add_argument("--implied", action="store_true"); ap.add_argument("--nosym", action="store_true")
+ap.add_argument("--out", default=None); ap.add_argument("--implied", action="store_true"); ap.add_argument("--cap", type=int, default=None); ap.add_argument("--nosym", action="store_true")
 a = ap.parse_args()
 k, N, L, C = a.k, a.n, a.L, a.cyc
 t0 = time.time()
@@ -82,6 +82,12 @@ def lex_leader(sigma, pi):
         for c in range(k):
             cl.append(([-prev] if prev else []) + [-x(u, v, c), -x(su, sv, inv_pi[c]), eq])
         prev = eq
+if a.cap is not None:
+    from pysat.card import CardEnc, EncType
+    for c in range(k):
+        enc = CardEnc.atmost(lits=[x(u, v, c) for (u, v) in eid], bound=a.cap, top_id=nxt, encoding=EncType.seqcounter)
+        cl.extend(enc.clauses); nxt = max(nxt, enc.nv + 1)
+    print("class size cap:", a.cap, flush=True)
 if not a.nosym:
     ident_v = list(range(N)); ident_c = list(range(k))
     outside = list(range(C, N))
