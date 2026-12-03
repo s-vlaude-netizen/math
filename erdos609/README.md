@@ -54,4 +54,8 @@ Notation: "odd girth ≥ g" = no odd cycle of length < g. A 4-colouring of K₁�
    and was still growing (labelled/class ratio about 2), and in a test the first five cubes did not all finish within about 170 s.
 9. **Cyclic colourings.** A brute force over all 4^8 colourings of the 8 difference classes {±d} of Z_17 (`circ_odd9.py`; odd girth by BFS on (vertex, parity)) gives best odd girth 7: no Z_17-circulant 4-colouring of K_17 reaches odd girth 9.
 
+10. **Prescribed automorphisms (`oddcycle_sym.py`, `sym_scan.py`).** Colourings invariant under a permutation sigma of the 17 vertices (optionally combined with a colour permutation pi, i.e. colour(sigma u, sigma v) = pi(colour(u, v))), SAT on one variable per pair orbit.
+    Calibration: sigma = 17-cycle: L = 5 SAT, L = 7 UNSAT (agrees with item 9); sigma = 16-cycle + fixed point: L = 5 and L = 7 UNSAT. Scan for L = 7 over all 288 cycle types with order >= 3 and all 5 conjugacy classes of pi (1440 instances, 60 s each): **1427 UNSAT, 0 SAT, 13 timeouts**,
+    all 13 with pi = identity and sigma of order 4 or 8 (cycle types 8,1^9; 4,4,2,2,2,2,1; 4,4,2,2,2,1^3; 4,4,2,2,1^5; 4,4,2,1^7; 4,4,1^9; 4,2^6,1; 4,2^5,1^3; 4,2^4,1^5; 4,2^3,1^7; 4,2,2,1^9; 4,2,1^11; 4,1^13). So a colouring with odd girth >= 9 in every class has no automorphism of order >= 3 outside these weakly constrained types (if it exists at all). Re-runs of the 13 with 900 s: see the HANDOFF file for the outcome.
+
 These are data points, not progress on the asymptotics: the gap between the Day–Johnson lower bound and the Janzer–Yip upper bound is enormous.
