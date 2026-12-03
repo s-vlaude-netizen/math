@@ -8,7 +8,9 @@ UNSAT  => the lemma holds (then the colour class of largest size is a subgraph o
 SAT    => a counterexample graph (printed, edge list) without homomorphism to C_9.
 Method: unknown G (one Boolean per pair; induced cycle, walk encoding of odd girth, cardinality, lex-leader symmetry breaking for the 8 outside vertices and the dihedral group of the cycle);
 each time a graph is found it is mapped to C_9 by SAT and then the labelling is improved greedily; the clause "some edge of G joins two vertices whose labels are not adjacent" is added.
-usage: python lemma_hom_cegar.py [--min 34] [--alpha] [--maxit 100000] [--solver cadical153]"""
+Every blocking clause is valid for any counterexample (a graph without homomorphism to C_9 cannot lie inside the pullback of any labelling that is the identity on the cycle), whatever the
+labelling-finder returns, so the final CNF (--dump) can be re-solved by any other solver: UNSAT there is the whole proof of the lemma.
+usage: python lemma_hom_cegar.py [--min 34] [--alpha] [--maxit 100000] [--solver cadical153] [--dump FILE]"""
 import argparse, itertools, time, random
 from pysat.solvers import Solver
 from pysat.card import CardEnc, EncType
@@ -16,6 +18,7 @@ from pysat.card import CardEnc, EncType
 ap = argparse.ArgumentParser()
 ap.add_argument("--min", type=int, default=34); ap.add_argument("--alpha", action="store_true"); ap.add_argument("--maxit", type=int, default=100000)
 ap.add_argument("--solver", default="cadical153"); ap.add_argument("--n", type=int, default=17); ap.add_argument("--C", type=int, default=9)
+ap.add_argument("--dump", default=None, help="on UNSAT write the final CNF (constraints + all blocking clauses) in DIMACS format to this file, to re-solve it with other solvers")
 ap.add_argument("--selftest", action="store_true", help="n = 16: check that K_{16/7} satisfies the constraints and has no homomorphism to C_9 (tests the two components)")
 a = ap.parse_args()
 N, C = a.n, a.C
@@ -90,6 +93,7 @@ def find_hom(edges):
     if not H.solve(): return None
     m = set(x for x in H.get_model() if x > 0)
     phi = [next(r for r in range(C) if var(v, r) in m) for v in range(N)]
+    assert phi[:C] == list(range(C))        # a blocking clause is valid only because phi is the identity on the cycle
     # greedy improvement of the pullback size: relabel single vertices while staying a homomorphism
     nb = {v: set() for v in range(N)}
     for (u, v) in edges: nb[u].add(v); nb[v].add(u)
@@ -130,10 +134,16 @@ if a.selftest:
     print("homomorphism to C_9 found:", find_hom(edges))
     raise SystemExit
 it = 0
+blocks = []
 while it < a.maxit:
     it += 1
     if not S.solve():
         print(f"UNSAT after {it - 1} blocking clauses ({time.time()-t0:.1f} s): every such graph maps to C_{C}", flush=True)
+        if a.dump:
+            with open(a.dump, "w") as f:
+                f.write(f"p cnf {nxt - 1} {len(cl) + len(blocks)}\n")
+                for c_ in cl + blocks: f.write(" ".join(map(str, c_)) + " 0\n")
+            print(f"final CNF ({len(cl)} constraint clauses + {len(blocks)} blocking clauses, {nxt - 1} variables) written to {a.dump}", flush=True)
         break
     m = set(x for x in S.get_model() if 0 < x <= len(eid))
     edges = [(u, v) for (u, v) in eid if eid[(u, v)] in m]
@@ -142,7 +152,7 @@ while it < a.maxit:
         print(f"COUNTEREXAMPLE (iteration {it}): graph with {len(edges)} edges and no homomorphism to C_{C}:", edges, flush=True)
         break
     lits = [e(u, v) for (u, v) in eid if not (u < C and v < C) and not adjlab(phi[u], phi[v])]
-    S.add_clause(lits)
+    S.add_clause(lits); blocks.append(lits)
     if it % 50 == 0 or it <= 5:
         c = sum(1 for (u, v) in eid if adjlab(phi[u], phi[v]))
         print(f"iteration {it}: graph with {len(edges)} edges, pullback of the improved labelling {c} edges, clause of {len(lits)} literals ({time.time()-t0:.1f} s)", flush=True)
