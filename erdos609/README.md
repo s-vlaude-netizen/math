@@ -58,4 +58,6 @@ Notation: "odd girth ≥ g" = no odd cycle of length < g. A 4-colouring of K₁�
     Calibration: sigma = 17-cycle: L = 5 SAT, L = 7 UNSAT (agrees with item 9); sigma = 16-cycle + fixed point: L = 5 and L = 7 UNSAT. Scan for L = 7 over all 288 cycle types with order >= 3 and all 5 conjugacy classes of pi (1440 instances, 60 s each): **1427 UNSAT, 0 SAT, 13 timeouts**,
     all 13 with pi = identity and sigma of order 4 or 8 (cycle types 8,1^9; 4,4,2,2,2,2,1; 4,4,2,2,2,1^3; 4,4,2,2,1^5; 4,4,2,1^7; 4,4,1^9; 4,2^6,1; 4,2^5,1^3; 4,2^4,1^5; 4,2^3,1^7; 4,2,2,1^9; 4,2,1^11; 4,1^13). So a colouring with odd girth >= 9 in every class has no automorphism of order >= 3 outside these weakly constrained types (if it exists at all). Re-runs of the 13 with 900 s: see the HANDOFF file for the outcome.
 
+11. **Dead end: simulated annealing (`sa_oddcycle.c`).** Recolour one edge at a time, cost = number of monochromatic odd cycles of length <= L. It finds the k = 3, N = 9, L = 3 colouring but on the solvable k = 4, N = 17, L = 5 case every run ended at cost 1 (never 0) in 20 runs of 3·10⁶ moves and in 3 runs of 3·10⁷ moves with two temperature schedules, whereas SAT solves that case in about 2 s; so it was not used for L = 7.
+
 These are data points, not progress on the asymptotics: the gap between the Day–Johnson lower bound and the Janzer–Yip upper bound is enormous.
