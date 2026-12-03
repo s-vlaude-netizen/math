@@ -1313,3 +1313,22 @@ n=11: 10663373160 collections of trees (T_2..T_n), part 2/4
   2624000000 / 2665843290 done, 6418 s, fallbacks 2023248, fails 0, max nodes 255479, avg nodes 206.1
   2626000000 / 2665843290 done, 6422 s, fallbacks 2024177, fails 0, max nodes 255479, avg nodes 206.0
   2628000000 / 2665843290 done, 6425 s, fallbacks 2024956, fails 0, max nodes 255479, avg nodes 206.0
+  2630000000 / 2665843290 done, 6429 s, fallbacks 2025822, fails 0, max nodes 255479, avg nodes 206.0
+  2632000000 / 2665843290 done, 6432 s, fallbacks 2026413, fails 0, max nodes 255479, avg nodes 206.0
+  2634000000 / 2665843290 done, 6435 s, fallbacks 2027506, fails 0, max nodes 255479, avg nodes 206.0
+  2636000000 / 2665843290 done, 6438 s, fallbacks 2027982, fails 0, max nodes 255479, avg nodes 206.0
+  2638000000 / 2665843290 done, 6442 s, fallbacks 2028575, fails 0, max nodes 255479, avg nodes 206.0
+  2640000000 / 2665843290 done, 6445 s, fallbacks 2029497, fails 0, max nodes 255479, avg nodes 206.0
+  2642000000 / 2665843290 done, 6449 s, fallbacks 2031055, fails 0, max nodes 255479, avg nodes 206.0
+  2644000000 / 2665843290 done, 6452 s, fallbacks 2032303, fails 0, max nodes 255479, avg nodes 206.0
+  2646000000 / 2665843290 done, 6455 s, fallbacks 2033890, fails 0, max nodes 255479, avg nodes 206.0
+  2648000000 / 2665843290 done, 6459 s, fallbacks 2035003, fails 0, max nodes 255479, avg nodes 206.0
+  2650000000 / 2665843290 done, 6462 s, fallbacks 2036719, fails 0, max nodes 255479, avg nodes 206.0
+  2652000000 / 2665843290 done, 6465 s, fallbacks 2038138, fails 0, max nodes 255479, avg nodes 206.0
+  2654000000 / 2665843290 done, 6469 s, fallbacks 2039102, fails 0, max nodes 255479, avg nodes 205.9
+  2656000000 / 2665843290 done, 6477 s, fallbacks 2039789, fails 0, max nodes 255479, avg nodes 206.2
+  2658000000 / 2665843290 done, 6480 s, fallbacks 2040802, fails 0, max nodes 255479, avg nodes 206.2
+  2660000000 / 2665843290 done, 6484 s, fallbacks 2042530, fails 0, max nodes 255479, avg nodes 206.2
+  2662000000 / 2665843290 done, 6487 s, fallbacks 2043620, fails 0, max nodes 255479, avg nodes 206.2
+  2664000000 / 2665843290 done, 6490 s, fallbacks 2044746, fails 0, max nodes 255479, avg nodes 206.2
+RESULT n=11 part 2/4: 2665843290 collections, 0 without packing, 2045941 needed fallback attempts, max nodes 255479, avg nodes 206.2, 6493 s

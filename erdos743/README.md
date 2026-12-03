@@ -21,11 +21,11 @@ exists**.
 |---|---|---|---|
 | 4–9 | 2 … 428 076 | all | 0 |
 | 10 | 45 376 056 | all | **0** (13 s on 4 cores; every packing re-verified by an independent C++ checker) |
-| 11 | 10 663 373 160 | see `RESULTS.md` | see `RESULTS.md` |
+| 11 | 10 663 373 160 | all | **0** (1.8 h on 4 cores; every packing verified in-process, a hashed 1/1000 sample (10 663 355 packings) re-checked by the independent C++ checker, 0 bad; details in `RESULTS.md`) |
 
 (t(k) = number of unlabelled trees on k vertices: 1, 1, 2, 3, 6, 11, 23, 47, 106, 235, 551 for k = 2..12.)
 
-n = 12 has 5.9·10¹² collections (≈ 130 core-days at the present speed) and was not attempted.
+n = 12 has 5.9·10¹² collections (≈ 170 core-days at the n = 11 speed, more because each collection is harder) and was not attempted.
 
 ## Method
 
@@ -40,7 +40,7 @@ n = 12 has 5.9·10¹² collections (≈ 130 core-days at the present speed) and 
 * `check_tpc.cpp` is a separately written checker that reads the binary records `tpc` dumps (index + vertex images of every tree),
   decodes the collection from the index, and re-verifies injectivity and exact edge cover; it also checks that the indices of a
   dump are strictly increasing, so a complete dump covers every collection exactly once. For n = 10 all four dumps were piped
-  through it (45 376 056 records, 0 bad, index ranges 0..45 376 055 contiguous). For n = 11 a hashed 1/1000 sample is checked.
+  through it (45 376 056 records, 0 bad, index ranges 0..45 376 055 contiguous). For n = 11 a hashed 1/1000 sample was checked (10 663 355 records, 0 bad; `RESULTS.md`). `export_par.py --check` confirms that the checker's tree table `trees_par.txt` equals `trees.h`.
 
 ```
 python3 gen_trees.py 12 && python3 check_trees.py && python3 export_canon.py     # tables
@@ -52,7 +52,7 @@ gcc -O3 -march=native -o tpc tpc.c && g++ -O2 -o check_tpc check_tpc.cpp
 
 ## What this does and does not show
 
-* It extends the range in which the conjecture is known to hold, from n ≤ 9 (Fishburn) to n ≤ 10 (and n ≤ 11 if `RESULTS.md` says so).
+* It extends the range in which the conjecture is known to hold, from n ≤ 9 (Fishburn) to n ≤ 11.
   It does not prove or disprove the conjecture for general n, and it is not peer reviewed.
 * I searched for a published verification beyond n = 9 and found none (searches on 2026-12-03: the only claimed proof of the whole conjecture, Chalise–Clark–Gnang arXiv:2410.13840, "A Proof of the Tree Packing Conjecture" (polynomial method), was withdrawn by its author on 1 Sep 2026 because of an error in Lemma 3.10; I found no 2025–2026 preprint settling the conjecture), but the search was a handful of web queries, not a literature review.
 * The result rests on this code; the checkers are independent programs but not formally verified.
