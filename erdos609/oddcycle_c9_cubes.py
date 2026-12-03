@@ -48,7 +48,7 @@ def profiles():
         seen.add(canon(p))
     return sorted(seen, key=lambda p: (-sum(p[a] * p[(a + 1) % M] for a in range(M)), p))
 
-def build(profile, implied=True):
+def build(profile, implied=True, sym=True):
     lab = list(range(C))
     for a in range(M): lab += [a] * (profile[a] - 1)
     assert len(lab) == N
@@ -112,18 +112,19 @@ def build(profile, implied=True):
             for c in range(k): cl.append(([-prev] if prev else []) + [-x(u, v, c), -x(su, sv, inv_pi[c]), eq])
             prev = eq
     ident_v = list(range(N)); ident_c = list(range(k))
-    for i, j in itertools.combinations(range(C, N), 2):
-        if lab[i] == lab[j]:
-            s = ident_v[:]; s[i], s[j] = j, i
-            lex_leader(s, ident_c)
-    for c in range(1, k - 1):
-        pc = ident_c[:]; pc[c], pc[c + 1] = c + 1, c
-        lex_leader(ident_v, pc)
+    if sym:                                                 # the symmetry-breaking clauses come last (test_cube_symmetry.py relies on that)
+        for i, j in itertools.combinations(range(C, N), 2):
+            if lab[i] == lab[j]:
+                s = ident_v[:]; s[i], s[j] = j, i
+                lex_leader(s, ident_c)
+        for c in range(1, k - 1):
+            pc = ident_c[:]; pc[c], pc[c + 1] = c + 1, c
+            lex_leader(ident_v, pc)
     return cl, x, eid, lab
 
-def solve_profile(profile, solver_name, timeout, out):
+def solve_profile(profile, solver_name, timeout, out, sym=True):
     t0 = time.time()
-    cl, x, eid, lab = build(profile)
+    cl, x, eid, lab = build(profile, sym=sym)
     c0 = sum(profile[a] * profile[(a + 1) % M] for a in range(M))
     print(f"profile {profile} (pullback size {c0}): {len(cl)} clauses ({time.time()-t0:.1f} s)", flush=True)
     s = Solver(name=solver_name, bootstrap_with=cl)
@@ -151,7 +152,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true"); ap.add_argument("--run", type=int, nargs="*", default=None); ap.add_argument("--all", action="store_true")
     ap.add_argument("--solver", default="cadical153"); ap.add_argument("--timeout", type=float, default=0); ap.add_argument("--out", default=None)
-    ap.add_argument("--k", type=int, default=4); ap.add_argument("--N", type=int, default=17)
+    ap.add_argument("--k", type=int, default=4); ap.add_argument("--N", type=int, default=17); ap.add_argument("--nosym", action="store_true", help="omit the lex-leader clauses (robustness check)")
     ap.add_argument("--M", type=int, default=9, help="odd girth / cycle length (9 = the real instance; 7 = calibration with L = 5, where solutions exist)")
     a = ap.parse_args()
     k, N = a.k, a.N
@@ -161,9 +162,9 @@ if __name__ == '__main__':
         for i, p in enumerate(P): print(i, p, sum(p[x] * p[(x + 1) % M] for x in range(M)))
     elif a.run is not None:
         res = {}
-        for i in a.run: res[i] = solve_profile(P[i], a.solver, a.timeout, a.out)
+        for i in a.run: res[i] = solve_profile(P[i], a.solver, a.timeout, a.out, not a.nosym)
         print("summary:", res, flush=True)
     elif a.all:
         res = {}
-        for i, p in enumerate(P): res[i] = solve_profile(p, a.solver, a.timeout, a.out)
+        for i, p in enumerate(P): res[i] = solve_profile(p, a.solver, a.timeout, a.out, not a.nosym)
         print("summary:", res, flush=True)

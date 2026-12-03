@@ -5,7 +5,7 @@ and N not divisible by 3 or 5 (an element of order 3 or 5 is never in the open m
 exist such that every nonzero d of Z_N has a d in I = (jN/(2j+1), (j+1)N/(2j+1)).  A solution gives a circulant k-colouring of K_N, N >= 2^k+1, in which every colour class has odd girth >= 2j+3,
 hence a k-colouring of K_{2^k+1} with L(k) >= 2j+3 (the check below re-computes the odd girth of every class on the first 2^k+1 vertices by BFS).
 UNSAT for all N says only that no such circulant (cyclic lattice with the whole group Z_N covered) exists; other colourings and subsets of a lattice are not excluded.
-usage: python circ_cover_scan.py k j [--timeout SEC] [--nmin N] [--nmax N] [--solver NAME]"""
+usage: python circ_cover_scan.py k j [--timeout SEC] [--nmin N] [--nmax N] [--solver NAME] [--primes]"""
 import sys, time, threading, argparse
 from collections import deque
 import numpy as np
@@ -16,6 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("k", type=int); ap.add_argument("j", type=int)
 ap.add_argument("--timeout", type=float, default=60); ap.add_argument("--nmin", type=int, default=None); ap.add_argument("--nmax", type=int, default=None)
 ap.add_argument("--solver", default="cadical153")
+ap.add_argument("--primes", action="store_true", help="only prime N, and fix the multiplier 1 (valid for prime N: scaling all multipliers by a unit permutes the solutions)")
 a = ap.parse_args()
 k, j = a.k, a.j
 lo = a.nmin if a.nmin is not None else 2 ** k + 1
@@ -48,7 +49,7 @@ def verify(N, mult):
 print(f"k = {k}, odd girth >= {2*j+3}, N from {lo} to {hi}, timeout {a.timeout} s per N", flush=True)
 tally = {"SAT": 0, "UNSAT": 0, "TIMEOUT": 0, "skipped": 0}
 for N in range(lo, hi + 1):
-    if N % 3 == 0 or N % 5 == 0:
+    if N % 3 == 0 or N % 5 == 0 or (a.primes and any(N % q == 0 for q in range(2, int(N ** 0.5) + 1))):
         tally["skipped"] += 1; continue
     t = np.arange(N, dtype=np.int64)
     I = (t * (2 * j + 1) > j * N) & (t * (2 * j + 1) < (j + 1) * N)
@@ -67,6 +68,7 @@ for N in range(lo, hi + 1):
         cl.append(c)
     if trivial:
         print(f"N = {N}: a difference class that no multiplier covers: UNSAT", flush=True); tally["UNSAT"] += 1; continue
+    if a.primes: cl.append([var[1]])
     enc = CardEnc.atmost(lits=list(var.values()), bound=k, top_id=len(var), encoding=EncType.seqcounter)
     cl.extend(enc.clauses)
     t0 = time.time()
