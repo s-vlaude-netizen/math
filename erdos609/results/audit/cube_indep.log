@@ -33,4 +33,5 @@ NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
   round 90: 645 new cycle clauses (total 61551) (1834 s)
   round 100: 996 new cycle clauses (total 68406) (2690 s)
   round 110: 606 new cycle clauses (total 74697) (4082 s)
+  round 120: 486 new cycle clauses (total 80700) (6668 s)
 
