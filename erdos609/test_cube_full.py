@@ -167,7 +167,8 @@ if a.sample:
                 cl2, var, top = second_cnf(prof, k, N, M)
                 S2 = Solver(name="cadical153", bootstrap_with=cl2)
                 nseed = max(3, a.samples // 40)
-                seeds = solutions(cl2, xs, x, pairs, k, nseed, rng) + solutions(cl, xs, x, pairs, k, nseed, rng)
+                if M == 7:                                                # the real instance (M = 9) has no solutions, and finding that out takes minutes: no seeds there
+                    seeds = solutions(cl2, xs, x, pairs, k, nseed, rng) + solutions(cl, xs, x, pairs, k, nseed, rng)
             samples = [("solution", g) for g in seeds]
             for base in seeds:
                 for _ in range(max(2, a.samples // 12)):                  # random edits of a solution
