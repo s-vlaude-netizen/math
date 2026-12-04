@@ -3,7 +3,8 @@
 One small change is made to the source of lemma_hom_cegar.py in a temporary copy of the scripts, and test_lemma_cnf.py (with --skip-shipped: the shipped final CNF is not compared with the generated clauses,
 so only the oracle comparisons can notice the change) is run against the mutated source.  A mutant is KILLED if the test fails, it SURVIVES if the test passes.
 Classes: over = removes valid solutions of the specification (could turn a counterexample of the lemma into a false UNSAT: the dangerous kind), under = admits graphs that violate the specification,
-equiv = sound but different (the same set of solutions up to the symmetry that the clauses break), other = changes the instance.
+equiv = sound but different (the same set of solutions up to the symmetry that the clauses break; the exact-definition test of the symmetry clauses is expected to notice these), other = changes the instance,
+same = has exactly the same set of solutions as the original (survival is expected, a kill would mean that a test is sensitive to the encoding and not to the specification).
 usage: python mutation_test_lemma.py [--only ID ...] [--list] [--tests quick|full]"""
 import os, sys, shutil, subprocess, tempfile, time, argparse
 
@@ -19,8 +20,8 @@ MUTANTS = [
     ("walk_step_2", "over", "a step of a walk adds 2 to the length (every edge u-v-u closes a walk of length 3)", "cl.append([-w(l, u, v), -e(v, t), w(l + 1, u, t)])", "cl.append([-w(l, u, v), -e(v, t), w(l + 2, u, t)])"),
     ("walk_noreturn", "under", "a walk may not return to its start (closed walks are never derived)", "                if t == v: continue", "                if t == v or t == u: continue"),
     ("closed_short", "under", "closed odd walks forbidden only up to length L - 2", "for l in range(3, L + 1, 2):", "for l in range(3, L, 2):"),
-    ("closed_no3", "under", "triangles (closed walks of length 3) not forbidden", "for l in range(3, L + 1, 2):", "for l in range(5, L + 1, 2):"),
-    ("chords_free", "under", "chords of the 9-cycle are no longer forbidden", "cl.append([e(i, j)] if (j == i + 1 or (i == 0 and j == C - 1)) else [-e(i, j)])", "if (j == i + 1 or (i == 0 and j == C - 1)): cl.append([e(i, j)])"),
+    ("closed_no3", "same", "triangles (closed walks of length 3) not forbidden (a closed walk of length 3 gives one of length 5, by stepping back and forth along an edge, and that stays forbidden)", "for l in range(3, L + 1, 2):", "for l in range(5, L + 1, 2):"),
+    ("chords_free", "same", "chords of the 9-cycle are no longer forbidden (each chord closes an odd cycle of length 3, 5 or 7, which stays forbidden)", "cl.append([e(i, j)] if (j == i + 1 or (i == 0 and j == C - 1)) else [-e(i, j)])", "if (j == i + 1 or (i == 0 and j == C - 1)): cl.append([e(i, j)])"),
     ("cycle_wrap", "other", "the closing edge of the cycle is (0, C - 2) instead of (0, C - 1)", "(i == 0 and j == C - 1)) else [-e(i, j)])", "(i == 0 and j == C - 2)) else [-e(i, j)])"),
     ("cycle_step", "other", "cycle edges (i, i + 2) instead of (i, i + 1)", "cl.append([e(i, j)] if (j == i + 1 or", "cl.append([e(i, j)] if (j == i + 2 or"),
     ("min_up", "over", "at least min + 1 edges", "bound=a.min,", "bound=a.min + 1,"),
@@ -82,10 +83,10 @@ if __name__ == "__main__":
         print(f"mutant {mid} [{kind}]: {desc}\n  -> {verdict} ({t:.0f} s){'' if ok else ': ' + why[:200]}", flush=True)
         summary.append((mid, kind, verdict, desc))
     print("\n== summary")
-    for kind in ("over", "under", "other", "equiv"):
+    for kind in ("over", "under", "other", "equiv", "same"):
         rows = [r for r in summary if r[1] == kind]
         print(f"{kind:6s}: {sum(1 for r in rows if r[2] == 'KILLED')} of {len(rows)} killed")
         for (mid, kd, verdict, desc) in rows:
-            if verdict != "KILLED": print(f"   survived: {mid}: {desc}  [{verdict}]")
+            if (verdict != "KILLED") != (kind == "same"): print(f"   {'survived' if verdict != 'KILLED' else 'killed'}: {mid}: {desc}  [{verdict}]")
     over_surv = [r for r in summary if r[1] == "over" and r[2] != "KILLED"]
     print("DANGEROUS MUTANTS (over-constraining) SURVIVING:", [r[0] for r in over_surv] if over_surv else "none")

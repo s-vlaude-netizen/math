@@ -55,26 +55,30 @@ print(f"  header: {hdr[2]} variables, {hdr[3]} clauses; the source generates {le
 if not same and not a.skip_shipped: failures += 1
 blocks = shipped[len(cl_sym):]
 
-print("== 4. structure of the blocking clauses", flush=True)
-bad = 0
-for t, lits in enumerate(blocks):
-    ok = all(l > 0 and l <= 136 for l in lits)
-    if ok:
-        S = set(pairs[l - 1] for l in lits)
-        phi = list(range(C)) + [None] * (N - C)
-        for v in range(C, N):
-            A = sorted(i for i in range(C) if (i, v) not in S)           # cycle vertices NOT in the clause: the two neighbours of phi(v) in C_9
-            if len(A) == 2 and (A[1] - A[0]) % C in (2, C - 2):
-                phi[v] = (A[0] + 1) % C if (A[1] - A[0]) % C == 2 else (A[1] + 1) % C
-            else: ok = False; break
+if a.skip_shipped:
+    print("== 4. structure of the blocking clauses: skipped (--skip-shipped; the blocking clauses are the shipped clauses after the generated ones, so this part depends on the generated clause count)", flush=True)
+else:
+    print("== 4. structure of the blocking clauses", flush=True)
+    bad = 0
+    for t, lits in enumerate(blocks):
+        ok = all(l > 0 and l <= 136 for l in lits)
         if ok:
-            want = set((u, v) for (u, v) in pairs if not (u < C and v < C) and (phi[u] - phi[v]) % C not in (1, C - 1))
-            ok = (want == S) and len(set(lits)) == len(lits)
-    if not ok:
-        bad += 1
-        if bad <= 3: print("  clause", t, "is not the complement of a pullback of a labelling that is the identity on the cycle:", lits[:12])
-print(f"  {len(blocks)} blocking clauses, {len(blocks) - bad} of the form 'some edge outside the pullback of a labelling phi, identity on the cycle', {bad} not")
-failures += bad
+            S = set(pairs[l - 1] for l in lits)
+            phi = list(range(C)) + [None] * (N - C)
+            for v in range(C, N):
+                A = sorted(i for i in range(C) if (i, v) not in S)           # cycle vertices NOT in the clause: the two neighbours of phi(v) in C_9
+                if len(A) == 2 and (A[1] - A[0]) % C in (2, C - 2):
+                    phi[v] = (A[0] + 1) % C if (A[1] - A[0]) % C == 2 else (A[1] + 1) % C
+                else: ok = False; break
+            if ok:
+                want = set((u, v) for (u, v) in pairs if not (u < C and v < C) and (phi[u] - phi[v]) % C not in (1, C - 1))
+                ok = (want == S) and len(set(lits)) == len(lits)
+        if not ok:
+            bad += 1
+            if bad <= 3: print("  clause", t, "is not the complement of a pullback of a labelling that is the identity on the cycle:", lits[:12])
+    print(f"  {len(blocks)} blocking clauses, {len(blocks) - bad} of the form 'some edge outside the pullback of a labelling phi, identity on the cycle', {bad} not")
+    failures += bad
+
 
 def oracle(edges):
     """graph (set of pairs) satisfies: 0..8 induced 9-cycle, no odd cycle of length <= 7, >= 34 edges"""
@@ -179,6 +183,30 @@ for it in range(a.samples):
         bad += 1
         if bad <= 5: print("  MISMATCH: oracle", o, "clauses", r)
 print(f"  {len(gens)} generators, {len(sym_clauses)} clauses; {a.samples} graphs: {acc} satisfy E <= g(E) for all generators, {rej} violate one; mismatches {bad}")
+failures += bad
+# leave-one-out: descent to a local minimum for all generators EXCEPT g (so the graph typically violates only g); the clauses must reject it exactly if it violates g.
+# A clause family of one generator that is missing or weakened is noticed here, and nowhere else (the graphs of the first part violate many generators at once).
+bad = nviol = nloo = 0
+for gi in range(len(gens)):
+    others = [g for k, g in enumerate(gens) if k != gi]
+    for rep in range(4 if a.quick else 16):
+        bits = [rng.random() < rng.choice([0.2, 0.4, 0.6]) for _ in pairs]
+        for attempt in range(2):                       # second attempt: apply g (violates g if the first descent satisfied g, for the involutions) and descend again
+            for _ in range(10 ** 4):
+                moved = False
+                for g in others:
+                    G = act(bits, g)
+                    if G < bits: bits = G; moved = True
+                if not moved: break
+            if attempt == 1 or not (bits <= act(bits, gens[gi])): break
+            bits = act(bits, gens[gi])
+        o = all(bits <= act(bits, g) for g in gens)
+        r = S_sym.solve(assumptions=[eid[p] if bits[idx[p]] else -eid[p] for p in pairs])
+        nloo += 1; nviol += (not o)
+        if o != r:
+            bad += 1
+            if bad <= 5: print("  MISMATCH (leave-one-out, generator", gi, "): oracle", o, "clauses", r)
+print(f"  leave-one-out: {nloo} graphs (local minima for all generators but one), {nviol} violate that generator; mismatches {bad}")
 failures += bad
 S_sym.delete()
 print("ALL CONSISTENT" if failures == 0 else f"{failures} PROBLEMS")
