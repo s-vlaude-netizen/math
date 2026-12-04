@@ -1,0 +1,17 @@
+== cube 0
+# python cube_mitm.py 0 --solver kissat404   (Kissat 4.0.4 through python-sat, meet-in-the-middle encoding, no symmetry clauses)
+cube 0 profile (5, 3, 1, 1, 1, 1, 1, 1, 3): meet-in-the-middle CNF with 221274 clauses, 7017 variables (0.7 s)
+
+== cube 10
+# python cube_mitm.py 10 --solver kissat404   (Kissat 4.0.4 through python-sat, meet-in-the-middle encoding, no symmetry clauses)
+cube 10 profile (3, 3, 2, 2, 1, 1, 1, 2, 2): meet-in-the-middle CNF with 221280 clauses, 7017 variables (0.8 s)
+
+== cube 19
+# python cube_mitm.py 19 --solver kissat404   (Kissat 4.0.4 through python-sat, meet-in-the-middle encoding, no symmetry clauses)
+
+== cube 20
+# python cube_mitm.py 20 --solver kissat404   (Kissat 4.0.4 through python-sat, meet-in-the-middle encoding, no symmetry clauses)
+cube 20 profile (3, 3, 2, 2, 2, 2, 1, 1, 1): meet-in-the-middle CNF with 221281 clauses, 7017 variables (0.7 s)
+cube 20: UNSAT by the meet-in-the-middle encoding (105 s)
+exit 0
+

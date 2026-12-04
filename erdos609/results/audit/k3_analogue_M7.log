@@ -1,0 +1,12 @@
+# k = 3, N = 9, M = 7: the analogue of the cubes in which no solution can exist (L(3) = 5, so no 3-colouring of K_9 has odd girth >= 7 in every class); 2026-12-04
+$ python oddcycle_c9_cubes.py --list --k 3 --N 9 --M 7
+0 (2, 2, 1, 1, 1, 1, 1) 12
+$ python oddcycle_c9_cubes.py --run 0 --k 3 --N 9 --M 7
+profile (2, 2, 1, 1, 1, 1, 1) (pullback size 12): UNSAT (0.0 s)
+summary: {0: 'UNSAT'}
+$ python oddcycle_c9_cubes.py --run 0 --k 3 --N 9 --M 7 --nosym
+profile (2, 2, 1, 1, 1, 1, 1) (pullback size 12): UNSAT (0.0 s)
+summary: {0: 'UNSAT'}
+$ python cube_mitm.py 0 --k 3 --N 9 --M 7
+cube 0 profile (2, 2, 1, 1, 1, 1, 1): meet-in-the-middle CNF with 5872 clauses, 996 variables (0.0 s)
+cube 0: UNSAT by the meet-in-the-middle encoding (0 s)
