@@ -278,7 +278,11 @@ case("a unit lemma makes the propagation conflict (no explicit empty clause need
 case("lemma that is not RUP", [[a, b, c] for a in (1, -1) for b in (2, -2) for c in (3, -3)], ["1 0"], 1)
 case("tautology in the formula keeps its id", [[1, -1], [1], [-1]], [])
 case("repeated literals in the formula", [[1, 1, 2], [-1, 2, 2], [1, -2, -2], [-1, -2, -2, -1]], ["2 0", "d 1 1 2 0"])
-case("tautology and repeated literals in the formula, deletions of them", [[3, -3, 1], [1, 1, 2], [-1, 2, 2], [1, -2, -2], [-1, -2, -2, -1]], ["d 3 -3 1 0", "d 1 1 2 0", "2 0"])
+case("tautology and repeated literals in the formula, deletions of them in the middle of the proof",
+     [[3, -3, 1], [1, 1, 2, 3], [1, 2, -3], [1, -2, 3], [1, -2, -3], [-1, 2, 3], [-1, 2, -3], [-1, -2, 3], [-1, -2, -3]],
+     ["1 2 0", "d 3 -3 1 0", "d 1 1 2 3 0", "1 -2 0", "1 0", "2 0"])
+case("deleting a clause that a later lemma needs (the lemma is then not RUP)", [[1, 1, 2, 3], [1, 2, -3], [1, -2, 3], [1, -2, -3], [-1, 2, 3], [-1, 2, -3], [-1, -2, 3], [-1, -2, -3]],
+     ["d 1 1 2 3 0", "1 2 0"], 1)
 case("lemma that is a tautology (not supported)", [[1, 2], [1, -2], [-1, 2], [-1, -2]], ["1 -1 0"], 2)
 print("ALL CONSISTENT" if fails == 0 else f"{fails} PROBLEMS")
 sys.exit(0 if fails == 0 else 1)

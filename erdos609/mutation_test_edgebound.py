@@ -1,6 +1,6 @@
 """Mutation testing of the edge-bound generator edgebound.py (LEAN_PLAN.md, D.7; same method as mutation_test_cubes.py and mutation_test_lemma.py).
 
-The four certificates of step 3a of L4_PROOF.md ("no graph on 17 vertices with odd girth >= 11 has >= 34 edges", `edgebound_cert.py 17 11 34`) are UNSAT answers for the CNFs of
+The four certificates of step 3a of L4_PROOF.md ("no non-bipartite graph on 17 vertices with odd girth >= 11 has >= 34 edges", `edgebound_cert.py 17 11 34`) are UNSAT answers for the CNFs of
 `edgebound.build_cnf(17, 11, 34, ell)`, ell = 11, 13, 15, 17.  A fault of the generator that removes solutions of the specification could turn a satisfiable instance into a false UNSAT, so the
 battery `test_edgebound_cnf.py` (oracle by direct computation against the clauses, with the edge variables as assumptions) has to notice every such fault.
 One small change is made to the source of edgebound.py in a temporary copy of the scripts and the battery is run against the mutated source.  A mutant is KILLED if the battery fails, it SURVIVES if it passes.
