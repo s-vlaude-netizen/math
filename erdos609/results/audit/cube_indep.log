@@ -13,4 +13,24 @@ cube 20 profile (3, 3, 2, 2, 2, 2, 1, 1, 1): independent CNF with 403555 clauses
   round 60: 522 new cycle clauses (total 41580) (403 s)
   round 70: 501 new cycle clauses (total 48354) (600 s)
   round 80: 567 new cycle clauses (total 54456) (809 s)
+Exception in thread Thread-1:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/threading.py", line 1345, in run
+    self.function(*self.args, **self.kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/math/erdos609/cube_indep_solve.py", line 43, in <lambda>
+    timer = threading.Timer(a.timeout, lambda: s.interrupt()); timer.start()
+                                               ~~~~~~~~~~~^^
+  File "<scratch>/satenv/lib/python3.13/site-packages/pysat/solvers.py", line 1214, in interrupt
+    self.solver.interrupt()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "<scratch>/satenv/lib/python3.13/site-packages/pysat/solvers.py", line 2419, in interrupt
+    raise NotImplementedError('Limited solve is currently unsupported by CaDiCaL.')
+NotImplementedError: Limited solve is currently unsupported by CaDiCaL.
+  round 90: 645 new cycle clauses (total 61551) (1834 s)
+  round 100: 996 new cycle clauses (total 68406) (2690 s)
+  round 110: 606 new cycle clauses (total 74697) (4082 s)
 

@@ -1,0 +1,29 @@
+baseline (unmutated): passes (2 s)
+mutant split_unbalanced [same]: A_l built from A_(l-1) and A_1 (layer by layer, as in build()) instead of two halves: another derivation of the same walk variables
+  -> SURVIVED (2 s)
+mutant forbid_same_direction [same]: forbid A_a(u, v) and A_b(u, v) (a walk of length a and one of length b between the same ends: also a closed walk of length L) instead of A_b(v, u)
+  -> SURVIVED (1 s)
+mutant colour0_too [same]: closed walks forbidden in colour 0 as well (redundant for the cubes: colour 0 lies in a pullback of C_M; the test does not constrain colour 0)
+  -> SURVIVED (2 s)
+mutant length_short [under]: closed walks forbidden only up to length L - 2 (at least 3)
+  -> KILLED (2 s): MISMATCH (M = 7): oracle False, clauses True, edges [39, 54, 40] | MISMATCH (M = 7): oracle False, clauses True, edges [38, 58, 27] | MISMATCH (M = 7): oracle False, clauses True, edges [55, 37, 34]
+mutant colours_short [under]: the last colour has no walk clauses
+  -> KILLED (2 s): MISMATCH (M = 5): oracle False, clauses True, edges [56, 32, 40] | MISMATCH (M = 5): oracle False, clauses True, edges [26, 48, 42] | MISMATCH (M = 5): oracle False, clauses True, edges [55, 43, 53]
+mutant compose_wrong [under]: a derived walk variable is set for (u, u) instead of (u, v)
+  -> KILLED (1 s): MISMATCH (M = 5): oracle False, clauses True, edges [39, 37, 52] | MISMATCH (M = 5): oracle False, clauses True, edges [96, 26, 18] | MISMATCH (M = 5): oracle False, clauses True, edges [58, 55, 44]
+mutant only_diagonal [under]: only the closed walks that return to the start after a steps are forbidden (u = v)
+  -> KILLED (1 s): MISMATCH (M = 5): oracle False, clauses True, edges [39, 37, 52] | MISMATCH (M = 5): oracle False, clauses True, edges [96, 26, 18] | MISMATCH (M = 5): oracle False, clauses True, edges [58, 55, 44]
+mutant compose_one_side [under]: A_l(u, v) derived from A_a(u, w) alone (no step into v checked)
+  -> KILLED (1 s): MISMATCH (M = 5): oracle True, clauses False, edges [25, 38, 38] | MISMATCH (M = 5): oracle True, clauses False, edges [32, 18, 39] | MISMATCH (M = 5): oracle True, clauses False, edges [6, 57, 15]
+mutant length_long [over]: closed walks forbidden up to length L + 2 (includes the cycles of length M)
+  -> KILLED (2 s): MISMATCH (M = 5): oracle True, clauses False, edges [32, 18, 39] | MISMATCH (M = 5): oracle True, clauses False, edges [6, 57, 15] | MISMATCH (M = 5): oracle True, clauses False, edges [55, 40, 22]
+mutant aux_collision [over]: the derived walk variables of one length are all the same variable
+  -> KILLED (1 s): MISMATCH (M = 5): oracle True, clauses False, edges [25, 38, 38] | MISMATCH (M = 5): oracle True, clauses False, edges [32, 18, 39] | MISMATCH (M = 5): oracle True, clauses False, edges [6, 57, 15]
+mutant split_even [over]: closed walks of even length L - 1 forbidden (a = b)
+  -> KILLED (1 s): MISMATCH (M = 5): oracle True, clauses False, edges [25, 38, 38] | MISMATCH (M = 5): oracle True, clauses False, edges [32, 18, 39] | MISMATCH (M = 5): oracle True, clauses False, edges [6, 57, 15]
+
+== summary
+over  : 3 of 3 killed
+under : 5 of 5 killed
+same  : 0 of 3 killed
+DANGEROUS MUTANTS (over-constraining) SURVIVING: none
