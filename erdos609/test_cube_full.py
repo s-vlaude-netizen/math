@@ -19,11 +19,18 @@ PIGEON = "2^j + 1 vertices with only j colours"
 ap = argparse.ArgumentParser()
 ap.add_argument("--tiny", action="store_true"); ap.add_argument("--cells", action="store_true"); ap.add_argument("--sample", action="store_true")
 ap.add_argument("--samples", type=int, default=300); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--quick", action="store_true")
+ap.add_argument("--cnf2", choices=["explicit", "mitm"], default="explicit", help="which independent CNF is compared: cube_spec.explicit_cnf (odd cycles of length 3 and 5 only: complete for M <= 7) or cube_mitm.mitm_cnf (meet-in-the-middle walks: complete for every M)")
 a = ap.parse_args()
 if not (a.tiny or a.cells or a.sample): a.tiny = a.cells = a.sample = True
 
 
 configure = cc.configure
+
+if a.cnf2 == "mitm":
+    import cube_mitm
+    def second_cnf(prof, k, N, M): return cube_mitm.mitm_cnf(prof, k, N, M, pigeon=False)
+else:
+    def second_cnf(prof, k, N, M): return sp.explicit_cnf(prof, k, N, M)
 
 
 def project(clauses, xvars):
@@ -82,7 +89,7 @@ if a.tiny:
         for prof in cc.profiles():
             cl, x, eid, lab = cc.build(prof, implied=(M >= 7), sym=False)
             assert lab == sp.labels(prof), "labels differ from the specification"
-            cl2, var, top = sp.explicit_cnf(prof, k, N, M)
+            cl2, var, top = second_cnf(prof, k, N, M)
             pairs = list(itertools.combinations(range(N), 2))
             assert all(x(u, v, c) == var(u, v, c) for (u, v) in pairs for c in range(k)), "variable layouts differ"
             xvars = [x(u, v, c) for (u, v) in pairs for c in range(k)]
@@ -108,7 +115,7 @@ if a.cells:
         for idx in chosen:
             prof = profs[idx]; t0 = time.time()
             cl, x, eid, lab = cc.build(prof, implied=implied, sym=False)
-            cl2, var, top = sp.explicit_cnf(prof, k, N, M)
+            cl2, var, top = second_cnf(prof, k, N, M)
             xs = [x(u, v, c) for (u, v) in pairs for c in range(k)]
             seeds = solutions(cl, xs, x, pairs, k, 3, rng) + solutions(cl2, xs, x, pairs, k, 3, rng)
             if not seeds: print(f"  ({k}, {N}, {M}) profile {prof}: no solution (nothing to test)"); continue
@@ -152,12 +159,12 @@ if a.sample:
             cl, x, eid, lab = cc.build(prof, implied=True, sym=False)
             assert lab == sp.labels(prof)
             S1 = Solver(name="cadical153", bootstrap_with=cl)
-            explicit = (M == 7)
+            explicit = (M == 7) or a.cnf2 == "mitm"                   # the explicit CNF has no 7-cycle clauses: complete only for M <= 7; the meet-in-the-middle CNF is complete for every M
             S2 = None
             xs = [x(u, v, c) for (u, v) in pairs for c in range(k)]
             seeds = []
             if explicit:
-                cl2, var, top = sp.explicit_cnf(prof, k, N, M)
+                cl2, var, top = second_cnf(prof, k, N, M)
                 S2 = Solver(name="cadical153", bootstrap_with=cl2)
                 nseed = max(3, a.samples // 40)
                 seeds = solutions(cl2, xs, x, pairs, k, nseed, rng) + solutions(cl, xs, x, pairs, k, nseed, rng)

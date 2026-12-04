@@ -4,7 +4,7 @@ colour classes 1..k-1 are listed by depth-first search and the clause "not all e
 without such a cycle is found (checked again by cube_spec.violations, then written out: a SAT answer would be a colouring with odd girth >= M in every class when combined with the pullback structure).
 Every added clause excludes a monochromatic odd cycle, so it is valid for the real problem; UNSAT of the relaxation therefore proves the cube infeasible, by an encoding that shares no code with build().
 usage: python cube_indep_solve.py IDX [--M 9] [--k 4] [--N 17] [--timeout SEC] [--solver cadical153]"""
-import argparse, itertools, sys, time, threading
+import argparse, itertools, os, sys, time, threading
 import cube_spec as sp
 import oddcycle_c9_cubes as cc
 from pysat.solvers import Solver
@@ -38,14 +38,14 @@ def all_odd_cycles(edges, maxlen):
     for st in range(N): dfs(st, [st], {st})
     return out
 
-timer = None
-if a.timeout:
-    timer = threading.Timer(a.timeout, lambda: s.interrupt()); timer.start()
 it = 0; added = 0
+timer = None
+if a.timeout:                  # CaDiCaL in python-sat cannot be interrupted: a watchdog thread ends the whole process
+    def _fire():
+        print(f"cube {a.idx}: TIMEOUT after {it} rounds, {added} cycle clauses ({time.time() - t0:.0f} s)", flush=True); os._exit(3)
+    timer = threading.Timer(a.timeout, _fire); timer.daemon = True; timer.start()
 while True:
-    res = s.solve_limited(expect_interrupt=True) if a.timeout else s.solve()
-    if res is None:
-        print(f"cube {a.idx}: TIMEOUT after {it} rounds, {added} cycle clauses ({time.time() - t0:.0f} s)", flush=True); sys.exit(3)
+    res = s.solve()
     if res is False:
         print(f"cube {a.idx}: UNSAT by the independent encoding after {it} rounds, {added} lazily added cycle clauses ({time.time() - t0:.0f} s)", flush=True)
         break

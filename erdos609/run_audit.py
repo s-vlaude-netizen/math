@@ -2,9 +2,9 @@
 A step passes if the program exits with 0 and prints the expected marker.  Everything is run from this directory with the Python that runs this script (it needs python-sat) and gcc.
 
   python run_audit.py            fast set (about 5 minutes on a busy 4-core machine): case list, whole-instance test (quick), symmetry / walk / cardinality tests of the real instance,
-                                 audit of the lemma CNF and of the edge-bound CNF, tests of the LRAT tools (quick), mutation tests of the lemma and edge-bound generators
+                                 audit of the lemma CNF and of the edge-bound CNF, tests of the LRAT tools (quick), mutation tests of the lemma and edge-bound generators, walk clauses of the third encoding and its mutation tests
   python run_audit.py --all      adds: test_lrat.py in full (3 min), whole-instance test in full, mutation tests of the cube generator (about 40 min) and of lrat_check.c (about 20 min),
-                                 the certificates for the edge counts and the small values (DRUP checked by drup_check, converted and checked as LRAT), one cube proof checked both ways (cube 15, about 10 minutes, 0.35 GB of disk)
+                                 the whole instance of the third encoding against the oracle, the certificates for the edge counts and the small values (DRUP checked by drup_check, converted and checked as LRAT), one cube solved with the third encoding (cube 20), one cube proof checked both ways (cube 15, about 10 minutes, 0.35 GB of disk)
   python run_audit.py --list     the steps;  --only NAME ...  selected steps;  --summary FILE  also write the table to FILE;  --keep DIR  keep the output of every step in DIR
 What it does not do: solve the 21 cubes (python oddcycle_c9_cubes.py --run IDX, 2-9 minutes each; the certificates: cube_proof.py), run the Lean part (not started, see LEAN_PLAN.md)."""
 import argparse, os, subprocess, sys, tempfile, time
@@ -28,11 +28,15 @@ STEPS = [
     ("LRAT tools: round trips, mutated proofs, soundness (quick)", "fast", py("test_lrat.py", "--quick"), 1800, "ALL CONSISTENT"),
     ("mutation tests of the lemma generator (20 mutants)", "fast", py("mutation_test_lemma.py"), 1800, "DANGEROUS MUTANTS (over-constraining) SURVIVING: none"),
     ("mutation tests of the edge-bound generator (19 mutants)", "fast", py("mutation_test_edgebound.py"), 1800, "DANGEROUS MUTANTS (over-constraining) SURVIVING: none"),
+    ("third cube encoding (meet in the middle): walk clauses against the oracle", "fast", py("test_cube_mitm.py", "--walk-only"), 900, "ALL CONSISTENT"),
+    ("mutation tests of the third cube encoding (11 mutants)", "fast", py("mutation_test_mitm.py"), 900, "DANGEROUS MUTANTS (over-constraining) SURVIVING: none"),
     # ---- heavy
     ("LRAT tools in full (17 000 mutated proofs)", "all", py("test_lrat.py"), 3600, "ALL CONSISTENT"),
     ("whole cube instance against oracle and second CNF (full)", "all", py("test_cube_full.py"), 7200, "ALL CONSISTENT"),
+    ("third cube encoding: whole instance against the oracle and build() (full)", "all", py("test_cube_mitm.py"), 7200, "ALL CONSISTENT"),
     ("mutation tests of the cube generator (47 mutants)", "all", py("mutation_test_cubes.py"), 14400, "DANGEROUS MUTANTS (over-constraining) SURVIVING: none"),
     ("mutation tests of lrat_check.c (17 mutants)", "all", py("mutation_test_lrat_check.py"), 7200, "DANGEROUS MUTANTS (unsound) SURVIVING: none"),
+    ("one cube (20) solved with the third encoding", "all", py("cube_mitm.py", "20"), 7200, "UNSAT by the meet-in-the-middle encoding"),
     ("certificates L(j) <= 7, DRUP checked by drup_check", "all", py("small_values_cert.py", "--dir", "@TMP@"), 3600, "\nALL VERIFIED"),
     ("certificates for the edge counts (>= 34 edges), DRUP checked by drup_check", "all", py("edgebound_cert.py", "17", "11", "34", "--dir", "@TMP@"), 3600, "\nALL VERIFIED"),
     ("one cube (15): proof, DRUP check, LRAT conversion and LRAT check", "all",
