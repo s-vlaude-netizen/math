@@ -9,14 +9,23 @@ Nothing else in this repository depends on any of this.
 | `Pullback.lean` | step 3b of `L4_PROOF.md` (every composition of 17 into 9 positive parts has at most 41 pairs with adjacent labels, and 41 is attained) by `decide +kernel` | checks in 13 s, 2 GB; `#print axioms` lists no axiom for `pb_le_41` and `pb_not_le_40` |
 | `Statement.lean` | the formal statement of L(k) <= l with Mathlib's `SimpleGraph` (`Walk.IsCycle`), the definitions of `f` copied from formal-conjectures (commit 9eff2f0), and the link theorem `f4_eq_7_iff : f 4 = 7 <-> LeBound 4 7 /\ ¬ LeBound 4 5` | compiles (2 s, 0.8 GB; two `sorry` warnings): the link theorem is **proved** (axioms `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`), the two target theorems `L4_le_7`, `L4_not_le_5` are **not proved** (`sorry`) |
 | `diff_test_lrat.py` | differential test of `lrat_check.c` against `LratCheck.lean` on mutated proofs | see below |
+| `setup_lean.sh` | re-installs the toolchain, Mathlib and the compiled checker on a fresh machine (see below) | tested as described below |
 
 About `Statement.lean`: the definitions in `namespace FC` and `namespace SimpleGraph` are copies of `FormalConjectures/ErdosProblems/609.lean` and `FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Circumference.lean` of https://github.com/google-deepmind/formal-conjectures at commit 9eff2f0c9a99a20a3509096edee655025c1c44f1 (2026-12-04), not imports (their repository pins Lean/Mathlib v4.33.1; this file is compiled with v4.36.0), so a later change there is not noticed. `hasMono_iff` shows that their "monochromatic odd cycle of length <= m" is my `HasMonoOddCycle`; `f4_eq_7_iff` handles the infimum in `f` (the set is closed upwards, odd cycle lengths exclude 6, and a nonempty set is needed because `sInf ∅ = 0`). What it does not do: judge whether their `f` is what Erdős meant (that is their review), or prove either bound.
+
+## Where the installation lives, and how to get it back
+
+On the machine of the 2026-12-04 session (none of this is in git): the toolchain is `/home/user/lean-4.36.0-linux` (3.3 GB), Mathlib v4.36.0 with its cache is `/home/user/leanprover-community/mathlib4` (7.3 GB), the compiled checker is `/home/user/lean-tools/lratcheck`.
+The container of that session had been restarted at 13:21 UTC, and files from 2026-11-22 and a Lean 4.35.0 + Mathlib installation from 2026-11-27 (20 GB, `/home/user/lsernau`, a different project, not used here) were still intact: so far a container restart has kept the disk and lost only running processes. That is an observation over 12 days, not a guarantee; a new session starts on a fresh machine.
+
+`bash setup_lean.sh [PREFIX]` re-creates the toolchain, the checker and Mathlib (idempotent; about 7 minutes for everything, about 1 minute for the toolchain alone with `SKIP_MATHLIB=1`). The toolchain zip is checked against the SHA-256 of the file that was used on 2026-12-04.
+Tested: on the existing installation (all steps skipped except building the checker; both smoke tests passed), and with `SKIP_MATHLIB=1` on an empty directory (download, hash check, unzip, build and smoke test passed in about a minute; same Lean commit 611c117 as the installed one). Not tested on an empty directory: the Mathlib clone and `lake exe cache get`, which were run by hand on 2026-12-04 (the log shows 9 117 cache files).
 
 ## Build and run
 
 ```
-# toolchain (own directory; no installer script is run): unzip lean-4.36.0-linux.zip, then
-LEAN=/path/to/lean-4.36.0-linux
+# toolchain and Mathlib: bash setup_lean.sh (see above); by hand: unzip lean-4.36.0-linux.zip from releases.lean-lang.org (no installer script is run), then
+LEAN=/home/user/lean-4.36.0-linux
 $LEAN/bin/lean -c LratCheck.c LratCheck.lean && $LEAN/bin/leanc -O3 -o lratcheck LratCheck.c      # the checker, about 10 seconds
 ./lratcheck FILE.cnf FILE.lrat                                                                    # exit 0 = VERIFIED
 python ../small_values_cert.py --dir D ; ../drup2lrat D/small_k3_L7.cnf D/small_k3_L7.drup > D/small_k3_L7.lrat ; ./lratcheck D/small_k3_L7.cnf D/small_k3_L7.lrat

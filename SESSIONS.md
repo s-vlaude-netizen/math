@@ -40,6 +40,7 @@ Source: the container's own lifecycle logs, `/tmp/claude-code-*.diag.log` and `/
   ended the n = 13 Erdős-272 search and the Kelvin scans; the session had also stopped its own monitor loops at 09:14.
 - The next user message boots a fresh container (uptime restarts, 20:45 UTC on 11-27) **on the same disk**:
   files survive, tracked or untracked (files from 11-22 are still there), processes do not.
+  Checked again on 2026-12-04: the container had been restarted at 13:21 UTC, and files from 11-22 (scratch directory) and a Lean 4.35.0 + Mathlib installation from 11-27 (20 GB, `/home/user/lsernau`) were intact. An observation over 12 days, not a guarantee of the platform; a new session starts on a fresh machine.
 - So a message from the user every few hours does not keep jobs alive. Run each long job as a registered
   background task (at most 2 h each; its completion notification wakes the session, which then starts the next),
   and give every long job a checkpoint and resume path anyway. Usage limits are separate: on 11-26 the session
