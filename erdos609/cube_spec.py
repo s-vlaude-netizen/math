@@ -105,8 +105,9 @@ def odd_cycles(N, ell):
                 yield (first,) + perm
 
 
-def explicit_cnf(profile, k, N, M, eager_up_to=5):
-    """returns (clauses, var, top) where var(u, v, c) is the variable 'pair {u, v} has colour c' (layout: pairs in lexicographic order, colours innermost)."""
+def explicit_cnf(profile, k, N, M, eager_up_to=5, pigeon=False):
+    """returns (clauses, var, top) where var(u, v, c) is the variable 'pair {u, v} has colour c' (layout: pairs in lexicographic order, colours innermost).
+    With pigeon=True the implied clauses of requirement (6) are added: for j = 1..k-1, every set of 2^j + 1 vertices and every set J of j colours, some pair of the set has a colour outside J (they do not change the solutions, but make the solver faster)."""
     from pysat.card import CardEnc, EncType
     lab = labels(profile)
     const = constants(k, N, M)
@@ -131,6 +132,13 @@ def explicit_cnf(profile, k, N, M, eager_up_to=5):
     for c in range(1, k):
         enc = CardEnc.atmost(lits=[var(u, v, c) for (u, v) in pid], bound=const["CAP"], top_id=top, encoding=EncType.totalizer)
         cl.extend(enc.clauses); top = max(top, enc.nv)
+    if pigeon:
+        for j in range(1, k):
+            for S in itertools.combinations(range(N), 2 ** j + 1):
+                prs = list(itertools.combinations(S, 2))
+                for J in itertools.combinations(range(k), j):
+                    out = [c for c in range(k) if c not in J]
+                    cl.append([var(u, v, c) for (u, v) in prs for c in out])
     return cl, var, top
 
 

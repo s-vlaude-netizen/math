@@ -11,15 +11,15 @@ from pysat.solvers import Solver
 
 ap = argparse.ArgumentParser()
 ap.add_argument("idx", type=int); ap.add_argument("--M", type=int, default=9); ap.add_argument("--k", type=int, default=4); ap.add_argument("--N", type=int, default=17)
-ap.add_argument("--timeout", type=float, default=0); ap.add_argument("--solver", default="cadical153")
+ap.add_argument("--timeout", type=float, default=0); ap.add_argument("--solver", default="cadical153"); ap.add_argument("--no-pigeon", action="store_true", help="omit the implied pigeonhole clauses (requirement (6); slower)")
 a = ap.parse_args()
 k, N, M = a.k, a.N, a.M
 L = M - 2
 cc.configure(k, N, M)
 prof = cc.profiles()[a.idx]
 t0 = time.time()
-cl, var, top = sp.explicit_cnf(prof, k, N, M)
-print(f"cube {a.idx} profile {prof}: independent CNF with {len(cl)} clauses ({time.time() - t0:.1f} s)", flush=True)
+cl, var, top = sp.explicit_cnf(prof, k, N, M, pigeon=not a.no_pigeon)
+print(f"cube {a.idx} profile {prof}: independent CNF with {len(cl)} clauses{'' if not a.no_pigeon else ' (no pigeonhole clauses)'} ({time.time() - t0:.1f} s)", flush=True)
 s = Solver(name=a.solver, bootstrap_with=cl)
 pairs = list(itertools.combinations(range(N), 2))
 

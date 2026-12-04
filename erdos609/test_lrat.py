@@ -193,7 +193,7 @@ def mutate(lines, cl, r):
     elif kind == "bad_final": L[-1] = [L[-1][0], 1, 0] + L[-1][3:] if len(L[-1]) > 3 else L[-1]
     return L, kind
 
-stats = {}
+stats = {}; total_mut = 0; total_dis = 0
 for name, (cl, cnf, lines) in base_cases.items():
     if name.startswith("php7") or name.startswith("random3sat_4"): count = a.mutants // 3
     else: count = a.mutants
@@ -214,7 +214,8 @@ for name, (cl, cnf, lines) in base_cases.items():
         else: rej += 1
         s = stats.setdefault(kind, [0, 0]); s[0 if cres[0] == "VERIFIED" else 1] += 1
     print(f"  {name}: {acc + rej} mutants, {acc} accepted, {rej} rejected by lrat_check; disagreements with the reference: {mism}", flush=True)
-    fails += mism
+    fails += mism; total_mut += acc + rej; total_dis += mism
+print(f"  total: {total_mut} mutated proofs, {total_dis} disagreements between lrat_check and the reference")
 print("  by kind (accepted / rejected):", {k: tuple(v) for k, v in sorted(stats.items())})
 
 # ---------------------------------------------------------------- 3. soundness
@@ -232,7 +233,7 @@ for name in ("php4", "php5") if a.quick else ("php4", "php5", "php6"):
         if res[0] == "VERIFIED": naccept += 1; print(f"    ACCEPTED although clause {j + 1} was replaced: {name}")
     print(f"  {name}: {nsat} satisfiable variants, proof accepted for {naccept}  {'ok' if naccept == 0 else 'PROBLEM'}")
     fails += naccept
-garbage = 0
+garbage = 0; gtested = 0
 for it in range(100 if a.quick else 400):
     nv = rng.randint(4, 12)
     cl = rand3sat(nv, 2.0, rng.randint(0, 10 ** 6))
@@ -246,8 +247,8 @@ for it in range(100 if a.quick else 400):
         hints = [rng.randint(1, nid - 1) for _ in range(rng.randint(0, 8))]
         lines.append([nid] + lits + [0] + hints + [0])
     lines.append([nid + 1, 0] + [rng.randint(1, nid) for _ in range(rng.randint(0, 8))] + [0])
-    res = c_check(p2, fmt(lines)); garbage += res[0] == "VERIFIED"
-print(f"  random garbage proofs for satisfiable formulas: accepted {garbage}  {'ok' if garbage == 0 else 'PROBLEM'}")
+    res = c_check(p2, fmt(lines)); garbage += res[0] == "VERIFIED"; gtested += 1
+print(f"  random garbage proofs for satisfiable formulas: {gtested} tested, accepted {garbage}  {'ok' if garbage == 0 else 'PROBLEM'}")
 fails += garbage
 
 # ---------------------------------------------------------------- 4. special cases
