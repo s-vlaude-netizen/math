@@ -38,14 +38,14 @@ All checks: Lean 4.36.0, the 4-core / 16 GB machine of the session. "check" is t
 |---|---|---|---|
 | L(1) <= 7 (`small_values_cert.py`) | 4 | 1 | 0.0 s |
 | L(2) <= 7 (`small_values_cert.py`) | 64 | 32 | 0.0 s |
-| L(3) <= 7 (`small_values_cert.py`) | 43 812 | 1 327 886 | 5.9 s |
-| step 3a: no non-bipartite graph on 17 vertices, odd girth >= 11, >= 34 edges, shortest odd cycle 11 (`edgebound_cert.py 17 11 34`) | 43 711 | 1 042 835 | 7.1 s |
+| L(3) <= 7 (`small_values_cert.py`) | 43 812 | 1 327 886 | 7.0 s |
+| step 3a: no non-bipartite graph on 17 vertices, odd girth >= 11, >= 34 edges, shortest odd cycle 11 (`edgebound_cert.py 17 11 34`) | 43 711 | 1 042 835 | 9.2 s |
 | step 3a: no non-bipartite graph on 17 vertices, odd girth >= 11, >= 34 edges, shortest odd cycle 13 (`edgebound_cert.py 17 11 34`) | 43 734 | 56 358 | 0.1 s |
 | step 3a: no non-bipartite graph on 17 vertices, odd girth >= 11, >= 34 edges, shortest odd cycle 15 (`edgebound_cert.py 17 11 34`) | 43 761 | 8 035 | 0.0 s |
 | step 3a: no non-bipartite graph on 17 vertices, odd girth >= 11, >= 34 edges, shortest odd cycle 17 (`edgebound_cert.py 17 11 34`) | 43 792 | 1 | 0.0 s |
-| lemma of step 5 (final CNF of `lemma_hom_cegar.py`) | 45 960 | 755 752 | 7.9 s |
+| lemma of step 5 (final CNF of `lemma_hom_cegar.py`) | 45 960 | 755 752 | 8.8 s |
 
-The cubes of step 7 (CNFs and DRUP proofs written by `cube_proof.py` with CaDiCaL 1.5.3, converted by `drup2lrat`; **12 of the 21**: cubes 0, 1, 2, 3, 4, 6, 9, 11, 13, 15, 17, 18):
+The cubes of step 7 (CNFs and DRUP proofs written by `cube_proof.py` with CaDiCaL 1.5.3, converted by `drup2lrat`; **14 of the 21**: cubes 0, 1, 2, 3, 4, 6, 7, 8, 9, 11, 13, 15, 17, 18):
 
 | cube | clauses | proof steps | LRAT file | read proof | check | peak memory | SHA-256 of the CNF |
 |---|---|---|---|---|---|---|---|
@@ -55,6 +55,8 @@ The cubes of step 7 (CNFs and DRUP proofs written by `cube_proof.py` with CaDiCa
 | 3 | 256 858 | 2 640 283 | 547 MB | 4.8 s | 17.2 s | 2.1 GB | `e9814094cd1f94c1...` |
 | 4 | 256 559 | 2 889 744 | 604 MB | 6.0 s | 21.7 s | 2.0 GB | `d79bec2b82ceb9c3...` |
 | 6 | 255 961 | 2 632 214 | 594 MB | 5.6 s | 20.2 s | 2.1 GB | `2cc941d36987fe3f...` |
+| 7 | 256 261 | 2 823 789 | 672 MB | 7.4 s | 25.6 s | 2.4 GB | `16f43c6285f3ea19...` |
+| 8 | 256 261 | 2 915 055 | 640 MB | 6.6 s | 25.2 s | 2.4 GB | `ac327a6023c62b3d...` |
 | 9 | 256 262 | 2 767 605 | 548 MB | 5.6 s | 21.2 s | 1.9 GB | `6a0f3db8b157210d...` |
 | 11 | 255 663 | 2 733 644 | 697 MB | 6.3 s | 25.9 s | 2.6 GB | `b959b2dfafe651cf...` |
 | 13 | 256 263 | 2 472 982 | 501 MB | 4.5 s | 18.1 s | 1.9 GB | `ef9651fd95cc4bcb...` |
@@ -62,7 +64,7 @@ The cubes of step 7 (CNFs and DRUP proofs written by `cube_proof.py` with CaDiCa
 | 17 | 256 863 | 2 637 094 | 555 MB | 6.3 s | 21.4 s | 1.8 GB | `1be7a37533658c0c...` |
 | 18 | 255 664 | 2 704 583 | 654 MB | 6.5 s | 24.8 s | 2.4 GB | `e7aaf48ba0aff1a6...` |
 
-Not run through the Lean checker in the time available: cubes 5, 7, 8, 10, 12, 14, 16, 19, 20 (their LRAT files are larger, up to 1.4 GB; the memory of the Lean checker grows with the file, about 3.7 times its size here, so the largest should need about 5 GB: untested). `lrat_check` accepted all 21 (README item 14), `drup_check` all 21 DRUP proofs.
+Not run through the Lean checker in the time available: cubes 5, 10, 12, 14, 16, 19, 20 (their LRAT files are larger, up to 1.4 GB; the memory of the Lean checker grows with the file, about 3.7 times its size here, so the largest should need about 5 GB: untested). `lrat_check` accepted all 21 (README item 14), `drup_check` all 21 DRUP proofs.
 The CNF of a cube is a deterministic function of its index (`oddcycle_c9_cubes.py`); the SHA-256 values identify the files that were checked, so a later run of `cube_proof.py IDX` can be compared with them. The Lean check was run directly on the files `cube_proof.py` writes and on the LRAT file `drup2lrat` writes from its DRUP proof; all of these are scratch files that are not stored (0.3-1.4 GB each).
 
 Differential test (`diff_test_lrat.py`, `results/audit/lean_lrat_differential.log`): seed 7, three proofs (L(2) <= 7, and the edge-count proofs for shortest odd cycles 15 and 13), 277 mutated proofs (a literal flipped, a hint replaced, a hint dropped, a whole lemma line dropped, a literal dropped; one truncated file per proof; mutations that do not apply to a short lemma were skipped) were given to `lrat_check` and to the Lean checker. The three unmutated proofs are accepted by both. **249 mutants got the same verdict** (248 rejected by both, 1 accepted by both, a mutation that left the proof valid) and **28 got different verdicts**, all explained: 25 are lemma lines that were dropped without anything referring to them later: the ids then have a gap, `lrat_check` uses the ids of the file (standard LRAT) and accepts, Lean's checker numbers the lemmas by position, ignores the ids in the file, and rejects (35 other dropped lemmas were referenced later and rejected by both); 3 are truncated files, which Lean's parser reports as malformed input (exit code 2, counted as ERR) while `lrat_check` rejects the proof. There was no mutant that `lrat_check` rejected and Lean accepted. So on these mutants Lean's checker was never more lenient than `lrat_check`, and stricter only through the id convention and its parser. The mutants are random and few; this is a consistency check of two checkers, not a proof of either.
