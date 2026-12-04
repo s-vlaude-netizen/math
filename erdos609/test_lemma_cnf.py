@@ -8,7 +8,7 @@ its source up to the first solver call is executed (with --selftest to omit the 
  4. every blocking clause of the shipped CNF is the complement of the pullback of a labelling phi of the 17 vertices that is the identity on the cycle vertices:
     the edge variables of the clause are exactly the pairs (not both on the cycle) whose labels are not adjacent in C_9.  Then the clause says "G has an edge outside the pullback of phi", which every graph without a homomorphism to C_9
     that is the identity on the cycle must satisfy, so the clauses cannot remove a counterexample of the lemma.
-usage: python test_lemma_cnf.py [--samples N] [--seed S] [--quick]"""
+usage: python test_lemma_cnf.py [--samples N] [--seed S] [--quick] [--skip-shipped]"""
 import sys, os, gzip, itertools, random, argparse, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -17,6 +17,7 @@ from pysat.solvers import Solver
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--samples", type=int, default=400); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--quick", action="store_true")
+ap.add_argument("--skip-shipped", action="store_true", help="do not require the shipped final CNF to start with the clauses the source generates (for mutation testing of the source)")
 a = ap.parse_args()
 N, C = 17, 9
 SRC = open(os.path.join(HERE, "lemma_hom_cegar.py")).read()
@@ -51,7 +52,7 @@ with gzip.open(os.path.join(HERE, "results", "lemma_hom_cegar_final.cnf.gz"), "r
 assert int(hdr[3]) == len(shipped)
 same = shipped[:len(cl_sym)] == cl_sym
 print(f"  header: {hdr[2]} variables, {hdr[3]} clauses; the source generates {len(cl_sym)} clauses ({len(cl_base)} base + {len(sym_clauses)} symmetry), {ns_sym['nxt'] - 1} variables; first {len(cl_sym)} shipped clauses identical: {same}")
-if not same: failures += 1
+if not same and not a.skip_shipped: failures += 1
 blocks = shipped[len(cl_sym):]
 
 print("== 4. structure of the blocking clauses", flush=True)
