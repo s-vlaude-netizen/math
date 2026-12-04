@@ -1,0 +1,16 @@
+PASS        2 s  build the C tools
+PASS        1 s  case list re-derived (21 profiles)
+PASS        1 s  case list re-derived (7-cycle calibration, 38 profiles)
+PASS      212 s  whole cube instance against oracle and second CNF (quick)
+PASS       28 s  symmetry clauses of the real cubes
+PASS        3 s  walk encoding of the real cubes
+PASS        1 s  cardinality clauses of the real cubes
+PASS       10 s  audit of the lemma CNF
+PASS        9 s  audit of the edge-bound CNF
+PASS      115 s  LRAT tools: round trips, mutated proofs, soundness (quick)
+PASS      176 s  mutation tests of the lemma generator (20 mutants)
+PASS      149 s  mutation tests of the edge-bound generator (19 mutants)
+PASS        6 s  third cube encoding (meet in the middle): walk clauses against the oracle
+PASS       23 s  mutation tests of the third cube encoding (11 mutants)
+PASS      540 s  LRAT tools in full (17 000 mutated proofs)
+PASS      440 s  whole cube instance against oracle and second CNF (full)

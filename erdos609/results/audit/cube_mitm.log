@@ -8,9 +8,17 @@ cube 1: UNSAT by the meet-in-the-middle encoding (1143 s)
 
 == cube 2
 cube 2 profile (5, 5, 1, 1, 1, 1, 1, 1, 1): meet-in-the-middle CNF with 221274 clauses, 7017 variables (2.3 s)
+cube 2: UNSAT by the meet-in-the-middle encoding (1529 s)
+
+== cube 3
+cube 3 profile (4, 4, 2, 1, 1, 1, 1, 1, 2): meet-in-the-middle CNF with 221275 clauses, 7017 variables (1.4 s)
+
+== cube 9
+cube 9 profile (4, 3, 1, 1, 1, 1, 2, 2, 2): meet-in-the-middle CNF with 221279 clauses, 7017 variables (1.4 s)
 
 == cube 10
 cube 10 profile (3, 3, 2, 2, 1, 1, 1, 2, 2): meet-in-the-middle CNF with 221280 clauses, 7017 variables (1.8 s)
+cube 10: UNSAT by the meet-in-the-middle encoding (1858 s)
 
 == cube 11
 cube 11 profile (3, 3, 2, 2, 2, 1, 1, 1, 2): meet-in-the-middle CNF with 221280 clauses, 7017 variables (2.0 s)
@@ -19,8 +27,12 @@ cube 11: UNSAT by the meet-in-the-middle encoding (928 s)
 == cube 12
 cube 12 profile (3, 3, 2, 3, 2, 1, 1, 1, 1): meet-in-the-middle CNF with 221280 clauses, 7017 variables (2.1 s)
 
+== cube 18
+cube 18 profile (3, 2, 2, 3, 2, 1, 1, 1, 2): meet-in-the-middle CNF with 221281 clauses, 7017 variables (1.3 s)
+
 == cube 19
 cube 19 profile (3, 3, 2, 1, 2, 2, 1, 1, 2): meet-in-the-middle CNF with 221281 clauses, 7017 variables (1.4 s)
+cube 19: UNSAT by the meet-in-the-middle encoding (2609 s)
 
 == cube 20
 cube 20 profile (3, 3, 2, 2, 2, 2, 1, 1, 1): meet-in-the-middle CNF with 221281 clauses, 7017 variables (1.4 s)
