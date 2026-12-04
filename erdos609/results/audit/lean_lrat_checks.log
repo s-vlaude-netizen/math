@@ -3,14 +3,14 @@
 ## small values L(j) <= 7, j = 1, 2, 3 (small_values_cert.py)
 small_k1_L7.cnf: 4 clauses; small_k1_L7.lrat: 1 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 0 ms, read LRAT 0 ms, check 0 ms
 small_k2_L7.cnf: 64 clauses; small_k2_L7.lrat: 32 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 0 ms, read LRAT 0 ms, check 0 ms
-small_k3_L7.cnf: 43812 clauses; small_k3_L7.lrat: 1327886 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 79 ms, read LRAT 2047 ms, check 6959 ms
+small_k3_L7.cnf: 43812 clauses; small_k3_L7.lrat: 1327886 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 85 ms, read LRAT 2003 ms, check 5963 ms
 ## edge counts: no non-bipartite graph on 17 vertices with odd girth >= 11 and >= 34 edges, shortest odd cycle ell = 11, 13, 15, 17 (edgebound_cert.py 17 11 34)
-edge_17_11_34_11.cnf: 43711 clauses; edge_17_11_34_11.lrat: 1042835 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 62 ms, read LRAT 3122 ms, check 9250 ms
-edge_17_11_34_13.cnf: 43734 clauses; edge_17_11_34_13.lrat: 56358 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 47 ms, read LRAT 79 ms, check 144 ms
-edge_17_11_34_15.cnf: 43761 clauses; edge_17_11_34_15.lrat: 8035 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 48 ms, read LRAT 10 ms, check 20 ms
-edge_17_11_34_17.cnf: 43792 clauses; edge_17_11_34_17.lrat: 1 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 52 ms, read LRAT 0 ms, check 1 ms
+edge_17_11_34_11.cnf: 43711 clauses; edge_17_11_34_11.lrat: 1042835 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 44 ms, read LRAT 2504 ms, check 8036 ms
+edge_17_11_34_13.cnf: 43734 clauses; edge_17_11_34_13.lrat: 56358 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 65 ms, read LRAT 84 ms, check 175 ms
+edge_17_11_34_15.cnf: 43761 clauses; edge_17_11_34_15.lrat: 8035 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 64 ms, read LRAT 12 ms, check 28 ms
+edge_17_11_34_17.cnf: 43792 clauses; edge_17_11_34_17.lrat: 1 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 61 ms, read LRAT 0 ms, check 1 ms
 ## lemma of step 5 (final CNF of lemma_hom_cegar.py, results/lemma_hom_cegar_final.cnf.gz; prove_cnf.py cadical153)
-lemma.cnf: 45960 clauses; lemma.lrat: 755752 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 137 ms, read LRAT 2795 ms, check 8755 ms
+lemma.cnf: 45960 clauses; lemma.lrat: 755752 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 223 ms, read LRAT 2700 ms, check 8933 ms
 ## the 21 cubes of step 7 (cube_proof.py + drup2lrat; one line per cube; file names are the scratch names)
 cube 0: Lean exit 0 ; cube_0.cnf: 257457 clauses; cube_0.lrat: 2664019 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 1110 ms, read LRAT 4566 ms, check 17315 ms ; cnf sha256 cbb54afa85d21ef3aed14bbe5b0f7396763ba74d954d5190026a1e1925b81fe7 ; DRUP 332844290 bytes, LRAT 516866344 bytes ; peak RSS of the Lean checker 1566 MB ; solve+write 148 s, drup2lrat 295 s, Lean check 24 s
 cube 1: Lean exit 0 ; cube_1.cnf: 257757 clauses; cube_1.lrat: 2739244 proof steps; Std.Tactic.BVDecide.LRAT.check: VERIFIED (cnf.Unsat by LRAT.check_sound); read CNF 1143 ms, read LRAT 5062 ms, check 21753 ms ; cnf sha256 06e3bb64915d27e42a40198edbbf614ab22a5b74d688290bbbb7757b351f320c ; DRUP 350568263 bytes, LRAT 552182624 bytes ; peak RSS of the Lean checker 2052 MB ; solve+write 179 s, drup2lrat 380 s, Lean check 30 s
