@@ -1,0 +1,50 @@
+baseline (unmutated): passes (2 s)
+mutant edge_to_walk [under]: an edge no longer starts a walk of length 1 (the walk variables of length 1 are free)
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 3063 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 180 | (n, g, ell, M) = (11, 7, 7, 14): 5894 clauses; cells 2560 graphs (173 valid),
+mutant walk_len [under]: walk propagation one step short
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 2415 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 43 | (n, g, ell, M) = (11, 7, 7, 14): 4684 clauses; cells 2560 graphs (173 valid), 
+mutant walk_noreturn [under]: a walk may not return to its start (closed walks are never derived)
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 2775 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 180 | (n, g, ell, M) = (11, 7, 7, 14): 5454 clauses; cells 2560 graphs (173 valid),
+mutant walk_directed [under]: after the first step a walk only moves to higher vertex numbers (directed walks)
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 1803 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 14 | (n, g, ell, M) = (11, 7, 7, 14): 3529 clauses; cells 2560 graphs (173 valid), 
+mutant closed_short [under]: closed odd walks forbidden only up to length maxl - 2
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 3054 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 43 | (n, g, ell, M) = (11, 7, 7, 14): 5883 clauses; cells 2560 graphs (173 valid), 
+mutant closed_no3 [same]: triangles (closed walks of length 3) not forbidden (a closed walk of length 3 gives one of length 5, by stepping back and forth along an edge, and that stays forbidden)
+  -> SURVIVED (3 s)
+mutant maxl_minus [under]: odd girth >= g - 2 instead of >= g (closed odd walks only up to g - 4)
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 1758 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 43 | (n, g, ell, M) = (11, 7, 7, 14): 3463 clauses; cells 2560 graphs (173 valid), 
+mutant chords_free [under]: chords of the odd cycle are no longer forbidden (the cycle need not be induced; a chord is excluded anyway if ell = g, so this is visible only for ell > g)
+  -> KILLED (3 s): (n, g, ell, M) = (11, 7, 9, 13): 5824 clauses; cells 2560 graphs (78 valid), random 300 graphs (50 valid); mismatches 92 | (n, g, ell, M) = (13, 9, 11, 16): 14000 clauses; cells 2560 graphs (52 valid)
+mutant cycle_edges_free [under]: the edges of the odd cycle are no longer forced
+  -> KILLED (3 s): (n, g, ell, M) = (9, 7, 7, 10): 3056 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 188 | (n, g, ell, M) = (11, 7, 7, 14): 5887 clauses; cells 2560 graphs (173 valid),
+mutant m_down [under]: at least M - 1 edges
+  -> KILLED (3 s): (n, g, ell, M) = (9, 7, 7, 10): 3027 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 21 | (n, g, ell, M) = (11, 7, 7, 14): 5836 clauses; cells 2560 graphs (173 valid), 
+mutant maxl_plus [over]: odd girth >= g + 2 instead of >= g (closed odd walks up to g are forbidden, which includes the cycle of length g)
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 4368 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 143 | (n, g, ell, M) = (11, 7, 7, 14): 8325 clauses; cells 2560 graphs (173 valid),
+mutant m_up [over]: at least M + 1 edges
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 3095 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 49 | (n, g, ell, M) = (11, 7, 7, 14): 5948 clauses; cells 2560 graphs (173 valid), 
+mutant cycle_not_counted [over]: the edges inside the cycle are not counted (M edges outside the cycle are required)
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 2664 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 143 | (n, g, ell, M) = (11, 7, 7, 14): 5327 clauses; cells 2560 graphs (173 valid),
+mutant cycle_wrap [other]: the closing edge of the cycle is (0, ell - 2) instead of (0, ell - 1)
+  -> KILLED (1 s): (n, g, ell, M) = (9, 7, 7, 10): 3063 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 143 | (n, g, ell, M) = (11, 7, 7, 14): 5894 clauses; cells 2560 graphs (173 valid),
+mutant cycle_step [other]: cycle edges (i, i + 2) instead of (i, i + 1)
+  -> KILLED (1 s): (n, g, ell, M) = (9, 7, 7, 10): 3063 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 143 | (n, g, ell, M) = (11, 7, 7, 14): 5894 clauses; cells 2560 graphs (173 valid),
+mutant card_atmost [other]: at most M edges instead of at least
+  -> KILLED (2 s): (n, g, ell, M) = (9, 7, 7, 10): 3095 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 160 | (n, g, ell, M) = (11, 7, 7, 14): 5948 clauses; cells 2560 graphs (173 valid),
+mutant top_collision [other]: the auxiliary variables of the cardinality encoder collide with the walk variables
+  -> KILLED (1 s): (n, g, ell, M) = (9, 7, 7, 10): 3063 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 143 | (n, g, ell, M) = (11, 7, 7, 14): 5894 clauses; cells 2560 graphs (173 valid),
+mutant closed_last_vertex [same]: closed odd walks are not forbidden at the last vertex (the other vertices of the walk are forbidden anyway)
+  -> SURVIVED (2 s)
+mutant totalizer [same]: totalizer instead of sequential-counter cardinality (another CNF for the same condition)
+  -> SURVIVED (2 s)
+
+== summary
+over  : 3 of 3 killed
+under : 9 of 9 killed
+other : 4 of 4 killed
+same  : 0 of 3 killed
+DANGEROUS MUTANTS (over-constraining) SURVIVING: none
+
+real	0m44.194s
+user	0m42.535s
+sys	0m0.512s

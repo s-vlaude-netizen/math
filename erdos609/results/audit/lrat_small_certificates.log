@@ -1,0 +1,31 @@
+== lrat/pipe_big.log
+edge_17_11_34_11: s VERIFIED | 865608 lemmas converted, 36835618 hints written | 43711 clauses of the formula, 865609 additions, 875122 deleted, 36835618 hints; the last id is 909320 | 110 s | exit 0
+edge_17_11_33_11: s VERIFIED | 1105638 lemmas converted, 54315299 hints written | 43571 clauses of the formula, 1105639 additions, 1119081 deleted, 54315299 hints; the last id is 1149210 | 200 s | exit 0
+small_k3_L7: s VERIFIED | 1142058 lemmas converted, 15937219 hints written | 43812 clauses of the formula, 1142059 additions, 1130355 deleted, 15937219 hints; the last id is 1185871 | 235 s | exit 0
+
+== lrat/pipe_edge34_small.log
+edge_17_11_34_13: s VERIFIED | 44538 lemmas converted, 973260 hints written | 43734 clauses of the formula, 44539 additions, 70853 deleted, 973260 hints; the last id is 88273 | 2 s | exit 0
+edge_17_11_34_15: s VERIFIED | 5260 lemmas converted, 220938 hints written | 43761 clauses of the formula, 5261 additions, 3021 deleted, 220938 hints; the last id is 49022 | 0 s | exit 0
+edge_17_11_34_17: s VERIFIED | 0 lemmas converted, 244 hints written | 43792 clauses of the formula, 1 additions, 0 deleted, 244 hints; the last id is 43793 | 0 s | exit 0
+small_k1_L7: s VERIFIED | 0 lemmas converted, 4 hints written | 4 clauses of the formula, 1 additions, 0 deleted, 4 hints; the last id is 5 | 0 s | exit 0
+small_k2_L7: s VERIFIED | 27 lemmas converted, 276 hints written | 64 clauses of the formula, 28 additions, 5 deleted, 276 hints; the last id is 92 | 0 s | exit 0
+
+== lrat/pipe_edge_small.log
+edge_17_11_33_13: s VERIFIED | 48579 lemmas converted, 1123922 hints written | 43594 clauses of the formula, 48580 additions, 73237 deleted, 1123922 hints; the last id is 92174 | 2 s | exit 0
+edge_17_11_33_15: s VERIFIED | 5589 lemmas converted, 231714 hints written | 43621 clauses of the formula, 5590 additions, 2982 deleted, 231714 hints; the last id is 49211 | 0 s | exit 0
+edge_17_11_33_17: s VERIFIED | 0 lemmas converted, 246 hints written | 43652 clauses of the formula, 1 additions, 0 deleted, 246 hints; the last id is 43653 | 0 s | exit 0
+
+== lemma_lrat/run.log
+cadical153: UNSAT (36.2 s)
+proof: 1071559 lines written to lemma_final.drup (44.2 s)
+solve+write 44 s; DRUP 106515120 bytes
+formula: 45960 clauses (0 tautologies), 5720 variables; top-level conflict after propagation: 0
+530474 lemmas converted, 38178124 hints written, 540457 deletion lines read (0 not found, 1351 kept because they are reasons of top-level literals)
+45960 clauses of the formula, 530475 additions, 539106 deleted, 38178124 hints; the last id is 576435
+s VERIFIED
+LRAT bytes 308561152; convert+check 121 s
+formula: 45960 clauses, 5720 variables; top-level conflict after propagation: 0
+530474 lemmas checked, 540457 deletions (1191 not found)
+s VERIFIED
+drup_check done 117 s
+

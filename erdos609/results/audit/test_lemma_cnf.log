@@ -1,0 +1,11 @@
+== 1. the shipped final CNF extends the clauses of the current source
+  header: 5720 variables, 45960 clauses; the source generates 37967 clauses (34835 base + 3132 symmetry), 5720 variables; first 37967 shipped clauses identical: True
+== 4. structure of the blocking clauses
+  7993 blocking clauses, 7993 of the form 'some edge outside the pullback of a labelling phi, identity on the cycle', 0 not
+== 2. base clauses against the oracle
+  cells: 5120 graphs around valid graphs, 234 valid; mismatches 0
+  random graphs: 400 graphs, 33 valid; mismatches 0
+== 3. symmetry clauses against the definition (E <=lex g(E) for every generator g)
+  30 generators, 3132 clauses; 400 graphs: 200 satisfy E <= g(E) for all generators, 200 violate one; mismatches 0
+  leave-one-out: 480 graphs (local minima for all generators but one), 128 violate that generator; mismatches 0
+ALL CONSISTENT

@@ -1,0 +1,67 @@
+/home/user/math/erdos609/drup_check.c: In function ‘add_clause.isra’:
+/home/user/math/erdos609/drup_check.c:86:14: warning: argument 1 range [18446744065119617024, 18446744073709551612] exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+   86 |     int *L = malloc(sizeof(int) * (n ? n : 1));
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/user/math/erdos609/drup_check.c:12:
+/usr/include/stdlib.h:672:14: note: in a call to allocation function ‘malloc’ declared here
+  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
+      |              ^~~~~~
+== 1. round trips
+  php3: 22 clauses, proof 15 lines; drup_check accepts; converted (10 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  php4: 45 clauses, proof 59 lines; drup_check accepts; converted (48 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  php5: 81 clauses, proof 242 lines; drup_check accepts; converted (185 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  php6: 133 clauses, proof 1850 lines; drup_check accepts; converted (1327 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  php7: 204 clauses, proof 13565 lines; drup_check accepts; converted (9251 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_35_0: 175 clauses, proof 52 lines; drup_check accepts; converted (39 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_40_1: 200 clauses, proof 48 lines; drup_check accepts; converted (41 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_45_2: 225 clauses, proof 67 lines; drup_check accepts; converted (60 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_35_3: 175 clauses, proof 39 lines; drup_check accepts; converted (25 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_40_4: 200 clauses, proof 38 lines; drup_check accepts; converted (26 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_45_5: 225 clauses, proof 87 lines; drup_check accepts; converted (57 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_35_6: 175 clauses, proof 54 lines; drup_check accepts; converted (44 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_40_7: 200 clauses, proof 57 lines; drup_check accepts; converted (30 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_45_8: 225 clauses, proof 86 lines; drup_check accepts; converted (61 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  random3sat_35_9: 175 clauses, proof 32 lines; drup_check accepts; converted (30 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+  L2_K5: 64 clauses, proof 38 lines; drup_check accepts; converted (32 lines); lrat_check VERIFIED; Python reference VERIFIED  ok
+== 2. mutated proofs: lrat_check against the reference
+  php3: 1500 mutants, 236 accepted, 1264 rejected by lrat_check; disagreements with the reference: 0
+  php4: 1500 mutants, 167 accepted, 1333 rejected by lrat_check; disagreements with the reference: 0
+  php5: 1500 mutants, 110 accepted, 1390 rejected by lrat_check; disagreements with the reference: 0
+  php6: 1500 mutants, 76 accepted, 1424 rejected by lrat_check; disagreements with the reference: 0
+  php7: 500 mutants, 27 accepted, 473 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_35_0: 1500 mutants, 153 accepted, 1347 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_40_1: 500 mutants, 52 accepted, 448 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_45_2: 500 mutants, 56 accepted, 444 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_35_3: 1500 mutants, 140 accepted, 1360 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_40_4: 500 mutants, 38 accepted, 462 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_45_5: 500 mutants, 41 accepted, 459 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_35_6: 1500 mutants, 143 accepted, 1357 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_40_7: 500 mutants, 40 accepted, 460 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_45_8: 500 mutants, 50 accepted, 450 rejected by lrat_check; disagreements with the reference: 0
+  random3sat_35_9: 1500 mutants, 117 accepted, 1383 rejected by lrat_check; disagreements with the reference: 0
+  L2_K5: 1500 mutants, 205 accepted, 1295 rejected by lrat_check; disagreements with the reference: 0
+  total: 17000 mutated proofs, 0 disagreements between lrat_check and the reference
+  by kind (accepted / rejected): {'add_lit': (196, 867), 'bad_final': (0, 1100), 'drop_hint': (0, 1079), 'drop_line': (314, 750), 'drop_lit': (1, 1070), 'dup_hint': (0, 1044), 'dup_line': (32, 1054), 'flip_lit': (0, 1041), 'insert_del': (435, 618), 'neg_hint': (0, 1051), 'renumber': (19, 1016), 'replace_hint': (12, 1079), 'shift_ids': (35, 990), 'swap_hints': (330, 729), 'truncate': (0, 1060), 'unit_lemma': (277, 801)}
+== 3. soundness: proof of F against a satisfiable F' (one clause replaced by a tautology)
+  php4: 45 satisfiable variants, proof accepted for 0  ok
+  php5: 81 satisfiable variants, proof accepted for 0  ok
+  php6: 133 satisfiable variants, proof accepted for 0  ok
+  random garbage proofs for satisfiable formulas: 400 tested, accepted 0  ok
+== 4. special cases
+  units contradict in the formula: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  units propagate to a conflict: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  explicit empty lemma: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  empty lemma after unit lemmas: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  lemma satisfied at the top level: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  lemma with a variable beyond the header (not supported): converter exit 2 as expected
+  lemma with a repeated literal: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  deletion of the reason of a unit: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  proof without the empty clause: converter exit 1 as expected
+  a unit lemma makes the propagation conflict (no explicit empty clause needed): converted, lrat_check VERIFIED, reference VERIFIED  ok
+  lemma that is not RUP: converter exit 1 as expected
+  tautology in the formula keeps its id: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  repeated literals in the formula: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  tautology and repeated literals in the formula, deletions of them in the middle of the proof: converted, lrat_check VERIFIED, reference VERIFIED  ok
+  deleting a clause that a later lemma needs (the lemma is then not RUP): converter exit 1 as expected
+  lemma that is a tautology (not supported): converter exit 2 as expected
+ALL CONSISTENT

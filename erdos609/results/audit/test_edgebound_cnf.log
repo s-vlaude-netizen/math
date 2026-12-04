@@ -1,0 +1,20 @@
+  (n, g, ell, M) = (9, 7, 7, 10): 3063 clauses; cells 2560 graphs (89 valid), random 300 graphs (54 valid); mismatches 0
+  (n, g, ell, M) = (11, 7, 7, 14): 5894 clauses; cells 2560 graphs (173 valid), random 300 graphs (51 valid); mismatches 0
+  (n, g, ell, M) = (11, 7, 9, 13): 5851 clauses; cells 2560 graphs (78 valid), random 300 graphs (50 valid); mismatches 0
+  (n, g, ell, M) = (11, 9, 9, 14): 8340 clauses; cells 2560 graphs (41 valid), random 300 graphs (11 valid); mismatches 0
+  (n, g, ell, M) = (13, 9, 9, 17): 14117 clauses; cells 2560 graphs (119 valid), random 300 graphs (39 valid); mismatches 0
+  (n, g, ell, M) = (13, 9, 11, 16): 14044 clauses; cells 2560 graphs (52 valid), random 300 graphs (15 valid); mismatches 0
+  (n, g, ell, M) = (17, 11, 11, 28): 42811 clauses; cells 2560 graphs (79 valid), random 300 graphs (17 valid); mismatches 0
+  (n, g, ell, M) = (17, 11, 11, 32): 43427 clauses; cells 2560 graphs (41 valid), random 300 graphs (1 valid); mismatches 0
+  (n, g, ell, M) = (17, 11, 13, 22): 41790 clauses; cells 2560 graphs (98 valid), random 300 graphs (38 valid); mismatches 0
+  (n, g, ell, M) = (17, 11, 13, 25): 42330 clauses; cells 2560 graphs (56 valid), random 300 graphs (11 valid); mismatches 0
+  (n, g, ell, M) = (17, 11, 15, 19): 41241 clauses; cells 2560 graphs (52 valid), random 300 graphs (40 valid); mismatches 0
+  (n, g, ell, M) = (17, 11, 15, 20): 41437 clauses; cells 2560 graphs (58 valid), random 300 graphs (9 valid); mismatches 0
+  (n, g, ell, M) = (17, 11, 17, 17): 40868 clauses; cells 2560 graphs (40 valid), random 300 graphs (133 valid); mismatches 0
+  (n, g, ell, M) = (17, 11, 11, 33): 43571 clauses; cells 0 graphs (0 valid), random 300 graphs (0 valid); mismatches 0
+  (n, g, ell, M) = (17, 11, 13, 26): 42502 clauses; cells 0 graphs (0 valid), random 300 graphs (1 valid); mismatches 0
+ALL CONSISTENT
+
+real	0m3.988s
+user	0m2.849s
+sys	0m0.052s

@@ -1,0 +1,351 @@
+baseline (unmutated):
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (10 s)
+      pass full (46 s)
+      pass walk (0 s)
+      pass card (0 s)
+      pass sym (2 s)
+baseline battery passes (59 s)
+mutant labels [other]: outside vertices get the labels shifted by one
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (6 s)
+      FAIL full (0 s) crash/assertion:     assert lab == sp.labels(prof), "labels differ from the specification" |            ^^^^^^^^^^^^^^^^^^^^^^ | AssertionError: labels differ from the specification
+  -> KILLED by full
+mutant adj_asym [other]: label adjacency asymmetric: differences +-1 -> 1 or -2
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5559 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant adj_equal [under]: colour 0 also allowed on pairs with equal labels
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (10 s)
+      FAIL full (56 s) crash/assertion:         4  violates: at least MINE pairs of colour 0; colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair | 160 MISMATCHES
+  -> KILLED by full
+mutant adj_narrow [over]: colour 0 allowed only for label difference +1
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5568 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant cycle_edge [over]: cycle pairs (i, i+2) forced to colour 0 instead of (i, i+1)
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5557 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant cycle_edge_drop [under]: cycle pairs no longer forced to colour 0
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (10 s)
+      FAIL full (51 s) crash/assertion:         1  violates: at least MINE pairs of colour 0; cycle pair of colour 0; one colour per pair |         1  violates: at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair | 212 MISMATCHES
+  -> KILLED by full
+mutant alo_short [over]: at-least-one-colour clause over colours 0..k-2 only
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5557 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant alo_drop [under]: at-least-one-colour clause dropped
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      FAIL calib k=3 M=7 (0 s) unexpected output: profile (2, 2, 1, 1, 1, 1, 1) (pullback size 12): SAT (0.0 s) | colouring written to c9cube_2_2_1_1_1_1_1.txt (check with verify_colouring.py) | summary: {0: 'SAT'}
+  -> KILLED by calib k=3 M=7
+mutant amo_gap [under]: at-most-one-colour clauses skip neighbouring colours
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (3 s)
+      FAIL full (61 s) crash/assertion:         1  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adja
+  -> KILLED by full
+mutant walk_len [under]: walk propagation one step short (closed walks of length L never derived)
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      FAIL calib k=3 M=7 (0 s) unexpected output: profile (2, 2, 1, 1, 1, 1, 1) (pullback size 12): SAT (0.0 s) | colouring written to c9cube_2_2_1_1_1_1_1.txt (check with verify_colouring.py) | summary: {0: 'SAT'}
+  -> KILLED by calib k=3 M=7
+mutant closed_short [under]: closed odd walks forbidden only up to length L-2
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      FAIL calib k=3 M=7 (0 s) unexpected output: profile (2, 2, 1, 1, 1, 1, 1) (pullback size 12): SAT (0.0 s) | colouring written to c9cube_2_2_1_1_1_1_1.txt (check with verify_colouring.py) | summary: {0: 'SAT'}
+  -> KILLED by calib k=3 M=7
+mutant closed_no3 [under]: triangles (closed walks of length 3) not forbidden
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (8 s)
+      FAIL full (58 s) crash/assertion:         1  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adja
+  -> KILLED by full
+mutant walk_back [under]: walk step excludes returning to the start instead of staying put
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) crash/assertion:     return 1 + eid[(u, v)] * k + c |                ~~~^^^^^^^^ | KeyError: (1, 1)
+  -> KILLED by calib k=3 M=5
+mutant walk_start [other]: first step of a walk counted as length 2
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5557 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant walk_colours [under]: walk constraint for colours 1..k-2 only
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      FAIL calib k=3 M=7 (0 s) unexpected output: profile (2, 2, 1, 1, 1, 1, 1) (pullback size 12): SAT (0.0 s) | colouring written to c9cube_2_2_1_1_1_1_1.txt (check with verify_colouring.py) | summary: {0: 'SAT'}
+  -> KILLED by calib k=3 M=7
+mutant walk_col0 [equiv]: walk constraint also for colour 0 (redundant: colour 0 lies in a pullback of C_M)
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (10 s)
+      pass full (53 s)
+      FAIL walk (0 s) crash/assertion:     assert cl[n_one] == [-x(u0, v0, 1), cl[n_one][1]] and len(cl[n_one]) == 2, "slice start" |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError: slice start
+  -> KILLED by walk
+mutant pullback_drop [under]: pullback restriction of colour 0 dropped
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      FAIL calib k=3 M=7 (0 s) unexpected output: profile (2, 2, 1, 1, 1, 1, 1) (pullback size 12): SAT (0.0 s) | colouring written to c9cube_2_2_1_1_1_1_1.txt (check with verify_colouring.py) | summary: {0: 'SAT'}
+  -> KILLED by calib k=3 M=7
+mutant pig_j [equiv]: pigeonhole clauses for j = 1 dropped (implied)
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (7 s)
+      pass full (60 s)
+      pass walk (0 s)
+      pass card (0 s)
+      pass sym (2 s)
+  -> SURVIVED
+mutant pig_rest [over]: pigeonhole clause over the colours IN J instead of outside
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5557 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant pig_size [over]: pigeonhole sets of size 2^j instead of 2^j + 1
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5413 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant pig_size_up [equiv]: pigeonhole sets of size 2^j + 2 (weaker, still implied)
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (9 s)
+      pass full (92 s)
+      pass walk (0 s)
+      pass card (0 s)
+      pass sym (2 s)
+  -> SURVIVED
+mutant pig_J [over]: pigeonhole: j + 1 excluded colours instead of j
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5305 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant mine_up [over]: at least MINE + 1 pairs of colour 0
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (7 s)
+      FAIL full (57 s) crash/assertion:         1  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adja
+  -> KILLED by full
+mutant mine_down [under]: at least MINE - 1 pairs of colour 0
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (7 s)
+      FAIL full (50 s) crash/assertion:         1  violates: colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adjacent labels; cycle pair of colour 0 | 8 MISMATCHES
+  -> KILLED by full
+mutant cap_down [over]: at most CAP - 1 pairs per colour 1..k-1
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (6 s)
+      FAIL full (65 s) crash/assertion:         1  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adja
+  -> KILLED by full
+mutant cap_up [under]: at most CAP + 1 pairs per colour 1..k-1
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (8 s)
+      FAIL full (65 s) crash/assertion:         1  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adja
+  -> KILLED by full
+mutant card_swap [other]: at-least constraint on colour 0 replaced by an at-most
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (7 s)
+      FAIL full (55 s) crash/assertion:         3  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         2  violates: at least MINE pairs of colour 0; at most CAP pairs of colours 1..k-1; cycle pair of colour 0; od
+  -> KILLED by full
+mutant card_colour [over]: the at-least constraint counts colour 1 instead of colour 0
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (5 s)
+      FAIL full (57 s) crash/assertion:         1  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adja
+  -> KILLED by full
+mutant card_range [under]: at-most constraint for colours 1..k-2 only
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (4 s)
+      FAIL full (51 s) crash/assertion:         1  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1 |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adjacent labels
+  -> KILLED by full
+mutant card_enc [equiv]: at-least constraint with a totalizer instead of a sequential counter
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (7 s)
+      pass full (42 s)
+      pass walk (0 s)
+      pass card (0 s)
+      pass sym (2 s)
+  -> SURVIVED
+mutant sym_order [equiv]: lex-leader comparison reversed (lex-max leader: sound, but not the specified order)
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (8 s)
+      pass full (54 s)
+      pass walk (0 s)
+      pass card (0 s)
+      FAIL sym (2 s) unexpected output:   MISMATCH profile 20: oracle True, clauses False | profile 20 (3, 3, 2, 2, 2, 2, 1, 1, 1): 4 generators, 3320 symmetry clauses; 40 colourings: 21 satisfy all generator constraints, 19 violate one; mismatches between clauses and oracle: 24 | 24 MISMATCHES
+  -> KILLED by sym
+mutant sym_labels [over]: vertex swaps also for outside vertices with different labels
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      FAIL calib k=4 M=7 (4 s) unexpected output: profile (4, 4, 1, 3, 3, 1, 1) (pullback size 40): SAT (1.6 s) | colouring written to /dev/null (check with verify_colouring.py) | summary: {0: 'UNSAT', 20: 'SAT', 37: 'SAT'}
+  -> KILLED by calib k=4 M=7
+mutant sym_colour0 [over]: colour swaps also exchange colour 0 and colour 1
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (8 s)
+      pass full (42 s)
+      pass walk (0 s)
+      pass card (0 s)
+      FAIL sym (2 s) unexpected output:   MISMATCH profile 20: oracle True, clauses False | profile 20 (3, 3, 2, 2, 2, 2, 1, 1, 1): 4 generators, 4680 symmetry clauses; 40 colourings: 21 satisfy all generator constraints, 19 violate one; mismatches between clauses and oracle: 15 | 15 MISMATCHES
+  -> KILLED by sym
+mutant sym_skip [equiv]: cells fixed by the permutation no longer skipped
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (8 s)
+      pass full (54 s)
+      pass walk (0 s)
+      pass card (0 s)
+      pass sym (2 s)
+  -> SURVIVED
+mutant sym_eq [over]: equality literal dropped from the lex-leader chain
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5557 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant sym_chain [over]: lex-leader chain broken (every cell compared on its own)
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): 5557 clauses (0.0 s) | profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+mutant sym_inv [equiv]: inverse colour permutation replaced by the permutation (the same for transpositions)
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (8 s)
+      pass full (50 s)
+      pass walk (0 s)
+      pass card (0 s)
+      pass sym (2 s)
+  -> SURVIVED
+mutant prof_min [other]: profiles: pullback size > MINE instead of >= MINE (drops the smallest cases)
+      FAIL profiles (0 s) crash/assertion:   only in the independent enumeration: [(1, 1, 1, 2, 2, 2, 2, 3, 3), (1, 1, 1, 2, 3, 2, 2, 3, 2), (1, 1, 2, 2, 1, 2, 3, 3, 2)] |   only in the runner's list: [] | DISAGREE
+  -> KILLED by profiles
+mutant prof_amax [other]: profiles: independent-set bound AMAX + 1 (extra, harmless cubes)
+      FAIL profiles (0 s) crash/assertion:   only in the independent enumeration: [] |   only in the runner's list: [(1, 1, 2, 1, 2, 4, 3, 1, 2), (1, 1, 1, 2, 2, 1, 3, 3, 3), (1, 1, 2, 1, 1, 2, 2, 3, 4), (1, 1, 1, 2, 2, 3, 2, 3, 2), (1, 1, 1, 3, 1, 1, 2, 4, 3), (1, 1, 1, 1, 3, 1, 1, 4, 4), (1, 1, 1, 2, 1, 4, 4, 1, 2), (1, 1, 1, 2, 2, 1, 4, 3
+  -> KILLED by profiles
+mutant prof_indep [other]: profiles: independent sets only up to size M//2 - 1
+      FAIL profiles (0 s) crash/assertion:   only in the independent enumeration: [] |   only in the runner's list: [(1, 1, 2, 1, 2, 4, 3, 1, 2), (1, 1, 1, 2, 2, 1, 3, 3, 3), (1, 1, 2, 1, 1, 2, 2, 3, 4), (1, 1, 1, 2, 2, 3, 2, 3, 2), (1, 1, 1, 3, 1, 1, 2, 4, 3), (1, 1, 1, 1, 3, 1, 1, 4, 4), (1, 1, 1, 2, 1, 4, 4, 1, 2), (1, 1, 1, 2, 2, 1, 4, 3
+  -> KILLED by profiles
+mutant prof_refl [other]: profiles: canonical form only up to rotation (mirror images listed twice)
+      FAIL profiles (0 s) crash/assertion:   without the independent-set condition (ii): 126 orbits; i.e. (ii) removes 105 | oddcycle_c9_cubes.py (command line) lists 35 profiles; one per orbit: False; same set of orbits as above: True | DISAGREE
+  -> KILLED by profiles
+mutant prof_canon [equiv]: profiles: canonical form by the minimum instead of the maximum
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (12 s)
+      pass full (41 s)
+      pass walk (0 s)
+      pass card (0 s)
+      pass sym (2 s)
+  -> SURVIVED
+mutant const_L [under]: configure(): L = M - 4
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      FAIL calib k=3 M=7 (0 s) unexpected output: profile (2, 2, 1, 1, 1, 1, 1) (pullback size 12): SAT (0.0 s) | colouring written to c9cube_2_2_1_1_1_1_1.txt (check with verify_colouring.py) | summary: {0: 'SAT'}
+  -> KILLED by calib k=3 M=7
+mutant const_cap [under]: configure(): CAP uses (N - M + 3)^2
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (9 s)
+      FAIL full (55 s) crash/assertion:         1  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adja
+  -> KILLED by full
+mutant const_mine [over]: configure(): MINE by floor instead of ceiling
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      pass calib k=3 M=5 (0 s)
+      pass calib k=3 M=7 (0 s)
+      pass calib k=4 M=7 (9 s)
+      FAIL full (42 s) crash/assertion:         1  violates: colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1; one colour per pair |         1  violates: 2^j + 1 vertices with only j colours; at most CAP pairs of colours 1..k-1; colour 0 only on adjacent labels; cycle pair of colour 0 | 3 MISMATCHES
+  -> KILLED by full
+mutant const_amax [other]: configure(): AMAX = 2^k
+      FAIL profiles (0 s) crash/assertion:   only in the independent enumeration: [] |   only in the runner's list: [(1, 1, 2, 1, 2, 4, 3, 1, 2), (1, 1, 1, 2, 2, 1, 3, 3, 3), (1, 1, 2, 1, 1, 2, 2, 3, 4), (1, 1, 1, 2, 1, 1, 4, 3, 3), (1, 1, 1, 1, 1, 1, 1, 3, 7), (1, 1, 1, 2, 2, 3, 2, 3, 2), (1, 1, 1, 3, 1, 1, 2, 4, 3), (1, 1, 1, 1, 3, 1, 1, 4
+  -> KILLED by profiles
+mutant status [other]: SAT/UNSAT labels swapped in the runner
+      pass profiles (0 s)
+      pass profiles M=7 (0 s)
+      FAIL calib k=3 M=5 (0 s) unexpected output: profile (2, 2, 2, 2, 1) (pullback size 16): UNSAT (0.0 s) | colouring written to c9cube_2_2_2_2_1.txt (check with verify_colouring.py) | summary: {0: 'UNSAT', 1: 'UNSAT', 2: 'UNSAT'}
+  -> KILLED by calib k=3 M=5
+
+== summary
+over  : 14 of 14 killed
+under : 15 of 15 killed
+other : 10 of 10 killed
+equiv : 2 of 8 killed
+   survived: pig_j: pigeonhole clauses for j = 1 dropped (implied)  [SURVIVED]
+   survived: pig_size_up: pigeonhole sets of size 2^j + 2 (weaker, still implied)  [SURVIVED]
+   survived: card_enc: at-least constraint with a totalizer instead of a sequential counter  [SURVIVED]
+   survived: sym_skip: cells fixed by the permutation no longer skipped  [SURVIVED]
+   survived: sym_inv: inverse colour permutation replaced by the permutation (the same for transpositions)  [SURVIVED]
+   survived: prof_canon: profiles: canonical form by the minimum instead of the maximum  [SURVIVED]
+DANGEROUS MUTANTS (over-constraining) SURVIVING: none
