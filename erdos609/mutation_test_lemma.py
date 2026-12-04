@@ -50,7 +50,8 @@ def run_test(workdir, tests):
         r = subprocess.run([PY] + argv, cwd=workdir, capture_output=True, text=True, timeout=600)
         out = r.stdout + r.stderr
         ok = r.returncode == 0 and "ALL CONSISTENT" in out
-        why = "" if ok else " | ".join([l for l in out.strip().split("\n") if l][-3:])[:300]
+        keep = [l.strip() for l in out.strip().split("\n") if l.strip() and ("mismatches" in l and "mismatches 0" not in l or "Traceback" in l or "Error" in l or "PROBLEMS" in l)]
+        why = "" if ok else (" | ".join(keep) if keep else " | ".join([l for l in out.strip().split("\n") if l][-3:]))[:300]
     except subprocess.TimeoutExpired:
         ok = False; why = "timeout"
     return ok, time.time() - t0, why
