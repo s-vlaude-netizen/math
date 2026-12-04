@@ -5,3 +5,11 @@ sa_vectors
 *.drup
 cube_*.cnf
 lemma.cnf
+drup2lrat
+lrat_check
+c9cube_*.txt
+cube_indep_*.txt
+edge_*.cnf
+edge_*.drup
+small_k*
+*.lrat

@@ -26,6 +26,12 @@ CAP = 41                      # N-1+floor((N-M+2)^2/4) for M = 9; set from --M i
 MINE = 34                     # ceil(C(N,2)/k): the largest class has at least this many edges
 AMAX = 8                      # 2^(k-1): the vertices of an independent set of the pullback use only k-1 colours
 
+def configure(k_, N_, M_):
+    """set the instance constants for k colours, N vertices and odd girth M (the defaults above are configure(4, 17, 9)); also called by the tests"""
+    global k, N, M, C, L, CAP, MINE, AMAX
+    k, N = k_, N_
+    M = C = M_; L = M - 2; CAP = N - 1 + (N - M + 2) ** 2 // 4; MINE = -(-(N * (N - 1) // 2) // k); AMAX = 2 ** (k - 1)
+
 def profiles():
     def comps(total, parts):
         if parts == 1:
@@ -155,8 +161,7 @@ if __name__ == '__main__':
     ap.add_argument("--k", type=int, default=4); ap.add_argument("--N", type=int, default=17); ap.add_argument("--nosym", action="store_true", help="omit the lex-leader clauses (robustness check)")
     ap.add_argument("--M", type=int, default=9, help="odd girth / cycle length (9 = the real instance; 7 = calibration with L = 5, where solutions exist)")
     a = ap.parse_args()
-    k, N = a.k, a.N
-    M = C = a.M; L = M - 2; CAP = N - 1 + (N - M + 2) ** 2 // 4; MINE = -(-(N * (N - 1) // 2) // k); AMAX = 2 ** (k - 1)
+    configure(a.k, a.N, a.M)
     P = profiles()
     if a.list:
         for i, p in enumerate(P): print(i, p, sum(p[x] * p[(x + 1) % M] for x in range(M)))

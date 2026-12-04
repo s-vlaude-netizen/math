@@ -13,7 +13,8 @@ import sys, itertools
 from pysat.solvers import Solver
 from pysat.card import CardEnc, EncType
 
-def feasible(n, g, M, ell, solver="cadical153", want_model=False):
+def build_cnf(n, g, M, ell):
+    """CNF of 'there is a graph on n vertices with an induced odd cycle 0..ell-1, no odd closed walk of length <= g - 2, and >= M edges'; returns (clauses, pid) with pid[(u, v)] the edge variable of u < v"""
     pid = {}
     cnt = 0
     for u in range(n):
@@ -50,6 +51,10 @@ def feasible(n, g, M, ell, solver="cadical153", want_model=False):
     lits = list(pid.values())
     card = CardEnc.atleast(lits=lits, bound=M, top_id=top, encoding=EncType.seqcounter)
     clauses.extend(card.clauses)
+    return clauses, pid
+
+def feasible(n, g, M, ell, solver="cadical153", want_model=False):
+    clauses, pid = build_cnf(n, g, M, ell)
     s = Solver(name=solver, bootstrap_with=clauses)
     r = s.solve()
     model = s.get_model() if (r and want_model) else None
