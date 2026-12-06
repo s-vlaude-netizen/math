@@ -6,6 +6,17 @@ Everything below is backed by `*/certificates.json` and re-derivable with
 **Update 2026-12-01:** the live A105206 now lists 65 terms, n = 3..67 (the extension of 2026-11-13 was accepted), and they agree with
 `erdos1016/b105206.txt`; what is left to file for it is n = 68..114 (see its section).
 
+**Update 2026-12-06 (live OEIS entries re-read today; the novelty of every draft below must be re-checked on the day it is filed):**
+
+| Entry | State on 2026-12-06 | What is left to file |
+|---|---|---|
+| A364132, A364153 | Extended by Kevin Russell on 2026-11-05 to a(29) = 79 and a(19) = 29. Their new terms agree with my independently found values a(23..26) = 56, 60, 63, 67 and a(14..16) = 20, 22, 24. | nothing (my terms are an independent confirmation; the comment about Golomb rulers is still new) |
+| A401861 | a(13) = 82 was added on 2026-12-04 by Alp Albayrak ("upper bound by exhaustive search with two separately written programs"; Zenodo 10.5281/zenodo.24780738). My own run of 2026-11-28 gave the same value. | nothing for a(13); only the exact side results on star / non-star families, and a(14) is the frontier |
+| A399720 | a(7) = 474 added by Carlo Mitchener on 2026-12-03 (I never reached a(7)). | nothing |
+| A389839 | unchanged since 2025-12-23: still 11 terms (n = 2..12). | a(13)..a(44), see its section |
+| A402186 | unchanged since 2026-11-14: 53 terms, a(36..53) = 6. | a(54..74) = 7, see its section |
+| A066063 | unchanged since 2026-05-31: 51 terms (n = 0..50). | a(51..212), see its new section at the end |
+
 **Nothing has been submitted.** Contributing needs an OEIS account. As of
 2026-11-13 registration is the "Register" link at the top of https://oeis.org
 (it leads to https://oeis.org/account; sign-in with Google, GitHub or an e-mail
@@ -131,6 +142,10 @@ with an independent Python enumeration.
 
 ## A364132 / A364153 — Erdős problem 357
 
+**Update 2026-12-06: both entries were extended by Kevin Russell on 2026-11-05** (A364132 now has terms up to a(29) = 79, A364153
+up to a(19) = 29). The values below, found here independently, are the same as theirs, so there is nothing to file for the terms;
+they stand as an independent confirmation, and the Golomb-ruler comment below is the only part that may still be new.
+
 **A364132** (monotone case), continuing `..., 41, 47, 50, 52`: `56, 60, 63, 67`
 **A364153** (arbitrary order), continuing `..., 14, 17, 18`: `20, 22, 24`
 
@@ -190,10 +205,15 @@ Current entry: offset 2, 11 terms `6, 8, 12, 16, 20, 28, 32, 42, 48, 60, 68`.
 
 ## A401861 — Erdős problem 272 (families of subsets whose pairwise intersections are non-empty APs)
 
-Current entry: offset 1, 12 terms `1, 2, 4, 7, 12, 17, 23, 30, 39, 48, 58, 69`, all equal to Szabó's lower bound
+**Update 2026-12-06: a(13) = 82 is already in the live entry** (added 2026-12-04 by Alp Albayrak, who reports an exhaustive search
+with two separately written programs). The paragraph below is therefore not a new term any more; it records that my own run of
+2026-11-28, written independently and finished before that edit, found the same value (a second, independent confirmation). The
+next term, a(14), is the real frontier (my estimate: 100 to 300 CPU-hours with `clique5.c`; the owner has said "not yet").
+
+Entry as of 2026-11-28: offset 1, 12 terms `1, 2, 4, 7, 12, 17, 23, 30, 39, 48, 58, 69`, all equal to Szabó's lower bound
 `C(n,2) + floor((n-1)/4) + 1`.
 
-**New term: a(13) = 82** (computed 2026-11-28; the data line would become `1, 2, 4, 7, 12, 17, 23, 30, 39, 48, 58, 69, 82`).
+**Term a(13) = 82** (computed 2026-11-28; the data line became `1, 2, 4, 7, 12, 17, 23, 30, 39, 48, 58, 69, 82` on 2026-12-04).
 Lower bound: a family of 82 sets exists (Szabó's bound; an explicit one is in `erdos272/family_n13_82.txt`, checked by an
 independent Python script, `erdos272/verify_family.py`: 3321 pairs, every intersection a non-empty AP). Upper bound:
 exhaustive maximum-clique search of the graph on the 8191 non-empty subsets of {1..13} found no family of 83 sets; all four
@@ -289,3 +309,39 @@ A402186 (12, 22, 35); a(6) = 53 follows from A402186(53) = 6 and the exhaustive 
 2026-11-27 for 3,12,22,35,53 with no match.)
 
 Reproduce: `erdos160/README.md`.
+
+---
+
+## A066063 — Erdős problem 791 (smallest S ⊆ {0..n} with S + S ⊇ {0..n}): terms a(51)..a(212)
+
+Current entry (2026-12-06): offset 0, 51 terms (n = 0..50, last term a(50) = 12), `more`; a(27)..a(50) by Rob Pratt (Aug 2020).
+Its comment already says: "For n > 0, a(n) = 1 + the smallest i such that A001212(i) >= n" (Tim Peters, 2006), and A001212
+(2-stamp postage-stamp problem) has 24 terms in the live entry: 2, 4, 8, 12, 16, 20, 26, 32, 40, 46, 54, 64, 72, 80, 92, 104,
+116, 128, 140, 152, 164, 180, 196, 212. Nobody has applied the formula beyond n = 50, so the whole range up to A001212(24) = 212 is open to file.
+
+**Derivation (checked, not just quoted).** For n >= 1 a set S ⊆ {0..n} with S + S ⊇ {0..n} must contain 0 and 1 (1 = 0 + 1 is the only way
+to write 1). Then B = S \ {0} is a set of |S| - 1 positive integers in which every t in 0..n is a sum of at most two elements
+(repetition allowed), i.e. a 2-stamp basis for the first n values, so |S| - 1 >= min{k : A001212(k) >= n}. Conversely a k-stamp basis
+reaching m >= n gives S = {0} ∪ (B ∩ [1, n]) with at most k + 1 elements (stamps larger than n cannot help to form values <= n).
+Hence a(n) = 1 + min{k >= 0 : A001212(k) >= n} with A001212(0) := 0; this is exact for every n.
+
+**Check.** `oeis-programs/A066063/a066063_from_a001212.py` evaluates the formula; its values for n = 0..50 are exactly the 51 terms of
+the live entry (including the 24 terms 27..50 that were found by integer programming), so the formula and the A001212 data are
+consistent with an independent computation on that whole range.
+
+**Terms** (n = 51..212, constant runs; the value v holds for n from A001212(v-2) + 1 up to A001212(v-1)):
+
+```
+a(n) = 12 for 47 <= n <= 54    a(n) = 17 for  93 <= n <= 104   a(n) = 22 for 153 <= n <= 164
+a(n) = 13 for 55 <= n <= 64    a(n) = 18 for 105 <= n <= 116   a(n) = 23 for 165 <= n <= 180
+a(n) = 14 for 65 <= n <= 72    a(n) = 19 for 117 <= n <= 128   a(n) = 24 for 181 <= n <= 196
+a(n) = 15 for 73 <= n <= 80    a(n) = 20 for 129 <= n <= 140   a(n) = 25 for 197 <= n <= 212
+a(n) = 16 for 81 <= n <= 92    a(n) = 21 for 141 <= n <= 152
+```
+
+Full b-file (n = 0..212): `oeis-programs/A066063/b066063.txt`. Suggested longer DATA line (97 terms, n = 0..96, 258 characters):
+`1,2,2,3,3,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,7,8,8,8,8,8,8,9,9,9,9,9,9,10,10,10,10,10,10,10,10,11,11,11,11,11,11,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,13,13,13,14,14,14,14,14,14,14,14,15,15,15,15,15,15,15,15,16,16,16,16,16,16,16,16,16,16,16,16,17,17,17,17`
+
+**Suggested comment:** "a(n) for n up to 212 follows from the formula above and the 24 known terms of A001212; a(n) for n > 212 needs A001212(25)."
+Honest status: this is a derived extension, not a new computation; it rests on the correctness of the 24 published terms of A001212
+(Challis, Robinson, Kohonen), which I did not recompute. `more` stays appropriate (A001212(25) is unknown).
