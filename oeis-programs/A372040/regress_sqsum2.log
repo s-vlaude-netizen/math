@@ -1,0 +1,26 @@
+n=1 K=1: n=1 K=1 asc none nodes=1
+n=1 K=2: n=1 K=2 asc EXISTS nodes=2 witness: 2
+n=2 K=2: n=2 K=2 asc none nodes=1
+n=2 K=3: n=2 K=3 asc EXISTS nodes=3 witness: 2 3
+n=3 K=4: n=3 K=4 asc none nodes=1
+n=3 K=5: n=3 K=5 asc EXISTS nodes=4 witness: 2 3 5
+n=4 K=7: n=4 K=7 asc none nodes=2
+n=4 K=8: n=4 K=8 asc EXISTS nodes=9 witness: 5 6 7 8
+n=5 K=11: n=5 K=11 asc none nodes=7
+n=5 K=12: n=5 K=12 asc EXISTS nodes=13 witness: 3 7 8 11 12
+n=6 K=17: n=6 K=17 asc none nodes=31
+n=6 K=18: n=6 K=18 asc EXISTS nodes=14 witness: 2 11 13 15 17 18
+n=7 K=21: n=7 K=21 asc none nodes=107
+n=7 K=22: n=7 K=22 asc EXISTS nodes=37 witness: 2 13 15 17 18 20 22
+n=8 K=33: n=8 K=33 asc none nodes=1867
+n=8 K=34: n=8 K=34 asc EXISTS nodes=578 witness: 5 6 12 17 22 23 28 34
+n=9 K=39: n=9 K=39 asc none nodes=3305
+n=9 K=40: n=9 K=40 asc EXISTS nodes=1630 witness: 6 11 17 22 23 28 29 34 40
+n=10 K=61: n=10 K=61 asc none nodes=100266
+n=10 K=62: n=10 K=62 asc EXISTS nodes=31387 witness: 6 23 29 33 37 50 54 56 60 62
+n=11 K=75: n=11 K=75 asc none nodes=416733
+n=11 K=76: n=11 K=76 asc EXISTS nodes=169098 witness: 10 13 20 33 43 46 56 59 66 69 76
+n=12 K=84: n=12 K=84 asc none nodes=743261
+n=12 K=85: n=12 K=85 asc EXISTS nodes=115624 witness: 5 14 19 33 38 47 52 61 66 71 80 85
+n=13 K=133: n=13 K=133 asc none nodes=52758871
+n=13 K=134: n=13 K=134 asc EXISTS nodes=15155072 witness: 11 18 29 30 47 58 65 76 87 94 105 123 134

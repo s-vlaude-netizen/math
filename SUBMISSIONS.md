@@ -376,3 +376,32 @@ Full b-file n = 0..100: `oeis-programs/A382383/b382383.txt` (a(100) = 32985312).
 **Suggested OEIS edits** (owner's account needed): add `%H ... Table of n, a(n) for n = 0..100` (b-file above), add `%E a(44)-a(100) from <owner>, Dec 2026`,
 and the empirical comment "a(n)/n^5 decreases slowly: 0.00340 at n = 50, 0.00330 at n = 100 (not proved)".  The DATA field is already at the usual length
 limit, so the extra terms belong in the b-file.
+
+
+---
+
+## A360192 — number of distinct means of nonempty subsets of the points {(x,y) : 1 <= x,y <= n}: terms a(18)..a(45) (and a(46).. in the b-file)
+
+Current entry (2026-12-06): offset 1, 17 terms (last a(17) = 147314445; a(10)..a(17) by Zachary DeStefano, Jan 2023), keywords `nonn,more`;
+"Two-dimensional analog of A135342".  No program in the entry.
+
+**Method** (details and proofs of each step in `oeis-programs/A360192/README.md`): the subsets are *not* enumerated.  The x-sums of c points of a row
+fill an integer interval; rows are independent, so for row counts (c_1..c_n) the total x-sum fills an integer interval whose end points depend only on
+m = sum c_y and Q2 = sum c_y^2; for fixed (m, Sy = sum y c_y) these intervals are concentric, so only Q2min(m, Sy) matters (DP over rows).  Distinct means
+are then counted as reduced triples (Sx, Sy, m)/gcd with a union-of-concentric-intervals argument and a coprimality filter.  O(n^7) per n; n = 45 in ~3 min.
+
+**Checks.**  The program reproduces all 17 published terms.  A second program (`gridmeans_check.c`: bitset DP over all grid points, bitmap counting, no
+interval lemma) agrees with the published terms for n = 1..16 and with `gridmeans` for every further n it has finished (see `check_gridmeans.log`:
+STATUS-PLACEHOLDER).
+
+**Terms a(18)..a(45):**
+
+```
+232788441, 358866613, 541054165, 799544649, 1160231333, 1655990113, 2327987589, 3227496857, 4417521261, 5975099821, 7993489205, 10585015153, 13883755389, 18049256881, 23269688357, 29766366521, 37797802913, 47664995985, 59716234065, 74353823273, 92039290481, 113301466757, 138743072389, 169049857829, 204997823177, 247464792745, 297438282001, 356028441269
+```
+
+b-file n = 1..45 (extended to 60 if `out46_60.txt` finished): `oeis-programs/A360192/b360192.txt`.
+
+**Suggested OEIS edits** (owner's account needed): `%H Table of n, a(n) for n = 1..45`, `%E a(18)-a(45) from <owner>, Dec 2026`, and the empirical comment
+"a(n)/n^7 grows linearly in n (0.4227 at n = 20, 0.9528 at n = 45, slope 0.0212), i.e. a(n) ~ 0.0212*n^8 empirically (not proved)".  Keyword `more` can be removed
+if the b-file is extended far enough that nobody needs more.

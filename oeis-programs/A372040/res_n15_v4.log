@@ -1,0 +1,17 @@
+n=15 K=181 v4 none nodes=109899435 wall 136 s
+n=15 K=182 v4 none nodes=116718973 wall 149 s
+n=15 K=183 v4 none nodes=123465909 wall 197 s
+n=15 K=184 v4 none nodes=132947132 wall 212 s
+n=15 K=185 v4 none nodes=142635052 wall 230 s
+n=15 K=186 v4 none nodes=151000957 wall 254 s
+n=15 K=187 v4 none nodes=160453222 wall 302 s
+n=15 K=188 v4 none nodes=170061058 wall 321 s
+n=15 K=189 v4 none nodes=180950884 wall 420 s
+n=15 K=190 v4 none nodes=191703711 wall 420 s
+n=15 K=191 v4 none nodes=202801201 wall 394 s
+n=15 K=192 v4 none nodes=221232729 wall 497 s
+n=15 K=193 v4 none nodes=233915032 wall 504 s
+n=15 K=194 v4 none nodes=247558301 wall 518 s
+n=15 K=195 v4 none nodes=265608945 wall 632 s
+n=15 K=196 v4 none nodes=265608945 wall 663 s
+n=15 K=197 v4 EXISTS nodes=141129735 witness: 176 197 145 171 140 166 150 119 114 93 88 83 62 57 31 wall 284 s
