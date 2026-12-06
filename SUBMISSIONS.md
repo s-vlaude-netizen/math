@@ -583,8 +583,8 @@ Sound prunings: differences must be distinct (size-2 subsets), length bounds fro
 * a(10) = 129: witness {0, 4, 58, 60, 79, 92, 106, 109, 121, 129} (all 1013 subsets of size >= 2 have distinct variances, exact `Fraction` check in `check_witness.py`); no valid 10-set has span k for 76 <= k <= 128 (53 exhaustive exact-span runs `res_n10_v4_low.log`, `res_n10_v4_mid.log`, `res_n10_v4.log`;
   k <= 75 is excluded because deleting the largest element would give a valid 9-set of span < k <= 75).
 
-**Checks.**  The program reproduces a(2)..a(8) (`none` below each a(n), `EXISTS` at a(n); `regress_2_8.log`).  A weaker-pruning version (`var3.c`) agrees with `var4.c` for every exact span at n = 7 (k = 20..45) and n = 8 (k = 40..65) and gave `none` on the spot values k = 80, 90, 100, 110, 120 at n = 10
-(k = 128: see `res_n10_v3_spot.log`); the first version (`var.c`, no length bounds or mirror reduction) independently found `none` for k = 111, 112, 115..118.  The witnesses are exact; the *lower bounds* (no valid set of smaller span) rest on the exhaustive searches and have no machine-checkable certificate.
+**Checks.**  The program reproduces a(2)..a(8) (`none` below each a(n), `EXISTS` at a(n); `regress_2_8.log`).  A weaker-pruning version (`var3.c`) agrees with `var4.c` for every exact span at n = 7 (k = 20..45) and n = 8 (k = 40..65) and gave `none` on the spot values k = 80, 90, 100, 110, 120, 128 at n = 10
+(`res_n10_v3_spot.log`); the first version (`var.c`, no length bounds or mirror reduction) independently found `none` for k = 111, 112, 115..118.  The witnesses are exact; the *lower bounds* (no valid set of smaller span) rest on the exhaustive searches and have no machine-checkable certificate.
 The re-implementation `var_indep.cpp` (exact reduced fractions in a `std::set`, no hash keys, no pre-checks) was used for small n only.
 
 **Terms** (append to the DATA field):
@@ -611,7 +611,7 @@ One incremental CaDiCaL solver serves all n; g(n) = g(n-1) or g(n-1)+1 (decided 
 * Lower bounds: the witnesses for n = 47, 49 (and all earlier "up" steps) are re-checked by an independent exact program (`verify_witnesses.py`; 21 witnesses, 0 failures):
   n = 47: {6, 14, 19, 21, 23, 25, 26, 27, 29, 31, 32, 33, 34, 37, 41, 42, 43, 44, 45, 47}, n = 49: {6, 10, 16, 17, 19, 23, 25, 27, 29, 31, 32, 33, 35, 37, 39, 41, 43, 44, 47, 48, 49}.
 * Upper bounds: g(44), g(45), g(46) <= 19 (no dissociated 20-set), g(48) <= 20 and g(50) <= 21 are certified by LRAT proofs from CaDiCaL 2.1.2 that were accepted by the independent checker `erdos609/lrat_check` (streamed, not stored),
-  for the CNFs of `oeis-programs/A401472/certs/` (every circuit clause is exactly verified to be a dependent set; two different cardinality encodings for N = 44..46; see the README for what the certificate does and does not cover).
+  for the CNFs of `oeis-programs/A401472/certs/` (every circuit clause is exactly verified to be a dependent set; both cardinality encodings (sequential counter and totalizer) for each of N = 44, 45, 46, 48, 50; see the README for what the certificate does and does not cover).
 * The chain 19 (published) -> 19, 19, 19 -> 20 -> 20 -> 21 -> 21 uses only g(n-1) <= g(n) <= g(n-1)+1.
 
 **Terms** (append to the DATA field):

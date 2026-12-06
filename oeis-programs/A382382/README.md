@@ -33,7 +33,7 @@ Build: `gcc -O2 -o var4 var4.c`.
 * `var4` reproduces a(2)..a(8) of the live entry: `none` for a(n-1) < k < a(n) and `EXISTS` at k = a(n) (`regress_2_8.log`).
 * `var3` and `var4` agree on every exact k for n = 7 (k = 20..45) and n = 8 (k = 40..65) (no difference in the EXISTS / none pattern).
 * a(10): the old `var` (no length bounds, no mirror reduction) independently found `none` for k = 111, 112, 115..118 (`res_n10.log`); `var3` was run on spot values k = 80, 90, 100, 110, 120, 128
-  (`res_n10_v3_spot.log`; all `none`, or see that file for the ones that have finished).  The exhaustive sweep of all 53 exact values 76..128 was done with `var4` only.
+  (`res_n10_v3_spot.log`; all six `none`, 2.1e6 to 1.3e8 nodes, up to 1011 s for k = 128).  The exhaustive sweep of all 53 exact values 76..128 was done with `var4` only.
 * The witnesses (n = 9: see `res_n9_v4.log`; n = 10: above) are exact; the lower bounds rest on the exhaustive search (no certificate).
 
 a(11) was not attempted (an exact sweep would need spans of about 200 and about 50 times more nodes per k than n = 10).

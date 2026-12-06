@@ -12,11 +12,11 @@ deleting the largest element of a dissociated set leaves a dissociated set).
 | 45 | 19 | g(44) | same for 45 (both encodings) |
 | 46 | 19 | g(45) | same for 46 (both encodings) |
 | 47 | 20 | witness {6,14,19,21,23,25,26,27,29,31,32,33,34,37,41,42,43,44,45,47} (exact check) | g(46) + 1 |
-| 48 | 20 | g(47) | no dissociated 21-set in {2..48}: UNSAT, LRAT accepted (see `certs/certify_log*.txt` for the encodings run) |
+| 48 | 20 | g(47) | no dissociated 21-set in {2..48}: UNSAT, LRAT proof accepted (both encodings) |
 | 49 | 21 | witness {6,10,16,17,19,23,25,27,29,31,32,33,35,37,39,41,43,44,47,48,49} (exact check) | g(48) + 1 |
-| 50 | 21 | g(49) | no dissociated 22-set in {2..50}: UNSAT, LRAT accepted (see `certs/certify_log*.txt`) |
+| 50 | 21 | g(49) | no dissociated 22-set in {2..50}: UNSAT, LRAT proof accepted (both encodings) |
 
-(Which of the certificates exist for which encoding is in `certs/certify_log.txt`, `certify_log2.txt`, `certify_log3.txt`, one line each, every line with the number of circuit clauses used and the proof checker's verdict.)
+(One line per certificate in `certs/certify_log.txt` (N = 44, 45, 46, both encodings), `certify_log2.txt` (N = 44 again with the larger circuit list, 48, 50; sequential counter), `certify_log3.txt` (N = 48, 50; totalizer); every line gives the number of circuit clauses used and the proof checker's verdict.)
 
 ## Method (CEGAR with circuits)
 
@@ -40,7 +40,7 @@ deleting the largest element of a dissociated set leaves a dissociated set).
    UNSAT with a verified proof means: no set of size TARGET avoids all listed circuits and contains all large primes, so g(N) < TARGET *provided every clause of F is valid*.  The validity of the clauses is checked as follows:
    * every circuit in the list is verified to be dependent by exact integer arithmetic (`check_circuit`: all 2^|D| subset products; the check runs at the start of every `certify.py` run: "ALL OK");
    * the large-prime unit clauses by the argument above;
-   * the cardinality encodings: tested on satisfiable instances (the SAT answers of `certify.py` are verified by exact computation of A: `IS dissociated`), and two different encodings were run for N = 44, 45, 46 (both UNSAT, both verified); `validate_30_43.log` re-derives the published upper bounds g(N) <= a(N) for N = 30..43 (14 UNSAT instances with target a(N)+1, all `LRAT VERIFIED`)
+   * the cardinality encodings: tested on satisfiable instances (the SAT answers of `certify.py` are verified by exact computation of A: `IS dissociated`), and two different cardinality encodings (sequential counter, totalizer) were run for every certified N (44, 45, 46, 48, 50; all UNSAT, all verified); `validate_30_43.log` re-derives the published upper bounds g(N) <= a(N) for N = 30..43 (14 UNSAT instances with target a(N)+1, all `LRAT VERIFIED`)
      from the same circuit list; the 14 SAT instances with target a(N) of that log only show that the circuit list is not complete for those instances (its set A is then not dissociated, as the log says explicitly), apart from N = 30, 31 where the set found is dissociated.
    The proof files (0.1-0.4 GB) are not stored (streamed and discarded); the CNFs are in `certs/` (`n44_t20_seq.cnf`, ..., `n50_t22_*.cnf`), and `certify.py` regenerates everything.  The circuit lists used are `certs/circuits_snapshot.txt` (7413 circuits) and `certs/circuits_snapshot2.txt` (9088 circuits); the CNF of each spec uses the circuits with max(D) <= N.
 4. The chain g(43) = 19 (published), g(44) <= 19, g(45) <= 19, g(46) <= 19, witness at 47, g(48) <= 20, witness at 49, g(50) <= 21 then gives the seven new terms.
