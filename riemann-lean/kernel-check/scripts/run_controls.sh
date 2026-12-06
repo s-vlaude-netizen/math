@@ -11,6 +11,7 @@ run() {  # name challenge solution
 }
 case "$1" in
   mutated) run mutated_statement $K/exportcmp/challenge_mutated_2to3.ndjson $K/exportcmp/comparator_solution_export.ndjson ;;
+  mutated_small) run mutated_statement_vs_challenge $K/exportcmp/challenge_mutated_2to3.ndjson $K/exportcmp/comparator_challenge_export.ndjson ;;
   sorry)   run challenge_as_solution $K/exportcmp/comparator_challenge_export.ndjson $K/exportcmp/comparator_challenge_export.ndjson ;;
-  *) echo "usage: $0 mutated|sorry"; exit 2 ;;
+  *) echo "usage: $0 mutated|mutated_small|sorry"; exit 2 ;;
 esac

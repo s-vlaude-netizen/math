@@ -1,0 +1,21 @@
+== integrated comparator start 09:26:44: challenge /home/user/lsernau/kernel/exportcmp/comparator_challenge_export.ndjson solution /home/user/lsernau/kernel/compacter/comparator_solution_export.ndjson
+{"challenge_module":"Challenge","solution_module":"Main",
+ "theorem_names":["riemannHypothesis","riemannZeta_eq_zero_re","LFunction_ne_zero_of_half_lt_re","LFunction_eq_zero_re","LFunction_eq_zero_re_of_isPrimitive"],
+ "definition_names":[],"permitted_axioms":["propext","Quot.sound","Classical.choice"],
+ "external_kernels":{
+   "1-nanoda-0.4.33-built-here":["/home/user/ammkrn/nanoda_lib/target/release/nanoda_bin"],
+   "2-nanoda_bin-0.4.19-bundled":["/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"],
+   "3-con-ron":["/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-ron"],
+   "4-con-leche":["/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-leche"],
+   "5-lean4lean":["/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean","--import"]}}
+Running 1-nanoda-0.4.33-built-here kernel on solution
+1-nanoda-0.4.33-built-here kernel accepts the solution
+Running 2-nanoda_bin-0.4.19-bundled kernel on solution
+2-nanoda_bin-0.4.19-bundled kernel accepts the solution
+Running 3-con-ron kernel on solution
+con-ron: accepted 204583 declarations (--verified)
+3-con-ron kernel accepts the solution
+Running 4-con-leche kernel on solution
+con-leche: accepted 204583 declarations (--verified)
+4-con-leche kernel accepts the solution
+Running 5-lean4lean kernel on solution

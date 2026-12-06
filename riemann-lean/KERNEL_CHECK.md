@@ -6,7 +6,7 @@ records what was run on 2026-12-06 to close them, and what came of the request t
 (4 cores, 16 GB RAM, no GPU); Lean v4.35.0 (commit `eb6cafb7`), the authors' `grh-compact` edition (commit `72fead10`,
 Mathlib `56a00585`). This folder holds scripts and small logs only; the 5 GB export files are not kept (their sha256 is).
 
-**Status of this version: interim (committed while the build of the compacter copy and the final all-kernels comparator run were still going; sections marked "pending" are completed by the next commit).**
+**Status of this version: everything is finished except two stages of the last comparator run, lean4lean and Lean's plain `leanchecker` on the compacter's export, which were still running when this was committed (section 4); the next commit records them.**
 
 **The independent second-kernel check was done in this session (2026-12-06).** Three separate implementations of Lean's kernel
 (nanoda, con-ron, con-leche, none of them the C++ kernel that compiled the proof) accepted the whole dependency closure of the five
@@ -18,8 +18,8 @@ theorems, Mathlib and Lean core included. The details, and what that still does 
 |---|---|
 | Would a bug in Lean's C++ kernel have gone unnoticed? | Three independent kernels (nanoda v0.4.33 built from source, con-ron, con-leche) accepted all 204,579 declaration records (209,639 constants) of the closure of the five theorems. The C++ kernel in "paranoid" replay mode accepted the second exporter's file too. A seven-checker mutation test shows that they do reject a bogus `False` theorem. Section 2, 3. |
 | Mathlib was not replayed. | The closure that was replayed contains the 160,627 Mathlib and 9,340 Lean core declarations that the proof actually uses, not just the project's own 37,569. Mathlib declarations outside the closure play no part in the theorems. Section 1. |
-| Comparator was not run. | The Lean 4.35 judge `lake comparator` ran on the unchanged `grh-compact`: statement comparison and axiom check passed (it only starts the kernels after they pass); its paranoid C++ replay accepted. I stopped that run by accident (my 2-hour limit on the background task) while lean4lean was running, so there is no single "okay" line from it. Instead the same statement comparison and axiom check were run standalone on its two exports and passed. A complete all-kernels run of `lake comparator` from the export files is pending in this version. Section 4. |
-| Compacter source | Comments and blank lines removed: 112,827 to 76,159 lines (-32.5 %), 7.42 to 5.92 MB (-20.3 %). Removing dead declarations does not work (0.15 % of the source, and needed at elaboration). Build and equivalence checks: pending in this version. Section 5. |
+| Comparator was not run. | The Lean 4.35 judge `lake comparator` ran on the unchanged `grh-compact`: statement comparison and axiom check passed (it only starts the kernels after they pass); its paranoid C++ replay accepted. I stopped that run by accident (my 2-hour limit on the background task) while lean4lean was running, so there is no single "okay" line from it. Instead the same statement comparison and axiom check were run standalone on its two exports and passed. A second run from export files, on the compacter's own export, passed the statement comparison and axiom check again and was accepted by nanoda 0.4.33, nanoda 0.4.19, con-ron and con-leche (lean4lean and Lean's plain replay pending in this version). Section 4. |
+| Compacter source | Comments and blank lines removed: 112,827 to 76,159 lines (-32.5 %), 7.42 to 5.92 MB (-20.3 %). It builds without errors, has the same axioms, and its export differs from the original's only in 99 of 94.9 million lines (names of 17 auxiliary constants and of 82 bound variables); the independent kernels accept it. Removing dead declarations does not work (0.15 % of the source, and needed at elaboration). Section 5. |
 
 What a kernel check cannot do is in section 6.
 
@@ -53,7 +53,9 @@ declared constants with the same kinds in both; the comparator's file has four m
 | con-ron (bundled in the toolchain), `--verified`, same file | Rust checker with the same design as con-leche | accepted 204,579 declarations | 4.5 min, 6.1 GB |
 | con-leche (bundled), `--verified`, same file | checker written in Lean; its main theorem `ConLeche.no_False_declaration` says that a file declaring a theorem of type `False` is never accepted in this mode | accepted 204,579 declarations | 10 min, 5.7 GB |
 | `leanchecker-paranoid` (bundled; Lean's C++ kernel, replay of the export), on the comparator's own `leanexport` file | same kernel code as the compiler, so not independent | accepted ("Lean paranoid kernel accepts the solution") | 85 min, 8.5 GB (partly overlapping with a Mathlib build) |
-| further rows | pending in this version | | |
+| the same four checkers via `lake comparator` on the compacter's export (below) | nanoda 0.4.33, nanoda_bin 0.4.19 (bundled), con-ron, con-leche | all four accepted (con-ron and con-leche: 204,583 declarations, `--verified`) | 11 min / 13.8 min, 8.1 GB / 5.7 min, 5.9 GB / 9.8 min, 5.6 GB (in this order) |
+| lean4lean (bundled; a port of the C++ kernel to Lean), via `lake comparator`, compacter's export | not independent of the kernel's design | pending in this version | |
+| `leanchecker --from-export` (Lean's own kernel, run last by the comparator), compacter's export | same code as the compiler | pending in this version | |
 
 Notes on the table. nanoda's "1 pretty printer errors: Unable to print axioms" is not a typechecker error: its config option
 `print_axioms` defaults to true and no pretty-printer destination is configured (`src/pretty_printer.rs`, also printed for the
@@ -128,11 +130,31 @@ What it does, in this order:
     checkAxioms: OK (only propext, Quot.sound, Classical.choice are reachable from the five theorems)
     VERIFY-COMPARE: PASSED
 
-Negative control 1 (`scripts/run_controls.sh sorry`, native `lake comparator` from export files): offering the `sorry` version of the statements (the challenge export) as the solution is rejected after 28 s with `error: Illegal axiom detected: 'sorryAx'` (exit code 1, `results/comparator_control_challenge_as_solution.log`). Negative control 2 (a challenge in which one numeral of a statement is changed): pending in this version.
+Negative controls (`scripts/run_controls.sh`, native `lake comparator` from export files, no kernel starts when the comparison fails):
 
-### All-kernels run from the export files
+* offering the `sorry` version of the statements (the challenge export) as the solution is rejected after 28 s: `error: Illegal axiom detected: 'sorryAx'`
+  (exit code 1, `results/comparator_control_challenge_as_solution.log`);
+* a challenge export in which one numeral is changed (line 1332 of the file, `natVal "2"` replaced by `"3"`; the 2 of the critical line 1/2 in the definition
+  `PrimitiveDirichletLZerosOnLine`) against the unchanged challenge file as the solution is rejected after 27 s: `error: Const does not match between
+  challenge and target 'PrimitiveDirichletLZerosOnLine'` (exit code 1, `results/comparator_control_mutated_statement_vs_challenge.log`).
 
-Pending in this version.
+### Second run, from export files, on the compacter's own export (09:26 UTC onwards)
+
+After the compacter copy was built (section 5), `scripts/run_integrated.sh` ran `lake comparator --config comparator_full.json --challenge-from-export C --solution-from-export S`
+with C = the comparator's `Challenge` export of the original (byte-identical to the compacter's) and S = the comparator-style export of the **compacter's** `Main`
+(`compacter/comparator_solution_export.ndjson`, 5,172,274,527 bytes, 204,583 declaration records). The config lists the kernels in an order of my choosing
+(the comparator runs `external_kernels` in name order, then its bundled ones, then Lean's own kernel last), independent implementations first:
+
+    statement comparison and axiom check                                   passed (kernels start only after it)
+    1-nanoda-0.4.33-built-here (nanoda_lib commit 7aa17cf)                kernel accepts the solution
+    2-nanoda_bin-0.4.19-bundled                                            kernel accepts the solution   (826 s, 8.1 GB)
+    3-con-ron                                                              accepted 204583 declarations (--verified)   (344 s, 5.9 GB)
+    4-con-leche                                                            accepted 204583 declarations (--verified)   (585 s, 5.6 GB)
+    5-lean4lean                                                            running when this version was written
+    Lean's own kernel (leanchecker --from-export, always last)             pending when this version was written
+
+(`results/comparator_integrated_compacter.log`, stage timings in `results/comparator_stages.txt`.) I left `leanchecker-paranoid` out of this run because it had already
+accepted the original's export (first run) and takes 85 minutes; the paranoid replay was not repeated on the compacter's export.
 
 ## 5. The compacter copy
 
@@ -176,7 +198,27 @@ original build would shorten the source by a few hundred characters, not lines).
 
 ### Is it the same proof?
 
-Pending in this version.
+Checks on the compacter copy (`grh-compacter`), 2026-12-06, same toolchain and Mathlib revision as the original:
+
+* **It builds.** `lake build` of the 794 stripped modules: "Build completed successfully (9843 jobs)", 0 errors, no `sorry`. A full replay of the
+  finished build prints 290 warning lines (264 deprecations), exactly the number that the comparator's replay of the original prints (the build ran
+  over several sessions because of the two interruptions described in section 4 and the memory limit, so its raw log is not a clean count).
+  `lake build Challenge` gives the five `sorry` warnings. `Statements.lean` and `Main.lean` are byte-identical to the originals.
+* **Same axioms.** `#print axioms` of the five theorems: `[propext, Classical.choice, Quot.sound]` for all five, as in the original.
+* **Same export, up to names.** The exports of `Challenge` with the comparator's exporter are byte-identical (sha256 `20eb99a0...1694`). The
+  export of `Main` (`leanexport`, same target list) is not: 5,172,274,527 bytes against 5,172,274,528, sha256 `6edf436e...749b` against
+  `ab7b4223...115b`; the `lean4export` file differs as well (`2470d27b...c1b0` against `e4e38359...297a`). I compared the two `leanexport` files line by line
+  (`scripts/linediff.py`, `scripts/classify.py`, `results/export_diff_classes.txt`): both have 94,888,225 lines, and **99 lines differ and nothing else**:
+  17 are names of auxiliary private constants of the form `_private.<module>.0._auto_N`, whose index is one lower in the compacter
+  (5 modules: `Lib.ClassField.GaloisCohomology.ContinuousCocycles`, `Lib.General.Groups.ValuationPair`, `New.Data.Magnitudes`,
+  `Lib.DiscreteSeries.Haar.CompactDualMeasure`, `Lib.DiscreteSeries.CuspKernel.BumpConvolution`), and 82 are `lam`/`forallE` records that are identical except
+  that the *bound-variable name* is `fwd` in one file and `fwd_1` in the other (74 and 8 in the two directions). Names of bound variables and a
+  consistent renumbering of auxiliary constants are not part of what the kernel judges, but I did not want to rest on that argument, so the kernels were run on the
+  compacter's own export (next point). Why comment removal changes these suffixes I do not know; it is the kind of effect one would
+  expect if some elaborator step keyed on syntax *with* its whitespace and comments (my guess, not tested).
+* **The kernels accept the compacter's own export.** nanoda 0.4.33, nanoda 0.4.19, con-ron and con-leche accepted the compacter's `leanexport` file (section 4, second run); the
+  comparator's statement comparison and axiom check also passed with that file as the solution. lean4lean and Lean's plain replay were still running when this version was written.
+
 
 ## 6. What this closes, and what stays open
 
@@ -191,7 +233,7 @@ Pending in this version.
 3. *"Comparator was not run."* Its statement comparison and axiom check passed on the unchanged `grh-compact` (first run, and
    again standalone with the toolchain's own library functions on the two exports), so the five theorem statements in `Main`
    are the ones in `Challenge.lean`, the constants they mention are identical, and only `propext`, `Classical.choice` and
-   `Quot.sound` occur. The all-kernels run of the comparator is pending in this version.
+   `Quot.sound` occur. The same holds for the compacter copy, from its own export (section 4, second run).
 
 **Not closed:**
 

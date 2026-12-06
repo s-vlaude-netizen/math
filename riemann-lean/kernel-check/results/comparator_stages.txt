@@ -10,3 +10,54 @@
 06:45:26 END   pid 24112 after 146 s, peak RSS 3 MB: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 4500 900 /hom
 06:45:26 END   pid 24115 after 146 s, peak RSS 783 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean --import p10.ndjson 
 06:55:22 END   pid 21868 after 933 s, peak RSS 7089 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean --import /tmp/tmp.XXbApSQ2 
+09:10:36 START pid 31773: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 14500 7200 ba
+09:10:36 START pid 31779: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lake env /home/user/lsernau/.elan/toolchai
+09:10:39 START pid 31933: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport Challenge -- Quot Quot.mk Quot.
+09:11:03 END   pid 31779 after 27 s, peak RSS 715 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lake env /home/user/lsernau/.elan/toolchai
+09:11:03 END   pid 31933 after 24 s, peak RSS 6026 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport Challenge -- Quot Quot.mk Quot.
+09:11:06 START pid 32366: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 14500 7200 ba
+09:11:06 START pid 32367: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lake env /home/user/lsernau/.elan/toolchai
+09:11:06 START pid 32439: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport Main -- Quot Quot.mk Quot.lift 
+09:11:06 END   pid 31773 after 30 s, peak RSS 3 MB: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 14500 7200 ba
+09:18:14 END   pid 32439 after 428 s, peak RSS 10300 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport Main -- Quot Quot.mk Quot.lift 
+09:18:14 END   pid 32367 after 428 s, peak RSS 723 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lake env /home/user/lsernau/.elan/toolchai
+09:18:14 END   pid 32366 after 428 s, peak RSS 3 MB: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 14500 7200 ba
+09:18:41 START pid 6608: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796529088130-8qle9b.sh 2>/dev/null || true &&
+#!/bin/bash
+# keeps the compacter'"'"'s comparator-style export of Main (leanexport) as a file: compacter/comparator_solut
+TC=/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0
+G=/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh
+OUT=/home/user/lsernau/kernel/compacter
+T="Quot Quot.mk Quot.lift Quot.ind riemannHypothesis riemannZeta_eq_zero_re LFunction_ne_zero_of_half_lt_re LF
+cd /home/user/lsernau/grh-lean/grh-compacter || exit 1
+echo "== leanexport Main (kept) start $(date -u +%T)"
+/home/user/lsernau/run.sh $G 14500 7200 bash -c "exec env PATH=$TC/bin:/usr/local/bin:/usr/bin:/bin $TC/bin/la
+echo "== end $(date -u +%T)"; ls -la $OUT/comparator_solution_export.ndjson
+EOF
+chmod +x export_compacter_main_keep.sh; ./export_compacter_main_keep.sh 2>&1 | tail -5; df -h /home/user | tai
+09:18:41 START pid 6620: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 14500 7200 ba
+09:18:41 START pid 6621: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lake env /home/user/lsernau/.elan/toolchai
+09:18:44 START pid 6721: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport Main -- Quot Quot.mk Quot.lift 
+09:25:01 END   pid 6608 after 380 s, peak RSS 3 MB: /bin/bash -c source /root/.claude/shell-snapshots/snapshot-bash-1796529088130-8qle9b.sh 2>/dev/null || true &&
+#!/bin/bash
+# keeps the compacter'"'"'s comparator-style export of Main (leanexport) as a file: compacter/comparator_solut
+TC=/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0
+G=/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh
+OUT=/home/user/lsernau/kernel/compacter
+T="Quot Quot.mk Quot.lift Quot.ind riemannHypothesis riemannZeta_eq_zero_re LFunction_ne_zero_of_half_lt_re LF
+cd /home/user/lsernau/grh-lean/grh-compacter || exit 1
+echo "== leanexport Main (kept) start $(date -u +%T)"
+/home/user/lsernau/run.sh $G 14500 7200 bash -c "exec env PATH=$TC/bin:/usr/local/bin:/usr/bin:/bin $TC/bin/la
+echo "== end $(date -u +%T)"; ls -la $OUT/comparator_solution_export.ndjson
+EOF
+chmod +x export_compacter_main_keep.sh; ./export_compacter_main_keep.sh 2>&1 | tail -5; df -h /home/user | tai
+09:25:01 END   pid 6621 after 380 s, peak RSS 778 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lake env /home/user/lsernau/.elan/toolchai
+09:25:01 END   pid 6620 after 380 s, peak RSS 3 MB: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 14500 7200 ba
+09:25:01 END   pid 6721 after 377 s, peak RSS 12859 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport Main -- Quot Quot.mk Quot.lift 
+09:42:01 START pid 13984: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin /tmp/tmp.XXUBp72M 
+09:55:47 START pid 18974: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-ron /home/user/lsernau/kernel/compacte
+09:55:47 END   pid 13984 after 826 s, peak RSS 8085 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin /tmp/tmp.XXUBp72M 
+10:01:31 START pid 21059: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-leche /home/user/lsernau/kernel/compac
+10:01:31 END   pid 18974 after 344 s, peak RSS 5926 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-ron /home/user/lsernau/kernel/compacte
+10:11:16 START pid 24588: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean --import /home/user/lsernau/kern
+10:11:16 END   pid 21059 after 585 s, peak RSS 5619 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-leche /home/user/lsernau/kernel/compac
