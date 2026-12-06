@@ -1,0 +1,8 @@
+open Lean in
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let mut rows : Array String := #[]
+  for (n, ci) in env.constants.map₂.toList do
+    let autos := ci.type.getUsedConstants.filter fun c => (c.toString.splitOn "_auto_").length > 1
+    if (n.toString.splitOn "_auto_").length > 1 || autos.size > 0 then rows := rows.push s!"{n} {autos}"
+  for r in rows.qsort (· < ·) do IO.println r

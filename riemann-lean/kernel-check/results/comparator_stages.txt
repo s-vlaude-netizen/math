@@ -61,3 +61,6 @@ chmod +x export_compacter_main_keep.sh; ./export_compacter_main_keep.sh 2>&1 | t
 10:01:31 END   pid 18974 after 344 s, peak RSS 5926 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-ron /home/user/lsernau/kernel/compacte
 10:11:16 START pid 24588: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean --import /home/user/lsernau/kern
 10:11:16 END   pid 21059 after 585 s, peak RSS 5619 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-leche /home/user/lsernau/kernel/compac
+11:20:16 START pid 30902: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanchecker --silent --from-export /home/u
+11:20:16 END   pid 24588 after 4140 s, peak RSS 7090 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean --import /home/user/lsernau/kern
+12:27:24 END   pid 30902 after 4028 s, peak RSS 7155 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanchecker --silent --from-export /home/u
