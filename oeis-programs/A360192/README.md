@@ -25,7 +25,8 @@ Write a subset as a vector of row counts c_y (0 <= c_y <= n) plus the choice of 
   (table[m][Sx] = bitset of Sy), then per reduced denominator m' a bitmap over (X, Y) filled from all attained triples (t | Sx, t | Sy,
   gcd(Sx/t, Sy/t, m') = 1) and counted by popcount.  `check_gridmeans.log`: agreement with `gridmeans` for every n = 11..20 (and with the published terms for n <= 17); n = 18, 19, 20 give 232788441, 358866613, 541054165 in both programs.
   It also reproduces the published terms for n = 1..10 (run by hand).
-* Memory/time: `gridmeans` needs ~n^5 * 8 bytes (3.2 GB at n = 60); n = 45 took 188 s on 2 threads of a loaded machine.
+* Memory/time: `gridmeans` needs ~n^5 * 8 bytes (3.2 GB at n = 60); n = 45 took 188 s on 2 threads of a loaded machine, n = 60 about 2840 s (see `err46_60.txt`).
+* Results: a(18)..a(60) (`b360192.txt`, n = 1..60); a(n)/n^8 = 0.021135 (n = 20), 0.021171 (40), 0.021177 (60).
 
 Files: `gridmeans.c` (`gcc -O3 -march=native -fopenmp -o gridmeans gridmeans.c`; `./gridmeans NMAX [threads [NMIN]]`), `gridmeans_check.c`,
 `out22.txt`, `out45.txt`, `out46_60.txt` (raw output), `b360192.txt` (assembled b-file).

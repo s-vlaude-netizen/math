@@ -12,3 +12,6 @@ n=10 k=124 none nodes=66890745 wall 608 s
 n=10 k=123 none nodes=72704932 wall 661 s
 n=10 k=126 none nodes=77033027 wall 852 s
 n=10 k=125 none nodes=85397034 wall 950 s
+n=10 k=128 none nodes=90996387 wall 1782 s
+n=10 k=127 none nodes=100485230 wall 1898 s
+n=10 k=129 EXISTS nodes=26088345 witness: 0 4 58 60 79 92 106 109 121 129 wall 347 s

@@ -1,0 +1,2 @@
+n=48 g=20 same solves=43 new_circuits=284 total=5403 wall=1130.4s 
+n=49 g=21 UP   solves=233 new_circuits=865 total=6268 wall=13.3s [6, 10, 16, 17, 19, 23, 25, 27, 29, 31, 32, 33, 35, 37, 39, 41, 43, 44, 47, 48, 49]

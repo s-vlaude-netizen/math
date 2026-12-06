@@ -4,7 +4,7 @@ Variables x_c (c = 2..NMAX): c is in the set A.  Clauses: circuits (valid for ev
 For a given n: assume x_c false for c > n, the primes p > n/2 true (WLOG: they lie in no circuit), and 'at least target elements'.
 Usage: g795_inc.py N_FROM N_TO NMAX [G_START]     (g(n) in {g(n-1), g(n-1)+1})
 """
-import subprocess, sys, random, time, json
+import subprocess, sys, random, time, json, os
 from pysat.solvers import Cadical153
 from pysat.card import ITotalizer
 
@@ -60,7 +60,7 @@ def main():
             ms = set(l for l in model if l > 0)
             A = [c for c in range(2, n + 1) if x[c] in ms]
             Anf = [c for c in A if c not in free]
-            r = subprocess.run(['./circ', str(random.randrange(1 << 30)), '4'] + [str(a) for a in Anf], capture_output=True, text=True)
+            r = subprocess.run(['./circ', str(random.randrange(1 << 30)), os.environ.get('CIRC_RESTARTS', '40')] + [str(a) for a in Anf], capture_output=True, text=True)
             out = r.stdout.split('\n')
             if out[0].strip() == 'OK':
                 assert is_dissociated(A), 'internal error'

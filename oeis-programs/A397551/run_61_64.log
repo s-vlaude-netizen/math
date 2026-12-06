@@ -1,0 +1,2 @@
+n=61: 134217728   (subsets enumerated: 2147483648 = 2^31, buckets 22)  wall 362 s
+n=62: 0   (subsets enumerated: 2147483648 = 2^31, buckets 22)  wall 359 s

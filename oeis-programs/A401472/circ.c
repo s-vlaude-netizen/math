@@ -33,6 +33,16 @@ static int find_collision(const int *d, int k, unsigned *m1, unsigned *m2) {
     }
     return 0;
 }
+static unsigned *cpair = NULL; static size_t ncp = 0;
+// after find_collision has sorted buf: collect verified collision pairs (adjacent equal keys) up to cap; returns count
+static size_t collect_collisions(const int *d, int k, size_t N, size_t cap) {
+    if (!cpair) cpair = malloc(sizeof(unsigned) * 2 * 200000);
+    ncp = 0;
+    for (size_t i = 1; i < N && ncp < cap; i++) if (buf[i].h1 == buf[i - 1].h1 && buf[i].h2 == buf[i - 1].h2) {
+        if (exact_equal(d, k, buf[i].m, buf[i - 1].m)) { cpair[2 * ncp] = buf[i - 1].m; cpair[2 * ncp + 1] = buf[i].m; ncp++; }
+    }
+    return ncp;
+}
 static u64 rs;
 static u64 rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return rs; }
 int main(int argc, char **argv) {
@@ -43,14 +53,15 @@ int main(int argc, char **argv) {
     for (int p = 2; p <= mx; p++) { int ok = 1; for (int q = 2; q * q <= p; q++) if (p % q == 0) { ok = 0; break; } if (ok) pr[NP++] = p; }
     unsigned m1, m2;
     if (!find_collision(a, k, &m1, &m2)) { printf("OK\n"); return 0; }
+    // all (up to a cap) verified collisions of the full set, then random picks, each reduced to a circuit by greedy deletion
+    size_t ncol = collect_collisions(a, k, (size_t)1 << k, 20000);
+    unsigned *pairs = malloc(sizeof(unsigned) * 2 * ncol); memcpy(pairs, cpair, sizeof(unsigned) * 2 * ncol);
+    static unsigned long long printed[4096]; int nprinted = 0;
     for (int r = 0; r < restarts; r++) {
-        if (r > 0) { // new random collision: shuffle element order so that the sort returns a different pair
-            for (int i = k - 1; i > 0; i--) { int j = rnd() % (i + 1); int t = a[i]; a[i] = a[j]; a[j] = t; }
-            if (!find_collision(a, k, &m1, &m2)) { fprintf(stderr, "internal error\n"); return 2; }
-        }
+        size_t pi = (r == 0) ? 0 : rnd() % ncol;
+        m1 = pairs[2 * pi]; m2 = pairs[2 * pi + 1];
         unsigned B = m1 & ~m2, C = m2 & ~m1, D = B | C;
         int d[40], dk = 0; for (int i = 0; i < k; i++) if (D >> i & 1) d[dk++] = a[i];
-        // greedy deletion in random order
         int ord[40]; for (int i = 0; i < dk; i++) ord[i] = i;
         for (int i = dk - 1; i > 0; i--) { int j = rnd() % (i + 1); int t = ord[i]; ord[i] = ord[j]; ord[j] = t; }
         int alive[40]; for (int i = 0; i < dk; i++) alive[i] = 1;
@@ -59,8 +70,12 @@ int main(int argc, char **argv) {
             unsigned x, y; if (find_collision(t, tk, &x, &y)) alive[e] = 0;
         }
         int c[40], ck = 0; for (int i = 0; i < dk; i++) if (alive[i]) c[ck++] = d[i];
-        // sort and print
         for (int i = 0; i < ck; i++) for (int j = i + 1; j < ck; j++) if (c[j] < c[i]) { int t = c[i]; c[i] = c[j]; c[j] = t; }
+        // dedupe by a 64-bit fingerprint of the sorted element list
+        unsigned long long fp = 1469598103934665603ULL; for (int i = 0; i < ck; i++) { fp ^= (unsigned long long)c[i]; fp *= 1099511628211ULL; }
+        int dup = 0; for (int i = 0; i < nprinted; i++) if (printed[i] == fp) dup = 1;
+        if (dup) continue;
+        if (nprinted < 4096) printed[nprinted++] = fp;
         printf("C"); for (int i = 0; i < ck; i++) printf(" %d", c[i]); printf("\n");
     }
     return 0;

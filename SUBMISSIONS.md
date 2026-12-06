@@ -400,11 +400,11 @@ see `check_gridmeans.log`).  Larger n are only computed by `gridmeans` (its inte
 232788441, 358866613, 541054165, 799544649, 1160231333, 1655990113, 2327987589, 3227496857, 4417521261, 5975099821, 7993489205, 10585015153, 13883755389, 18049256881, 23269688357, 29766366521, 37797802913, 47664995985, 59716234065, 74353823273, 92039290481, 113301466757, 138743072389, 169049857829, 204997823177, 247464792745, 297438282001, 356028441269
 ```
 
-b-file n = 1..45 (extended to 60 if `out46_60.txt` finished): `oeis-programs/A360192/b360192.txt`.
+b-file n = 1..60 (a(46)..a(60) from `out46_60.txt`, 15 values, up to a(60) = 3556983701581): `oeis-programs/A360192/b360192.txt`.
 
-**Suggested OEIS edits** (owner's account needed): `%H Table of n, a(n) for n = 1..45`, `%E a(18)-a(45) from <owner>, Dec 2026`, and the empirical comment
-"a(n)/n^7 grows linearly in n (0.4227 at n = 20, 0.9528 at n = 45, slope 0.0212), i.e. a(n) ~ 0.0212*n^8 empirically (not proved)".  Keyword `more` can be removed
-if the b-file is extended far enough that nobody needs more.
+**Suggested OEIS edits** (owner's account needed): `%H Table of n, a(n) for n = 1..60`, `%E a(18)-a(45) from <owner>, Dec 2026` (the b-file goes on to a(60)), and the empirical comment
+"a(n)/n^8 = 0.021135 (n = 20), 0.021171 (n = 40), 0.021177 (n = 60), apparently converging to about 0.02118 (not proved)".  Keyword `more` can be removed
+if the b-file is considered long enough.
 
 
 ---
@@ -438,3 +438,38 @@ equivalent to K-1 (K itself can never be used), which is why K = 196 shows exact
 
 **Suggested OEIS edits** (owner's account needed): `%E a(14)-a(15) from <owner>, Dec 2026`; examples `a(14) = 150: {26, 31, 52, 57, 62, 83, 88, 93, 114, 119, 124, 140, 145, 150}`,
 `a(15) = 197: {31, 57, 62, 83, 88, 93, 114, 119, 140, 145, 150, 166, 171, 176, 197}`.
+
+
+---
+
+## A260873 — lexicographically first sequence of positive integers, every nonempty subset of which has a distinct mean: a(19) = 115370650, a(20) = 439284730, a(21) = 1525404652
+
+Current entry (2026-12-06): offset 1, 18 terms (last a(18) = 40000426; a(16)..a(18) by Michael S. Branicky, Aug 2023), keywords `nonn,more,hard`; the comment asks
+whether lim a(n)/a(n-1) can be determined.  The entry has a Python program (all subset means in a set; far too slow for these sizes) and Sage scripts by Manfred Scheucher.
+
+**Method** (details in `oeis-programs/A260873/README.md`).  Let T = {a(1) < ... < a(n)}.  An integer k > a(n) is *forbidden* iff two different nonempty subsets of
+T u {k} have the same mean; since T itself is fine, at least one of the two contains k, and the possible equations are linear in k:
+(B) mean(W) = (S_Y + k)/(|Y|+1) gives k = (|Y|+1) S_W/|W| - S_Y; (C) (S_Y + k)/(|Y|+1) = (S_Y' + k)/(|Y'|+1) with |Y| < |Y'| gives
+k = ((|Y|+1) S_Y' - (|Y'|+1) S_Y)/(|Y'| - |Y|).  The program `lexmean.c` sorts the subset sums of T by subset size and, for each pair of sums that gives an integer k
+in (a(n), R], sets a bit in a bitmap (R = 5 a(n) or so); a(n+1) is the first unmarked integer.  Work about 4^n / small factor (OpenMP).  a(21): n = 20 elements in the sieve,
+2321 s wall on a heavily loaded 4-core machine; a(20): 394 s.
+
+**Checks.**
+* The sieve reproduces a(7)..a(18) of the live entry from the preceding terms (n = 6..17, `./lexmean 8 <first n terms>`).
+* Validity of the new terms is checked by a different, definition-level program (`check_valid.py`: all 2^n - 1 subset means as reduced fractions in a dict):
+  {a(1)..a(19)}, {a(1)..a(20)}, {a(1)..a(21)} are all valid (524287, 1048575, 2097151 subsets, all means distinct).  So the new terms are certainly *admissible*;
+  that they are the *smallest* admissible values rests on the sieve (every k in between is forbidden by an explicit pair of subsets, so a mark can only be wrong through an
+  implementation error), on its reproduction of the 12 published terms a(7)..a(18), and, for a(19), on the independent exhaustive scan `lexmean_scan.c`
+  (hash set of all means, candidate by candidate; `scan_a19.log`, not finished when this was written — see the README for its state).  a(20) and a(21) are
+  confirmed only by the sieve; nobody should call them proved before a second program has re-derived them.
+
+**Terms** (append to the DATA field):
+
+```
+115370650, 439284730, 1525404652
+```
+
+Ratios a(n)/a(n-1) for n = 19, 20, 21: 2.884, 3.808, 3.472 (the sequence of ratios is irregular: 3.98 (n=18), 2.884, 3.808, 3.472).
+
+**Suggested OEIS edits** (owner's account needed): `%E a(19)-a(21) from <owner>, Dec 2026`; `%o` program (C, sieve) as link to the README/source if wanted.
+a(22) is being computed (see the README).

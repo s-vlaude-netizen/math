@@ -87,3 +87,14 @@ oeis-programs/A382381/varscan2
 oeis-programs/A360192/gridmeans
 oeis-programs/A360192/gridmeans2
 oeis-programs/A360192/gridmeans_check
+oeis-programs/A397551/binsums
+oeis-programs/A397551/binsums_check
+oeis-programs/A397559/primrel
+oeis-programs/A397559/primrel256
+oeis-programs/A397559/primrel256b
+oeis-programs/A397559/primrel_all
+oeis-programs/A401472/allcirc
+oeis-programs/A401472/circ
+oeis-programs/A403256/permsp
+oeis-programs/A403256/permsp2
+oeis-programs/A403256/permsp3
