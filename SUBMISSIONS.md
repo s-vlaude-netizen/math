@@ -391,8 +391,8 @@ m = sum c_y and Q2 = sum c_y^2; for fixed (m, Sy = sum y c_y) these intervals ar
 are then counted as reduced triples (Sx, Sy, m)/gcd with a union-of-concentric-intervals argument and a coprimality filter.  O(n^7) per n; n = 45 in ~3 min.
 
 **Checks.**  The program reproduces all 17 published terms.  A second program (`gridmeans_check.c`: bitset DP over all grid points, bitmap counting, no
-interval lemma) agrees with the published terms for n = 1..16 and with `gridmeans` for every further n it has finished (see `check_gridmeans.log`:
-STATUS-PLACEHOLDER).
+interval lemma) agrees with the published terms for n = 1..16 and with `gridmeans` for n = 17, 18, 19, 20 (232788441 resp. 358866613, 541054165 for n = 18, 19, 20 from both programs;
+see `check_gridmeans.log`).  Larger n are only computed by `gridmeans` (its interval lemma is proved in the README and verified by the check for n <= 20).
 
 **Terms a(18)..a(45):**
 
@@ -405,3 +405,36 @@ b-file n = 1..45 (extended to 60 if `out46_60.txt` finished): `oeis-programs/A36
 **Suggested OEIS edits** (owner's account needed): `%H Table of n, a(n) for n = 1..45`, `%E a(18)-a(45) from <owner>, Dec 2026`, and the empirical comment
 "a(n)/n^7 grows linearly in n (0.4227 at n = 20, 0.9528 at n = 45, slope 0.0212), i.e. a(n) ~ 0.0212*n^8 empirically (not proved)".  Keyword `more` can be removed
 if the b-file is extended far enough that nobody needs more.
+
+
+---
+
+## A372040 — Erdős problem 587 (smallest k such that {1..k} has an n-subset with no nonempty subset summing to a square): a(14) = 150, a(15) = 197
+
+Current entry (2026-12-06): offset 1, 13 terms (last a(13) = 134, Charles R Greathouse IV, Apr 2024), keywords `nonn,hard,more`; the only program is a PARI
+depth-first search that recomputes all subset sums at every node.  Erdős problem 587 (Erdős: a(n) << n^3; Nguyen-Vu: a(n) >> n^3/log^k n).
+
+**Method** (details in `oeis-programs/A372040/README.md`).  Choose the elements in increasing (or decreasing) order and keep the set
+F = { q - s : q a positive square, s a subset sum of the chosen elements incl. 0, q > s }, the integers that can no longer be added.  Adding y not in F
+gives F' = F | (F >> y); entries above K*(1+#still to choose) are dropped.  Exact pruning (necessary conditions only): the number of still-free candidates
+must be >= the number still to choose, and the remaining choices form a clique in the compatibility graph of the free candidates (k-core and greedy
+colouring bounds).  "{1..K} contains a good n-set" is monotone in K, so a(n) is the first K where the exhaustive search finds a witness.  A square K is
+equivalent to K-1 (K itself can never be used), which is why K = 196 shows exactly the node count of K = 195.
+
+**Checks.**
+* Regression: `sqsum4` and `sqsum2` reproduce all 13 published terms (none at a(n)-1, a witness at a(n)); `regress_sqsum4.log`, `regress_sqsum2.log`.
+* Witnesses (exact, independent Python checker `check_witness.py`: all 2^n - 1 subset sums tested for being squares):
+  a(14) <= 150: {26, 31, 52, 57, 62, 83, 88, 93, 114, 119, 124, 140, 145, 150};
+  a(15) <= 197: {31, 57, 62, 83, 88, 93, 114, 119, 140, 145, 150, 166, 171, 176, 197}.
+* Lower bounds: a(14) >= 150: `sqsum4 14 149` none, and independently the simple reference program `sqsum 14 149` (direct subset-sum bitsets, candidate
+  filtering only; 5.95e8 nodes, 398 s) finds none.  a(15) >= 197: `sqsum4 15 K` none for K = 181..196 (`res_n15_v4.log`);
+  independent re-run with `sqsum2 15 196` (different program: F-bitset DFS with only the free-count pruning, no clique/colouring bound): none, 1.85e9 nodes, 1643 s (`verify_n15_K196_sqsum2.log`).  So a(15) >= 197 is confirmed by two programs, a(14) >= 150 by two programs.
+
+**Terms** (append to the DATA field):
+
+```
+150, 197
+```
+
+**Suggested OEIS edits** (owner's account needed): `%E a(14)-a(15) from <owner>, Dec 2026`; examples `a(14) = 150: {26, 31, 52, 57, 62, 83, 88, 93, 114, 119, 124, 140, 145, 150}`,
+`a(15) = 197: {31, 57, 62, 83, 88, 93, 114, 119, 140, 145, 150, 166, 171, 176, 197}`.

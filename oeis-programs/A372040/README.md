@@ -43,5 +43,6 @@ K = 198 also has a witness (198 191 181 171 161 154 151 124 114 104 94 67 57 47 
 * The lower bounds a(14) >= 150 and a(15) >= 197 rest on exhaustive searches by `sqsum4` (the pruning rules are necessary conditions, argued above,
   and the solver reproduces all 13 published terms in both directions, also with `sqsum2`).
 * **a(14) >= 150 independently confirmed** by the simple reference program: `./sqsum 14 149` -> none (5.95e8 nodes, 398 s), `verify_n14_K149_sqsum.log`.
-* a(15) >= 197: independent re-run `./sqsum2 15 196` (different program: no clique/colouring bound) is in `verify_n15_K196_sqsum2.log`
-  (a missing line means it had not finished when this README was written).
+* **a(15) >= 197 independently confirmed** by `./sqsum2 15 196 asc` (different program: F-bitset DFS with only the free-count pruning, no
+  clique/colouring bound): none, 1853281876 nodes, 1643 s, `verify_n15_K196_sqsum2.log`.  (K = 196 = 14^2 is equivalent to K = 195.)
+  So both new lower bounds are confirmed by two different programs and both upper bounds by explicit witnesses checked in Python.
