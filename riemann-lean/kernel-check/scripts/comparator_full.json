@@ -1,0 +1,8 @@
+{"challenge_module":"Challenge","solution_module":"Main",
+ "theorem_names":["riemannHypothesis","riemannZeta_eq_zero_re","LFunction_ne_zero_of_half_lt_re","LFunction_eq_zero_re","LFunction_eq_zero_re_of_isPrimitive"],
+ "definition_names":[],"permitted_axioms":["propext","Quot.sound","Classical.choice"],
+ "external_kernels":{
+   "1-nanoda_bin":["/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin"],
+   "2-con-ron":["/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-ron"],
+   "3-con-leche":["/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-leche"],
+   "4-lean4lean":["/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean","--import"]}}

@@ -1,0 +1,12 @@
+05:14:46 START pid 22547: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanchecker-paranoid --silent --from-expor
+06:39:46 END   pid 22547 after 5100 s, peak RSS 8542 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanchecker-paranoid --silent --from-expor
+06:39:49 START pid 21868: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean --import /tmp/tmp.XXbApSQ2 
+06:40:25 START pid 22104: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 4500 900 /hom
+06:40:25 START pid 22107: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanchecker-paranoid --silent --from-expor
+06:43:00 START pid 24112: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 4500 900 /hom
+06:43:00 START pid 24115: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean --import p10.ndjson 
+06:43:00 END   pid 22107 after 155 s, peak RSS 851 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanchecker-paranoid --silent --from-expor
+06:43:00 END   pid 22104 after 155 s, peak RSS 3 MB: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 4500 900 /hom
+06:45:26 END   pid 24112 after 146 s, peak RSS 3 MB: /bin/bash /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lean/guard.sh 4500 900 /hom
+06:45:26 END   pid 24115 after 146 s, peak RSS 783 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean --import p10.ndjson 
+06:55:22 END   pid 21868 after 933 s, peak RSS 7089 MB: /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean4lean --import /tmp/tmp.XXbApSQ2 

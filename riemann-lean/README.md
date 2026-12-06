@@ -1,15 +1,20 @@
 # Machine check of the Lean proof of the Riemann hypothesis (compact edition)
 
 Done on 2026-11-27 in a cloud container with 4 cores and 16 GB RAM. This folder holds the scripts and the
-results only, not the authors' Lean source (see "Reproduce").
+results only, not the authors' Lean source (see "Reproduce"). **Follow-up of 2026-12-06 (independent kernels, the toolchain's
+Comparator, a compacter copy): `KERNEL_CHECK.md`.**
 
 ## Bottom line
 
 In the formal sense this is a machine-checked proof: Lean's kernel accepted proofs of the five theorems from the three standard axioms, in a clean build
 and again in a module-by-module replay, and the headline statement is Mathlib's `RiemannHypothesis`, whose definition I checked against the standard
-statement (below, and `STATEMENTS_AUDIT.md`). Relative to that, `riemannHypothesis` is a theorem. What this run does not take out of the trusted base: the
-Lean kernel itself (both checks used the same kernel code; an independent kernel replay was not run here), Mathlib as downloaded (prebuilt, not replayed)
-and the standard axioms. And no mathematician has read the proof through (the authors' README says so).
+statement (below, and `STATEMENTS_AUDIT.md`). Relative to that, `riemannHypothesis` is a theorem. What the first run on 2026-11-27 did not take out of the
+trusted base: the Lean kernel itself (both checks used the same kernel code), Mathlib as downloaded (prebuilt, not replayed) and the standard axioms.
+**The follow-up on 2026-12-06 (`KERNEL_CHECK.md`) took the first two out: the independent second-kernel check was done.** Three separate re-implementations of
+the kernel (nanoda, con-ron, con-leche) accepted the complete dependency closure of the five theorems, 204,579 declarations including the 160,627 Mathlib and
+9,340 Lean core declarations the proof uses, and the statement comparison and axiom check of the toolchain's `lake comparator` passed. What stays:
+the type theory all kernels share, the standard axioms, the human reading of the statements, and the fact that no mathematician has read the proof through
+(the authors' README says so).
 
 ## What was checked
 
@@ -32,6 +37,9 @@ and the standard axioms. And no mathematician has read the proof through (the au
 | Challenge vs solution | `Challenge.lean` (the five statements with `sorry`) and `Main` give the same five theorem types, as Lean `Expr`s, and the same five definitions (type and value hash). The challenge proofs are `sorry`, the solution proofs contain none (`results/dump_Challenge.txt`, `results/dump_Main.txt`, compared with `diff`). This is a stand-in for the authors' tool Comparator, without its kernel replay. |
 | Source scan of `src/` | No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`, `partial def`, `skipKernelTC`, `addDecl`, `addDeclWithoutChecking`, `import Lean`, custom syntax or macros, `IO` file or process calls. Three uses of `decide +kernel`, covered by the axiom check. |
 | Kernel replay with `leanchecker` | **794 of 794 modules OK, 0 failures, all logs empty.** Each module is replayed on its own through Lean's kernel against its imports (`scripts/lc_one.sh`, 4 at a time by `scripts/lc_all.sh`); 26.6 min wall clock (`results/leanchecker_results.txt`). |
+| Independent kernels (2026-12-06) | The five theorems and everything they depend on, exported by `lean4export` (204,579 declaration records = 209,639 constants, 160,627 of them from Mathlib, 9,340 from Lean core; sha256 `e4e38359...297a`), accepted by **nanoda v0.4.33** (Rust, 11 min), **con-ron** (Rust, 4.5 min) and **con-leche** (Lean, 10 min). All seven checkers I ran reject a mutated export with a bogus `False` theorem. `KERNEL_CHECK.md` sections 1-3. |
+| Comparator (2026-12-06) | `lake comparator --paranoid` (Lean 4.35.0) on the unchanged project: statement comparison and axiom check passed, Lean's paranoid kernel replay of its own export accepted; the run was cut short by my own 2-hour task limit (my mistake), so the same comparison and axiom check were repeated standalone with the toolchain's library functions on its two exports: `VERIFY-COMPARE: PASSED` (the five statements equal to `Challenge.lean`'s, the closure of the statements identical, only `propext`, `Classical.choice`, `Quot.sound`). Negative control: the `sorry` version of the statements offered as solution is rejected ("Illegal axiom detected: 'sorryAx'"). (The second control, a challenge with one numeral changed, was pending at the time of this commit.) `KERNEL_CHECK.md` section 4. |
+| Compacter copy (2026-12-06) | Comments and blank lines removed from 792 of the 794 files: 112,827 to 76,159 lines (-32.5 %), 7.42 to 5.92 MB (-20.3 %). Removing dead declarations does not work (they are needed at elaboration), see `KERNEL_CHECK.md` section 5. (Build and equivalence check of the copy: pending at the time of this commit, see `KERNEL_CHECK.md`.) |
 
 ## What this does not show
 
@@ -43,7 +51,10 @@ and the standard axioms. And no mathematician has read the proof through (the au
   hacking" and says it is not an external verifier, so a kernel bug would not be caught. Mathlib's own
   declarations came from the prebuilt cache and were not replayed here. The authors' README says they ran
   Comparator on this folder (its `comparator.json` enables the independent kernel nanoda) and that this needs about
-  64 GB of memory and a few hours; that was not run here.
+  64 GB of memory and a few hours; that was not run here. **(Superseded on 2026-12-06: independent kernels and the
+  toolchain's Comparator were run on 16 GB, see `KERNEL_CHECK.md`; the closure they checked contains the Mathlib and
+  core declarations the proof uses.)** What remains is that the kernels all implement the same type theory and read
+  the same export format, and that I did not audit their code.
 * The three Dirichlet-L theorems say nothing about zeros with real part at most 0 (authors' README).
 
 ## Is the headline statement the Riemann hypothesis? (added 2026-11-28)

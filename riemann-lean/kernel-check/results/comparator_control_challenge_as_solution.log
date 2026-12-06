@@ -1,0 +1,3 @@
+== control challenge_as_solution start 07:46:21: challenge /home/user/lsernau/kernel/exportcmp/comparator_challenge_export.ndjson solution /home/user/lsernau/kernel/exportcmp/comparator_challenge_export.ndjson
+error: Illegal axiom detected: 'sorryAx'
+== control challenge_as_solution lake exit code 1 at 07:46:49
