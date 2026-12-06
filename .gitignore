@@ -103,3 +103,10 @@ oeis-programs/A401472/certs/*.lrat
 oeis-programs/A402145/brute
 oeis-programs/A398089/loesch
 oeis-programs/A398089/loesch2
+oeis-programs/A398356/dfscyc
+oeis-programs/A398356/hamcyc
+oeis-programs/A398356/hamcyc32
+oeis-programs/A399054/res
+oeis-programs/A399277/seqmult
+oeis-programs/A399277/seqmult_stats
+oeis-programs/A399277/seqmult2_*

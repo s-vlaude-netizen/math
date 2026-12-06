@@ -1,1 +1,3 @@
 circuits in certs/circuits_snapshot3.txt: 11289, exact check "dependent": ALL OK (0.2s)
+N=51 target=22 enc=seq circuits_used=10233 vars=666 clauses=11465: UNSAT (g(51) <= 21), LRAT VERIFIED [; proof streamed to the checker, cadical+check 619.5s]
+N=51 target=22 enc=tot circuits_used=10233 vars=336 clauses=11751: UNSAT (g(51) <= 21), LRAT VERIFIED [; proof streamed to the checker, cadical+check 793.2s]

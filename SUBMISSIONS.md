@@ -623,3 +623,30 @@ One incremental CaDiCaL solver serves all n; g(n) = g(n-1) or g(n-1)+1 (decided 
 Further terms: the search is still running for n >= 51 (each "no larger set" step now takes about 20-30 minutes on this machine, and the certificate steps a few minutes more).
 
 **Suggested OEIS edits** (owner's account needed): `%E a(44)-a(50) from <owner>, Dec 2026`; a `%o` program (Python/PySAT CEGAR, link to `g795_inc.py`) or `%H` link.
+
+---
+
+## A399054 — distinct resistances of series-parallel circuits of n resistors of 1 or 2 ohm: a(16) = 148814488
+
+Current entry (2026-12-06): offset 1, 15 terms `2, 6, 18, 52, 160, 520, 1752, 5942, 20458, 71492, 252322, 895248, 3196698, 11457038, 41226568` (Avdhoot Pande, Oct 2026; a(14), a(15) by Sean A. Irvine), keywords `nonn,more`; the entry has a Python program that builds all sets S_n of `Fraction`s (S_1 = {1, 2}; S_n = {x + y, x y/(x + y) : x in S_k, y in S_(n-k), 1 <= k <= n/2}).
+Full description, logs and programs: `oeis-programs/A399054/README.md`.
+
+**Method.**  `res.c`: S_n as a sorted-free list of 64-bit keys (reduced fraction p/q packed as `p << 24 | q`; the run-time check aborts if p needs more than 40 bits or q more than 24 bits; observed p <= 2^n, q <= (2^(n+1) - 1)/3), for every n all pairs (x, y) of S_k x S_(n-k), series and parallel value, binary gcd, open-addressing hash table with lock-free compare-and-swap insertion (OpenMP);
+memory is bounded by *passes* (key-hash partition: pass b only inserts the candidates whose hash is b mod P, so the table needs |S_n|/P slots).
+
+**Checks.**
+* The program reproduces all 15 published terms (n = 1..15, `res_16.log`), and the plain Python version `ref.py` (the entry's program with integer pairs) reproduces n <= 11 and the numerator/denominator bounds used for the key packing.
+* a(16) was computed twice with different parameters: P = 2 passes with 3 threads (148814488, `res_16.log`) and P = 3 passes with 2 threads (148814488, `res_16_P3.log`).  Both runs share the generator, so they test the partition/insertion machinery, not an independent generation of S_16;
+  the generation is validated by the exact agreement with all 15 published terms (including the two computed by another author).
+
+**Terms** (append to the DATA field):
+
+```
+148814488
+```
+
+a(17) (about 5.4e8 by the growth rate 3.6) needs about 8.5 GB and an hour with three passes; not yet run (see HANDOFF).
+
+**Suggested OEIS edits** (owner's account needed): `%E a(16) from <owner>, Dec 2026`; `%o` program (C, link to `res.c`).
+
+---
