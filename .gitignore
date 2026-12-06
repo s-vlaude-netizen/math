@@ -98,3 +98,5 @@ oeis-programs/A401472/circ
 oeis-programs/A403256/permsp
 oeis-programs/A403256/permsp2
 oeis-programs/A403256/permsp3
+oeis-programs/A397559/verify_support
+oeis-programs/A401472/certs/*.lrat

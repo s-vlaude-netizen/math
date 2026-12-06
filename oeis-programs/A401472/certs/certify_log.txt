@@ -1,0 +1,6 @@
+N=44 target=20 enc=seq circuits_used=4406 vars=503 clauses=5329: UNSAT (g(44) <= 19), LRAT VERIFIED [; proof 120.4 MB, cadical 31.0s]
+N=45 target=20 enc=seq circuits_used=5363 vars=524 clauses=6325: UNSAT (g(45) <= 19), LRAT VERIFIED [; proof 157.9 MB, cadical 46.3s]
+N=46 target=20 enc=seq circuits_used=5609 vars=545 clauses=6609: UNSAT (g(46) <= 19), LRAT VERIFIED [; proof 439.3 MB, cadical 148.1s]
+N=44 target=20 enc=tot circuits_used=4406 vars=280 clauses=5553: UNSAT (g(44) <= 19), LRAT VERIFIED [; proof 120.4 MB, cadical 37.0s]
+N=45 target=20 enc=tot circuits_used=5363 vars=288 clauses=6560: UNSAT (g(45) <= 19), LRAT VERIFIED [; proof 209.6 MB, cadical 86.0s]
+N=46 target=20 enc=tot circuits_used=5609 vars=296 clauses=6856: UNSAT (g(46) <= 19), LRAT VERIFIED [; proof 387.7 MB, cadical 137.2s]

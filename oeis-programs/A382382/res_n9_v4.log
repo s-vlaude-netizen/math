@@ -1,0 +1,32 @@
+n=9 k=49 none nodes=3465 wall 0 s
+n=9 k=50 none nodes=6951 wall 0 s
+n=9 k=51 none nodes=13051 wall 0 s
+n=9 k=52 none nodes=17301 wall 0 s
+n=9 k=53 none nodes=26460 wall 0 s
+n=9 k=54 none nodes=30917 wall 0 s
+n=9 k=55 none nodes=43950 wall 1 s
+n=9 k=56 none nodes=46868 wall 1 s
+n=9 k=57 none nodes=69772 wall 0 s
+n=9 k=58 none nodes=71870 wall 1 s
+n=9 k=59 none nodes=102342 wall 0 s
+n=9 k=60 none nodes=101525 wall 1 s
+n=9 k=61 none nodes=145039 wall 1 s
+n=9 k=62 none nodes=145411 wall 1 s
+n=9 k=63 none nodes=192727 wall 2 s
+n=9 k=64 none nodes=195213 wall 2 s
+n=9 k=65 none nodes=266269 wall 2 s
+n=9 k=66 none nodes=262820 wall 2 s
+n=9 k=67 none nodes=364615 wall 3 s
+n=9 k=68 none nodes=351986 wall 4 s
+n=9 k=69 none nodes=480277 wall 4 s
+n=9 k=70 none nodes=444347 wall 4 s
+n=9 k=71 none nodes=625271 wall 5 s
+n=9 k=72 none nodes=581284 wall 5 s
+n=9 k=74 none nodes=759614 wall 8 s
+n=9 k=73 none nodes=804787 wall 8 s
+n=9 k=76 EXISTS nodes=272598 witness: 0 4 6 9 28 43 59 69 76 wall 3 s
+n=9 k=75 EXISTS nodes=308930 witness: 0 4 15 16 25 38 67 70 75 wall 4 s
+n=9 k=78 EXISTS nodes=527394 witness: 0 6 18 20 25 35 56 65 78 wall 6 s
+n=9 k=77 none nodes=1233717 wall 12 s
+n=9 k=80 EXISTS nodes=13825 witness: 0 1 4 18 24 26 39 75 80 wall 0 s
+n=9 k=79 none nodes=1641492 wall 11 s

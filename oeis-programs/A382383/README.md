@@ -27,9 +27,7 @@ progress on stderr).
   (no translation reduction, no incremental union, different table layout), writes the distinct (m, Q) pairs, and `nvar_check.py`
   counts the distinct fractions Q/m^2 with numpy (`np.gcd` + `np.unique`), i.e. different dedupe code from `nvar.c`.
   `./run_checks.sh SCRATCH n1 n2 ...` runs it; the log is `checks_44_64.log` / `checks_61_100.log`.
-  All checked n agree with `nvar`: 44, 45, 46, 47, 48, 50, 53, 56, 60, 61, 62, 63, 64, 65, 70, 75, 80, 85, 90, 95, 100.
-* The remaining n in 49..99 are being run through the same independent check at low priority (`checks_rest.log`); the list of checked n
-  above is exactly what had finished when this README was last updated.
+  **Every** n = 44..100 (all 57 new terms) has been recomputed this way and agrees with `nvar` and with the b-file (`checks_44_64.log`, `checks_61_100.log`, `checks_rest.log`; 0 mismatches).
 * Empirical remark (not proved): a(n)/n^5 decreases slowly, 0.00340 at n = 50 and 0.00330 at n = 100.
 
 Files: `nvar.c` (main program), `nvar_check.c`, `nvar_check.py`, `run_checks.sh`, `b382383.txt` (n = 0..100), `out100.txt`,

@@ -5,10 +5,10 @@ Live entries (2026-12-06): **A397559** (offset 1, 88 terms, `nonn`): number of i
 
 New here (all exact, see "Evidence"):
 
-* **A397559(n) for n = 89..141** (one search per n, `primrel256`): zero except a(97) = a(103) = a(118) = a(141) = 1 (`b397559.txt`, n = 1..141).
-* **A397551(n) for n = 57..141**: zero except
+* **A397559(n) for n = 89..150** (one search per n, `primrel256`): zero except a(97) = a(103) = a(118) = a(141) = 1 (`b397559.txt`, n = 1..150).
+* **A397551(n) for n = 57..150**: zero except
   a(60) = 512, a(61) = 134217728, a(63) = 64, a(73) = 167772160, a(74) = 268435456, a(78) = 34359738368, a(84) = 4096,
-  a(97) = 35184372088832, a(103) = 562949953421312, a(118) = 36028797018963968, a(141) = 147573952589676412928 (`b397551.txt`, n = 0..141).
+  a(97) = 35184372088832, a(103) = 562949953421312, a(118) = 36028797018963968, a(141) = 147573952589676412928 (`b397551.txt`, n = 0..150).
   n = 57..64 were also computed *directly* (all 2^(m+1) subset sums, two programs, `../A397551/`).
 
 ## Definitions and the search (`primrel.c`, `primrel256.c`)
@@ -17,14 +17,15 @@ A set S of indices is *balanced* if S = A u B (disjoint, not both empty) with su
 DFS from the top index m downwards; d = sum_A - sum_B; the first chosen index goes to A (A <-> B symmetry); prune when |d| > r[k] = b_0 + ... + b_k;
 when d = 0 after at least one chosen index, the support is recorded and the branch is not extended.  Every minimal balanced support is found (it has no
 balanced top-down prefix); the recorded supports ("FOUND") that contain another recorded support are discarded at the end.  Nodes: 1.4e6 at n = 88, 3.4e7 at n = 110,
-about 1.156x per extra n (6e8 at n = 130, 5e9 at n = 141).  `primrel.c`: 128-bit (n <= 126); `primrel256.c`: 256-bit two's complement, OpenMP, n <= 241.
+about 1.156x per extra n (6e8 at n = 130, 5e9 at n = 141, 1.2e10 at n = 150).  `primrel.c`: 128-bit (n <= 126); `primrel256.c`: 256-bit two's complement, OpenMP, n <= 241.
 
 **Evidence for the A397559 values.**
 (1) `primrel` reproduces all 88 published terms (`out_1_88.txt`, `published.txt`; 0.7 s in total).
 (2) `primrel256` agrees with `primrel` for all n <= 110.
 (3) `primrel_py.py`, an independent Python re-implementation with exact big integers, gives the same count *and the same node count* as the C program on every n tried (12, 22, 34, 35, 41, 52, 60, 61, 63).
-(4) Every support printed for n >= 57 is re-verified with exact integers by `verify_relations.py`: it finds the partition (A, B) with equal sums and checks that
-no proper subset is balanced (`supports_nonzero.log`, `out_256_111_160.log`: all verified).  Example n = 141: C(141,63) + C(141,66) = C(141,64) + C(141,65).
+(4) Every non-empty support list found for n >= 57 (n = 60, 61, 63, 73, 74, 78, 84, 97, 103, 118, 141: 13 supports) is re-verified exactly: `verify_support.c` (128-bit integers, meet in the middle; n <= 130) finds the partition (A, B) with equal sums
+and checks for every element that the remaining ones admit no relation with coefficients in {-1, 0, 1}, i.e. that no proper subset is balanced (`verify_supports_c.log`: 12 supports, 0 problems); the n = 141 support (size 4) is checked with exact Python integers
+(`run_verify_supports.py`).  (The pure-Python checker `verify_relations.py` is only usable for supports of size up to about 22: its subset-sum sets need 2^(size-1) entries.)  Example n = 141: C(141,63) + C(141,66) = C(141,64) + C(141,65).
 (5) The zeros (and the completeness of the lists) rest on the exhaustiveness of the DFS, i.e. on (1)-(3); there is no certificate.
 
 ## From relations to A397551 (`a397551_formula.py`)
@@ -48,6 +49,6 @@ the missing summands come from the non-minimal FOUND supports (n = 34: {8,...,15
 
 ## Files
 
-`primrel.c`, `primrel256.c` (+ `primrel256b.c`, which also prints all FOUND supports), `primrel_all.c`, `primrel_py.py`, `verify_relations.py`, `a397551_formula.py`, `make_bfiles.py`,
-`run_sweep.sh`, logs `out_1_88.txt`, `out_89_110.txt`, `out_256_111_160.log`, `supports_nonzero.log`, `formula_cache.json`, b-files `b397559.txt`, `b397551.txt`.
+`primrel.c`, `primrel256.c` (+ `primrel256b.c`, which also prints all FOUND supports), `primrel_all.c`, `primrel_py.py`, `verify_relations.py`, `verify_support.c`, `run_verify_supports.py`, `a397551_formula.py`, `make_bfiles.py`,
+`run_sweep.sh`, logs `out_1_88.txt`, `out_89_110.txt`, `out_256_111_160.log` (n = 111..150), `supports_nonzero.log`, `verify_supports_c.log`, `formula_cache.json`, b-files `b397559.txt`, `b397551.txt`.
 Build: `gcc -O2 -o primrel primrel.c`; `gcc -O2 -march=native -fopenmp -o primrel256b primrel256b.c`.  Run: `./primrel N [-v]`, `./primrel256b N THREADS -v`.

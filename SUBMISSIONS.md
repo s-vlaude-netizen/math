@@ -361,9 +361,8 @@ Q = m*S2 - S1^2 (S1, S2 = sum, sum of squares of X).  The reachable (|Z|, sum Z,
 of squares (shift-or DP); new (m, Q) pairs are reduced to fractions and counted in a hash set.  `nvar.c`: n <= 100 in about 6 minutes, 6.3 GB.
 
 **Checks.**  `nvar` reproduces all 44 published terms.  `nvar_check.c`/`nvar_check.py` recompute a(n) for one n at a time from the plain DP over
-all subsets of {0..n-1} (no translation reduction, other table layout) with a numpy-based count of distinct fractions; agreement for
-n = 44..48, 50, 53, 56, 60..65, 70, 75, 80, 85, 90, 95, 100 (see `checks_*.log`; the remaining n of 49..99 are listed in the README as
-checked or not, depending on `checks_rest.log`).
+all subsets of {0..n-1} (no translation reduction, other table layout) with a numpy-based count of distinct fractions; **all 57 new terms n = 44..100 were recomputed
+this way and agree** (see `checks_44_64.log`, `checks_61_100.log`, `checks_rest.log`; 0 mismatches).
 
 **Terms a(44)..a(100):**
 
@@ -473,3 +472,75 @@ Ratios a(n)/a(n-1) for n = 19, 20, 21: 2.884, 3.808, 3.472 (the sequence of rati
 
 **Suggested OEIS edits** (owner's account needed): `%E a(19)-a(21) from <owner>, Dec 2026`; `%o` program (C, sieve) as link to the README/source if wanted.
 a(22) is being computed (see the README).
+
+
+---
+
+## A397559 / A397551 — relations among binomial(n,0), ..., binomial(n,floor((n-1)/2)): A397559 a(89)..a(150), A397551 a(57)..a(150)
+
+Current entries (2026-12-06): **A397559** offset 1, 88 terms (`nonn`, Felix Huber, Jul 2026): number of inclusion-minimal balanced supports among b_i = binomial(n,i), 0 <= i <= m = floor((n-1)/2);
+**A397551** offset 0, 57 terms n = 0..56 (`nonn,more`): number of repeated subset sums among b_0..b_m; a(n) = 0 iff A397559(n) = 0; conjecturally a(n) = Sum_R 2^f(R) over the primitive relations R.
+Both come with a Maple program only (search tree with pruning |difference| <= partial sum); A397551 carries the remark that the conjecture was checked for n <= 55.
+
+**Method / evidence** (full text: `oeis-programs/A397559/README.md`).
+* A397559: depth-first search from the top index m downwards, signed partial sum d = sum_A - sum_B, prune when |d| exceeds the sum of all remaining b_i; a branch is a *balanced support* the first time d = 0;
+  every minimal balanced support is found this way (it has no balanced top-down prefix), non-minimal hits are discarded at the end.  Exact integers (128-bit for n <= 126, 256-bit two's complement beyond, OpenMP).
+  Search tree size 1.4e6 nodes at n = 88, 5e9 at n = 141, 1.2e10 at n = 150 (x1.156 per n).  The C program reproduces all 88 published terms; the 256-bit version agrees with the 128-bit one for n <= 110;
+  an independent Python re-implementation with exact big integers agrees in count *and in node count* on n = 12, 22, 34, 35, 41, 52, 60, 61, 63; every support printed for n >= 57 is re-verified exactly
+  (explicit partition A, B with equal sums, and no proper subset balanced; `verify_support.c`, 128-bit meet in the middle, 12 supports for 60 <= n <= 118, and exact Python for n = 141).  The zeros rest on the exhaustiveness of the search (no certificate).
+* A397551: for n = 57..64 by direct enumeration of all 2^(m+1) subset sums (two programs: sort-and-compare in buckets, and a second implementation `binsums_check`); for all n up to 141 by the following exact
+  theorem: *the repeated sums are exactly the sums sum_X + (1/2) sum_{i in S} b_i with S in FOUND(n) and X a subset of the complement of S*, where FOUND(n) is the set of balanced supports with a balanced partition without
+  balanced top-down prefix (it contains all minimal supports but can also contain non-minimal ones).  Hence A397551(n) = sum_{S in FOUND(n)} 2^(m+1-|S|) provided the sums over subsets of each complement are
+  injective and the families of different S are disjoint; both conditions are verified exactly for every nonzero n (`formula_cache.json`: "exact").  The formula reproduces all 28 nonzero published terms
+  (n <= 56) and agrees with the direct enumerations at n = 57..64.
+
+**Remark worth adding to A397551** (affects the *conjectured* formula, not the data): at n = 34, 35, 41, 52 the sum of 2^f(R) over the inclusion-minimal supports alone gives 2048, 8, 10240, 4194304, not the
+published 2560, 12, 15360, 5242880; the missing summands come from non-minimal FOUND supports (e.g. n = 34: {8,...,15}, f = 9, and 2^10 + 2^10 + 2^9 = 2560).  So "Sum over primitive relations R of 2^f(R)" is exact
+only if "primitive relation" is read as the author's list of relations R counted *with the overlaps* (unions of families), not as the set of minimal supports counted by A397559.  A short comment in the entry may help readers.
+
+**Terms.**  A397559, a(89)..a(150) (nonzero: a(97) = a(103) = a(118) = a(141) = 1):
+
+```
+0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+```
+
+A397551, a(57)..a(78) (the DATA field has room for about these; nonzero a(60) = 512, a(61) = 134217728, a(63) = 64, a(73) = 167772160, a(74) = 268435456, a(78) = 34359738368, a(84) = 4096,
+a(97) = 35184372088832, a(103) = 562949953421312, a(118) = 36028797018963968, a(141) = 147573952589676412928):
+
+```
+0,0,0,512,134217728,0,64,0,0,0,0,0,0,0,0,0,167772160,268435456,0,0,0,34359738368
+```
+
+The relations behind the nonzero terms (exact integers; f = m + 1 - |support|):
+n = 61: C(61,25) + C(61,28) = C(61,26) + C(61,27), f = 27; n = 78: C(78,33) + C(78,36) = C(78,34) + C(78,35), f = 35; n = 97: C(97,42) + C(97,45) = C(97,43) + C(97,44), f = 45;
+n = 103: C(103,38) + C(103,39) = C(103,40), f = 49; n = 118: C(118,52) + C(118,55) = C(118,53) + C(118,54), f = 55; n = 141: C(141,63) + C(141,66) = C(141,64) + C(141,65), f = 67;
+n = 60, 63, 73, 74, 84 have larger supports (sizes 22 and 22; 26; 10 and 12; 9; 30) listed in `supports_nonzero.log`.
+
+b-files: `oeis-programs/A397559/b397559.txt` (n = 1..150) and `b397551.txt` (n = 0..150); the sweep was stopped after n = 150 (1.2e10 nodes, 6 min on two loaded threads; each further n costs 1.16x more).
+
+**Suggested OEIS edits** (owner's account needed): A397559: `%E a(89)-a(150) from <owner>, Dec 2026`, `%H` b-file; A397551: `%E a(57)-a(78) from <owner>, Dec 2026`, `%H` b-file,
+and the remark above.
+
+
+---
+
+## A402145 — compositions of n with 1-based restricted growth whose reverse also has 1-based restricted growth: a(21)..a(400)
+
+Current entry (2026-12-06): offset 1, 20 terms (last a(20) = 15333; Gus Wiseman, Nov 21 2026), keywords `nonn,more,new`; no program.
+
+**Method** (proof in `oeis-programs/A402145/README.md`): a sequence is a 1-based restricted growth sequence iff its values are {1..M} and the first occurrences of 1, 2, ..., M appear in this order; the reverse has the property iff the last
+occurrences appear in the opposite order.  So a composition qualifies iff first(1) < ... < first(M) <= last(M) < ... < last(1), which a left-to-right DP over (sum, current maximum / smallest closed value) counts in polynomial time
+(0.2 s for n <= 400).
+
+**Checks.**  The DP reproduces the 20 published terms; a direct brute-force enumeration from the definition (`brute.c`: forward growth enforced while building, reverse growth tested on each finished composition) agrees with the DP for all n = 1..34.
+
+**Terms a(21)..a(40)** (append to the DATA field):
+
+```
+28452, 52927, 98705, 184545, 345904, 649941, 1224111, 2310738, 4371312, 8286064, 15736293, 29937560, 57047101, 108867855, 208047942, 398086254, 762600552, 1462457857, 2807372117, 5394048560
+```
+
+b-file n = 1..400: `oeis-programs/A402145/b402145.txt`.
+
+**Suggested OEIS edits** (owner's account needed): `%H` b-file link "Table of n, a(n) for n = 1..400", `%E a(21)-a(40) from <owner>, Dec 2026`, and a `%o` program (the DP in `rgcomp.py`, ~30 lines of Python).
+Empirical remark: a(n)/a(n-1) tends to 2 from below slowly (1.934 at n = 50, 1.9905 at n = 400), and a(n)/2^(n-1) decreases (0.0292 at n = 20, 0.00016 at n = 400).
