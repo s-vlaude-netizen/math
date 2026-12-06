@@ -27,8 +27,8 @@ that confirm the formula for the first few new n.
 | 60 | 512 | yes | yes |
 | 61 | 134217728 = 2^27 | yes | yes |
 | 62 | 0 | yes | yes |
-| 63 | see `run_61_64.log` / `check_56_64.log` (formula prediction: 64 = 2^6) | | |
-| 64 | see the logs (formula prediction: 0) | | |
+| 63 | 64 = 2^6 | yes (2^32 sums, 667 s) | yes (786 s) |
+| 64 | 0 | yes (2^32 sums, 656 s) | (running when this was written; see `check_56_64.log`) |
 
-(The "see the logs" rows are filled by the running script `run_check_57_64.sh`; the computation of n = 63, 64 needs 2^32 subset sums each.)
-These agree with `../A397559/a397551_formula.py` for every n = 57..62 (and with the 28 nonzero published terms for n <= 56).
+(n = 63, 64 need 2^32 subset sums each.  `run_check_57_64.sh` runs `binsums_check` for n = 57..64.)
+These agree with `../A397559/a397551_formula.py` for every n = 57..64 (and with the 28 nonzero published terms for n <= 56): the formula predicted 0, 0, 0, 512, 2^27, 0, 64, 0 for n = 57..64 before the direct runs.

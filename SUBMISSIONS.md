@@ -544,3 +544,82 @@ b-file n = 1..400: `oeis-programs/A402145/b402145.txt`.
 
 **Suggested OEIS edits** (owner's account needed): `%H` b-file link "Table of n, a(n) for n = 1..400", `%E a(21)-a(40) from <owner>, Dec 2026`, and a `%o` program (the DP in `rgcomp.py`, ~30 lines of Python).
 Empirical remark: a(n)/a(n-1) tends to 2 from below slowly (1.934 at n = 50, 1.9905 at n = 400), and a(n)/2^(n-1) decreases (0.0292 at n = 20, 0.00016 at n = 400).
+
+---
+
+## A402144 — sequences of length n covering an initial interval {1..m} that are not 1-based restricted growth sequences: a(9)..a(21) (and a(22).. in the b-file)
+
+Current entry (2026-12-06): offset 1, 8 terms `0, 1, 8, 60, 489, 4480, 46416, 541695` (Gus Wiseman, Nov 2026), keywords `nonn,more,new`; the entry itself gives the formula below, but no terms beyond n = 8.
+
+Formula in the entry: a(n) = A000670(n) - A000110(n) (Fubini number minus Bell number: every restricted growth sequence covers an initial interval, and the sequences covering an initial interval are counted by A000670).
+The terms below are computed from this formula (`oeis-programs/A402144/fubini_minus_bell.py`: Fubini numbers by F(n) = sum_{k>=1} C(n,k) F(n-k), Bell numbers by the Bell triangle, exact integers).
+
+**Checks.**  The formula reproduces the 8 published terms; the definition itself (brute force over all n^n sequences of length n, `fubini_minus_bell.py N brute`) agrees with the formula for n = 1..8, so the terms rely on the formula only for n >= 9.
+
+**Terms a(9)..a(21)** (append to the DATA field; the data line then has 239 characters):
+
+```
+7066114, 102131588, 1621954003, 28087353998, 526830703944, 10641152071121, 230281808019308, 5315644201839208, 130370684164266097, 3385533981180039164, 92801581486586206076, 2677687744520225967743, 81124824523634257725070
+```
+
+b-file n = 1..200: `oeis-programs/A402144/b402144.txt`.
+
+**Suggested OEIS edits** (owner's account needed): `%H` b-file link, `%E a(9)-a(21) from <owner>, Dec 2026`.  Because the sequence is a difference of two well-known sequences, the contribution is small, but the entry is flagged `more`.
+
+---
+
+## A382382 — least k such that {0..k} has an n-subset whose subsets of size >= 2 all have distinct variances: a(9) = 75, a(10) = 129
+
+Current entry (2026-12-06): offset 1, 8 terms `0, 1, 3, 6, 11, 17, 27, 48` (Pontus von Broemssen, Mar 2025), keywords `nonn,more`; no program.  Lower bound a(n) >= A003022(n) (optimal Golomb ruler: size-2 subsets force distinct differences).
+Full description, logs and programs: `oeis-programs/A382382/README.md`.
+
+**Method.**  Depth-first search over X = {0 = x_0 < ... < x_{n-1} = k} for each exact span k (0 and the span k belong to X by translation).  For a subset Y with m elements, sum S1, sum of squares S2 the variance is (m S2 - S1^2)/m^2;
+the integer key (m S2 - S1^2)(L/m)^2 with L = lcm(1..n) is variance * L^2, so equal variances <=> equal keys.  Every new element creates 2^depth new subset keys, all inserted into a hash table with undo (duplicate => prune).
+Sound prunings: differences must be distinct (size-2 subsets), length bounds from the known smaller terms (the already chosen part and the part still to come are valid sets of smaller size), mirror symmetry x -> k - x.
+**Existence for a fixed span is not monotone in k** (n = 9: spans 75, 76, 78, 80 exist but 77 does not), so every exact span between a(n-1) + 1 and the candidate must be tested separately.
+
+**Results.**
+* a(9) = 75: witness {0, 4, 15, 16, 25, 38, 67, 70, 75}; no valid 9-set has span k for 49 <= k <= 74 (`res_n9_v4.log`; the 8-element subset obtained by deleting the largest element has smaller span >= a(8) = 48, so k >= 49).
+* a(10) = 129: witness {0, 4, 58, 60, 79, 92, 106, 109, 121, 129} (all 1013 subsets of size >= 2 have distinct variances, exact `Fraction` check in `check_witness.py`); no valid 10-set has span k for 76 <= k <= 128 (53 exhaustive exact-span runs `res_n10_v4_low.log`, `res_n10_v4_mid.log`, `res_n10_v4.log`;
+  k <= 75 is excluded because deleting the largest element would give a valid 9-set of span < k <= 75).
+
+**Checks.**  The program reproduces a(2)..a(8) (`none` below each a(n), `EXISTS` at a(n); `regress_2_8.log`).  A weaker-pruning version (`var3.c`) agrees with `var4.c` for every exact span at n = 7 (k = 20..45) and n = 8 (k = 40..65) and gave `none` on the spot values k = 80, 90, 100, 110, 120 at n = 10
+(k = 128: see `res_n10_v3_spot.log`); the first version (`var.c`, no length bounds or mirror reduction) independently found `none` for k = 111, 112, 115..118.  The witnesses are exact; the *lower bounds* (no valid set of smaller span) rest on the exhaustive searches and have no machine-checkable certificate.
+The re-implementation `var_indep.cpp` (exact reduced fractions in a `std::set`, no hash keys, no pre-checks) was used for small n only.
+
+**Terms** (append to the DATA field):
+
+```
+75, 129
+```
+
+**Suggested OEIS edits** (owner's account needed): `%E a(9)-a(10) from <owner>, Dec 2026`, `%o` program (C, link to `var4.c`).  a(11) was not attempted (about 50 times more nodes per span than n = 10, spans around 200).
+
+---
+
+## A401472 — Erdős problem 795, g(n) = largest subset of {1..n} with pairwise distinct subset products: a(44)..a(50)
+
+Current entry (2026-12-06): offset 1, 43 terms (a(43) = 19; Seiichi Manyama, Oct 2026), keywords `nonn,hard,more`; no program; the comment gives a(n-1) <= a(n) <= a(n-1)+1 and a(p) = a(p-1)+1 for primes p.
+Full description, logs, programs and certificates: `oeis-programs/A401472/README.md`.
+
+**Method.**  SAT with counterexample-guided refinement (CEGAR): variables "c is in A" for c in {2..n}, a cardinality constraint |A| >= t, the primes p > n/2 forced into A (they lie in no multiplicative relation), and, as clauses, *circuits* (minimal sets D whose
+subsets have two equal products, found by `circ.c` in every candidate set A that the solver proposes and checked exactly: "not all of D").  A model that is dissociated (all 2^|A| subset products distinct, exact integers) is a witness for g(n) >= t; UNSAT means g(n) < t.
+One incremental CaDiCaL solver serves all n; g(n) = g(n-1) or g(n-1)+1 (decided one n at a time).
+
+**Checks.**
+* The runs reproduce all 43 published terms (n = 1..43).
+* Lower bounds: the witnesses for n = 47, 49 (and all earlier "up" steps) are re-checked by an independent exact program (`verify_witnesses.py`; 21 witnesses, 0 failures):
+  n = 47: {6, 14, 19, 21, 23, 25, 26, 27, 29, 31, 32, 33, 34, 37, 41, 42, 43, 44, 45, 47}, n = 49: {6, 10, 16, 17, 19, 23, 25, 27, 29, 31, 32, 33, 35, 37, 39, 41, 43, 44, 47, 48, 49}.
+* Upper bounds: g(44), g(45), g(46) <= 19 (no dissociated 20-set), g(48) <= 20 and g(50) <= 21 are certified by LRAT proofs from CaDiCaL 2.1.2 that were accepted by the independent checker `erdos609/lrat_check` (streamed, not stored),
+  for the CNFs of `oeis-programs/A401472/certs/` (every circuit clause is exactly verified to be a dependent set; two different cardinality encodings for N = 44..46; see the README for what the certificate does and does not cover).
+* The chain 19 (published) -> 19, 19, 19 -> 20 -> 20 -> 21 -> 21 uses only g(n-1) <= g(n) <= g(n-1)+1.
+
+**Terms** (append to the DATA field):
+
+```
+19, 19, 19, 20, 20, 21, 21
+```
+
+Further terms: the search is still running for n >= 51 (each "no larger set" step now takes about 20-30 minutes on this machine, and the certificate steps a few minutes more).
+
+**Suggested OEIS edits** (owner's account needed): `%E a(44)-a(50) from <owner>, Dec 2026`; a `%o` program (Python/PySAT CEGAR, link to `g795_inc.py`) or `%H` link.
