@@ -1,0 +1,3 @@
+n=49 independent: 1192744 pairs -> 961060 distinct variances (wall 6 s)
+n=51 independent: 1459443 pairs -> 1177616 distinct variances (wall 6 s)
+n=52 independent: 1605479 pairs -> 1295387 distinct variances (wall 7 s)

@@ -67,3 +67,20 @@ erdos272/clique4
 erdos272/clique5
 erdos160/cal7_*.txt
 erdos272/est5
+# oeis-programs compiled searchers
+oeis-programs/A382383/nvar
+oeis-programs/A382383/nvar_check
+oeis-programs/A260873/lexmean
+oeis-programs/A260873/lexmean_scan
+oeis-programs/A372040/sqsum
+oeis-programs/A372040/sqsum2
+oeis-programs/A372040/sqsum3
+oeis-programs/A372040/sqsum4
+oeis-programs/A372040/brute
+oeis-programs/A382382/var
+oeis-programs/A382382/var3
+oeis-programs/A382382/var4
+oeis-programs/A382382/var_indep
+oeis-programs/A259544/means
+oeis-programs/A382381/varscan
+oeis-programs/A382381/varscan2

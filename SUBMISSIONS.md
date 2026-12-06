@@ -345,3 +345,34 @@ Full b-file (n = 0..212): `oeis-programs/A066063/b066063.txt`. Suggested longer 
 **Suggested comment:** "a(n) for n up to 212 follows from the formula above and the 24 known terms of A001212; a(n) for n > 212 needs A001212(25)."
 Honest status: this is a derived extension, not a new computation; it rests on the correctness of the 24 published terms of A001212
 (Challis, Robinson, Kohonen), which I did not recompute. `more` stays appropriate (A001212(25) is unknown).
+
+
+---
+
+## A382383 — number of distinct variances of nonempty subsets of {1..n}: terms a(44)..a(100)
+
+Current entry (2026-12-06): offset 0, 44 terms (n = 0..43, last a(43) = 501739), keyword `nonn`; a(34)..a(43) by Bert Dobbelaere
+(Apr 2025); the only program is a Python set-of-triples DP, which is the reason the table stopped at n = 43.  No b-file.
+Not related to a hard open problem; it is a pure "more terms" contribution (companion of A382381/A382382 by the same author).
+
+**Method (details in `oeis-programs/A382383/README.md`).** Variance is translation invariant, so D(n) = D(n-1) u V(n) where V(n) are the
+variances of the subsets of {0..n-1} containing both 0 and n-1.  For X = {0, n-1} u Z the variance is Q/m^2 with m = |Z|+2,
+Q = m*S2 - S1^2 (S1, S2 = sum, sum of squares of X).  The reachable (|Z|, sum Z, sum of squares of Z) are kept as bitsets over the sum
+of squares (shift-or DP); new (m, Q) pairs are reduced to fractions and counted in a hash set.  `nvar.c`: n <= 100 in about 6 minutes, 6.3 GB.
+
+**Checks.**  `nvar` reproduces all 44 published terms.  `nvar_check.c`/`nvar_check.py` recompute a(n) for one n at a time from the plain DP over
+all subsets of {0..n-1} (no translation reduction, other table layout) with a numpy-based count of distinct fractions; agreement for
+n = 44..48, 50, 53, 56, 60..65, 70, 75, 80, 85, 90, 95, 100 (see `checks_*.log`; the remaining n of 49..99 are listed in the README as
+checked or not, depending on `checks_rest.log`).
+
+**Terms a(44)..a(100):**
+
+```
+560638, 628129, 701063, 783564, 867499, 961060, 1062880, 1177616, 1295387, 1427362, 1565800, 1715627, 1873932, 2053144, 2238572, 2436145, 2639105, 2861797, 3102507, 3365074, 3634644, 3936115, 4249961, 4577084, 4921457, 5286764, 5669524, 6093688, 6522386, 6984472, 7463855, 7982330, 8514047, 9096806, 9704511, 10335253, 10983920, 11678899, 12399976, 13177276, 13964573, 14807098, 15701914, 16653765, 17606364, 18623731, 19685200, 20793923, 21930454, 23151019, 24388168, 25681978, 27016245, 28430541, 29904445, 31422855, 32985312
+```
+
+Full b-file n = 0..100: `oeis-programs/A382383/b382383.txt` (a(100) = 32985312).
+
+**Suggested OEIS edits** (owner's account needed): add `%H ... Table of n, a(n) for n = 0..100` (b-file above), add `%E a(44)-a(100) from <owner>, Dec 2026`,
+and the empirical comment "a(n)/n^5 decreases slowly: 0.00340 at n = 50, 0.00330 at n = 100 (not proved)".  The DATA field is already at the usual length
+limit, so the extra terms belong in the b-file.
