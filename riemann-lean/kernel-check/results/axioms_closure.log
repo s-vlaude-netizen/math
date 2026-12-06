@@ -1,0 +1,18 @@
+== PrintAxioms 04:12:17
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0, peak RSS 788 MB, 538 s]
+
+real	8m57.810s
+user	0m8.054s
+sys	0m7.786s
+== Closure 04:21:15
+Terminated
+
+real	7m29.922s
+user	0m2.920s
+sys	0m1.618s
+== done 04:28:45

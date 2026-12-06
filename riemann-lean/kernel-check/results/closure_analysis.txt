@@ -1,0 +1,38 @@
+closure total 207763 {'Mathlib': 160627, 'other-package': 227, 'project': 37569, 'core': 9340}
+closure kinds {'thm': 165588, 'def': 36486, 'induct': 2419, 'ctor': 2639, 'rec': 545, 'opaque': 79, 'axiom': 3, 'quot': 4}
+project modules with >=1 constant in the closure: 794
+project constants 51804 in closure 37569
+  ctor     total      252  in closure      252  dead        0
+  def      total     8092  in closure     6600  dead     1492
+  induct   total      251  in closure      251  dead        0
+  rec      total      251  in closure       42  dead      209
+  thm      total    42958  in closure    30424  dead    12534
+project modules in the build: 794  with NO constant in the closure: 0
+source blocks (distinct declaration ranges): 12302  dead: 139  dead lines (sum of ranges): 166
+total lines in /home/user/lsernau/grh-lean/grh-compact/src 112827
+modules with most dead lines:
+      12 lines in   10 blocks: Lib.Adelic.Unitary.SpaceDefs
+       8 lines in    6 blocks: Lib.Weil.DualPair.PairSplitting
+       7 lines in    6 blocks: Lib.PadicHodge.WachGamma.KisinModuleDefs
+       7 lines in    7 blocks: Lib.Adelic.Adeles.AdeleIdempotent
+       6 lines in    3 blocks: Lib.Cohomology.Etale.Defs
+       6 lines in    4 blocks: Lib.ClassField.GaloisCohomology.DiscreteUnits
+       5 lines in    5 blocks: Lib.Shimura.Transfer.PELDataExistence
+       5 lines in    5 blocks: Lib.LocalGL.Green.MackeyFormula
+       4 lines in    4 blocks: New.Selmer.Corepresentable
+       4 lines in    4 blocks: Lib.Weil.Construction.Model
+       4 lines in    4 blocks: Lib.Weil.Construction.ConjugateJetDefs
+       4 lines in    1 blocks: Lib.Shimura.HeckeTower.GroupRingOperators
+       4 lines in    3 blocks: Lib.General.LinearAlgebra.Base
+       4 lines in    2 blocks: Lib.General.Algebra.ZerosCostDegree
+       3 lines in    3 blocks: New.DiscreteSeries.BesselExistence
+       3 lines in    2 blocks: Lib.Weil.Fock.FockTensor
+       3 lines in    2 blocks: Lib.Weil.DualPair.PairSumNegation
+       3 lines in    3 blocks: Lib.General.Groups.ValuationPair
+       3 lines in    2 blocks: Lib.Adelic.Witt.SpaceOperations
+       3 lines in    3 blocks: Lib.Adelic.Adeles.CoprimeValuation
+       3 lines in    3 blocks: Lib.Adelic.Adeles.AdeleTopology
+       2 lines in    1 blocks: New.Seesaw.NamesAtSplitLevel
+       2 lines in    1 blocks: Lib.Weil.GaussSum.ShearInvariance
+       2 lines in    2 blocks: Lib.PadicHodge.WachKisin.PeriodMatrixBasis
+       2 lines in    2 blocks: Lib.PadicHodge.WachGamma.Letters
