@@ -190,11 +190,13 @@ def variants_lines(L):
 
 QUAL_PAT = re.compile(r"(?<![\w.'`#$])(@?)((?:[A-Za-z_][\w']*\.)+)(?=[A-Za-z_])")
 
+ONLY_NS = None          # if a set: only these namespaces are stripped (used right after `open+` added them)
+
 def strip_ns_prefix(comps, scope, only_ns):
     """length (in components) of the longest prefix of comps that is an opened namespace (and equal to only_ns, if given); 0 if none"""
     for k in range(len(comps), 0, -1):
         ns = '.'.join(comps[:k])
-        if ns in scope and (only_ns is None or ns == only_ns): return k
+        if ns in scope and (only_ns is None or ns == only_ns) and (ONLY_NS is None or ns in ONLY_NS): return k
     return 0
 
 def shorten_names(s, scope, only_ns=None, start=0, end=None):
@@ -649,7 +651,10 @@ def golf_file(path, kinds, max_rounds=int(os.environ.get('GOLF_ROUNDS', '1')), l
         with_opens, added = add_opens(path, orig, module_rel(path), log)
         if not added: return 0
         open(path, 'w', encoding='utf-8').write(with_opens)
-        saved = golf_file_inner(path, kinds - {'opn'}, max_rounds, log)
+        global ONLY_NS
+        ONLY_NS = set(added)
+        try: saved = golf_file_inner(path, kinds - {'opn'}, max_rounds, log)
+        finally: ONLY_NS = None
         # the extra `open` line must pay for itself; otherwise restore the original
         if nonws(open(path, encoding='utf-8').read()) >= nonws(orig):
             open(path, 'w', encoding='utf-8').write(orig)
