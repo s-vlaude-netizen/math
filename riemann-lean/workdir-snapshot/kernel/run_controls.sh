@@ -1,12 +1,12 @@
 #!/bin/bash
 # Negative controls for the statement comparison and the axiom check of `lake comparator` (native, from the two export files; no kernels are started
 # when the comparison fails).  usage: run_controls.sh   (from any directory; writes logs/comparator_control_*.log)
-TC=/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0
-K=/home/user/lsernau/kernel
+TC=${LSERNAU:-$HOME/lsernau}/.elan/toolchains/leanprover--lean4---v4.35.0
+K=${LSERNAU:-$HOME/lsernau}/kernel
 cd $K || exit 1
 run() {  # name challenge solution
   echo "== control $1 start $(date -u +%T): challenge $2 solution $3" | tee $K/logs/comparator_control_$1.log
-  /home/user/lsernau/run.sh env PATH=$TC/bin:/usr/local/bin:/usr/bin:/bin $TC/bin/lake comparator --config $K/comparator_paranoid.json --challenge-from-export $2 --solution-from-export $3 >> $K/logs/comparator_control_$1.log 2>&1
+  ${LSERNAU:-$HOME/lsernau}/run.sh env PATH=$TC/bin:/usr/local/bin:/usr/bin:/bin $TC/bin/lake comparator --config $K/comparator_paranoid.json --challenge-from-export $2 --solution-from-export $3 >> $K/logs/comparator_control_$1.log 2>&1
   echo "== control $1 lake exit code $? at $(date -u +%T)" | tee -a $K/logs/comparator_control_$1.log
 }
 case "$1" in

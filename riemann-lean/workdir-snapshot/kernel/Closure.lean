@@ -81,7 +81,7 @@ def originOf (m : Name) : String :=
     byOrigin := byOrigin.insert o (byOrigin.getD o 0 + 1)
     byKind := byKind.insert (kindOf ci) (byKind.getD (kindOf ci) 0 + 1)
     out := out.push s!"{kindOf ci}\t{m}\t{n}"
-  IO.FS.writeFile "/home/user/lsernau/kernel/closure_all.tsv" ("\n".intercalate out.toList ++ "\n")
+  IO.FS.writeFile "closure_all.tsv" ("\n".intercalate out.toList ++ "\n")
   IO.println s!"by origin: {byOrigin.toList}"
   IO.println s!"by kind: {byKind.toList}"
   -- all constants of project modules, with source ranges
@@ -96,5 +96,5 @@ def originOf (m : Name) : String :=
       | some r => (r.range.pos.line, r.range.endPos.line)
       | none => (0, 0)
     rows := rows.push s!"{if visited.contains n then 1 else 0}\t{kindOf ci}\t{m}\t{n}\t{s}\t{e}"
-  IO.FS.writeFile "/home/user/lsernau/kernel/project_all.tsv" ("\n".intercalate rows.toList ++ "\n")
+  IO.FS.writeFile "project_all.tsv" ("\n".intercalate rows.toList ++ "\n")
   IO.println s!"project constants: {total}"
