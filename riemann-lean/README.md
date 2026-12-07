@@ -4,6 +4,8 @@ Done on 2026-11-27 in a cloud container with 4 cores and 16 GB RAM. This folder 
 results only, not the authors' Lean source (see "Reproduce"). **Follow-up of 2026-12-06 (independent kernels, the toolchain's
 Comparator, a compacter copy): `KERNEL_CHECK.md`.**
 
+**Compacter source, kept in git (2026-12-07):** `grh-compacter-src/` holds the full source of the shortened copy (76,159 lines, comments and blank lines removed; about 1,520 pages at 50 lines per page). It is the same proof as the authors' `grh-compact`, only without comments, and it passed the full `lake comparator` chain. See its README for sizes and what this does and does not mean.
+
 ## Bottom line
 
 In the formal sense this is a machine-checked proof: Lean's kernel accepted proofs of the five theorems from the three standard axioms, in a clean build
