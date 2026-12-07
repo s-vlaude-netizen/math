@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""campaign.py PROJ_SRC STATE_DIR [--kinds a,b,c] [--workers N]
+"""campaign.py PROJ_SRC STATE_DIR [--kinds a,b,c] [--workers N] [--list FILE [--top K]]
 
 Runs golf.py on every .lean file below PROJ_SRC (except Main.lean and Statements.lean at the top, whose text must stay verbatim), smallest
-files first, N files at a time.  Resumable: STATE_DIR/results.tsv lists the finished files.  Every ~20 minutes the changed sources are committed
+files first (or, with --list, the first K files of FILE, in its order; one module path per line, with or without `.lean`), N files at a time.  Resumable: STATE_DIR/results.tsv lists the finished files.  Every ~20 minutes the changed sources are committed
 in the project's local git repository.  Create STATE_DIR/STOP to finish the running files and exit.
 """
 import os, sys, subprocess, time, threading, concurrent.futures as cf
@@ -30,6 +30,12 @@ for dp, _, fs in os.walk(src):
             files.append((os.path.getsize(full), rel))
 files.sort()
 todo = [r for _, r in files if r not in done]
+if '--list' in a:
+    order = [l.strip() for l in open(a[a.index('--list') + 1]) if l.strip()]
+    order = [o if o.endswith('.lean') else o + '.lean' for o in order]
+    if '--top' in a: order = order[:int(a[a.index('--top') + 1])]
+    have = {r for _, r in files}
+    todo = [r for r in order if r in have and r not in done]
 print(f'{len(files)} files, {len(done)} done, {len(todo)} to do, kinds={kinds}, workers={workers}', flush=True)
 lock = threading.Lock(); last_commit = [time.time()]; finished = [0]
 
