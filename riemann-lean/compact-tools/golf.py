@@ -495,6 +495,137 @@ def transform_merge_opens(text):
         else: out.append(l)
     return '\n'.join(out)
 
+# ------------------------------------------------------------------ pruning of attribute lists and open lines (reference-based candidates)
+USED = {}
+def load_used(path):
+    """USED[module path] = (name components referenced by the module's declarations, namespace prefixes referenced)"""
+    for l in open(path, encoding='utf-8'):
+        p = l.rstrip('\n').split('\t')
+        if len(p) < 3: continue
+        USED[p[0].split('/lib/lean/')[1][:-6]] = (set(p[1].split()), set(p[2].split()))
+
+ATTR_OK = {'local', 'scoped', 'simp', 'grind', 'instance', 'ext', 'norm_cast', 'push_cast', 'aesop', 'fun_prop', 'gcongr', 'bound', 'mono',
+           'continuity', 'measurability', 'positivity', 'refl', 'symm', 'trans', 'congr', 'safe', 'unsafe', 'norm', 'unfold', 'apply', 'forward',
+           '.', '←', '=', '→', '!', '←='}
+ATTR_HEAD = re.compile(r"(?m)^attribute\s*\[([^\]\n]*)\][ \t]*")
+TOKEN = re.compile(r"←?\s*[^\s←]+")
+
+def chunk_end(text, pos):
+    """end offset of the top-level chunk that contains position pos: the next line that starts in column 0 with a non-blank character"""
+    m = re.compile(r"(?m)\n(?=[^\s])").search(text, pos)
+    return m.start() + 1 if m else len(text)
+
+def prune_spans(text, comps, prefs):
+    """candidate deletions: [(kind, start, end)] where kind 'A' = attribute item, 'O' = open namespace"""
+    spans = []
+    for m in ATTR_HEAD.finditer(text):
+        spec = m.group(1).replace(',', ' ').split()
+        if not spec or any(w not in ATTR_OK for w in spec) or '-' in m.group(1): continue
+        if 'local' not in spec and 'scoped' not in spec: continue      # a global attribute can matter for the modules downstream
+        end = chunk_end(text, m.end())
+        for t in TOKEN.finditer(text, m.end(), end):
+            name = t.group(0).lstrip('←').strip()
+            if not name or name.startswith(('(', '[', '@')): continue
+            if name.split('.')[-1] not in comps: spans.append(('A', t.start(), t.end()))
+    for m in re.finditer(r"(?m)^open\b([^\n]*)", text):
+        body = m.group(1)
+        words = body.split()
+        if any(w in ('hiding', 'renaming', 'scoped') or w.startswith('(') for w in words): continue
+        pos = m.start(1)
+        for w in re.finditer(r"\S+", body):
+            if w.group(0) in ('in',): continue
+            if w.group(0) not in prefs: spans.append(('O', pos + w.start(), pos + w.end()))
+    return spans
+
+def apply_spans(text, spans):
+    """delete the given spans, then drop `open` lines and `attribute` chunks that became empty"""
+    dead = sorted(spans, key=lambda x: x[1], reverse=True)
+    out = text
+    for kind, a, b in dead:
+        if a > 0 and out[a - 1] in ' \t': a -= 1
+        elif b < len(out) and out[b] in ' \t': b += 1
+        out = out[:a] + out[b:]
+    out = re.sub(r"(?m)^open(?:[ \t]+in)?[ \t]*\n", "", out)
+    out = re.sub(r"(?m)^open(?:[ \t]+in)?[ \t]*$", "", out)
+    res = []; pos = 0
+    for m in ATTR_HEAD.finditer(out):
+        if m.start() < pos: continue
+        end = chunk_end(out, m.end())
+        if not out[m.end():end].strip():
+            res.append(out[pos:m.start()]); pos = end
+    res.append(out[pos:])
+    return ''.join(res)
+
+def prune_file(path, text, kinds, rel, log, budget=10):
+    """group testing: try all candidate deletions of the file at once, then halves; every accepted state compiles and is OleanDiff-equal"""
+    if rel not in USED: return text
+    comps, prefs = USED[rel]
+    spans = [sp for sp in prune_spans(text, comps, prefs) if ('prA' in kinds and sp[0] == 'A') or ('prO' in kinds and sp[0] == 'O')]
+    if not spans: return text
+    base = nonws(text)
+    queue = [spans]; accepted = []; tries = 0
+    while queue and tries < budget:
+        grp = queue.pop(0)
+        cand = apply_spans(text, accepted + grp)
+        tries += 1
+        if whole_file_verify(path, cand, log=log, rel=rel):
+            accepted += grp; continue
+        if len(grp) > 1:
+            h = len(grp) // 2
+            queue = [grp[:h], grp[h:]] + queue
+    final = apply_spans(text, accepted) if accepted else text
+    if log: print(f'  prune: {len(spans)} candidates, {len(accepted)} accepted in {tries} compile(s), saved {base - nonws(final)} chars', file=log, flush=True)
+    return final
+
+# ------------------------------------------------------------------ adding `open` namespaces for names that are qualified over and over
+def open_candidates(text, prefs, min_gain=12):
+    """[(namespace, occurrences, gain)]: namespaces that occur as a prefix of qualified names but are not opened in the file"""
+    opened = opened_in(text)
+    cnt = collections.Counter()
+    for m in QUAL_PAT.finditer(text):
+        comps = m.group(2)[:-1].split('.')
+        for k in range(len(comps), 0, -1):
+            ns = '.'.join(comps[:k])
+            if ns in opened: break
+            if ns in prefs: cnt[ns] += 1; break
+    res = [(ns, k, k * (len(ns) + 1) - (len(ns) + 1)) for ns, k in cnt.items()]
+    return [r for r in sorted(res, key=lambda x: -x[2]) if r[2] >= min_gain]
+
+def add_opens_text(text, nss):
+    if not nss: return text
+    imps = list(IMPORT_LINE.finditer(text))
+    ins = imps[-1].end() if imps else 0
+    return text[:ins] + '\nopen ' + ' '.join(nss) + text[ins:]
+
+def add_opens(path, text, rel, log, budget=8):
+    """group testing on the namespaces: the file must still compile to the same constants with the extra `open`"""
+    if rel not in USED: return text, []
+    cands = open_candidates(text, USED[rel][1])
+    if not cands: return text, []
+    nss = [c[0] for c in cands][:12]
+    # cheap pre-test on a stub that has only the imports and one `open` line per candidate: drops names that are not (unambiguous) namespaces
+    imports = [l for l in text.split('\n') if l.startswith('import ')]
+    stub = '\n'.join(imports + ['open ' + n for n in nss]) + '\n'
+    wd = tempfile.mkdtemp(prefix='golfs_')
+    try:
+        errs, rc, _ = compile_text(stub, 'GolfStub', wd)
+    finally:
+        shutil.rmtree(wd, ignore_errors=True)
+    bad = set(errors_by_line([{'pos': e['pos'], 'severity': 'error'} for e in errs]))
+    nss = [n for i, n in enumerate(nss) if (len(imports) + 1 + i) not in bad]
+    if not nss: return text, []
+    queue = [nss]; accepted = []; tries = 0
+    while queue and tries < budget:
+        grp = queue.pop(0)
+        tries += 1
+        if whole_file_verify(path, add_opens_text(text, accepted + grp), log=log, rel=rel):
+            accepted += grp; continue
+        if len(grp) > 1:
+            h = len(grp) // 2
+            queue = [grp[:h], grp[h:]] + queue
+    if log: print(f'  open+: candidates {nss}, accepted {accepted} ({tries} compile(s))', file=log, flush=True)
+    return add_opens_text(text, accepted), accepted
+
 FILE_TRANSFORMS = {'nc': transform_noncomputable, 'end': transform_trailing_end, 'open': transform_merge_opens}
 
 def whole_file_verify(path, new_text, log=None, rel=None):
@@ -511,7 +642,23 @@ def whole_file_verify(path, new_text, log=None, rel=None):
     finally:
         shutil.rmtree(wd, ignore_errors=True)
 
-def golf_file(path, kinds, max_rounds=int(os.environ.get('GOLF_ROUNDS', '2')), log=sys.stderr):
+def golf_file(path, kinds, max_rounds=int(os.environ.get('GOLF_ROUNDS', '1')), log=sys.stderr):
+    if 'opn' in kinds:
+        if os.environ.get('GOLF_USED') and not USED: load_used(os.environ['GOLF_USED'])
+        orig = open(path, encoding='utf-8').read()
+        with_opens, added = add_opens(path, orig, module_rel(path), log)
+        if not added: return 0
+        open(path, 'w', encoding='utf-8').write(with_opens)
+        saved = golf_file_inner(path, kinds - {'opn'}, max_rounds, log)
+        # the extra `open` line must pay for itself; otherwise restore the original
+        if nonws(open(path, encoding='utf-8').read()) >= nonws(orig):
+            open(path, 'w', encoding='utf-8').write(orig)
+            if log: print('  open+: no net gain, file restored', file=log, flush=True)
+            return 0
+        return nonws(orig) - nonws(open(path, encoding='utf-8').read())
+    return golf_file_inner(path, kinds, max_rounds, log)
+
+def golf_file_inner(path, kinds, max_rounds, log):
     start_size = nonws(open(path, encoding='utf-8').read())
     lk = {k for k in kinds if k in ('arg', 'line', 'auto', 'ns', 'nsS')}
     only = None
@@ -539,6 +686,11 @@ def golf_file(path, kinds, max_rounds=int(os.environ.get('GOLF_ROUNDS', '2')), l
             if final != old:
                 open(path, 'w', encoding='utf-8').write(final)
                 if log: print(f'  nsD: file now {nonws(final)} non-blank chars', file=log, flush=True)
+    if 'prA' in kinds or 'prO' in kinds:
+        if os.environ.get('GOLF_USED') and not USED: load_used(os.environ['GOLF_USED'])
+        old = open(path, encoding='utf-8').read()
+        new = prune_file(path, old, kinds, module_rel(path), log)
+        if new != old: open(path, 'w', encoding='utf-8').write(new)
     for key, fn in FILE_TRANSFORMS.items():
         if key not in kinds: continue
         old = open(path, encoding='utf-8').read()
