@@ -494,3 +494,7 @@ Lib/ClassField/HeckeCharacter/CharacterConjugates.lean	0	0	ok
 Lib/Adelic/Hecke/ClassMean.lean	0	7	ok
 Lib/Cohomology/Hodge/WitnessCocycles.lean	0	18	ok
 Lib/PadicHodge/Limit/LocalLimit.lean	0	0	ok
+New/Endgame/ShortAndEnough.lean	45	34	ok
+Lib/Analytic/Landau/PolarLandau.lean	0	19	ok
+Lib/ClassField/LocalDuality/CrystallineDuality.lean	0	9	ok
+Lib/Weil/DualPair/TwoEdgesOnePair.lean	51	86	ok
