@@ -1,0 +1,33 @@
+== con-ron start 04:43:32  export /home/user/lsernau/kernel/export_main.ndjson  args: --verified --jobs=4 --progress=20000
+con-ron: parse done: 204579 fold records — the file's 204579, 0 built-in prelude records synthesised; store 93313595 expression, 13275 level, 1356771 name nodes t=54.671s (parse 54.671s)
+con-ron: install 0/204579 inductive Eq t=54.710s
+con-ron: install 20000/204579 theorem _private.Mathlib.LinearAlgebra.LinearIndependent.Defs.0.LinearIndependent.of_subsingleton'._simp_1_1 t=55.690s
+con-ron: install 40000/204579 theorem EMetric.mem_nhdsWithin_iff t=56.762s
+con-ron: install 60000/204579 theorem FractionalIdeal.isNoetherian_zero t=58.015s
+con-ron: install 80000/204579 theorem PolynomialModule.polynomialModule._proof_9 t=59.573s
+con-ron: install 100000/204579 theorem MvPolynomial.transcendental_supported_polynomial_aeval_X t=61.357s
+con-ron: install 120000/204579 theorem _private.Mathlib.RingTheory.MvPowerSeries.PiTopology.0.MvPowerSeries.WithPiTopology.variables_tendsto_zero._simp_1_3 t=63.225s
+con-ron: install 140000/204579 theorem exists_sq_add_sq_quadraticAlgebra t=66.019s
+con-ron: install 160000/204579 theorem TopCat.pullbackCone._proof_1 t=69.549s
+con-ron: install 180000/204579 def TorsionCoeff.HasLineFormula t=71.856s
+con-ron: install 200000/204579 theorem AddSubmonoidClass.coe_finsetSum._simp_1 t=77.749s
+con-ron: install done: 204579/204579 declarations installed, 202140 checks pending; store 95629258 expression (95629258 persistent), 16739 level, 1361369 name nodes t=79.237s (install 24.566s)
+con-ron: check 20000/202140 theorem LinearMap.applyₗ'._proof_2 t=80.714s
+con-ron: check 40000/202140 theorem _private.Mathlib.Analysis.Analytic.Basic.0.HasFPowerSeriesWithinAt.mono_of_mem_nhdsWithin._simp_1_4 t=83.930s
+con-ron: check 60000/202140 definition CategoryTheory.Limits.IsColimit.uniq._autoParam t=88.958s
+con-ron: check 80000/202140 theorem Subgroup.orderIsoCon._proof_2 t=95.368s
+con-ron: check 100000/202140 theorem Action.leftRegularTensorIso._proof_4 t=104.946s
+con-ron: check 120000/202140 theorem Parameters.Ω₀.eq_1 t=118.567s
+con-ron: check 140000/202140 theorem Space.peterssonCore._proof_8 t=153.651s
+con-ron: check 160000/202140 theorem AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq._proof_2 t=188.048s
+con-ron: check 180000/202140 theorem testToThickening.eq_1 t=203.917s
+con-ron: check 200000/202140 theorem Finset.mul_expect t=258.779s
+con-ron: check done: 202140/202140 t=271.183s (check 191.946s)
+con-ron: done: parse 54.671s, install 24.566s, check 191.946s, 4 workers t=271.183s
+con-ron: accepted 204579 declarations (--verified)
+[exit 0, peak RSS 6068 MB, 272 s]
+
+real	4m31.323s
+user	13m32.218s
+sys	0m22.003s
+== con-ron end 04:48:04

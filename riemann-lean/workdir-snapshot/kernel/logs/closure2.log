@@ -1,0 +1,17 @@
+== Closure 04:28:46
+closure size: 207763; missing constants: 0 []
+by origin: [(project, 37569), (other-package, 227), (Mathlib, 160627), (core, 9340)]
+by kind: [(opaque, 79), (axiom, 3), (ctor, 2639), (def, 36486), (thm, 165588), (rec, 545), (induct, 2419), (quot, 4)]
+project constants: 51804
+/home/user/lsernau/kernel/Closure.lean:62:8: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[exit 0, peak RSS 784 MB, 83 s]
+
+real	1m23.790s
+user	0m57.624s
+sys	0m12.853s
+== done 04:30:09

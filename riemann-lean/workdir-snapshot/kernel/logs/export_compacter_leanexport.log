@@ -1,0 +1,12 @@
+== leanexport Challenge start 09:10:36
+[exit 0, peak RSS 715 MB, 28 s]
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+== leanexport Challenge end 09:11:04
+== leanexport Main start 09:11:04
+[exit 0, peak RSS 723 MB, 428 s]
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+== leanexport Main end 09:18:12
+== sha256 of the unchanged grh-compact's exports (exportcmp/comparator_exports.sha256):
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+ab7b4223b9bd748a1aa68bdb63afb6d6264121fc834aadba7ba3d3796c32115b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER

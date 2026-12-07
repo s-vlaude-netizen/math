@@ -1,0 +1,6 @@
+== export start 09:10:36
+[exit 0, peak RSS 715 MB, 456 s]
+2470d27b77335829236a58a3a94175a2930f773bbbb95975f65ff03053e4c1b0  export_main.ndjson
+== export end 09:18:12
+original: e4e38359ab72d85b9ac058c768ca98c20b0538c9c99e23998e8748fa64b8297a  export_main.ndjson
+RESULT: the exports DIFFER
