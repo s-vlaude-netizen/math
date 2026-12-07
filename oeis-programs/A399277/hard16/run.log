@@ -1,0 +1,4 @@
+start 2026-12-06 17:45:02
+# n=16 units=8 prefix tasks=3876
+16 vectors=77558760 reps=9756470 realizable_reps=9086397 a(n)=72319438 bad_reps=670073 verify_failures=0 nodes=640887860
+end 2026-12-06 17:53:27
