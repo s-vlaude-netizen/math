@@ -18,6 +18,7 @@ theorems, Mathlib and Lean core included. The details, and what that still does 
 | Mathlib was not replayed. | The closure that was replayed contains the 160,627 Mathlib and 9,340 Lean core declarations that the proof actually uses, not just the project's own 37,569. Mathlib declarations outside the closure play no part in the theorems. Section 1. |
 | Comparator was not run. | The Lean 4.35 judge `lake comparator` ran on the unchanged `grh-compact`: statement comparison and axiom check passed (it only starts the kernels after they pass); its paranoid C++ replay accepted. I stopped that run by accident (my 2-hour limit on the background task) while lean4lean was running, so there is no single "okay" line from it. Instead the same statement comparison and axiom check were run standalone on its two exports and passed. A second run from export files, on the compacter copy, passed the statement comparison and axiom check again, and every kernel of the list accepted its export: nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean and, last, Lean's own replay; the run ended with `Your solution is okay!` (exit code 0 of `lake comparator`, 12:27 UTC). Section 4. |
 | Compacter source | Comments and blank lines removed: 112,827 to 76,159 lines (-32.5 %), 7.42 to 5.92 MB (-20.3 %). It builds without errors, has the same axioms, and its export differs from the original's only in 99 of 94.9 million lines (17 auxiliary constant names and 82 bound-variable names; all of them reappear when just the module doc comment of eight modules is deleted); the full `lake comparator` chain accepts it. Removing dead declarations does not work (0.15 % of the source, and needed at elaboration). Section 5. |
+| Record tree (2026-12-08) | `grh-compacter` with 8,220 non-whitespace characters fewer (`COMPACT_LOG.md`): the same chain run again on its own export, section 8. |
 
 Which checker saw which export (the two exports are identical except for 99 of 94.9 million lines, see section 5):
 
@@ -320,3 +321,30 @@ the page cache of the memory-mapped `.olean` files gets evicted and both process
 build (the stopped, orphaned process group got `SIGHUP` and the task died); (4) the exports are large, so stream them through `sha256sum`
 instead of storing them when only the hash is needed; (5) the standalone `lean --run` program for the statement comparison took 44 min (7.5 GB), while the native `lake comparator` reached its verdict on the real 5 GB file in 4 min 4 s
 in the failing control of section 4, and the passing comparison inside the second run was over in less than 15 min (its second kernel started at 09:42:00, the run at 09:26:44; I did not time that stage separately).
+
+<!-- RECORD-K-BEGIN -->
+## 8. The further compacted tree (2026-12-08)
+
+`grh-record-src/` (see `COMPACT_LOG.md`) is `grh-compacter` with 8,220 non-whitespace characters fewer. Editing a file shifts the macro-scope counters of its elaboration, so the
+export of `Main` is not byte-identical to the compacter's and the kernels had to be run again. This section records those runs; the log lines are in `compact-log/final_result.txt`, the
+driver is `compact-tools/final_pipeline.sh`.
+
+Exports (comparator style, `leanexport`, `kernel-check/scripts/export_record.sh`). `Challenge`: 354,827,875 bytes, sha256 `20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694`,
+**identical** to the stored one. `Main`: 5,172,303,047 bytes, 94,888,739 lines, sha256 `fb0458d66e3a076854eb6d21bf11f0180e4ffd521c3bf5757dcda1c1ebf7c741`; the compacter's is 5,172,274,527 bytes,
+94,888,225 lines, `6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b`. Both declare the same constants except for 52 auxiliary ones (29 only in the compacter's file, 23 only in the
+new one: `_simp_N_M`, `_proof_N_M`, `match_N_M` of 10 declarations; `compact-log/export_names_diff.txt`); definitions, inductives, opaques, quotients and axioms agree in number, the new file has 6 fewer
+theorem records. From the first place where they differ the two files are shifted against each other, so a line diff is of no use (the earlier 99-line comparison of section 5 worked because
+those two files had the same number of lines).
+
+| run | what ran | result |
+|---|---|---|
+| `lake comparator` (1) | statement comparison and axiom check (about 3 min), nanoda 0.4.33 built here (about 9 min, peak about 6.2 GB), Lean's own `leanchecker --from-export` (about 43 min, peak about 6.9 GB) | `Your solution is okay!` (03:54 to 04:49 UTC) |
+| con-ron `--verified`, on the export file | | accepted 204,577 declarations (185 s, peak 6.0 GB) |
+| con-leche `--verified`, on the export file | | accepted 204,577 declarations (384 s, peak 5.7 GB) |
+| lean4lean `--import`, on the export file | | still running when this was written |
+| `lake comparator` (full) | all five external kernels (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean) and Lean's own kernel, in one run | still running when this was written |
+
+The kernels were run singly because the container restarted three times in 24 hours, which a three-hour run does not survive. `lake comparator` always runs Lean's own kernel after the external
+ones (about 43 minutes each time), so the other kernels were started directly on the export file; the statement comparison and the axiom check happen once, in the first run, and in the full run at the end.
+The 204,577 declarations are 6 fewer than for the compacter (204,583), the same 6 auxiliary theorem records as in the name comparison above.
+<!-- RECORD-K-END -->

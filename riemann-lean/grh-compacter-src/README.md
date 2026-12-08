@@ -24,3 +24,7 @@ Checks on this copy (details in `../KERNEL_CHECK.md`): builds with Lean v4.35.0 
 nanoda 0.4.19, con-ron, con-leche, lean4lean and Lean's own replay: `Your solution is okay!`). A mutated statement was rejected (control).
 
 Build: `lake exe cache get && lake build`, then `lake env lean scripts/PrintAxioms.lean`.
+
+<!-- RECORD-P-BEGIN -->
+A copy of this one that is shortened once more (notation edits only, 8,220 non-whitespace characters fewer, 0.18 %) is `../grh-record-src/`; account and checks: `../COMPACT_LOG.md`.
+<!-- RECORD-P-END -->
