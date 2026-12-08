@@ -1,0 +1,11 @@
+# 21017 tasks at depth 2 (top nodes 214), 4 threads, 0 tasks already done
+# 421/21017 tasks done, 335696146 nodes, 100 s
+# 842/21017 tasks done, 647127722 nodes, 187 s
+# 1263/21017 tasks done, 886906085 nodes, 253 s
+# 1684/21017 tasks done, 1104578401 nodes, 312 s
+# 2105/21017 tasks done, 1280362336 nodes, 359 s
+# 2526/21017 tasks done, 1474326553 nodes, 412 s
+# 2947/21017 tasks done, 1679873474 nodes, 468 s
+# 3368/21017 tasks done, 1828074311 nodes, 509 s
+# 3789/21017 tasks done, 1952452295 nodes, 543 s
+# wall 579.2 s

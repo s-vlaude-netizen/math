@@ -10,3 +10,12 @@ n=17 K=250 v4p none nodes=2033481985   (wall 1099 s, 2 threads, 07:53:31 UTC)
 # search17 finished 07:53:31 UTC
 # K=255 run killed by hand at 08:05 UTC (1.2e9 nodes in, unfinished): a witness with maximum 266 was found by the probe at K = 270, so a single exhaustive run at K = 265 decides a(17) = 266 or finds a smaller witness
 # witness found by the probe at K = 270 (res_n17_probes.log): 266 261 240 245 214 219 198 193 167 146 172 120 141 73 47 99 94, max 266, check_witness.py OK.  Now: exhaustive run at K = 265 (4 threads, checkpointed) 08:04:29 UTC
+n=17 K=265 v4p EXISTS nodes=533241603 witness: 262 259 239 219 209 229 199 189 166 156 146 136 126 83 73 63 10   (wall 153 s, 4 threads, 08:07:02 UTC)
+# confirm17: K = 265 did not say none, no sqsum2 confirmation started
+# K = 265 EXISTS (witness max 262, check_witness.py OK) -> a(17) <= 262; next: exhaustive run at K = 261 (4 threads, checkpointed) 08:07:10 UTC
+n=17 K=261 v4p EXISTS nodes=2065534988 witness: 261 214 188 219 193 172 167 146 120 141 99 94 73 52 47 26 5   (wall 579 s, 4 threads, 08:16:49 UTC)
+# K = 261 EXISTS (witness max 261, check_witness.py OK) -> a(17) <= 261; descend17.py now runs K = 260, and so on, until 'none' 08:17:05 UTC
+# (descend17 stopped at K = 260 after a few seconds in favour of a bisection: lo = 250 none, hi = 261 witness)
+# bisect17.py start: lo = 250 (none), hi = 261 (witness) 08:17:26 UTC
+n=17 K=255 v4p none nodes=2578356384   (wall 355 s, 4 threads, 08:23:21 UTC)
+# now: none up to 255, witness with maximum 261
