@@ -1,7 +1,7 @@
 # Compacting the Lean proof of the Riemann hypothesis further (2026-12-07/08)
 
 **In one paragraph.** Starting from `grh-compacter` (the authors' `grh-compact`, commit `72fead10`, with comments and blank lines removed), I shortened the text
-once more with Lean as the judge of every edit: @W_BEFORE@ to @W_AFTER@ non-whitespace characters (@W_DELTA@, @W_PCT@ %). That is small. The edits only change notation
+once more with Lean as the judge of every edit: @W_BEFORE@ to @W_AFTER@ non-whitespace characters (@W_DELTA@ characters, @W_PCT@ % fewer). That is small. The edits only change notation
 (shorter names where a namespace is already open, one `noncomputable section` per file instead of `noncomputable` on every definition, a few dropped `end`s
 and merged `open`s); the mathematics, the declarations and the proofs are the same. The line count went **up** by @L_DELTA@ lines, because of the added `noncomputable section`
 lines. @VERDICT@
@@ -14,14 +14,14 @@ renaming identifiers to shorter ones. The measure is the number of characters th
 
 ## 2. Sizes (characters are Unicode code points; whitespace = anything `str.isspace()` accepts)
 
-| edition | files | lines | characters | non-whitespace characters | pages (50 lines) | pages (3,000 characters) |
-|---|---|---|---|---|---|---|
-| `grh` (readable, the authors) | 803 | 477,124 | 28,605,259 | 22,273,475 | 9,542 | 9,535 |
-| `grh-compact` (the authors) | 794 | 112,827 | 7,036,056 | 5,676,486 | 2,257 | 2,345 |
-| `grh-compacter` (comments, blank lines removed) | 794 | 76,159 | 5,589,740 | 4,511,710 | 1,523 | 1,863 |
-| **this run** | 794 | **@L_AFTER@** | **@C_AFTER@** | **@W_AFTER@** | **@P_LINES@** | **@P_CHARS@** |
+| edition | files | lines | characters | non-whitespace characters | pages (50 lines) | pages (60 lines) | pages (3,000 characters) |
+|---|---|---|---|---|---|---|---|
+| `grh` (readable, the authors) | 803 | 477,124 | 28,605,259 | 22,273,475 | 9,542 | 7,952 | 9,535 |
+| `grh-compact` (the authors) | 794 | 112,827 | 7,036,056 | 5,676,486 | 2,257 | 1,880 | 2,345 |
+| `grh-compacter` (comments, blank lines removed) | 794 | 76,159 | 5,589,740 | 4,511,710 | 1,523 | 1,269 | 1,863 |
+| **this run** | 794 | **@L_AFTER@** | **@C_AFTER@** | **@W_AFTER@** | **@P_LINES@** | **@P_LINES60@** | **@P_CHARS@** |
 
-"Under 1,900 pages": yes, @P_CHARS_YESNO@. "Under 1,000 pages": no, under any page convention I know (a printed Lean page is not shorter than 50 lines or 3,000 characters).
+Pages are my own estimate (monospace code; the 1,900 in the question is the 60-lines-per-page figure for `grh-compact`: 1,880). "Under 1,900 pages": yes, by every convention in the table (@P_LINES60@ at 60 lines per page; the upstream edition with comments is at 1,880). "Under 1,000 pages": no at 50 or 60 lines or 3,000 characters per page; it would take 77 or more lines per page (a small font: @P_LINES80@ pages at 80 lines).
 Most of the reduction against the authors' `grh-compact` (@W_VS_AUTHORS@ non-whitespace characters, @PCT_VS_AUTHORS@ %) comes from deleting the comments, which carry no formal content;
 this run adds the @W_PCT@ % described below. Whether this is "the smallest Lean proof of the Riemann hypothesis" I cannot say beyond this: I know of no other complete formal
 proof of the statement, so the comparison is with the authors' own editions. The authors' README describes its compact edition as "about 76,000 lines of code; 95,000 non-blank lines with comments; 113,000 lines in all", so by their own measure (lines of code) the comparison starts from the same 76,000 that this run (@L_AFTER@ lines) ends at.

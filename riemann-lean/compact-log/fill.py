@@ -40,7 +40,7 @@ def n(x): return f'{x:,}'
 vals = {
  'W_BEFORE': n(W_BEFORE), 'W_AFTER': n(W_AFTER), 'W_DELTA': f'-{n(W_DELTA)}', 'W_DELTA_ABS': n(W_DELTA), 'W_PCT': f'{100 * W_DELTA / W_BEFORE:.2f}',
  'L_DELTA': f'{L_AFTER - L_BEFORE:+,}'.replace('+', ''), 'L_AFTER': n(L_AFTER), 'C_AFTER': n(C_AFTER),
- 'P_LINES': n(round(L_AFTER / 50)), 'P_CHARS': n(round(C_AFTER / 3000)),
+ 'P_LINES60': n(round(L_AFTER / 60)), 'P_LINES80': n(round(L_AFTER / 80)), 'P_LINES': n(round(L_AFTER / 50)), 'P_CHARS': n(round(C_AFTER / 3000)),
  'P_CHARS_YESNO': 'by characters (' + n(round(C_AFTER / 3000)) + ') and by lines (' + n(round(L_AFTER / 50)) + ')' if C_AFTER / 3000 < 1900 else 'by lines only',
  'W_VS_AUTHORS': n(W_AUTH - W_AFTER), 'PCT_VS_AUTHORS': f'{100 * (W_AUTH - W_AFTER) / W_AUTH:.1f}',
  'NS_CHARS': n(NS_CHARS), 'NC_CHARS': n(NC_CHARS), 'NC_SECTIONS': str(S), 'NC_REMOVED': str(NC_REMOVED), 'MISC_CHARS': str(MISC),

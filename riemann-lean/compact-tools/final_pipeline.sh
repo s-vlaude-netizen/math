@@ -4,7 +4,8 @@
 # container, say).  Stages: commit of the working tree (local git of the working copy); full `lake build` (clean environment, memory-fenced; Lake itself resumes);
 # `lake build Challenge`; #print axioms of the five theorems; export of Challenge and Main through sha256sum, kept on disk, compared with the hashes stored for
 # grh-compacter before the notation-level golf; if they differ (expected: editing a file shifts macro-scope numbers in binder names), the comparator's kernels on
-# the two export files, in separate runs, one kernel each (nanoda 0.4.33, con-ron, con-leche, nanoda 0.4.19, Lean's own kernel, lean4lean).
+# the two export files: one comparator run with nanoda 0.4.33 (it also runs Lean's own kernel), con-ron, con-leche and lean4lean each on the export file, and at the very
+# end the complete comparator run with all of them (about 3 h).
 # Everything goes to $LSERNAU/grh-lean/final-verify/ (override with LOG); the verdict to final_result.txt there and, at the end, into compact-log/.
 L=${LSERNAU:-$HOME/lsernau}
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -49,16 +50,27 @@ mkcfg() { # name, external kernels (JSON object body)
 EOT
 }
 kernels() { # name, kernels JSON; runs the comparator from the two export files, success iff it says "Your solution is okay!"
+  # (the comparator always runs Lean's own kernel last, about 70 minutes, so every run costs that much on top of its external kernels)
   mkcfg "$1" "$2"
-  "$KC/run_integrated.sh" "$L/kernel/record/comparator_challenge_export.ndjson" "$L/kernel/record/comparator_solution_export.ndjson" "$LOG/cfg_$1.json" > "$LOG/comparator_$1.log" 2>&1
+  while pgrep -f "cfg_$1.json" >/dev/null; do sleep 30; done      # a run of this very configuration that outlived a restart of this script: wait for it
+  if ! grep -q 'Your solution is okay!' "$LOG/comparator_$1.log" 2>/dev/null; then
+    "$KC/run_integrated.sh" "$L/kernel/record/comparator_challenge_export.ndjson" "$L/kernel/record/comparator_solution_export.ndjson" "$LOG/cfg_$1.json" > "$LOG/comparator_$1.log" 2>&1
+  fi
   grep -E 'Your solution is okay|accepts the solution|accepted|checked [0-9]+ declarations|lake exit code|rejected|error' "$LOG/comparator_$1.log" | tail -12 | tee -a "$LOG/final_result.txt"
   grep -q 'Your solution is okay!' "$LOG/comparator_$1.log"; }
+direct() { # name, success regex, tool, extra args: one bundled checker straight on the solution export (no statement check, no Lean kernel)
+  local n=$1 re=$2; shift 2
+  "$KC/run_bundled.sh" "$1" "$L/kernel/record/comparator_solution_export.ndjson" "${@:2}" > "$LOG/direct_$n.log" 2>&1
+  grep -E "$re" "$LOG/direct_$n.log" | tail -2 | tee -a "$LOG/final_result.txt"
+  grep -qE "$re" "$LOG/direct_$n.log"; }
+# k1: statement comparison + axiom check + nanoda 0.4.33 + Lean's own kernel (leanchecker --from-export), one `lake comparator` run
 st_k1() { kernels K1 "\"1-nanoda-0.4.33-built-here\":[\"$NANODA\"]"; }
-st_k3() { kernels K3 "\"3-con-ron\":[\"$TC/bin/con-ron\"]"; }
-st_k4() { kernels K4 "\"4-con-leche\":[\"$TC/bin/con-leche\"]"; }
-st_k2() { kernels K2 "\"2-nanoda_bin-0.4.19-bundled\":[\"$TC/bin/nanoda_bin\"]"; }
-st_kL() { kernels KL ""; }       # no external kernel: the comparator runs Lean's own kernel (leanchecker --from-export) last
-st_k5() { kernels K5 "\"5-lean4lean\":[\"$TC/bin/lean4lean\",\"--import\"]"; }
+# d3, d4, d5: the other independent kernels, each straight on the export file (minutes, minutes, about 70 minutes), so that a restart costs little
+st_d3() { direct d3 'accepted [0-9]+ declarations \(--verified\)' con-ron --verified; }
+st_d4() { direct d4 'accepted [0-9]+ declarations \(--verified\)' con-leche --verified; }
+st_d5() { direct d5 '^checked [0-9]+ declarations' lean4lean --import; }
+# full: the complete comparator verdict, all five external kernels and Lean's own, in one run (about 3 hours: the last, most exposed stage)
+st_full() { kernels FULL "\"1-nanoda-0.4.33-built-here\":[\"$NANODA\"],\"2-nanoda_bin-0.4.19-bundled\":[\"$TC/bin/nanoda_bin\"],\"3-con-ron\":[\"$TC/bin/con-ron\"],\"4-con-leche\":[\"$TC/bin/con-leche\"],\"5-lean4lean\":[\"$TC/bin/lean4lean\",\"--import\"]"; }
 
 if pgrep -f '^python3 .*campaign\.py' >/dev/null || pgrep -f '^python3 .*golf\.py' >/dev/null || pgrep -f 'lean --json' >/dev/null; then
   echo "a golf campaign is still running; stop it first (touch STOP in its state folder)"; exit 1
@@ -75,11 +87,12 @@ grep -E '^(RESULT|[0-9a-f]{64})' "$LOG/export.log" | tee -a "$LOG/final_result.t
 if grep -q 'BYTE-IDENTICAL' "$LOG/export.log"; then
   res "exports byte-identical to the compacter's: the earlier kernel verdicts carry over verbatim"
 else
-  # one kernel per comparator run, so that a restart of the machine costs at most one run; the quick independent kernels first, the two long ones last
-  for k in k1 k3 k4 k2 kL k5; do
-    stage $k st_$k || { res "kernel stage $k FAILED (see $LOG/comparator_${k^^}.log)"; exit 3; }
+  for k in k1 d3 d4 d5; do
+    stage $k st_$k || { res "kernel stage $k FAILED (see $LOG/comparator_${k^^}.log or direct_$k.log)"; exit 3; }
   done
-  res "ALL KERNEL STAGES ACCEPTED the export of the further compacted tree"
+  res "KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)"
+  stage full st_full || { res "the complete comparator run (all kernels in one) did not finish ok (see $LOG/comparator_FULL.log)"; exit 3; }
+  res "COMPLETE COMPARATOR RUN ok: Your solution is okay! (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own kernel)"
 fi
 say "pipeline finished"
 cp "$LOG/final_result.txt" "$HERE/../compact-log/final_result.txt"

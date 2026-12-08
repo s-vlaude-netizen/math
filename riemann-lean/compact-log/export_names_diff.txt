@@ -1,0 +1,64 @@
+# Declared constants of the comparator-style export of Main: grh-compacter (before this run) against the tree of this run
+# (compact-tools: kernel-check/scripts/export_names.py on both files; sets compared with comm)
+# compacter: 209,643 declared constants (def 36,489, thm 165,589, inductive 2,419, opaque 79, quot 4, axiom 3), 94,888,225 lines, 5,172,274,527 bytes, sha256 6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b
+# this run : 209,637 declared constants (def 36,489, thm 165,583, inductive 2,419, opaque 79, quot 4, axiom 3), 94,888,739 lines, 5,172,303,047 bytes, sha256 fb0458d66e3a076854eb6d21bf11f0180e4ffd521c3bf5757dcda1c1ebf7c741
+# Constants that occur in only one of the two: 29 in the compacter's, 23 in this run's. All of them are auxiliary (_simp_N_M, _proof_N_M, match_N_M) and belong to 10 declarations:
+#   AgreeModEps.ringChar_smul_and_smul_eq_zero, Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric, HasPartitions.hasZariskiDescent, avatarCompatAt_of_stablyUnram, crysCocycles.eventually_eq_pow_smul,
+#   idem_smul_eq_iff_mem_trivialOn, integral_algFormCoeff_blockEmb, padicModel_mem_uniformClosure, polya_vinogradov, rankPart_greenCuspidal_pow
+# Every non-auxiliary constant (kind and name) is the same in both. The challenge export is byte-identical (sha256 20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694).
+
+## only in the compacter's export
+def	HasPartitions.hasZariskiDescent.match_1_17
+def	HasPartitions.hasZariskiDescent.match_1_19
+def	HasPartitions.hasZariskiDescent.match_1_23
+def	integral_algFormCoeff_blockEmb.match_1_6
+thm	AgreeModEps.ringChar_smul_and_smul_eq_zero._simp_1_1
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._proof_1_37
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._simp_1_31
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._simp_1_34
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._simp_1_36
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._simp_1_41
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._simp_1_44
+thm	avatarCompatAt_of_stablyUnram._proof_1_28
+thm	avatarCompatAt_of_stablyUnram._simp_1_18
+thm	avatarCompatAt_of_stablyUnram._simp_1_30
+thm	crysCocycles.eventually_eq_pow_smul._simp_1_5
+thm	idem_smul_eq_iff_mem_trivialOn._proof_1_7
+thm	idem_smul_eq_iff_mem_trivialOn._simp_1_4
+thm	integral_algFormCoeff_blockEmb._simp_1_3
+thm	padicModel_mem_uniformClosure._simp_1_10
+thm	padicModel_mem_uniformClosure._simp_1_7
+thm	polya_vinogradov._proof_1_10
+thm	polya_vinogradov._proof_1_19
+thm	polya_vinogradov._proof_1_36
+thm	polya_vinogradov._simp_1_17
+thm	polya_vinogradov._simp_1_23
+thm	polya_vinogradov._simp_1_32
+thm	polya_vinogradov._simp_1_6
+thm	polya_vinogradov._simp_1_8
+thm	rankPart_greenCuspidal_pow._simp_1_1
+
+## only in this run's export
+def	HasPartitions.hasZariskiDescent.match_1_37
+def	HasPartitions.hasZariskiDescent.match_1_39
+def	HasPartitions.hasZariskiDescent.match_1_43
+def	integral_algFormCoeff_blockEmb.match_1_5
+thm	AgreeModEps.ringChar_smul_and_smul_eq_zero._simp_1_5
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._proof_1_36
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._simp_1_32
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._simp_1_35
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._simp_1_37
+thm	Filling.IsFillingLevel.siegel_sum_le_lintegral_quadric._simp_1_42
+thm	avatarCompatAt_of_stablyUnram._proof_1_26
+thm	avatarCompatAt_of_stablyUnram._simp_1_28
+thm	crysCocycles.eventually_eq_pow_smul._simp_1_1
+thm	idem_smul_eq_iff_mem_trivialOn._proof_1_6
+thm	padicModel_mem_uniformClosure._simp_1_8
+thm	polya_vinogradov._proof_1_17
+thm	polya_vinogradov._proof_1_32
+thm	polya_vinogradov._proof_1_9
+thm	polya_vinogradov._simp_1_12
+thm	polya_vinogradov._simp_1_22
+thm	polya_vinogradov._simp_1_28
+thm	polya_vinogradov._simp_1_7
+thm	rankPart_greenCuspidal_pow._simp_1_2
