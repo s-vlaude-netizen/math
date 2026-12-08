@@ -21,7 +21,7 @@ the comments, which `grh-compacter` already did. It is the same proof: the same 
 Checks (details, numbers and the kernel verdict: `../COMPACT_LOG.md`, `../compact-log/final_result.txt`): `lake build` with Lean v4.35.0 and Mathlib `56a00585`:
 `Build completed successfully (9843 jobs)`, no errors, no `sorry`; `#print axioms` on the five theorems: `propext`, `Classical.choice`, `Quot.sound` only; the comparator-style
 export of `Challenge` is byte-identical to the stored one, the export of `Main` differs from `grh-compacter`'s only by 52 auxiliary constant names in 10 declarations
-(`../compact-log/export_names_diff.txt`), so the independent kernels were run again on it.
+(`../compact-log/export_names_diff.txt`), so the independent kernels were run again on it: one complete `lake comparator` run (statement comparison against `Challenge`, axiom check, nanoda 0.4.33, nanoda 0.4.19, con-ron, con-leche, lean4lean and Lean's own kernel) ended with `Your solution is okay!` (`../KERNEL_CHECK.md` section 8, logs in `../compact-log/final-verify/`).
 
 `src/` tree hash (sha256 of the sorted list of `sha256sum` lines of the 794 files): `dfe8434a0b512e65e7cc0c6e97c3f2f11b33362d59de83a958959a477a0d57a0`.
 
