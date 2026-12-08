@@ -19,3 +19,7 @@
 # n=18 pass 3/8: 244190188 new keys, 863.5 s
 # n=18 pass 4/8: 244189762 new keys, 1166.9 s
 # n=18 pass 5/8: 244175604 new keys, 1512.1 s
+# n=18 pass 6/8: 244176039 new keys, 2008.4 s
+# n=18 pass 7/8: 244191985 new keys, 2470.9 s
+# n=18 pass 8/8: 244193151 new keys, 2925.5 s
+# n=18 P=8 table=536870912 slots, 2926.1 s

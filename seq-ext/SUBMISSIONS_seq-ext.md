@@ -32,8 +32,7 @@ Live data (15 terms) end `..., 3196698, 11457038, 41226568`.  New terms:
 
 * a(16) = 148814488 is also in the canonical session's `oeis-programs/A399054/`; reproduced here by two programs.
 * a(17) = 538606442: two programs with different algorithms agree (`seq-ext/A399054/README.md`).
-* a(18): one program (the only one that fits in 16 GB); its checks are listed in the README.
-(second-program check of a(18) running)
+* a(18) = 1953467712: two programs with different algorithms agree (value-interval partition, count only: 303 s; hash classes in 8 passes: 49 min); checks in the README.
 
 **Suggested comment.** "The sets S_n can be generated sorted by value in disjoint value intervals: for fixed x the y with x+y (or x*y/(x+y)) in an interval form a
 contiguous block of the sorted S_(n-k), so a(n) can be counted without ever storing S_n."

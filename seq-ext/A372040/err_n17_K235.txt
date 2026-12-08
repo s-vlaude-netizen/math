@@ -1,0 +1,15 @@
+# 16278 tasks at depth 2 (top nodes 189), 2 threads, 0 tasks already done
+# 326/16278 tasks done, 96784984 nodes, 53 s
+# 652/16278 tasks done, 177763288 nodes, 97 s
+# 978/16278 tasks done, 250818582 nodes, 137 s
+# 1304/16278 tasks done, 324560394 nodes, 176 s
+# 1630/16278 tasks done, 399225293 nodes, 217 s
+# 1956/16278 tasks done, 461102257 nodes, 250 s
+# 2282/16278 tasks done, 512217598 nodes, 277 s
+# 2608/16278 tasks done, 558871820 nodes, 302 s
+# 2934/16278 tasks done, 602041321 nodes, 325 s
+# 3260/16278 tasks done, 644335003 nodes, 347 s
+# 3586/16278 tasks done, 680685494 nodes, 366 s
+# 3912/16278 tasks done, 713063935 nodes, 383 s
+# 4238/16278 tasks done, 741699798 nodes, 397 s
+# 4564/16278 tasks done, 767649177 nodes, 411 s

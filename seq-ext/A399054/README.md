@@ -5,11 +5,11 @@ keywords `nonn,more`.  Definition and the entry's own program: `S_1 = {1, 2}`, `
 
 The canonical session (`oeis-programs/A399054/` on branch `ccr-dc987561-gkuljz`) computed **a(16) = 148814488**.  This directory adds
 
-| n | a(n) | `res.c` (hash table, P passes) | `rsp.cpp` (value-interval partition) |
+| n | a(n) | hash table in P passes (`res.c`; for n = 18 its load-balanced count-only variant `res2.c`) | `rsp.cpp` (value-interval partition) |
 |---|---|---|---|
 | 16 | 148814488 | 148814488 (P = 2, 3 threads, 210 s; here and in the canonical session) | 148814488 (23 s on 4 threads) |
 | 17 | **538606442** | 538606442 (P = 3, 3 threads, 899 s) | 538606442 (153 s on 2 threads) |
-| 18 | **1953467712** | `res2.c` (count-only, 8 passes) is running, result below | 1953467712 (303 s on 4 threads, count only) |
+| 18 | **1953467712** | `res2.c` (count-only, P = 8): 1953467712 (2926 s on 4 threads, shared with other jobs) | 1953467712 (303 s on 4 threads, count only) |
 
 Growth ratios a(n)/a(n-1): 3.598 (n=15), 3.610 (16), 3.619 (17), 3.627 (18).
 
@@ -32,18 +32,20 @@ Growth ratios a(n)/a(n-1): 3.598 (n=15), 3.610 (16), 3.619 (17), 3.627 (18).
   different fractions have the same `v`, if a value falls outside its interval, or if a numerator needs more than 22 or a denominator more than 20 bits.
 * For n = 16 and 17 it agrees with `res.c`, which uses a different partition, dedup, arithmetic and memory scheme.
 
-What this does not show: a(18) rests on `rsp` alone (the only program here that can reach it); a(16) and a(17) rest on two programs each.
-The confirmation of a(18) by a second, differently built program (`res2.c`, below) was started at 06:09 UTC; this paragraph is updated when it ends.
+What this does not show: no formal proof; a(16), a(17), a(18) each rest on two programs that share only the definition (and my reading of it, which reproduces the 15 published terms).
+**a(18) is confirmed by the second program**: `res2` counted 244,181,332 / 244,169,651 / 244,190,188 / 244,189,762 / 244,175,604 / 244,176,039 / 244,191,985 / 244,193,151 new keys in its eight hash classes, total 1,953,467,712, the number `rsp` found by a completely different partition.  (`res2` also reproduces a(16) and a(17) on the way.)
 
-## Observation about `res.c` (not a bug)
+## `res2.c`: `res.c` with two changes that leave the algorithm alone
 
 `res.c` ran at about 110 % CPU on 3 threads: the OpenMP loop over `A[i]` uses `schedule(dynamic, 256)`, so for k <= 5 (|S_k| <= 160) it is a single chunk and
-one thread does 70 % of the pair generation.  Chunk size 1 (or a collapse over (i, j) blocks) would give about 3x.  Values and memory are unaffected.
+one thread does 70 % of the pair generation (not a bug; values and memory are unaffected).  `res2.c` (diff in its header comment) flattens (i, block of 16384 j) into
+one parallel loop (n = 17 in 458 s on 4 threads instead of 899 s on 3), counts but does not collect the last set (S_18 would need 16 GB), and uses 2e8 instead of
+1.2e8 table slots per pass for n < NMAX.  It reproduces a(1)..a(17) and gives a(18) with `./res2 18 8 4` (P = 8 passes, about 10 GB, 49 min).
 
 ## Files
 
-`res.c` (canonical, unchanged), `rsp.cpp`, `res_17.log/.err/.start` (the P = 3 run), `res_17_P4T4.*` (a second `res` run with P = 4 on 4 threads, stopped by me
-after n = 16 because the independent program had already confirmed a(17) and the memory was needed for a(18)), `rsp_17.*`, `rsp_18.*`.
+`res.c` (canonical, unchanged), `res2.c`, `rsp.cpp`, `rsp_disk.cpp`, `res_17.log/.err/.start` (the P = 3 run), `res_17_P4T4.*` (a second `res` run with P = 4 on 4 threads, stopped by me
+after n = 16 because the independent program had already confirmed a(17) and the memory was needed for a(18)), `rsp_17.*`, `rsp_18.*`, `res2_18.*` (per-pass counts in the .err file).
 
 Build: `gcc -O2 -march=native -fopenmp -o res res.c` ; `g++ -O2 -march=native -fopenmp -o rsp rsp.cpp`.  Run: `./res 17 3 3` ; `./rsp 18 4`
 (needs about 11 GB for N = 18: S_1..S_17 are stored, 4.3 GB of them for S_17).

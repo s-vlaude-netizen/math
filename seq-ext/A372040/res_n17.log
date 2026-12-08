@@ -1,2 +1,5 @@
 # A372040, n = 17: sqsum4p (checkpointed), exhaustive search at increasing K; started 06:40:26 UTC
 n=17 K=215 v4p none nodes=359501774   (wall 190 s, 2 threads, 06:43:36 UTC)
+n=17 K=220 v4p none nodes=477420920   (wall 252 s, 2 threads, 06:47:48 UTC)
+n=17 K=225 v4p none nodes=588446675   (wall 345 s, 2 threads, 06:53:33 UTC)
+n=17 K=230 v4p none nodes=760175127   (wall 405 s, 2 threads, 07:00:18 UTC)
