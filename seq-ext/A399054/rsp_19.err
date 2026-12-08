@@ -12,3 +12,6 @@
 # n=13: 330 intervals, 15033720 candidate pairs, 3196698 distinct, 0.7 s
 # n=14: 362 intervals, 58913776 candidate pairs, 11457038 distinct, 2.6 s
 # n=15: 394 intervals, 207633472 candidate pairs, 41226568 distinct, 9.9 s
+# n=16: 426 intervals, 807971928 candidate pairs, 148814488 distinct, 42.5 s
+# n=17: 492 intervals, 2877411808 candidate pairs, 538606442 distinct, 163.9 s
+# n=18: 776 intervals, 11140696048 candidate pairs, 1953467712 distinct, 673.2 s (set stored on disk)
