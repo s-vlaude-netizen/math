@@ -6,6 +6,10 @@ namespace is already open, one `noncomputable section` per file instead of `nonc
 The complete change is `../compact-log/golf.patch`; the account, with what did not work and what the method got wrong, is `../COMPACT_LOG.md`. **Read that file before
 quoting any number from this one.**
 
+<!-- RECORD-S-BEGIN -->
+**Record status, dated: 2026-12-08, 16:10 UTC** (when the public sources were last checked; the tree was made and fully kernel-checked earlier the same day: last edit 02:02 UTC, last kernel verdict 07:45 UTC). By this project's measure, non-whitespace characters of the Lean source with comments blanked, `grh-record-src/` has **4,502,928**, the fewest of the complete, machine-checked editions of the five theorems that I found and that keep the authors' file structure and identifiers: 0.18 % fewer than the authors' own compact edition (4,511,148), 0.14 % fewer than the next best (the Astra edition, 4,509,417) and 0.15 % fewer than the first place of the public "Shortest Riemann Hypothesis Proof" challenge (4,509,489). **That is a narrow record, and shorter entries exist by other measures.** By the challenge's own score (lines of at most 100 characters, comments free) this tree has 76,344, the first place 49,372 (merged 2026-11-30) and an open pull request, not yet verified by the challenge, 36,970; the tree of that pull request has 3,287,304 non-whitespace characters (27 % fewer), reached by renaming 9,704 identifiers, aliasing 1,585 Mathlib theorems, merging files and packing lines, which this project's rules exclude (`../COMPACT_LOG.md`, section 1). It is not a shorter proof, and nothing was submitted anywhere. Table, sources, search method, limits and how to renew the claim: `../RECORD_STATUS.md`.
+<!-- RECORD-S-END -->
+
 | edition | files | lines | non-blank lines | characters | non-whitespace characters | pages (50 / 60 lines per page) |
 |---|---|---|---|---|---|---|
 | `grh` (readable) | 803 | 477,124 | 432,527 | 28,605,259 | 22,273,475 | 9,542 / 7,952 |

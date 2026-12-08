@@ -4,6 +4,10 @@ Done on 2026-11-27 in a cloud container with 4 cores and 16 GB RAM. This folder 
 results only, not the authors' Lean source (see "Reproduce"). **Follow-up of 2026-12-06 (independent kernels, the toolchain's
 Comparator, a compacter copy): `KERNEL_CHECK.md`.**
 
+<!-- RECORD-S-BEGIN -->
+**Record status, dated: 2026-12-08, 16:10 UTC** (when the public sources were last checked; the tree was made and fully kernel-checked earlier the same day: last edit 02:02 UTC, last kernel verdict 07:45 UTC). By this project's measure, non-whitespace characters of the Lean source with comments blanked, `grh-record-src/` has **4,502,928**, the fewest of the complete, machine-checked editions of the five theorems that I found and that keep the authors' file structure and identifiers: 0.18 % fewer than the authors' own compact edition (4,511,148), 0.14 % fewer than the next best (the Astra edition, 4,509,417) and 0.15 % fewer than the first place of the public "Shortest Riemann Hypothesis Proof" challenge (4,509,489). **That is a narrow record, and shorter entries exist by other measures.** By the challenge's own score (lines of at most 100 characters, comments free) this tree has 76,344, the first place 49,372 (merged 2026-11-30) and an open pull request, not yet verified by the challenge, 36,970; the tree of that pull request has 3,287,304 non-whitespace characters (27 % fewer), reached by renaming 9,704 identifiers, aliasing 1,585 Mathlib theorems, merging files and packing lines, which this project's rules exclude (`COMPACT_LOG.md`, section 1). It is not a shorter proof, and nothing was submitted anywhere. Table, sources, search method, limits and how to renew the claim: `RECORD_STATUS.md`.
+<!-- RECORD-S-END -->
+
 **Compacter source, kept in git (2026-12-07):** `grh-compacter-src/` holds the full source of the shortened copy (76,159 lines, comments and blank lines removed; about 1,520 pages at 50 lines per page). It is the same proof as the authors' `grh-compact`, only without comments, and it passed the full `lake comparator` chain. See its README for sizes and what this does and does not mean.
 
 <!-- RECORD-A-BEGIN -->
@@ -23,7 +27,7 @@ the type theory all kernels share, the standard axioms, the human reading of the
 (the authors' README says so).
 
 <!-- RECORD-B-BEGIN -->
-**Further compacted copy (2026-12-08, `COMPACT_LOG.md`).** The same chain was run on a copy that is shorter by another 0.18 % of the non-whitespace characters (4,503,490; 20.7 % below the authors' `grh-compact`): the complete `lake comparator` run (statement comparison against `Challenge`, axiom check, then nanoda 0.4.33, nanoda 0.4.19, con-ron, con-leche, lean4lean and Lean's own kernel) ended with `Your solution is okay!`. By that measure it is the smallest edition of this proof that I know of; it is not a shorter proof, and the gain over `grh-compacter` is small enough that "record" mostly means "comments gone" (`COMPACT_LOG.md`, sections 2 and 7).
+**Further compacted copy (2026-12-08, `COMPACT_LOG.md`).** The same chain was run on a copy that is shorter by another 0.18 % of the non-whitespace characters (4,503,490; 20.7 % below the authors' `grh-compact`): the complete `lake comparator` run (statement comparison against `Challenge`, axiom check, then nanoda 0.4.33, nanoda 0.4.19, con-ron, con-leche, lean4lean and Lean's own kernel) ended with `Your solution is okay!`. By that measure it was, on 2026-12-08 at 16:10 UTC, the smallest edition of this proof that keeps the authors' names, of those I could find (the dated status, with the shorter entries that exist by other measures: `RECORD_STATUS.md`); it is not a shorter proof, and the gain over `grh-compacter` is small enough that "record" mostly means "comments gone" (`COMPACT_LOG.md`, sections 2 and 7).
 <!-- RECORD-B-END -->
 
 ## What was checked
