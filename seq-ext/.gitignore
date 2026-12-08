@@ -1,0 +1,5 @@
+# binaries and scratch (build commands are in the READMEs)
+*.o
+*.out.bin
+*.tmp
+bin/
