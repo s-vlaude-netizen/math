@@ -16,6 +16,19 @@ def kind : ConstantInfo → String
 def value? : ConstantInfo → Option Expr
   | .defnInfo d => some d.value | .thmInfo t => some t.value | .opaqueInfo o => some o.value | _ => none
 
+/-- first pair of differing binder names (or binder infos) in two alpha-equivalent expressions -/
+partial def firstBinderDiff : Expr → Expr → Option String
+  | .lam n1 t1 b1 i1, .lam n2 t2 b2 i2 | .forallE n1 t1 b1 i1, .forallE n2 t2 b2 i2 =>
+    if n1 != n2 then some s!"{n1} / {n2}" else if i1 != i2 then some s!"{n1}: binderInfo {repr i1} / {repr i2}"
+    else (firstBinderDiff t1 t2).orElse fun _ => firstBinderDiff b1 b2
+  | .letE n1 t1 v1 b1 _, .letE n2 t2 v2 b2 _ =>
+    if n1 != n2 then some s!"let {n1} / {n2}" else
+    (firstBinderDiff t1 t2).orElse fun _ => (firstBinderDiff v1 v2).orElse fun _ => firstBinderDiff b1 b2
+  | .app f1 a1, .app f2 a2 => (firstBinderDiff f1 f2).orElse fun _ => firstBinderDiff a1 a2
+  | .mdata _ e1, .mdata _ e2 => firstBinderDiff e1 e2
+  | .proj _ _ e1, .proj _ _ e2 => firstBinderDiff e1 e2
+  | _, _ => none
+
 def main (args : List String) : IO UInt32 := do
   let [a, b] := args | IO.eprintln "usage: OleanStrict A.olean B.olean"; return 2
   let (m1, _) ← readModuleData a
@@ -39,12 +52,12 @@ def main (args : List String) : IO UInt32 := do
       else if c1.levelParams != c2.levelParams then bad := bad.push s!"levelParams {n}"
       else
         unless c1.type.equal c2.type do
-          if c1.type.eqv c2.type then nTypeEqv := nTypeEqv + 1; bad := bad.push s!"type-binder-names {n}"
+          if c1.type.eqv c2.type then nTypeEqv := nTypeEqv + 1; bad := bad.push s!"type-binder-names {n}: {(firstBinderDiff c1.type c2.type).getD "?"}"
           else bad := bad.push s!"type {n}"
         match value? c1, value? c2 with
         | some v1, some v2 =>
           unless v1.equal v2 do
-            if v1.eqv v2 then nValEqv := nValEqv + 1; bad := bad.push s!"value-binder-names {n}"
+            if v1.eqv v2 then nValEqv := nValEqv + 1; bad := bad.push s!"value-binder-names {n}: {(firstBinderDiff v1 v2).getD "?"}"
             else bad := bad.push s!"value {n}"
         | _, _ => pure ()
   for (n, _) in h2.toList do

@@ -28,9 +28,23 @@ PROJ=$P "$HERE/lk" build Challenge > "$LOG/challenge.log" 2>&1; echo "challenge 
 say "print axioms"
 ( cd "$P" && PROJ=$P "$HERE/lk" env lean scripts/PrintAxioms.lean ) > "$LOG/axioms.log" 2>&1
 cat "$LOG/axioms.log" | tee -a "$LOG/final_result.txt"
-say "export and hash comparison"
-PROJ=$P "$KC/export_record.sh" > "$LOG/export.log" 2>&1
+say "export (kept on disk) and hash comparison"
+avail=$(df -BM --output=avail "$L" | tail -1 | tr -dc 0-9)
+echo "free disk before the export: ${avail} MB" | tee -a "$LOG/pipeline.log"
+if [ "${avail:-0}" -lt 7500 ] && [ -f "$L/kernel/exportcmp/comparator_solution_export.ndjson" ]; then
+  # the original grh-compact's solution export (5.2 GB) is only needed for the old comparison compacter-vs-original; its sha256 stays in exportcmp/comparator_exports.sha256
+  echo "deleting the original's solution export to make room (hash kept in exportcmp/comparator_exports.sha256)" | tee -a "$LOG/pipeline.log"
+  rm -f "$L/kernel/exportcmp/comparator_solution_export.ndjson"
+fi
+KEEP=1 PROJ=$P "$KC/export_record.sh" > "$LOG/export.log" 2>&1
 grep -E '^(RESULT|[0-9a-f]{64})' "$LOG/export.log" | tee -a "$LOG/final_result.txt"
+if grep -q 'BYTE-IDENTICAL' "$LOG/export.log"; then
+  echo "exports byte-identical to the compacter's: the earlier kernel verdicts carry over verbatim" | tee -a "$LOG/final_result.txt"
+else
+  say "exports differ: running the complete kernel chain (lake comparator from the two export files)"
+  "$KC/run_integrated.sh" "$L/kernel/record/comparator_challenge_export.ndjson" "$L/kernel/record/comparator_solution_export.ndjson" > "$LOG/comparator_integrated.log" 2>&1
+  grep -E 'Your solution is okay|accepts the solution|accepted|checked [0-9]+ declarations|exit code|rejected|error' "$LOG/comparator_integrated.log" | tail -25 | tee -a "$LOG/final_result.txt"
+fi
 say "pipeline finished"
 cp "$LOG/final_result.txt" "$HERE/../compact-log/final_result.txt"
 tail -n 6 "$LOG/build.log" > "$HERE/../compact-log/build_tail.txt"
