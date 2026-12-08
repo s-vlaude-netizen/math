@@ -41,7 +41,16 @@ and reproduces the two earlier terms (below).  Nothing has been submitted.
 
 ## a(14) and a(15) of the canonical session, reproduced here
 
-See the end of this file once the runs listed in `STATUS.md` are finished.
+`res_n14_n15.log` (this container, 2 threads while `res2` ran on the other cores):
+
+| n, K | result here | canonical log | note |
+|---|---|---|---|
+| 14, 149 | none (`sqsum4p`, 19,221,556 nodes, 7 s) | "none" (plain `sqsum`, 595,031,350 nodes, a different program) | a(14) >= 150 |
+| 14, 150 | EXISTS, witness `150 145 140 119 124 114 93 88 83 62 57 52 31 26` | same set | `check_witness.py`: OK, max 150 |
+| 15, 196 | none (`sqsum4p`, 265,608,945 nodes, 168 s) | `sqsum4`: none, **265,608,945** nodes | node count identical to the canonical log |
+| 15, 197 | EXISTS (`sqsum4`, 141,129,735 nodes), witness `176 197 145 171 140 166 150 119 114 93 88 83 62 57 31` | same witness, **141,129,735** nodes | `check_witness.py`: OK, max 197 |
+
+So a(14) = 150 and a(15) = 197 are reproduced here (same programs, same node counts; the canonical session also checked them with the plain program / `sqsum2`).
 
 ## Files
 

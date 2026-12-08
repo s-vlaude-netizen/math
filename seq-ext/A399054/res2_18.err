@@ -12,3 +12,4 @@
 # n=13 P=1 table=8388608 slots, 0.4 s
 # n=14 P=1 table=33554432 slots, 1.8 s
 # n=15 P=1 table=134217728 slots, 7.5 s
+# n=16 P=1 table=536870912 slots, 34.3 s

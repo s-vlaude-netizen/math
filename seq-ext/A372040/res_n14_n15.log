@@ -1,0 +1,19 @@
+== sqsum4p 14 149 (2 threads)
+# 5537/5604 tasks done, 19221422 nodes, 7 s
+# wall 7.5 s
+n=14 K=149 v4p none nodes=19221556
+wall 7 s
+== sqsum4p 15 196 (2 threads)
+# 10731/10901 tasks done, 265608359 nodes, 168 s
+# wall 167.7 s
+n=15 K=196 v4p none nodes=265608945
+wall 168 s
+== sqsum4 14 150
+n=14 K=150 v4 EXISTS nodes=172447 witness: 150 145 140 119 124 114 93 88 83 62 57 52 31 26
+wall 0 s
+== sqsum4 15 197
+n=15 K=197 v4 EXISTS nodes=141129735 witness: 176 197 145 171 140 166 150 119 114 93 88 83 62 57 31
+wall 119 s
+OK: no nonempty subset sums to a square | n = 14 max = 150 total sum = 1284
+OK: no nonempty subset sums to a square | n = 15 max = 197 total sum = 1792
+finished 06:16:33 UTC
