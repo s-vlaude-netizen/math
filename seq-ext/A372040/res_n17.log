@@ -8,3 +8,5 @@ n=17 K=240 v4p none nodes=1276745383   (wall 693 s, 2 threads, 07:20:40 UTC)
 n=17 K=245 v4p none nodes=1628626558   (wall 872 s, 2 threads, 07:35:12 UTC)
 n=17 K=250 v4p none nodes=2033481985   (wall 1099 s, 2 threads, 07:53:31 UTC)
 # search17 finished 07:53:31 UTC
+# K=255 run killed by hand at 08:05 UTC (1.2e9 nodes in, unfinished): a witness with maximum 266 was found by the probe at K = 270, so a single exhaustive run at K = 265 decides a(17) = 266 or finds a smaller witness
+# witness found by the probe at K = 270 (res_n17_probes.log): 266 261 240 245 214 219 198 193 167 146 172 120 141 73 47 99 94, max 266, check_witness.py OK.  Now: exhaustive run at K = 265 (4 threads, checkpointed) 08:04:29 UTC

@@ -2,3 +2,6 @@
 # 401/20013 tasks done, 282963979 nodes, 157 s
 # 802/20013 tasks done, 514652120 nodes, 282 s
 # 1203/20013 tasks done, 702472640 nodes, 357 s
+# 1604/20013 tasks done, 895675475 nodes, 463 s
+# 2005/20013 tasks done, 1041548775 nodes, 539 s
+# 2406/20013 tasks done, 1178844523 nodes, 611 s
