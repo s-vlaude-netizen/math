@@ -49,6 +49,10 @@ Pass 1 looked at all 792 files below the two root files (@P1_FILES_CHANGED@ chan
 * Size distribution: 10,933 declarations, median 170 and mean 392 non-whitespace characters, the largest 8,601; the 1,000 largest hold half of the text, so there is no single place to attack. `set_option` occurs 45 times in all.
 * `fun x ↦ ...` that could be `(· ...)`: a few hundred characters at most. `lemma` is already used instead of `theorem` (6,194 against 14), and `↦` instead of `=>`.
 * Dead declarations: 0.15 %, and they are needed at elaboration (`KERNEL_CHECK.md` section 5).
+* Candidates that I measured and did not pursue, because the possible gain is below what a further complete verification round (rebuild, export, kernels: about 7 hours here) is worth, or because the certificate cannot see their effect:
+  `open` namespaces that no declaration of the file refers to (956 name tokens in 468 files, at most 10,332 characters; but an `open` can decide which constant a global `attribute [simp] name` command names, section 6a, and 480 of the 794 files have such commands);
+  `local`/`scoped` attribute items that no declaration refers to (215 tokens in 152 files, at most 2,973 characters); repeated import sets that one extra module could import for them (7 consecutive pairs occur in two files each, at most 409 characters);
+  merging Mathlib imports into `import Mathlib` (the project files import no Mathlib module at all, only project modules: 1,398 `import` lines, 55,260 characters, none redundant). Their sum is a few thousand characters, about 0.1 %.
 
 Reading: the authors' text is already at a local optimum for cheap mechanical shortening. What remains needs mathematics (a different proof of a lemma, a generalisation that merges two lemmas), not search.
 
