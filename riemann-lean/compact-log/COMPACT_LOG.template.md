@@ -1,0 +1,78 @@
+# Compacting the Lean proof of the Riemann hypothesis further (2026-12-07/08)
+
+**In one paragraph.** Starting from `grh-compacter` (the authors' `grh-compact`, commit `72fead10`, with comments and blank lines removed), I shortened the text
+once more with Lean as the judge of every edit: @W_BEFORE@ to @W_AFTER@ non-whitespace characters (@W_DELTA@, @W_PCT@ %). That is small. The edits only change notation
+(shorter names where a namespace is already open, one `noncomputable section` per file instead of `noncomputable` on every definition, a few dropped `end`s
+and merged `open`s); the mathematics, the declarations and the proofs are the same. The line count went **up** by @L_DELTA@ lines, because of the added `noncomputable section`
+lines. @VERDICT@
+
+## 1. What was asked, and the rules I followed
+
+Make the proof shorter by legitimate means only: use existing Mathlib lemmas where they replace project lemmas, pull repeated sequences of steps out into reusable lemmas,
+delete what is not needed. Not legitimate, and not done: writing everything on one line, removing line breaks, replacing `fun` by `λ` or `↦` by `=>` (or the reverse) to move a count,
+renaming identifiers to shorter ones. The measure is the number of characters that are not whitespace; build time is secondary; correctness must not be lost.
+
+## 2. Sizes (characters are Unicode code points; whitespace = anything `str.isspace()` accepts)
+
+| edition | files | lines | characters | non-whitespace characters | pages (50 lines) | pages (3,000 characters) |
+|---|---|---|---|---|---|---|
+| `grh` (readable, the authors) | 803 | 477,124 | 28,605,259 | 22,273,475 | 9,542 | 9,535 |
+| `grh-compact` (the authors) | 794 | 112,827 | 7,036,056 | 5,676,486 | 2,257 | 2,345 |
+| `grh-compacter` (comments, blank lines removed) | 794 | 76,159 | 5,589,740 | 4,511,710 | 1,523 | 1,863 |
+| **this run** | 794 | **@L_AFTER@** | **@C_AFTER@** | **@W_AFTER@** | **@P_LINES@** | **@P_CHARS@** |
+
+"Under 1,900 pages": yes, @P_CHARS_YESNO@. "Under 1,000 pages": no, under any page convention I know (a printed Lean page is not shorter than 50 lines or 3,000 characters).
+Most of the reduction against the authors' `grh-compact` (@W_VS_AUTHORS@ non-whitespace characters, @PCT_VS_AUTHORS@ %) comes from deleting the comments, which carry no formal content;
+this run adds the @W_PCT@ % described below. Whether this is "the smallest Lean proof of the Riemann hypothesis" I cannot say beyond this: I know of no other complete formal
+proof of the statement, so the comparison is with the authors' own editions, and the authors' README gives "about 76,000 lines" for their compact edition too (it seems to count without comments).
+
+## 3. What shortened the text
+
+All edits were found by trying them with Lean (a trial compile of the edited file, accepted only if it compiles and its constants equal the original's, section 5; section 6 says what that does not cover).
+
+| kind | what | non-whitespace characters saved |
+|---|---|---|
+| `ns`, `nsS`, `nsD` | drop a namespace prefix that the file has already opened (`Algebra.norm` to `norm` where `open Algebra` is in force), in proofs, in statements, in headers | @NS_CHARS@ |
+| `nc` | one `noncomputable section` after the imports instead of `noncomputable` in front of each definition (@NC_SECTIONS@ files get the section line, @NC_REMOVED@ `noncomputable` modifiers go) | @NC_CHARS@ |
+| `end`, `open` | drop an `end` at the end of a file (2 files); merge consecutive `open` lines (1 file) | @MISC_CHARS@ |
+| total | @FILES_CHANGED@ of 794 files changed | @W_DELTA_ABS@ |
+
+Pass 1 looked at all 792 files below the two root files (@P1_FILES_CHANGED@ changed, @P1_CHARS@ characters). Pass 2 (`opn`: add `open X` for a namespace that a file writes out many times, then strip it, net of the added line) looked at @P2_FILES@ of the 200 files with the largest estimated potential, changed @P2_FILES_CHANGED@ of them and saved @P2_CHARS@ characters; I stopped it there because it yielded about 6 characters a minute and the container restarted at 01:42 UTC anyway. Per-file results: `compact-log/results.tsv`, `compact-log/results_opn.tsv`; the complete change: `compact-log/golf.patch` (a `git diff` of `src/` against `grh-compacter`; apply with `patch -p1` inside a copy of `grh-compacter-src/`).
+
+## 4. What I measured and what gave nothing (all on `grh-compacter`)
+
+* About 500 trial variants of existing proofs (delete a `simp` argument, delete a line, replace a whole proof by `grind`, `simp`, `omega`, ...): 0 accepted. The authors had already golfed this way.
+* Statements that occur twice (up to alpha-equivalence): 2 groups only, project against project or against Mathlib.
+* Library search (`exact?`: does one Mathlib or core lemma, applied to the theorem's own hypotheses, prove it?) on 570 theorems with at least 150 non-whitespace characters: 0 hits (`compact-tools/LibScan.lean`).
+* Imports: 1,400 `import` lines (55,286 characters), none implied by another import of the same file.
+* Repeated header lines (`open`, `variable`, `attribute`, `set_option`) that occur three or more times: about 10,000 characters in all. Binder lists that two consecutive declarations share and that a `variable` line could carry: at most 6,206 characters (an upper bound before the cost of the `variable` and `include` lines). The authors already use `variable` (1,848 lines) and `include` (373).
+* Size distribution: 10,933 declarations, median 170 and mean 392 non-whitespace characters, the largest 8,601; the 1,000 largest hold half of the text, so there is no single place to attack. `set_option` occurs 45 times in all.
+* `fun x ↦ ...` that could be `(· ...)`: a few hundred characters at most. `lemma` is already used instead of `theorem` (6,194 against 14), and `↦` instead of `=>`.
+* Dead declarations: 0.15 %, and they are needed at elaboration (`KERNEL_CHECK.md` section 5).
+
+Reading: the authors' text is already at a local optimum for cheap mechanical shortening. What remains needs mathematics (a different proof of a lemma, a generalisation that merges two lemmas), not search.
+
+## 5. How the result was checked
+
+1. **Every accepted edit** was compiled as the real module (private source tree, same module path, same options as the build) and its constants were compared with the ones of the original build (`compact-tools/OleanDiff.lean`): the same constants (apart from auxiliary `_proof_N`, `match_N`, ... below a theorem), alpha-equivalent types for all of them, and equal values for all non-theorems. For the namespace edits the elaborated proof terms were alpha-equal as well (`proofterm-differences=0` in every log). An edit that failed was reverted. **This certificate has a gap, see section 6.**
+2. **Full rebuild** of the edited tree with `lake build` in a clean environment: @BUILD_RESULT@
+3. **Axioms:** @AXIOMS_RESULT@
+4. **Export and kernels.** @EXPORT_RESULT@
+5. `Statements.lean`, `Main.lean` and `Challenge.lean` are byte-identical to `grh-compacter`'s (the campaign never touched them), so the five statements the comparator compares are literally the same files.
+
+## 6. Two findings about the method
+
+**(a) The constants-only certificate misses edits that change what a module registers in the environment.** The first full rebuild failed in `Lib.General.LinearAlgebra.ValuedMatrix`, a file the campaign had not touched. Cause: in `Lib.General.Groups.ValuationPair` the campaign had shortened `scoped[MatMul] attribute [simp] Matrix.mul_assoc Matrix.mul_add ...` to `mul_assoc mul_add ...`. `Matrix.mul_assoc` is protected, so the short name means the root `mul_assoc`: the file compiles, defines the same constants, and registers a different set of simp lemmas, which the downstream file did not survive. An edit like that is invisible to a comparison of constants (simp sets, instances, reducibility, notations and the tactic syntax stored in auto-parameters are not constants), and downstream modules had been checked only against the *original* oleans of their imports. Had the downstream file not failed, the kernel would still have checked every proof, so correctness was never at stake, but the build would have broken or the proofs changed silently. Remedy: `compact-tools/revert_dangerous.py` puts the original text back for every changed hunk that lies in an `attribute` command (also with `scoped`/`local`/`open ... in`), in any command that is not a plain declaration, in `structure`/`class`/`inductive` commands, and in the signature of a declaration where a binder has a default `:= by ...` (the tactic syntax is stored and re-elaborated at the caller). 60 hunks in 50 files went back, which costs 644 characters; the rebuild then went through (section 5, step 2). What stays is edits in `lemma`/`theorem`/`def`/`abbrev`/`instance` text outside such defaults, where the constants are all that downstream modules see.
+
+**(b) The comparison is up to alpha-equivalence, so it does not see binder names or the names of auxiliary constants.** A stricter comparison (`compact-tools/OleanStrict.lean`: names of all constants, binder names and binder annotations, exact equality of types and values) on the 14 modules with the largest savings gave 5 strictly identical and 9 not: the differences were macro-scope numbers in binder names (`h._@....._hyg.154` against `..._hyg.159`: editing a file shifts the hygiene counter, the same effect that made 99 lines of the compacter's export differ from the original's), different numbering of auxiliary `_proof_N`/`_simp_N` lemmas, and in one module the syntax tree stored in an `_auto_N` definition (the tactic of an auto-parameter, which contains the edited identifier; that case is among the ones now reverted). None of this is a change of statement or proof, but it means that **the export of this tree is not byte-identical to the compacter's**, so the earlier kernel verdicts do not carry over by hash and the kernel chain had to be run again on the new export (section 5, step 4).
+
+## 7. Side effects and remaining doubts
+
+* **More lines.** `noncomputable section` adds one line to each of @NC_SECTIONS@ files: the line count rose from 76,159 to @L_AFTER@ although the number of characters fell. By the metric asked for (non-whitespace characters) this is a gain; by lines it is a small loss.
+* **`noncomputable section` instead of `noncomputable def`.** In a `noncomputable section` Lean still compiles every definition that can be compiled and marks only the others noncomputable, so definitions that were computable stay computable; a definition that was computable and is now compiled differently would show up in the kernel-visible constants, and there was none (step 1). Nothing the kernel sees depends on it.
+* **Same trust base as before** (`README.md`, `KERNEL_CHECK.md`, `STATEMENTS_AUDIT.md`): the type theory that all kernels share, the three standard axioms, Mathlib as downloaded (prebuilt), the human reading of the statements, and the fact that no mathematician has read the proof through. A shorter text makes none of these stronger.
+* **What "record" means here.** Smaller than the authors' `grh-compact` by @PCT_VS_AUTHORS@ % in non-whitespace characters, of which @W_PCT@ percentage points from this run; not a shorter proof, and not smaller than the authors' own "about 76,000 lines" by line count.
+
+## 8. Reproducing
+
+`compact-tools/` holds everything: `golf.py` (the trial-and-check engine), `campaign.py` (runs it over all files, resumable), `OleanDiff.lean`, `OleanStrict.lean`, `strict_check.py`, `metrics.py`, `checkpoint.sh`, `final_pipeline.sh` (rebuild, axioms, export, kernels). The final source tree is `grh-record-src/` next to `grh-compacter-src/`. Build it like the other copies: `lake exe cache get && lake build`, then `lake env lean scripts/PrintAxioms.lean`.
