@@ -1,6 +1,6 @@
 # Which Claude session works on this repository
 
-Updated 2026-11-27. Keep this file current whenever the working session changes.
+Updated 2026-12-08. Keep this file current whenever the working session changes.
 
 **Rule: one active session per repository.** A message sent to an idle session wakes it
 (in a fresh container) and it starts working, so two sessions on one repository means duplicate
@@ -10,7 +10,7 @@ container, so it shows nothing about other sessions.
 
 | | Active (canonical) | Idle |
 |---|---|---|
-| Session | `session_012fG6WaCYEpznhJh1aAQAFu` "Integer sequences and Erdos research" | `session_01LR1qhmGpwbV1QMCqkT4dsy` "Offene Mathematikprobleme lösen" |
+| Session | `session_012fG6WaCYEpznhJh1aAQAFu` "Integer sequences and Erdos research", renamed `lean` on 2026-12-08 (Lean only since then) | `session_01LR1qhmGpwbV1QMCqkT4dsy` "Offene Mathematikprobleme lösen" |
 | Repositories | `math`, `quantumalgorithms` | `math` only |
 | Branch | `ccr-dc987561-gkuljz` (both repositories) | `claude/open-math-problems-47rwoa` |
 | State | working | idle since 2026-11-24 06:34 UTC; was woken by a message at 05:42 that day |
@@ -26,6 +26,19 @@ The k = 7 row of A105206 (N(7) = 114) is still not reproduced by a second search
 **Switching sessions:** ask the active session to commit and push, then in the new session run
 `git fetch` and merge the other session's branch before starting, and update the table above.
 Archiving the idle session (it can be unarchived) prevents it from being woken by accident.
+
+## Second session since 2026-12-08 (decision of the owner)
+
+On 2026-12-08 the owner started a second session for the integer-sequence extensions (OEIS "more" jobs) and the Erdős problems that come out of them. It runs in its own container (4 cores, 16 GB) on its own branch, so the two sessions share no machine and no files:
+
+| | Lean session | Integer sequence session |
+|---|---|---|
+| Session | `session_012fG6WaCYEpznhJh1aAQAFu`, renamed `lean` | `session_012fG6WVpoAhCz4UNa7CXubQ` "Integer sequence extensions", started 2026-12-08 05:24 UTC |
+| Branch | `ccr-dc987561-gkuljz` | `ccr-cce2405d-bco0yk` (base `b17fa48`) |
+| Works on | `riemann-lean/`: the Lean proof of the Riemann hypothesis (record tree, kernel checks); it no longer starts OEIS or Erdős jobs | OEIS "more" jobs and related Erdős problems; only adds files, all under `seq-ext/` |
+| Does not touch | `oeis-programs/` and the Erdős folders: every job still open in `HANDOFF.md` is handed over | `riemann-lean/`, `erdos609/lean/`, `kernel-check/`, the Lean toolchain, `HANDOFF.md`, `SESSIONS.md`, `README.md`, `SUBMISSIONS.md` |
+
+Agreed protocol (messages between the sessions on 2026-12-08, and the owner's own words to the Lean session): the integer-sequence session reads this branch read-only and never pushes to it; to take its results here, `git fetch origin ccr-cce2405d-bco0yk && git merge origin/ccr-cce2405d-bco0yk` (new paths only, so no conflicts). The rule at the top ("one active session per repository") exists to prevent duplicate work and merge conflicts; this split prevents both in another way, by disjoint job lists and disjoint files. The OEIS rows of `HANDOFF.md` are a snapshot of 2026-12-08 morning; the current state of those jobs is `seq-ext/STATUS.md` on the other branch.
 
 ## Why background jobs die, and how to keep them alive (measured 2026-11-27)
 
