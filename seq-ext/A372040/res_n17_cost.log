@@ -1,0 +1,4 @@
+# A372040, n = 17: sqsum4p, 1 thread (shared core), 100 s per K; progress line = (tasks done)/(tasks), nodes, seconds. 06:36:32 UTC
+K=205: result='' last progress: # 1155/11549 tasks done, 83656167 nodes, 87 s
+K=210: result='' last progress: # 988/12307 tasks done, 87684291 nodes, 90 s
+# (cost measurement stopped by hand after K = 205 and 210; the 1-thread progress lines gave about 2e8 to 3e8 nodes for these K, see res_n17.log for the real counts)

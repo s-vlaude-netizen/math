@@ -1,0 +1,6 @@
+# A372040, n = 17: exists-probes, serial, one core shared with another job.  06:29:10 UTC
+# sqsum4 17 300 and 17 270: no answer within 300 s each (killed after that, no witness)
+n=17 K=260 sqsum2 desc: no answer within 120 s   (120 s)
+n=17 K=250 sqsum2 desc: no answer within 120 s   (120 s)
+n=17 K=240 sqsum2 desc: no answer within 120 s   (120 s)
+# (probe script stopped by hand at about 06:35 UTC after K = 240: no witness found by any probe; superseded by the exhaustive search in res_n17.log)

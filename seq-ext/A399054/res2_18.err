@@ -13,3 +13,9 @@
 # n=14 P=1 table=33554432 slots, 1.8 s
 # n=15 P=1 table=134217728 slots, 7.5 s
 # n=16 P=1 table=536870912 slots, 34.3 s
+# n=17 P=4 table=536870912 slots, 457.6 s
+# n=18 pass 1/8: 244181332 new keys, 291.8 s
+# n=18 pass 2/8: 244169651 new keys, 580.5 s
+# n=18 pass 3/8: 244190188 new keys, 863.5 s
+# n=18 pass 4/8: 244189762 new keys, 1166.9 s
+# n=18 pass 5/8: 244175604 new keys, 1512.1 s
