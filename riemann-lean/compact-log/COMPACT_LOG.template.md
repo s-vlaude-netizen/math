@@ -24,7 +24,7 @@ renaming identifiers to shorter ones. The measure is the number of characters th
 "Under 1,900 pages": yes, @P_CHARS_YESNO@. "Under 1,000 pages": no, under any page convention I know (a printed Lean page is not shorter than 50 lines or 3,000 characters).
 Most of the reduction against the authors' `grh-compact` (@W_VS_AUTHORS@ non-whitespace characters, @PCT_VS_AUTHORS@ %) comes from deleting the comments, which carry no formal content;
 this run adds the @W_PCT@ % described below. Whether this is "the smallest Lean proof of the Riemann hypothesis" I cannot say beyond this: I know of no other complete formal
-proof of the statement, so the comparison is with the authors' own editions, and the authors' README gives "about 76,000 lines" for their compact edition too (it seems to count without comments).
+proof of the statement, so the comparison is with the authors' own editions. The authors' README describes its compact edition as "about 76,000 lines of code; 95,000 non-blank lines with comments; 113,000 lines in all", so by their own measure (lines of code) the comparison starts from the same 76,000 that this run (@L_AFTER@ lines) ends at.
 
 ## 3. What shortened the text
 
@@ -32,12 +32,12 @@ All edits were found by trying them with Lean (a trial compile of the edited fil
 
 | kind | what | non-whitespace characters saved |
 |---|---|---|
-| `ns`, `nsS`, `nsD` | drop a namespace prefix that the file has already opened (`Algebra.norm` to `norm` where `open Algebra` is in force), in proofs, in statements, in headers | @NS_CHARS@ |
+| `ns`, `nsS`, `nsD`, `opn` | drop a namespace prefix that the file has already opened (`Algebra.norm` to `norm` where `open Algebra` is in force), in proofs, in statements, in headers; the `opn` edits of pass 2 first add one `open X` line (its cost is counted) and then strip `X.` | @NS_CHARS@ |
 | `nc` | one `noncomputable section` after the imports instead of `noncomputable` in front of each definition (@NC_SECTIONS@ files get the section line, @NC_REMOVED@ `noncomputable` modifiers go) | @NC_CHARS@ |
 | `end`, `open` | drop an `end` at the end of a file (2 files); merge consecutive `open` lines (1 file) | @MISC_CHARS@ |
 | total | @FILES_CHANGED@ of 794 files changed | @W_DELTA_ABS@ |
 
-Pass 1 looked at all 792 files below the two root files (@P1_FILES_CHANGED@ changed, @P1_CHARS@ characters). Pass 2 (`opn`: add `open X` for a namespace that a file writes out many times, then strip it, net of the added line) looked at @P2_FILES@ of the 200 files with the largest estimated potential, changed @P2_FILES_CHANGED@ of them and saved @P2_CHARS@ characters; I stopped it there because it yielded about 6 characters a minute and the container restarted at 01:42 UTC anyway. Per-file results: `compact-log/results.tsv`, `compact-log/results_opn.tsv`; the complete change: `compact-log/golf.patch` (a `git diff` of `src/` against `grh-compacter`; apply with `patch -p1` inside a copy of `grh-compacter-src/`).
+Pass 1 looked at all 792 files below the two root files (@P1_FILES_CHANGED@ changed, @P1_CHARS@ characters, counted before the revert below). Pass 2 (`opn`) looked at @P2_FILES@ of the 200 files with the largest estimated potential, changed @P2_FILES_CHANGED@ of them and saved @P2_CHARS@ characters; I stopped it there because it yielded about 6 characters a minute and the container restarted at 01:42 UTC anyway. Together the two passes saved @P_SUM@ characters; @REVERT_CHARS@ of them were taken back again by `revert_dangerous.py` (section 6a), which leaves the @W_DELTA_ABS@ of the table. Per-file results: `compact-log/results.tsv`, `compact-log/results_opn.tsv`; the complete change: `compact-log/golf.patch` (a `git diff` of `src/` against `grh-compacter`; apply with `patch -p1` inside a copy of `grh-compacter-src/`).
 
 ## 4. What I measured and what gave nothing (all on `grh-compacter`)
 

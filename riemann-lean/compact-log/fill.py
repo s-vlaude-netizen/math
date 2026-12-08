@@ -46,6 +46,7 @@ vals = {
  'NS_CHARS': n(NS_CHARS), 'NC_CHARS': n(NC_CHARS), 'NC_SECTIONS': str(S), 'NC_REMOVED': str(NC_REMOVED), 'MISC_CHARS': str(MISC),
  'FILES_CHANGED': str(files_changed),
  'P1_FILES_CHANGED': str(sum(1 for r in r1 if int(r[1]) > 0)), 'P1_CHARS': n(sum(int(r[1]) for r in r1)),
+ 'P_SUM': n(sum(int(r[1]) for r in r1) + sum(int(r[1]) for r in r2)), 'REVERT_CHARS': n(sum(int(r[1]) for r in r1) + sum(int(r[1]) for r in r2) - W_DELTA),
  'P2_FILES': str(len(r2)), 'P2_FILES_CHANGED': str(sum(1 for r in r2 if int(r[1]) > 0)), 'P2_CHARS': n(sum(int(r[1]) for r in r2)),
 }
 vals.update(v)
