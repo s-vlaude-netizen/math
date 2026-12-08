@@ -1,0 +1,12 @@
+# A372040, n = 16.  Runs of 2026-12-08 in a 4-core container (second session).  Programs: sqsum4 (serial), sqsum4p (parallel, same pruning).
+# Exists-probes (sqsum4, one core, serial; the witness is verified separately by check_witness.py):
+n=16 K=202 v4 EXISTS nodes=13786930 witness: 201 198 191 161 171 181 151 124 114 104 94 67 57 47 37 10      (13.6 s)
+n=16 K=206 v4 EXISTS nodes=65457033 witness: 201 198 191 161 171 181 151 124 114 104 94 67 57 47 37 10      (64.7 s)
+n=16 K=210 v4 EXISTS nodes=127070765 witness: 201 208 191 181 171 161 151 134 124 114 104 94 67 57 47 37    (122.7 s)
+# n=16 K=198 (sqsum4, serial) did not finish within the 150 s limit used for this probe.
+#
+# Exhaustive search at K = 200 (the decisive one: a good 16-set in {1..200} would give a(16) <= 200):
+sqsum4  (serial):   n=16 K=200 v4 none nodes=225048774
+sqsum4  (serial):   wall 222 s
+sqsum4p (4 threads):  n=16 K=200 v4p none nodes=225048774   (54.7 s wall, 3 m 36 s CPU; identical node count to the serial run)
+check_witness.py 16 201 ...: OK: no nonempty subset sums to a square | n = 16 max = 201 total sum = 1908

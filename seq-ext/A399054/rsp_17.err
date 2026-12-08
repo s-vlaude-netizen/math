@@ -1,0 +1,16 @@
+# n=2: 6 intervals, 8 candidate pairs, 6 distinct, 0.0 s
+# n=3: 17 intervals, 24 candidate pairs, 18 distinct, 0.0 s
+# n=4: 40 intervals, 144 candidate pairs, 52 distinct, 0.0 s
+# n=5: 72 intervals, 424 candidate pairs, 160 distinct, 0.0 s
+# n=6: 105 intervals, 1912 candidate pairs, 520 distinct, 0.0 s
+# n=7: 137 intervals, 5872 candidate pairs, 1752 distinct, 0.0 s
+# n=8: 169 intervals, 24416 candidate pairs, 5942 distinct, 0.0 s
+# n=9: 202 intervals, 80152 candidate pairs, 20458 distinct, 0.0 s
+# n=10: 234 intervals, 321488 candidate pairs, 71492 distinct, 0.0 s
+# n=11: 266 intervals, 1093984 candidate pairs, 252322 distinct, 0.0 s
+# n=12: 298 intervals, 4323088 candidate pairs, 895248 distinct, 0.2 s
+# n=13: 330 intervals, 15033720 candidate pairs, 3196698 distinct, 0.7 s
+# n=14: 362 intervals, 58913776 candidate pairs, 11457038 distinct, 3.2 s
+# n=15: 394 intervals, 207633472 candidate pairs, 41226568 distinct, 11.7 s
+# n=16: 426 intervals, 807971928 candidate pairs, 148814488 distinct, 47.1 s
+# n=17: 492 intervals, 2877411808 candidate pairs, 538606442 distinct, 152.8 s

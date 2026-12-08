@@ -1,0 +1,17 @@
+share 1/16: n=16 K=200 asc none nodes=125854383 wall 62 s
+share 2/16: n=16 K=200 asc none nodes=136349054 wall 63 s
+share 0/16: n=16 K=200 asc none nodes=135957780 wall 65 s
+share 3/16: n=16 K=200 asc none nodes=130006226 wall 66 s
+share 7/16: n=16 K=200 asc none nodes=115220615 wall 54 s
+share 4/16: n=16 K=200 asc none nodes=123887255 wall 58 s
+share 5/16: n=16 K=200 asc none nodes=117761411 wall 58 s
+share 6/16: n=16 K=200 asc none nodes=113669197 wall 61 s
+share 10/16: n=16 K=200 asc none nodes=101450130 wall 46 s
+share 11/16: n=16 K=200 asc none nodes=106355033 wall 50 s
+share 9/16: n=16 K=200 asc none nodes=110001536 wall 56 s
+share 8/16: n=16 K=200 asc none nodes=111114821 wall 57 s
+share 12/16: n=16 K=200 asc none nodes=96016992 wall 44 s
+share 15/16: n=16 K=200 asc none nodes=85421187 wall 40 s
+share 14/16: n=16 K=200 asc none nodes=98885200 wall 44 s
+share 13/16: n=16 K=200 asc none nodes=105982857 wall 47 s
+all 16 shares finished 05:53:42 UTC
