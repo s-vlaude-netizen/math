@@ -1,0 +1,8 @@
+== con-leche start 04:52:29  export ~/lsernau/kernel/record/comparator_solution_export.ndjson  args: --verified
+con-leche: accepted 204577 declarations (--verified)
+[exit 0, peak RSS 5721 MB, 384 s]
+
+real	6m24.508s
+user	21m36.236s
+sys	0m15.344s
+== con-leche end 04:58:53

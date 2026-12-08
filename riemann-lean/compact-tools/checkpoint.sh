@@ -16,4 +16,5 @@ N1=$(awk 'END{print NR}' "$CAMP/results.tsv"); N2=$([ -s "$CAMP2/results.tsv" ] 
 TOT=$(cat "$CAMP/results.tsv" "$CAMP2/results.tsv" 2>/dev/null | awk -F'\t' '{s+=$2} END{print s+0}')
 echo "files processed: pass 1 $N1, pass 2 $N2; characters saved: $TOT" > "$OUT/summary.txt"
 git -C "$PROJ" diff "$BASE" --shortstat -- src >> "$OUT/summary.txt"
+echo "(the campaign counts above are before revert_dangerous.py; the net saving of the final tree is 8,220 non-whitespace characters, see COMPACT_LOG.md section 6a)" >> "$OUT/summary.txt"
 cat "$OUT/summary.txt"

@@ -1,0 +1,44 @@
+== stage commit: start (2026-12-08 01:45:18)
+5895cf8 golf campaign: final state before the full rebuild
+== stage commit: ok (2026-12-08 01:45:19)
+== stage build: start (2026-12-08 01:45:19)
+== stage commit: start (2026-12-08 02:02:38)
+2321e03 golf campaign: final state before the full rebuild
+== stage commit: ok (2026-12-08 02:02:38)
+== stage build: start (2026-12-08 02:02:38)
+== stage commit: done before, skipped (2026-12-08 02:37:24)
+== stage build: start (2026-12-08 02:37:24)
+== stage commit: done before, skipped (2026-12-08 02:40:07)
+== stage build: start (2026-12-08 02:40:07)
+== build end 03:49:06 lake exit code 0  (cgroup peak usage 10737418240 bytes, failcnt 623610)
+== stage build: ok (2026-12-08 03:49:06)
+== stage challenge: start (2026-12-08 03:49:06)
+== stage challenge: ok (2026-12-08 03:49:12)
+== stage axioms: start (2026-12-08 03:49:12)
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+== stage axioms: ok (2026-12-08 03:49:16)
+== stage export: start (2026-12-08 03:49:16)
+free disk before the export: 5138 MB
+deleting the original's solution export to make room (hash kept in exportcmp/comparator_exports.sha256)
+== stage export: ok (2026-12-08 03:54:16)
+== stage k1: start (2026-12-08 03:54:16)
+== stage commit: done before, skipped (2026-12-08 04:14:53)
+== stage build: done before, skipped (2026-12-08 04:14:53)
+== stage challenge: done before, skipped (2026-12-08 04:14:53)
+== stage axioms: done before, skipped (2026-12-08 04:14:53)
+== stage export: done before, skipped (2026-12-08 04:14:53)
+== stage k1: start (2026-12-08 04:14:53)
+== stage k1: ok (2026-12-08 04:49:24)
+== stage d3: start (2026-12-08 04:49:24)
+== stage d3: ok (2026-12-08 04:52:29)
+== stage d4: start (2026-12-08 04:52:29)
+== stage d4: ok (2026-12-08 04:58:53)
+== stage d5: start (2026-12-08 04:58:53)
+== stage d5: ok (2026-12-08 05:41:47)
+== stage full: start (2026-12-08 05:41:47)
+== stage full: ok (2026-12-08 07:45:12)
+== pipeline finished (2026-12-08 07:45:12)

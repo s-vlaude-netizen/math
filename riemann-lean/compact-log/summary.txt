@@ -1,2 +1,3 @@
 files processed: pass 1 792, pass 2 15; characters saved: 8864
  341 files changed, 1189 insertions(+), 1039 deletions(-)
+(the campaign counts above are before revert_dangerous.py; the net saving of the final tree is 8,220 non-whitespace characters, see COMPACT_LOG.md section 6a)
