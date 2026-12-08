@@ -4,7 +4,7 @@
 once more with Lean as the judge of every edit: 4,511,710 to 4,503,490 non-whitespace characters (-8,220 characters, 0.18 % fewer). That is small. The edits only change notation
 (shorter names where a namespace is already open, one `noncomputable section` per file instead of `noncomputable` on every definition, a few dropped `end`s
 and merged `open`s); the mathematics, the declarations and the proofs are the same. The line count went **up** by 150 lines, because of the added `noncomputable section`
-lines. **Status when this file was generated:** the build, the axiom check and the export passed. One `lake comparator` run (statement comparison against `Challenge`, axiom check, nanoda 0.4.33, Lean's own kernel) ended with `Your solution is okay!`, and con-ron and con-leche accepted the new export; lean4lean and the complete comparator run with all kernels in one were still running. This paragraph is rewritten when they end.
+lines. **Status when this file was generated:** the build, the axiom check and the export passed. One `lake comparator` run (statement comparison against `Challenge`, axiom check, nanoda 0.4.33, Lean's own kernel) ended with `Your solution is okay!`, and con-ron, con-leche and lean4lean accepted the new export; only the complete comparator run with all kernels in one was still running. This paragraph is rewritten when it ends.
 
 ## 1. What was asked, and the rules I followed
 
@@ -49,6 +49,10 @@ Pass 1 looked at all 792 files below the two root files (354 changed, 8,619 char
 * Size distribution: 10,933 declarations, median 170 and mean 392 non-whitespace characters, the largest 8,601; the 1,000 largest hold half of the text, so there is no single place to attack. `set_option` occurs 45 times in all.
 * `fun x ↦ ...` that could be `(· ...)`: a few hundred characters at most. `lemma` is already used instead of `theorem` (6,194 against 14), and `↦` instead of `=>`.
 * Dead declarations: 0.15 %, and they are needed at elaboration (`KERNEL_CHECK.md` section 5).
+* Candidates that I measured and did not pursue, because the possible gain is below what a further complete verification round (rebuild, export, kernels: about 7 hours here) is worth, or because the certificate cannot see their effect:
+  `open` namespaces that no declaration of the file refers to (956 name tokens in 468 files, at most 10,332 characters; but an `open` can decide which constant a global `attribute [simp] name` command names, section 6a, and 480 of the 794 files have such commands);
+  `local`/`scoped` attribute items that no declaration refers to (215 tokens in 152 files, at most 2,973 characters); repeated import sets that one extra module could import for them (7 consecutive pairs occur in two files each, at most 409 characters);
+  merging Mathlib imports into `import Mathlib` (the project files import no Mathlib module at all, only project modules: 1,398 `import` lines, 55,260 characters, none redundant). Their sum is a few thousand characters, about 0.1 %.
 
 Reading: the authors' text is already at a local optimum for cheap mechanical shortening. What remains needs mathematics (a different proof of a lemma, a generalisation that merges two lemmas), not search.
 

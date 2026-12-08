@@ -341,7 +341,7 @@ those two files had the same number of lines).
 | `lake comparator` (1) | statement comparison and axiom check (about 3 min), nanoda 0.4.33 built here (about 9 min, peak about 6.2 GB), Lean's own `leanchecker --from-export` (about 43 min, peak about 6.9 GB) | `Your solution is okay!` (03:54 to 04:49 UTC) |
 | con-ron `--verified`, on the export file | | accepted 204,577 declarations (185 s, peak 6.0 GB) |
 | con-leche `--verified`, on the export file | | accepted 204,577 declarations (384 s, peak 5.7 GB) |
-| lean4lean `--import`, on the export file | | still running when this was written |
+| lean4lean `--import`, on the export file | | checked 204,574 declarations, exit 0 (2,574 s, peak 7.1 GB; lean4lean counts three records fewer than the other checkers, as it did on the compacter's export) |
 | `lake comparator` (full) | all five external kernels (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean) and Lean's own kernel, in one run | still running when this was written |
 
 The kernels were run singly because the container restarted three times in 24 hours, which a three-hour run does not survive. `lake comparator` always runs Lean's own kernel after the external
