@@ -1,0 +1,4 @@
+# 20013 tasks at depth 2 (top nodes 209), 4 threads, 0 tasks already done
+# 401/20013 tasks done, 282963979 nodes, 157 s
+# 802/20013 tasks done, 514652120 nodes, 282 s
+# 1203/20013 tasks done, 702472640 nodes, 357 s

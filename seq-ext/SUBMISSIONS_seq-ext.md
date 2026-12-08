@@ -28,11 +28,12 @@ the set of integers that can no longer be added; choosing y not in F gives F' = 
 
 Live data (15 terms) end `..., 3196698, 11457038, 41226568`.  New terms:
 
-    148814488, 538606442, 1953467712
+    148814488, 538606442, 1953467712   (and, one program only: 7098727166)
 
 * a(16) = 148814488 is also in the canonical session's `oeis-programs/A399054/`; reproduced here by two programs.
 * a(17) = 538606442: two programs with different algorithms agree (`seq-ext/A399054/README.md`).
 * a(18) = 1953467712: two programs with different algorithms agree (value-interval partition, count only: 303 s; hash classes in 8 passes: 49 min); checks in the README.
+* a(19) = 7098727166: one program (`rsp_disk`, S_18 stored on disk), exact pair count as predicted, a(1)..a(18) reproduced in the same run; **not independently confirmed**, so add it to the DATA only if that level is accepted, otherwise mention it in a comment.
 
 **Suggested comment.** "The sets S_n can be generated sorted by value in disjoint value intervals: for fixed x the y with x+y (or x*y/(x+y)) in an interval form a
 contiguous block of the sorted S_(n-k), so a(n) can be counted without ever storing S_n."
