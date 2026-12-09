@@ -1,0 +1,16 @@
+import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
+import Lib.DiscreteSeries.Haar.SphereFibreIntegral
+import Lib.Adelic.QuotientMeasure.CocompactIntegrable
+open MeasureTheory Measure Fintype
+variable {n} [Fintype.{0} n]
+instance isProbabilityMeasure_haarU : @IsProbabilityMeasure (U (1 : Matrix n n ℂ)) _ volume := ⟨by
+  simp [← lintegral_one, ↓lintegral_eq_cayleyChart]
+  induction' hk : card n with k ih generalizing n
+  rw [card_eq_zero_iff] at hk; simpa [volU] using! pi_empty_univ _
+  erw [volU, Finset.prod_range_succ_comm,
+    ← (skewColumnEquiv_spec ((equivFinOfCardEq hk).2 0)).1.lintegral_comp, lintegral_prod_symm,
+    funext (hk ▸ lintegral_cayleyDensity_skewColumnEquiv _ · (volU_pos k) :), ih] <;> measurability⟩
+instance :
+  @IsProbabilityMeasure (U (@signMatrix n 1)) _ volume := by rw! [signMatrix_one]; infer_instance
+instance {J} [@IsHermInvolution n _ J] : (@volume (U J) _).IsMulRightInvariant :=
+  ⟨(measurePreserving_haarU 1 · 1 (.mulRight _) |>.2)⟩

@@ -1,0 +1,11 @@
+start 2026-12-06 17:26:30
+# n=16 vectors=77558760 orbit representatives=9756470
+# thread nodes_ok=335570519 nodes_bad=26845756 maxbad=30939
+# thread nodes_ok=331768105 nodes_bad=26961604 maxbad=51038
+# thread nodes_ok=332738011 nodes_bad=28863827 maxbad=50666
+16 77558760 9086397 72319438
+
+real	8m24.936s
+user	4m20.407s
+sys	0m0.151s
+end 2026-12-06 17:34:55

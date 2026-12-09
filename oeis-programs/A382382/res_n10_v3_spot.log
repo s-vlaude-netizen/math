@@ -1,0 +1,6 @@
+n=10 k=80 none nodes=2074040 wall 9 s
+n=10 k=90 none nodes=5569768 wall 28 s
+n=10 k=100 none nodes=13810293 wall 91 s
+n=10 k=110 none nodes=31690150 wall 255 s
+n=10 k=120 none nodes=69800405 wall 649 s
+n=10 k=128 none nodes=126902420 wall 1011 s

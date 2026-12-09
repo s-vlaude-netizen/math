@@ -1,0 +1,57 @@
+Why do the exports of the original and the compacter copy differ in 99 lines? (2026-12-06)
+
+Question: comment/blank-line removal should not change any term, yet 99 of 94,888,225 lines of the two comparator-style exports differ (17 name records
+`_private.<module>.0._auto_N`, 82 lam/forallE records whose binder name is `fwd` in one file and `fwd_1` in the other; results/export_diff_classes.txt).
+
+Step 1 (scripts/finddecl.py, results/export_diff_declarations.txt): the 82 binder differences belong to four declarations in three modules:
+  Data.le_jetExponent._proof_1_42 (58) and Data.le_jetExponent (4)    New.Columns.JetExponentBound
+  Data.exists_isFrobPacking (12)                                        New.Curve.DepthPairs
+  CMLattice.naiveHeight_spec (8)                                        Lib.CM.LocalHeight.IntegralParameter
+and the 17 `_auto_N` records to five modules (ContinuousCocycles, ValuationPair, Magnitudes, CompactDualMeasure, BumpConvolution): eight modules in all.
+
+Step 2 (scripts/comment_bisect/): each of the eight modules was compiled three times, as `lake env lean` with the options of lakefile.toml, followed by a snippet
+that prints the private `_auto_N` constants of the module (report_auto.lean.in) or the `fwd*` binder names of the module's declarations (report_fwd.lean.in):
+  a_original            the file of grh-compact
+  b_no_moduledoc        the same file with only its module doc comment `/-! ... -/` deleted (every one of the eight files has exactly one)
+  c_stripped_compacter  the file of grh-compacter (all comments and blank lines removed)
+For BumpConvolution also: all `/-- ... -/` doc comments deleted (v2), module doc and doc comments deleted (v3), blank lines deleted (v4).
+
+Result (columns: module, variant, what the snippet printed):
+module	variant	result
+Lib.DiscreteSeries.CuspKernel.BumpConvolution	a_original	private _auto numbers: 8,11,17,20,25,28
+Lib.DiscreteSeries.CuspKernel.BumpConvolution	b_no_moduledoc	private _auto numbers: 7,10,16,19,24,27
+Lib.DiscreteSeries.CuspKernel.BumpConvolution	c_stripped_compacter	private _auto numbers: 7,10,16,19,24,27
+  -> original differs from stripped: True; module doc removed alone equals stripped: True
+Lib.ClassField.GaloisCohomology.ContinuousCocycles	a_original	private _auto numbers: 4,7,12,17,22,27,32,39,42,47,52,54,59
+Lib.ClassField.GaloisCohomology.ContinuousCocycles	b_no_moduledoc	private _auto numbers: 3,6,11,16,21,26,31,38,41,46,51,53,58
+Lib.ClassField.GaloisCohomology.ContinuousCocycles	c_stripped_compacter	private _auto numbers: 3,6,11,16,21,26,31,38,41,46,51,53,58
+  -> original differs from stripped: True; module doc removed alone equals stripped: True
+Lib.General.Groups.ValuationPair	a_original	private _auto numbers: 1,1,1,1,1,1,1,1,1,88,91,94,100,103,106,109,112,115,120,125,128,131,136,141,145,148,151,156,161,164,166,169,172,175,180,185,190,193,198,203,210,213,215,226,229,231,239,241,251,253,265,268,273,278,283,288,291,294,297,300,303,308,311,315,320
+Lib.General.Groups.ValuationPair	b_no_moduledoc	private _auto numbers: 1,1,1,1,1,1,1,1,1,87,90,93,99,102,105,108,111,114,119,124,127,130,135,140,144,147,150,155,160,163,165,168,171,174,179,184,189,192,197,202,209,212,214,225,228,230,238,240,250,252,264,267,272,277,282,287,290,293,296,299,302,307,310,314,319
+Lib.General.Groups.ValuationPair	c_stripped_compacter	private _auto numbers: 1,1,1,1,1,1,1,1,1,87,90,93,99,102,105,108,111,114,119,124,127,130,135,140,144,147,150,155,160,163,165,168,171,174,179,184,189,192,197,202,209,212,214,225,228,230,238,240,250,252,264,267,272,277,282,287,290,293,296,299,302,307,310,314,319
+  -> original differs from stripped: True; module doc removed alone equals stripped: True
+New.Data.Magnitudes	a_original	private _auto numbers: 1,1,3,91,94,97,101,104,107,110
+New.Data.Magnitudes	b_no_moduledoc	private _auto numbers: 1,1,3,90,93,96,100,103,106,109
+New.Data.Magnitudes	c_stripped_compacter	private _auto numbers: 1,1,3,90,93,96,100,103,106,109
+  -> original differs from stripped: True; module doc removed alone equals stripped: True
+Lib.DiscreteSeries.Haar.CompactDualMeasure	a_original	private _auto numbers: 1,31,33,36,38,41,43,45,47,50,52,55,57,62,64,67,69,72,74,77,79,82,84,87,89,92,94,98,100,103,105
+Lib.DiscreteSeries.Haar.CompactDualMeasure	b_no_moduledoc	private _auto numbers: 1,30,32,35,37,40,42,44,46,49,51,54,56,61,63,66,68,71,73,76,78,81,83,86,88,91,93,97,99,102,104
+Lib.DiscreteSeries.Haar.CompactDualMeasure	c_stripped_compacter	private _auto numbers: 1,30,32,35,37,40,42,44,46,49,51,54,56,61,63,66,68,71,73,76,78,81,83,86,88,91,93,97,99,102,104
+  -> original differs from stripped: True; module doc removed alone equals stripped: True
+New.Columns.JetExponentBound	a_original	Data.le_jetExponent._proof_1_42: #[(fwd_1, 58)]; Data.le_jetExponent: #[(fwd_1, 4)]
+New.Columns.JetExponentBound	b_no_moduledoc	Data.le_jetExponent._proof_1_42: #[(fwd, 58)]; Data.le_jetExponent: #[(fwd, 4)]
+New.Columns.JetExponentBound	c_stripped_compacter	Data.le_jetExponent._proof_1_42: #[(fwd, 58)]; Data.le_jetExponent: #[(fwd, 4)]
+  -> original differs from stripped: True; module doc removed alone equals stripped: True
+Lib.CM.LocalHeight.IntegralParameter	a_original	CMLattice.naiveHeight_spec: #[(fwd, 8)]
+Lib.CM.LocalHeight.IntegralParameter	b_no_moduledoc	CMLattice.naiveHeight_spec: #[(fwd_1, 8)]
+Lib.CM.LocalHeight.IntegralParameter	c_stripped_compacter	CMLattice.naiveHeight_spec: #[(fwd_1, 8)]
+  -> original differs from stripped: True; module doc removed alone equals stripped: True
+New.Curve.DepthPairs	a_original	Data.exists_isFrobPacking: #[(fwd_1, 12)]
+New.Curve.DepthPairs	b_no_moduledoc	Data.exists_isFrobPacking: #[(fwd, 12)]
+New.Curve.DepthPairs	c_stripped_compacter	Data.exists_isFrobPacking: #[(fwd, 12)]
+  -> original differs from stripped: True; module doc removed alone equals stripped: True
+
+BumpConvolution, further variants (what else besides the module doc could matter):
+all /-- doc comments removed	private _auto numbers: 8,11,17,20,25,28	same as original: True
+module doc and doc comments removed	private _auto numbers: 7,10,16,19,24,27	same as original: False
+blank lines removed	private _auto numbers: 8,11,17,20,25,28	same as original: True

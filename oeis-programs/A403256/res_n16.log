@@ -1,0 +1,4 @@
+n=16 PREF=3 tasks=4002 chunk=0/4 sym count=4870900506 wall 463 s
+n=16 PREF=3 tasks=4002 chunk=1/4 sym count=4595822711 wall 433 s
+n=16 PREF=3 tasks=4002 chunk=2/4 sym count=4602069313 wall 418 s
+n=16 PREF=3 tasks=4002 chunk=3/4 sym count=4577694027 wall 440 s

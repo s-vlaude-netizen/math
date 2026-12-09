@@ -1,0 +1,19 @@
+Lib/Cohomology/Etale/BijectiveComparisons	3	1	13	ncdef=1
+Lib/PadicHodge/Crystalline/PairingDefs	1	1	20	ncsec=1
+Lib/Cohomology/SmoothBaseChange/SmoothBaseChange	2	1	13	ncdef=1
+Lib/DiscreteSeries/Haar/RegularRepL2	1	0	0	
+Lib/GaloisRep/BaseChange/BaseChangeWeight	2	1	13	ncdef=1
+Lib/Cohomology/Etale/ContinuityAtlas	2	0	0	
+New/Selmer/ReciprocityLaw	1	1	13	ncdef=1
+Lib/Adelic/CuspForms/LevelForms	1	0	0	
+Lib/Shimura/ThetaModuli/UniversalFamily	2	0	0	
+Lib/General/Measure/Place	2	0	0	
+Lib/General/Algebra/FittingDuality	2	0	0	
+Lib/Cohomology/ProjectiveLine/LineChernClass	3	0	0	
+Lib/Weil/Construction/ThetaFunctional	2	0	0	
+Lib/PadicComparison/Duality/IntegrationOverLine	1	0	0	
+Lib/Shimura/ThetaModuli/FamilyFromPoints	2	0	0	
+Lib/Shimura/Transfer/PELDataExistence	2	0	0	
+New/Filling/LinkPairing	2	0	0	
+Lib/Cohomology/Duality/Contraction	3	1	7	wrapexact=1
+Lib/PadicComparison/CrystallineFrobenius/CrystallineCohomology	3	1	7	wrapexact=1

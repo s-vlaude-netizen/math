@@ -1,0 +1,32 @@
+Lib/Adelic/CuspForms/Definite	1	1	13	ncdef=1
+Lib/Adelic/CuspForms/FormRepresentation	1	0	0	
+Lib/PadicHodge/BlochKato/CocycleContinuity	1	1	13	ncdef=1
+New/Exchange/TriangleNorms	1	1	13	ncdef=1
+Lib/General/Geometry/LocalTerms	1	0	0	
+Lib/Weil/DualPair/ModularDataDecay	1	0	0	
+Lib/Cohomology/PointClass/HomogeneousCoords	1	1	13	ncdef=1
+Lib/Cohomology/Kunneth/LerayHirschBasis	1	1	13	ncdef=1
+Lib/Weil/GaussSum/LocalHomUnit	1	0	0	
+Lib/Cohomology/Etale/Defs	1	0	0	
+Lib/ClassField/GreenbergWiles/EquivariantUnits	1	0	0	
+New/Selmer/ValueFamilies	1	1	13	ncdef=1
+Lib/PadicComparison/Descent/ReductionModP	1	0	0	
+Lib/Weil/Construction/PairDefs	1	0	0	
+Lib/PadicHodge/WachKisin/KummerChartExists	1	0	0	
+Lib/PadicHodge/Crystalline/HodgeTateFrame	1	0	0	
+Lib/Weil/Lift/Edge	1	0	0	
+Lib/PadicHodge/Limit/LocalLimit	1	0	0	
+New/Selmer/FitTwists	1	0	0	
+Lib/Adelic/Adeles/FinitePlaceDensity	1	0	0	
+New/Rows/MemberKernels	1	0	0	
+Lib/Shimura/IntegralModel/ModelExistence	1	0	0	
+Lib/GaloisRep/Main/AvatarCompatibility	1	0	0	
+Lib/Adelic/CuspForms/Petersson	1	0	0	
+Lib/PadicComparison/Descent/VDescent	1	0	0	
+Lib/LocalGL/Iwahori/SortedExponents	1	0	0	
+New/Seesaw/GradingsOfY	1	0	0	
+New/TwistedHecke/ClassMeans	1	0	0	
+New/SiegelWeil/AuxPairVanishing	1	0	0	
+New/Filling/GlobalSieve	1	0	0	
+Lib/Cohomology/PointClass/GaloisRep	1	0	0	
+Lib/LocalGL/TraceFormula/TraceComparison	1	0	0	

@@ -1,0 +1,306 @@
+lines 94888225 differing 99 digit-only 99
+
+== shapes (count, example line number)
+       99  line   14629867  :#,
+
+== first differing pairs
+-- line 14629867
+A: {"in":595939,"str":{"pre":595938,"str":"_auto_42"}}
+
+B: {"in":595939,"str":{"pre":595938,"str":"_auto_41"}}
+
+-- line 15362197
+A: {"in":612709,"str":{"pre":595938,"str":"_auto_47"}}
+
+B: {"in":612709,"str":{"pre":595938,"str":"_auto_46"}}
+
+-- line 19784650
+A: {"in":712908,"str":{"pre":712907,"str":"_auto_120"}}
+
+B: {"in":712908,"str":{"pre":712907,"str":"_auto_119"}}
+
+-- line 22992068
+A: {"forallE":{"binderInfo":"default","body":22086329,"name":390045,"type":22086214},"ie":22086330}
+
+B: {"forallE":{"binderInfo":"default","body":22086329,"name":390068,"type":22086214},"ie":22086330}
+
+-- line 22992496
+A: {"ie":22086758,"lam":{"binderInfo":"default","body":22086757,"name":390045,"type":22086553}}
+
+B: {"ie":22086758,"lam":{"binderInfo":"default","body":22086757,"name":390068,"type":22086553}}
+
+-- line 22996682
+A: {"forallE":{"binderInfo":"default","body":22090943,"name":390045,"type":22090934},"ie":22090944}
+
+B: {"forallE":{"binderInfo":"default","body":22090943,"name":390068,"type":22090934},"ie":22090944}
+
+-- line 22996751
+A: {"ie":22091013,"lam":{"binderInfo":"default","body":22091012,"name":390045,"type":22090989}}
+
+B: {"ie":22091013,"lam":{"binderInfo":"default","body":22091012,"name":390068,"type":22090989}}
+
+-- line 22997106
+A: {"forallE":{"binderInfo":"default","body":22091366,"name":390045,"type":22086214},"ie":22091367}
+
+B: {"forallE":{"binderInfo":"default","body":22091366,"name":390068,"type":22086214},"ie":22091367}
+
+-- line 22997186
+A: {"ie":22091447,"lam":{"binderInfo":"default","body":22091446,"name":390045,"type":22086553}}
+
+B: {"ie":22091447,"lam":{"binderInfo":"default","body":22091446,"name":390068,"type":22086553}}
+
+-- line 22997210
+A: {"forallE":{"binderInfo":"default","body":22091470,"name":390045,"type":22090934},"ie":22091471}
+
+B: {"forallE":{"binderInfo":"default","body":22091470,"name":390068,"type":22090934},"ie":22091471}
+
+-- line 22997237
+A: {"ie":22091498,"lam":{"binderInfo":"default","body":22091497,"name":390045,"type":22090989}}
+
+B: {"ie":22091498,"lam":{"binderInfo":"default","body":22091497,"name":390068,"type":22090989}}
+
+-- line 24013052
+A: {"in":789924,"str":{"pre":789923,"str":"_auto_104"}}
+
+B: {"in":789924,"str":{"pre":789923,"str":"_auto_103"}}
+
+-- line 24013212
+A: {"in":789925,"str":{"pre":789923,"str":"_auto_101"}}
+
+B: {"in":789925,"str":{"pre":789923,"str":"_auto_100"}}
+
+-- line 24085259
+A: {"in":790980,"str":{"pre":789923,"str":"_auto_110"}}
+
+B: {"in":790980,"str":{"pre":789923,"str":"_auto_109"}}
+
+-- line 24085261
+A: {"in":790981,"str":{"pre":789923,"str":"_auto_107"}}
+
+B: {"in":790981,"str":{"pre":789923,"str":"_auto_106"}}
+
+-- line 25206041
+A: {"in":805668,"str":{"pre":805667,"str":"_auto_103"}}
+
+B: {"in":805668,"str":{"pre":805667,"str":"_auto_102"}}
+
+-- line 25206043
+A: {"in":805669,"str":{"pre":805667,"str":"_auto_105"}}
+
+B: {"in":805669,"str":{"pre":805667,"str":"_auto_104"}}
+
+-- line 25206373
+A: {"in":805684,"str":{"pre":805667,"str":"_auto_98"}}
+
+B: {"in":805684,"str":{"pre":805667,"str":"_auto_97"}}
+
+-- line 25206375
+A: {"in":805685,"str":{"pre":805667,"str":"_auto_100"}}
+
+B: {"in":805685,"str":{"pre":805667,"str":"_auto_99"}}
+
+-- line 25216091
+A: {"in":805897,"str":{"pre":805667,"str":"_auto_82"}}
+
+B: {"in":805897,"str":{"pre":805667,"str":"_auto_81"}}
+
+-- line 26918144
+A: {"in":826242,"str":{"pre":712907,"str":"_auto_128"}}
+
+B: {"in":826242,"str":{"pre":712907,"str":"_auto_127"}}
+
+-- line 28454178
+A: {"in":840716,"str":{"pre":840715,"str":"_auto_20"}}
+
+B: {"in":840716,"str":{"pre":840715,"str":"_auto_19"}}
+
+-- line 28454180
+A: {"in":840717,"str":{"pre":840715,"str":"_auto_17"}}
+
+B: {"in":840717,"str":{"pre":840715,"str":"_auto_16"}}
+
+-- line 28543685
+A: {"in":841622,"str":{"pre":840715,"str":"_auto_28"}}
+
+B: {"in":841622,"str":{"pre":840715,"str":"_auto_27"}}
+
+-- line 28543687
+A: {"in":841623,"str":{"pre":840715,"str":"_auto_25"}}
+
+B: {"in":841623,"str":{"pre":840715,"str":"_auto_24"}}
+
+-- line 45755488
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44631757},"ie":44631758}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44631757},"ie":44631758}
+
+-- line 45755834
+A: {"ie":44632103,"lam":{"binderInfo":"default","body":44632102,"name":390068,"type":44631884}}
+
+B: {"ie":44632103,"lam":{"binderInfo":"default","body":44632102,"name":390045,"type":44631884}}
+
+-- line 45758421
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44634689},"ie":44634690}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44634689},"ie":44634690}
+
+-- line 45758760
+A: {"ie":44635029,"lam":{"binderInfo":"default","body":44635028,"name":390068,"type":44634810}}
+
+B: {"ie":44635029,"lam":{"binderInfo":"default","body":44635028,"name":390045,"type":44634810}}
+
+-- line 45762649
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44638917},"ie":44638918}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44638917},"ie":44638918}
+
+-- line 45762975
+A: {"ie":44639244,"lam":{"binderInfo":"default","body":44639243,"name":390068,"type":44639025}}
+
+B: {"ie":44639244,"lam":{"binderInfo":"default","body":44639243,"name":390045,"type":44639025}}
+
+-- line 45765458
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44641726},"ie":44641727}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44641726},"ie":44641727}
+
+-- line 45765767
+A: {"ie":44642036,"lam":{"binderInfo":"default","body":44642035,"name":390068,"type":44641817}}
+
+B: {"ie":44642036,"lam":{"binderInfo":"default","body":44642035,"name":390045,"type":44641817}}
+
+-- line 45769472
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44645740},"ie":44645741}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44645740},"ie":44645741}
+
+-- line 45769784
+A: {"ie":44646053,"lam":{"binderInfo":"default","body":44646052,"name":390068,"type":44645836}}
+
+B: {"ie":44646053,"lam":{"binderInfo":"default","body":44646052,"name":390045,"type":44645836}}
+
+-- line 45772046
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44648314},"ie":44648315}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44648314},"ie":44648315}
+
+-- line 45772381
+A: {"ie":44648650,"lam":{"binderInfo":"default","body":44648649,"name":390068,"type":44648431}}
+
+B: {"ie":44648650,"lam":{"binderInfo":"default","body":44648649,"name":390045,"type":44648431}}
+
+-- line 45775309
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44651577},"ie":44651578}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44651577},"ie":44651578}
+
+-- line 45775635
+A: {"ie":44651904,"lam":{"binderInfo":"default","body":44651903,"name":390068,"type":44651685}}
+
+B: {"ie":44651904,"lam":{"binderInfo":"default","body":44651903,"name":390045,"type":44651685}}
+
+-- line 45777736
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44654004},"ie":44654005}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44654004},"ie":44654005}
+
+-- line 45778046
+A: {"ie":44654315,"lam":{"binderInfo":"default","body":44654314,"name":390068,"type":44654096}}
+
+B: {"ie":44654315,"lam":{"binderInfo":"default","body":44654314,"name":390045,"type":44654096}}
+
+-- line 45780677
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44656945},"ie":44656946}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44656945},"ie":44656946}
+
+-- line 45780927
+A: {"ie":44657196,"lam":{"binderInfo":"default","body":44657195,"name":390068,"type":44656989}}
+
+B: {"ie":44657196,"lam":{"binderInfo":"default","body":44657195,"name":390045,"type":44656989}}
+
+-- line 45782819
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44659087},"ie":44659088}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44659087},"ie":44659088}
+
+-- line 45783078
+A: {"ie":44659347,"lam":{"binderInfo":"default","body":44659346,"name":390068,"type":44659133}}
+
+B: {"ie":44659347,"lam":{"binderInfo":"default","body":44659346,"name":390045,"type":44659133}}
+
+-- line 45786043
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44662311},"ie":44662312}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44662311},"ie":44662312}
+
+-- line 45786361
+A: {"ie":44662630,"lam":{"binderInfo":"default","body":44662629,"name":390068,"type":44662417}}
+
+B: {"ie":44662630,"lam":{"binderInfo":"default","body":44662629,"name":390045,"type":44662417}}
+
+-- line 45788344
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44664612},"ie":44664613}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44664612},"ie":44664613}
+
+-- line 45788652
+A: {"ie":44664921,"lam":{"binderInfo":"default","body":44664920,"name":390068,"type":44664708}}
+
+B: {"ie":44664921,"lam":{"binderInfo":"default","body":44664920,"name":390045,"type":44664708}}
+
+-- line 45791331
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44667599},"ie":44667600}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44667599},"ie":44667600}
+
+-- line 45791580
+A: {"ie":44667849,"lam":{"binderInfo":"default","body":44667848,"name":390068,"type":44667643}}
+
+B: {"ie":44667849,"lam":{"binderInfo":"default","body":44667848,"name":390045,"type":44667643}}
+
+-- line 45793312
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44669580},"ie":44669581}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44669580},"ie":44669581}
+
+-- line 45793601
+A: {"ie":44669870,"lam":{"binderInfo":"default","body":44669869,"name":390068,"type":44669654}}
+
+B: {"ie":44669870,"lam":{"binderInfo":"default","body":44669869,"name":390045,"type":44669654}}
+
+-- line 45795908
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44672176},"ie":44672177}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44672176},"ie":44672177}
+
+-- line 45796188
+A: {"ie":44672457,"lam":{"binderInfo":"default","body":44672456,"name":390068,"type":44672245}}
+
+B: {"ie":44672457,"lam":{"binderInfo":"default","body":44672456,"name":390045,"type":44672245}}
+
+-- line 45798187
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44674455},"ie":44674456}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44674455},"ie":44674456}
+
+-- line 45798502
+A: {"ie":44674771,"lam":{"binderInfo":"default","body":44674770,"name":390068,"type":44674558}}
+
+B: {"ie":44674771,"lam":{"binderInfo":"default","body":44674770,"name":390045,"type":44674558}}
+
+-- line 45801122
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44677390},"ie":44677391}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44677390},"ie":44677391}
+
+-- line 45801450
+A: {"ie":44677719,"lam":{"binderInfo":"default","body":44677718,"name":390068,"type":44677498}}
+
+B: {"ie":44677719,"lam":{"binderInfo":"default","body":44677718,"name":390045,"type":44677498}}
+
+-- line 45804598
+A: {"forallE":{"binderInfo":"default","body":18910499,"name":390068,"type":44680866},"ie":44680867}
+
+B: {"forallE":{"binderInfo":"default","body":18910499,"name":390045,"type":44680866},"ie":44680867}
+

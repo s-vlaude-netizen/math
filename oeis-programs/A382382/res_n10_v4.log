@@ -1,0 +1,17 @@
+n=10 k=114 none nodes=28332618 wall 179 s
+n=10 k=113 none nodes=30468854 wall 196 s
+n=10 k=115 none nodes=36355216 wall 223 s
+n=10 k=116 none nodes=33676340 wall 221 s
+n=10 k=117 none nodes=42609784 wall 334 s
+n=10 k=118 none nodes=40579818 wall 328 s
+n=10 k=120 none nodes=47028979 wall 452 s
+n=10 k=119 none nodes=49819229 wall 489 s
+n=10 k=121 none nodes=60130971 wall 549 s
+n=10 k=122 none nodes=57237284 wall 549 s
+n=10 k=124 none nodes=66890745 wall 608 s
+n=10 k=123 none nodes=72704932 wall 661 s
+n=10 k=126 none nodes=77033027 wall 852 s
+n=10 k=125 none nodes=85397034 wall 950 s
+n=10 k=128 none nodes=90996387 wall 1782 s
+n=10 k=127 none nodes=100485230 wall 1898 s
+n=10 k=129 EXISTS nodes=26088345 witness: 0 4 58 60 79 92 106 109 121 129 wall 347 s

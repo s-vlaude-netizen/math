@@ -1,0 +1,1196 @@
+diff --git a/src/Lib/Adelic/Adeles/AdeleTopology.lean b/src/Lib/Adelic/Adeles/AdeleTopology.lean
+index 8f1f87b..494c23f 100644
+--- a/src/Lib/Adelic/Adeles/AdeleTopology.lean
++++ b/src/Lib/Adelic/Adeles/AdeleTopology.lean
+@@ -3,7 +3,6 @@ import Lib.General.Analysis.OstrowskiTaussky
+ noncomputable section
+ open Nat Set Fact IsIntegralClosure IsLocalRing NumberField RestrictedProduct Valued WithZero
+   WithZeroTopology IsDedekindDomain.HeightOneSpectrum integer
+-attribute [-simp] multiplicity_eq_one_of_not_finiteMultiplicity
+ variable {E : Type*} [Field E] [NumberField E] (w : FinPlace E) (x : 𝔸f E) {a : 𝓞 E}
+ lemma residue_eq_iff_valuation_sub_lt_one {F Γ} [Field F] [LinearOrderedCommGroupWithZero Γ] {v :
+   Valuation F Γ} {a b : v.valuationSubring} :
+diff --git a/src/Lib/Adelic/Adeles/AdelicModulus.lean b/src/Lib/Adelic/Adeles/AdelicModulus.lean
+index 0f64eaa..19cdcbe 100644
+--- a/src/Lib/Adelic/Adeles/AdelicModulus.lean
++++ b/src/Lib/Adelic/Adeles/AdelicModulus.lean
+@@ -9,7 +9,7 @@ variable {E n : Type*} [Field E] [NumberField E] [Fintype n] {w : FinPlace E} (a
+ lemma v_uniformizer_inv_mul_le_one_iff {y} : v ((uniformizer w).1⁻¹ * y) ≤ 1 ↔
+   v y < 1 := by simp [← lt_mul_exp_iff_le]
+ lemma norm_locField_eq_q_zpow {x : LocField w} : x ≠ 0 → ‖x‖ = w.q ^ (v x).log := by
+-  simp_all [FinitePlace.norm_def, WithZeroMulInt.toNNReal, toAdd_unzero_eq_log]
++  simp_all [FinitePlace.norm_def, WithZeroMulInt.toNNReal]
+ lemma eq_norm_inv_of_uniformizer (χ : (LocField w)ˣ →* ℝ) (h : ∀ {x}, v x.1 = exp (-1) → χ x = w.q)
+   {x} : χ x = ‖x.1‖⁻¹ := by simpa [norm_locField_eq_q_zpow, h (v_uniformizer w), field] using @h (x
+   * uniformizer w ^ (v x.1).log * uniformizer w) (by simp [WithZero.exp_neg, -inv_exp])
+diff --git a/src/Lib/Adelic/CuspForms/Definite.lean b/src/Lib/Adelic/CuspForms/Definite.lean
+index 805cbd4..4c60982 100644
+--- a/src/Lib/Adelic/CuspForms/Definite.lean
++++ b/src/Lib/Adelic/CuspForms/Definite.lean
+@@ -32,7 +32,7 @@ lemma IsRapid.comp_mul_right (h : V.IsRapid F) {x} : V.IsRapid (F <| · * x) | B
+     le_abs_self (_ ^ B), (h B).choose_spec] <;> aesop)⟩
+ lemma IsRapid.integrable : V.IsRapid F → Continuous F → MeasureTheory.Integrable F V.quotMeasure :=
+   (IsBoundedMeasurable.of ·.bounded · |>.memLp_top.integrable le_top)
+-noncomputable def rapidFunctions : Subrepresentation (finRightRep E s) := ⟨.ofLinearComb {y |
++def rapidFunctions : Subrepresentation (finRightRep E s) := ⟨.ofLinearComb {y |
+   V.IsAutomorphic y ∧ V.IsRapid y} ⟨0, isAutomorphic_const .., (⟨·, by simp⟩)⟩ fun _ ⟨a, c⟩ _ ⟨b,
+   d⟩ u v ↦ ⟨a.map₂ b
+   (u * · + v * ·), fun _ ↦ ⟨_, (by simp; grw [norm_add_le, add_mul] <;> simp; grw [(c _).choose_spec
+diff --git a/src/Lib/Adelic/Hecke/ClassMean.lean b/src/Lib/Adelic/Hecke/ClassMean.lean
+index e8bb940..f84a38f 100644
+--- a/src/Lib/Adelic/Hecke/ClassMean.lean
++++ b/src/Lib/Adelic/Hecke/ClassMean.lean
+@@ -30,7 +30,7 @@ lemma exists_transporter {Δ} {u : Δ → G} (i : Injective u := by exact inject
+   g⁻¹ * u γ * h ∈ K) ∧ #s = if mk Γ K g = mk Γ K h then .card (classAut Γ K g) else 0 := by
+   simp_rw [eq, card_eq_fintype_card]; split; choose a _ _ _ using ‹_›
+   use ((univ.map ⟨_, (classAut Γ K g).subtype_injective⟩).map (Equiv.divRight a)).preimage u i.injOn
+-  simp_all [card_preimage, filter_eq_self.2, ← mul_assoc, Set.subset_def]
++  simp_all [card_preimage, filter_eq_self.2, ← mul_assoc]
+   aesop (add simp inv_mul_eq_iff_eq_mul.symm)
+ variable {Γ K K' f} (hl : Γ.FixesLeft f) (free : ∀ g, classAut Γ K g = ⊥) (hK : K ≤ rightStab f)
+ section
+diff --git a/src/Lib/Adelic/Hecke/ClassSumBounds.lean b/src/Lib/Adelic/Hecke/ClassSumBounds.lean
+index 9d2db88..9c52272 100644
+--- a/src/Lib/Adelic/Hecke/ClassSumBounds.lean
++++ b/src/Lib/Adelic/Hecke/ClassSumBounds.lean
+@@ -1,9 +1,4 @@
+-import Lib.Weil.Construction.FockThetaFunctions
+-import Lib.CM.FormalGroup.FormalHeight
+-import Lib.LocalGL.Green.LabelIdempotents
+-import Lib.SiegelWeil.Formula.ZeroTermHeight
+ import Lib.ClassField.HeckeCharacter.LevelModulus
+-import Lib.Cohomology.Etale.TestRings
+ open NumberField HasFiniteType Nat
+ variable {E V} [Field E] [CMType E] [Fintype V] {p} [Fact (Nat.Prime p)] {κ : InfinitePlace E → _}
+   {G} [Group G] [TopologicalSpace G] {Γ K} [@HasFiniteType G _ Γ K _] {B} {f : G →
+diff --git a/src/Lib/Adelic/QuotientMeasure/Packing.lean b/src/Lib/Adelic/QuotientMeasure/Packing.lean
+index 26e9ec5..df71779 100644
+--- a/src/Lib/Adelic/QuotientMeasure/Packing.lean
++++ b/src/Lib/Adelic/QuotientMeasure/Packing.lean
+@@ -61,7 +61,7 @@ lemma integral_rpow_neg_le_of_layers {K} (A : ℝ) {e d : ℕ} {S} {_ : Measurab
+                 repeat rw [lintegral_rpow_eq_lintegral_meas_le_mul]
+                 nth_grw 1 [hc, ENNReal.ofReal_mul, mul_assoc, setLIntegral_mono' _ fun t o ↦ ?_]
+   all_goals simp [*, EventuallyLE, (h _).trans', m.aemeasurable, hA.trans_le', mul_nonneg, field,
+-    rpow_nonneg, (m.pow_const (-A)).aestronglyMeasurable] <;> try finiteness
++    rpow_nonneg, (m.pow_const (-A)).aestronglyMeasurable]; try finiteness
+   by_cases t ≤ 1 <;> simp_all [le_inv_comm₀ o.out, (h _).trans_lt', ← one_le_inv₀, mt (h _).trans]
+   grw [H] <;> simp (disch := bound) [*, rpow_sub, rpow_mul, mul_pow, division_def]
+   ac_nf
+diff --git a/src/Lib/Adelic/Transference/MassBasic.lean b/src/Lib/Adelic/Transference/MassBasic.lean
+index 9278422..f48a37e 100644
+--- a/src/Lib/Adelic/Transference/MassBasic.lean
++++ b/src/Lib/Adelic/Transference/MassBasic.lean
+@@ -1,6 +1,5 @@
+ import Lib.Adelic.Adeles.AdditiveCharBasic
+ import Lib.Adelic.Reduction.FirstMinimum
+-import Lib.Adelic.Reduction.MahlerForms
+ open Fintype Function Matrix NumberField PiLp QuotientGroup RealInnerProductSpace Space Submodule U
+ section
+ variable {E n : Type*} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ}
+diff --git a/src/Lib/CM/LocalHeight/IsogenyIntegrality.lean b/src/Lib/CM/LocalHeight/IsogenyIntegrality.lean
+index 740c578..f8df1f9 100644
+--- a/src/Lib/CM/LocalHeight/IsogenyIntegrality.lean
++++ b/src/Lib/CM/LocalHeight/IsogenyIntegrality.lean
+@@ -43,7 +43,7 @@ lemma exists_val_coeff_le_val_eval {K σ n} [Field K] [IsAlgClosed K] (v : Valua
+     choose! k w _ using Set.exists_upper_bound_image f.support
+       (v.valuationSubring.valuation ∘ f.coeff) (by simp)
+     use f.coeff k, MvPolynomial.monomial k 1 + ∑ n ∈ f.support \ {k}, MvPolynomial.monomial n (w n)
+-    simp_all [coeff_sum, MvPolynomial.ext_iff]; use ⟨k, by simp⟩, by grind)
++    simp_all [MvPolynomial.ext_iff]; use ⟨k, by simp⟩, by grind)
+   have := ((of_isIntegrallyClosedIn K).of_surjective
+     (@residue_surjective v.valuationSubring _ _)).isAlgClosed
+   peel residue_surjective.comp_left.exists.1 (not_forall.1 (finprod_ne_zero hg ∘ funext))
+diff --git a/src/Lib/CM/Sigma/CurveTheta.lean b/src/Lib/CM/Sigma/CurveTheta.lean
+index 97ebeac..d01764c 100644
+--- a/src/Lib/CM/Sigma/CurveTheta.lean
++++ b/src/Lib/CM/Sigma/CurveTheta.lean
+@@ -139,7 +139,7 @@ lemma CMLattice.exists_latticeModule_eq_scaledIdeal C : ∃ x, latticeModule C =
+   have ⟨m, n, h⟩ := mem_lattice.1 (C.5 quadGen_mem_quadInt C.ω₂_mem_lattice)
+   ⟨(.mk0 _ (C.indep.ne_zero 0), .mk0 (spanFinset _ {1, ↑m / (⟨quadGen _, (c₀ d).1.2⟩ - ↑n)} id) (by
+   simp)), by erw [← C.latticeModule.span_eq, span_span_of_tower]; simp [scaledIdeal, map_span,
+-    span_mul_span, image_pair]; grind [show quadGen d ≠ n by simp [quadGen, Complex.ext_iff, ne]]⟩
++    span_mul_span]; grind [show quadGen d ≠ n by simp [quadGen, Complex.ext_iff, ne]]⟩
+ lemma CMLattice.exists_latticeModule_eq_scaledIdeal_mul 𝔠 C : ∃ D u, latticeModule D = scaledIdeal d
+   (u, 𝔠) * latticeModule C := have ⟨(v, 𝔞), e⟩ := C.exists_latticeModule_eq_scaledIdeal
+   (QuadField.exists_latticeModule_eq_scaledIdeal (𝔠 * 𝔞)).imp fun _ ↦
+diff --git a/src/Lib/CM/Sigma/SigmaFunction.lean b/src/Lib/CM/Sigma/SigmaFunction.lean
+index 3dac221..f3f2fc1 100644
+--- a/src/Lib/CM/Sigma/SigmaFunction.lean
++++ b/src/Lib/CM/Sigma/SigmaFunction.lean
+@@ -82,7 +82,7 @@ lemma IsAppellHumbert.thetaSpace_two_eq_span [h : IsAppellHumbert L.hermitianFor
+     ).span_eq_top_of_card_eq_finrank (b := ![⟨_, pow hf 2⟩, ⟨Q, this, Subtype.forall'.2 fun l
+     ↦ L.eq_of_eq_off_lattice 0 (by simp [Q, add_mem_cancel_right, hf.2, ← exp_nsmul]; grind)⟩])
+     (by simp [finrank_thetaSpace_nsmul])).map (thetaSpace ..).subtype)
+-  simp_all [Submodule.map_span, image_pair, SetLike.ext_iff, Submodule.mem_span_pair, ← forall_and]
++  simp_all [Submodule.map_span, SetLike.ext_iff, Submodule.mem_span_pair, ← forall_and]
+   intro; grind [h.exists_apply_ne_zero ‹_› 2 (by lia)]
+ lemma exists_sigma : ∃ f ∈ L.hermitianForm.thetaSpace (sigmaSign L), f.Odd ∧ deriv f 0 = 1 := by
+   let ⟨f, hf, hf0⟩ := (@isAppellHumbert_hermitianForm L).exists_theta_ne_zero
+diff --git a/src/Lib/ClassField/HeckeL/EulerProduct.lean b/src/Lib/ClassField/HeckeL/EulerProduct.lean
+index 73a143f..9758576 100644
+--- a/src/Lib/ClassField/HeckeL/EulerProduct.lean
++++ b/src/Lib/ClassField/HeckeL/EulerProduct.lean
+@@ -1,4 +1,3 @@
+-import Lib.ClassField.GaloisCohomology.CyclicClass
+ import Lib.PadicHodge.Crystalline.NonUnitalUnits
+ import Lib.Adelic.Adeles.AdeleIdempotent
+ noncomputable section
+@@ -64,18 +63,13 @@ attribute [local simp] Nat.minFac_pos slitPlane_ne_zero dedekindZeta_residue_ne_
+   LSeries.term_of_ne_zero' ne_zero_of_one_lt_re Real.rpow_neg cpow_neg
+ lemma sum_inv_minFac_sq_le_finrank (u : Finset (FinPlace K)) : ∑ v ∈ u, (v.q.minFac ^ 2 : ℝ)⁻¹ ≤
+   finrank ℚ K := by
+-  have c {p : Ideal ℤ} [p.IsMaximal] (h : p ≠ ⊥) :
+-      #(IsDedekindDomain.primesOverFinset p (𝓞 K)) ≤ finrank ℚ K := by
+-    rw [← RingOfIntegers.rank, ← sum_ramification_inertia_eq_finrank p, ← Set.ncard_coe_finset,
+-      IsDedekindDomain.coe_primesOverFinset h, ← Nat.card_coe_set_eq, Nat.card_eq_fintype_card,
+-      Fintype.card_eq_sum_ones]
+-    exact sum_le_sum fun q _ ↦ mul_pos (ramificationIdx_pos ..) (inertiaDeg_pos ..)
+   grw [sum_comp fun n ↦ (_ ^ 2)⁻¹, sum_le_sum fun n h ↦ nsmul_le_nsmul_left _ ((mem_image.1 h).rec
+     fun v e ↦ by grw [card_le_card_of_injOn _ (fun w _ ↦ (IsDedekindDomain.coe_primesOverFinset
+     (v.under ℤ).3 _).ge ⟨w.2, ⟨ext (by
+     simp_all [Int.cast_mem_ideal_iff, ← fun v : FinPlace K ↦ (v.1.under
+     ℤ).absNorm_pow_inertiaDeg v.1, (Nat.absNorm_under_prime _).pow_minFac (inertiaDeg_pos ..).ne'])
+-    ⟩⟩) asIdeal_injective.injOn, c (ne_bot _)]), ← smul_sum,
++    ⟩⟩) asIdeal_injective.injOn,
++    Ideal.card_primesOverFinset_le_finrank (R := ℤ) (𝓞 K) ℚ K (ne_bot _)]), ← smul_sum,
+     image_subset_iff.2 fun v h ↦ mem_Ioo.2 ⟨(Nat.minFac_prime v.one_lt_q.ne').one_lt,
+     le_sup (f := (·.q.minFac + 1)) h⟩, sum_Ioo_inv_sq_le] <;> bound
+ variable {a b} (ha : ∀ v, ‖a v‖ ≤ 1) {l l'}
+diff --git a/src/Lib/ClassField/Local/ArtinMapAtPlace.lean b/src/Lib/ClassField/Local/ArtinMapAtPlace.lean
+index e53d307..69fb929 100644
+--- a/src/Lib/ClassField/Local/ArtinMapAtPlace.lean
++++ b/src/Lib/ClassField/Local/ArtinMapAtPlace.lean
+@@ -193,7 +193,7 @@ lemma exists_localArtin_eq_tameGenerator : ∃ u a, localArtin _ A w u = ⟦⟨_
+   use g, (mem_unitGroup_iff ..).2 hg, e, (eq_top_iff' _).1 (eq_top_of_le_card _ (by
+     erw [Nat.card_zpowers, Nat.card_units, card_ResField]
+     exact let r := _; Nat.le_of_dvd (orderOf_pos r) (p.2 _ ((eq_of_val_sub_lt_one ?N (by rw
+-        [pow_right_comm, p.1, one_pow]) (by simp [exp_neg, -inv_exp])
++        [pow_right_comm, p.1, one_pow]) (by simp [-inv_exp])
+         (inertia_pow_smul_div h.tameGenerator.2 ?N Y _ ▸ (h.localArtin_tame_symbol u
+       (by aesop) (e ▸ map_pow ..) Y).1 (residue_eq_iff_valuation_sub_lt_one.1 (val_inj.2
+       (pow_orderOf_eq_one r))))).trans (map_one _))))), hg
+diff --git a/src/Lib/ClassField/LocalDuality/CrystallineDuality.lean b/src/Lib/ClassField/LocalDuality/CrystallineDuality.lean
+index faf2aae..a0a2d6a 100644
+--- a/src/Lib/ClassField/LocalDuality/CrystallineDuality.lean
++++ b/src/Lib/ClassField/LocalDuality/CrystallineDuality.lean
+@@ -1,6 +1,4 @@
+ import Lib.PadicHodge.BlochKato.BlochKato
+-import Lib.CM.FormalGroup.FormalHeight
+-import Lib.Weil.Construction.FockThetaFunctions
+ open Lift Module LE Submodule Function crysCocycles NeZero AddSubgroup Multiset Topology Nat Algebra
+   LinearMap IsDiscreteValuationRing PadicInt MulAction Equiv DFunLike IsLocalGalois
+ variable {ℓ} [ThePrime ℓ] {R Γ : Type} [CommRing R] [PadicIntegerRing R ℓ] [Group Γ]
+diff --git a/src/Lib/ClassField/Places/SelmerDefs.lean b/src/Lib/ClassField/Places/SelmerDefs.lean
+index e665954..93e6358 100644
+--- a/src/Lib/ClassField/Places/SelmerDefs.lean
++++ b/src/Lib/ClassField/Places/SelmerDefs.lean
+@@ -1,6 +1,5 @@
+ import Lib.Adelic.Adeles.LocalComponents
+ import Lib.General.NumberTheory.StableLattice
+-import Lib.ClassField.HeckeCharacter.CharacterLevels
+ import Lib.ClassField.Local.ArtinMapAtPlace
+ noncomputable section
+ variable {ℓ : ℕ} [Fact ℓ.Prime] (E : Type) [Field E] [EmbeddedNumberField E]
+diff --git a/src/Lib/Cohomology/Duality/Contraction.lean b/src/Lib/Cohomology/Duality/Contraction.lean
+index 4e1f60c..669f090 100644
+--- a/src/Lib/Cohomology/Duality/Contraction.lean
++++ b/src/Lib/Cohomology/Duality/Contraction.lean
+@@ -96,7 +96,7 @@ lemma lerayHirsch_bijective_of_repr [Finite I] {φ} {θ : ∀ i, H (restrictAlon
+   (have j {D} [Category D] N {F} : Injective fun x c ↦
+     pullbackAlong (G := F) (freeAb.map (@sigma.ι D _ _ N c)) x :=
+     fun _ _ e ↦ DirectSum.ext fun m ↦ (sigma_bijective ..).1 (by simpa using congr(($e · m)))
+-  .of_comp_left (by exact (funext₂ fun x c ↦
++  .of_comp_left ( (funext₂ fun x c ↦
+     lerayHirsch_mapRange_comp θ map_homClass x).subst ((Bijective.piMap (h ∘'
+     X)).comp ⟨fun x y e ↦ Finsupp.ext fun i ↦ j _ congr(($e · i)), fun w ↦ by
+     choose y _ using fun i ↦ (sigma_bijective ..).2 (w · i 0)
+diff --git a/src/Lib/Cohomology/Etale/BijectiveComparisons.lean b/src/Lib/Cohomology/Etale/BijectiveComparisons.lean
+index 686609a..9d05306 100644
+--- a/src/Lib/Cohomology/Etale/BijectiveComparisons.lean
++++ b/src/Lib/Cohomology/Etale/BijectiveComparisons.lean
+@@ -52,7 +52,7 @@ lemma pointMap_id_bijective_of_fullyFaithful (ψ : C ⥤ C') [ψ.Full] [ψ.Faith
+   AllBijective (@pointMap _ _ (ψ ⋙ reprBy _) c ⟨𝟙 _⟩ ·) := fun _ ↦
+   ULift.map_bijective.2 ((homFromEquiv (.refl _)).bijective.comp ⟨by grind, ψ.map_surjective⟩)
+ namespace Comparison
+-noncomputable def homOfValue := AddMonoidHom.mk' (fun x ↦
++def homOfValue := AddMonoidHom.mk' (fun x ↦
+   freeAbMap u ≫ whiskerLeft _ ((homReprEquiv ..).symm x) ≫ c.coeffHom) (by bound)
+ variable {c} {c' : Comparison F' F''} {α : N' ⟶ _ ⋙ N} {α' : N'' ⟶ _}
+ lemma IsBijective.trans_iff (h : c'.IsBijective α') {γ} (e : α' ≫ whiskerLeft _ α =
+diff --git a/src/Lib/Cohomology/Kunneth/LerayHirschBasis.lean b/src/Lib/Cohomology/Kunneth/LerayHirschBasis.lean
+index 235c677..f012e25 100644
+--- a/src/Lib/Cohomology/Kunneth/LerayHirschBasis.lean
++++ b/src/Lib/Cohomology/Kunneth/LerayHirschBasis.lean
+@@ -3,7 +3,7 @@ seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
+   CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv
+   CategoryTheory.Abelian.Ext.mapExactFunctor
+ open CategoryTheory Classical CommAlgCat Finsupp IsLocalRing TotalH ObjectProperty
+-noncomputable def IdealFamily.ofMaximalIdeal {A} [CommRing A] [IsLocalRing A] :
++def IdealFamily.ofMaximalIdeal {A} [CommRing A] [IsLocalRing A] :
+   IdealFamily (ringOf (𝟭 (TestOver A))) :=
+   ⟨fun c ↦ (maximalIdeal A).map (algebraMap A c.1), (·.1.1.comp_algebraMap ▸ Ideal.map_map ..)⟩
+ variable {ℓ A} [CommRing A] [InvertsPrime A ℓ] {D} [Category D] {g : D ⥤ TestOver A}
+diff --git a/src/Lib/Cohomology/PointClass/HomogeneousCoords.lean b/src/Lib/Cohomology/PointClass/HomogeneousCoords.lean
+index 9e1384f..8cadb2a 100644
+--- a/src/Lib/Cohomology/PointClass/HomogeneousCoords.lean
++++ b/src/Lib/Cohomology/PointClass/HomogeneousCoords.lean
+@@ -6,7 +6,7 @@ variable {k L ι A B C : Type} [Field k] [Field L] [Algebra k L] [CommRing A] [A
+   + 1) → homogeneousSubmodule ι k 1) {F : MvPolynomial ι k} (φ : A →ₐ[k] C) (ψ : A →ₐ[k] L)
+ variable (k g v) in def IsHomogSolution := ∀ ⦃n F⦄, @IsHomogeneous _ k _ F n → F.aeval g = 0 →
+   F.aeval v = 0
+-noncomputable abbrev evalForms v j := ((Λ j).1.aeval v : A)
++abbrev evalForms v j := ((Λ j).1.aeval v : A)
+ @[grind =>] lemma aeval_smul_of_isHomogeneous {n} : F.IsHomogeneous n → aeval (u • v) F =
+   u ^ n * aeval v F := (eval₂_mul_of_isHomogeneous · ..)
+ lemma IsHomogSolution.of_ker {D} [CommRing D] [Algebra k D] (ψ : A →ₐ[k] D) : (∀ r, φ r = 0 →
+diff --git a/src/Lib/Cohomology/SmoothBaseChange/SmoothBaseChange.lean b/src/Lib/Cohomology/SmoothBaseChange/SmoothBaseChange.lean
+index f77f0e0..02367a3 100644
+--- a/src/Lib/Cohomology/SmoothBaseChange/SmoothBaseChange.lean
++++ b/src/Lib/Cohomology/SmoothBaseChange/SmoothBaseChange.lean
+@@ -28,7 +28,7 @@ lemma ComparedTheory.mem_of_isClosedClass_of_isCharting [PreValuationRing A] {P}
+     ⟨q, g, _⟩ ↦ ⟨p, f * a q * g, by aesop (add simp testUnitLocus)⟩⟩) (⟨·, 1, by simp⟩))))) :))))
+ end
+ variable {ℓ} [ThePrime ℓ] {R : CommRingCat} (A) [CommRing A] [Algebra R A] (Y : Over (Spec R))
+-noncomputable def algToBaseChange : algPointsOf A R Y ⟶ forget₂ .. ⋙ geomPoints R A Y :=
++def algToBaseChange : algPointsOf A R Y ⟶ forget₂ .. ⋙ geomPoints R A Y :=
+   ⟨fun c ↦ ↾(⟨(⟨_⟩, ⟨ofHom _⟩), congr(⟨$(Spec.homEquiv.eq_symm_apply.1 ·.1.w)⟩)⟩), fun _ _ f ↦ by
+   ext; exact baseChangeOf.ext rfl (f.1.2 · |>.symm)⟩
+ lemma isBijective_algToBaseChange F : (Comparison.restrict (TestOver.toTest A) F).IsBijective
+diff --git a/src/Lib/Cyclotomic/OddSha/OddShaBound.lean b/src/Lib/Cyclotomic/OddSha/OddShaBound.lean
+index 7e66a3b..65d81a7 100644
+--- a/src/Lib/Cyclotomic/OddSha/OddShaBound.lean
++++ b/src/Lib/Cyclotomic/OddSha/OddShaBound.lean
+@@ -15,18 +15,13 @@ lemma exists_detecting_points_cocycles {N E} [NeZero N] [Field E] [EmbeddedNumbe
+   refine ⟨.image (Sum.elim (invFun f) (r ∘ b)) .univ, fun y a c ↦ Finset.card_image_le.trans ?_,
+     @fun O _ _ n _ z s t ↦
+     (fun k (h : l ^ k • z = 0) ↦ ?_) n (funext₂ (by simp [↓nsmul_quot_eq_zero]))⟩
+-  · have d {p : Ideal ℤ} [p.IsMaximal] (h : p ≠ ⊥) : (IsDedekindDomain.primesOverFinset p
+-        (NumberField.RingOfIntegers (cycloField M))).card ≤ Module.finrank ℚ (cycloField M) := by
+-      rw [← NumberField.RingOfIntegers.rank, ← sum_ramification_inertia_eq_finrank p,
+-        ← Set.ncard_coe_finset, IsDedekindDomain.coe_primesOverFinset h, ← Nat.card_coe_set_eq,
+-        Nat.card_eq_fintype_card, Fintype.card_eq_sum_ones]
+-      exact Finset.sum_le_sum fun q _ ↦ mul_pos (ramificationIdx_pos ..) (inertiaDeg_pos ..)
+-    apply Nat.le_of_dvd at hh
++  · apply Nat.le_of_dvd at hh
+     grw [classNumber_le, j, natAbs_discr M, Nat.div_le_self, M.lt_two_pow_self.le, ← hm,
+       Set.ncard_congr' (.trans (.subtypeEquivRight (by simp [placesDividing]))
+       (equivPrimesOver _ (p := span {(l : ℤ)}) _)), ← IsDedekindDomain.coe_primesOverFinset] at hh
+     simp [← pow_mul, ← pow_add, pow_le_pow_iff_right₀] at *
+-    grw [d, finrank M, Nat.totient_le, hM, a, c] at *
++    grw [Ideal.card_primesOverFinset_le_finrank (R := ℤ) (NumberField.RingOfIntegers (cycloField M))
++      ℚ (cycloField M), finrank M, Nat.totient_le, hM, a, c] at *
+     nlinarith [Nat.zero_le (y ^ 15)]
+     all_goals first | omega | simp [ne, NumberField.classNumber, Ne.pos, i]
+   induction' k with _ ih generalizing z <;> ext1 g; simp [↓← h]
+diff --git a/src/Lib/DiscreteSeries/Bruhat/BigCell.lean b/src/Lib/DiscreteSeries/Bruhat/BigCell.lean
+index 4f9eb86..4259ff9 100644
+--- a/src/Lib/DiscreteSeries/Bruhat/BigCell.lean
++++ b/src/Lib/DiscreteSeries/Bruhat/BigCell.lean
+@@ -212,7 +212,7 @@ lemma measurable_unitary_of_coe [H : IsHermUnit T.splitGram]
+     Measurable (floorWeyl l : A → T.G) :=
+   measurable_unitary_of_coe (by
+   have : Measurable (@IsUnit A _) := measurableEmbedding_units_val.measurableSet_range.mem
+-  repeat apply measurable_pi_lambda <;> intro
++  repeat apply measurable_pi_lambda; intro
+   simp [floorWeyl, weylOn, eq_ite_iff]; apply_rules [Measurable.ite] <;> measurability)
+ @[fun_prop] lemma continuous_heisenbergElem [H : IsHermUnit T.splitGram]
+     {a} : Continuous (heisenbergElem (T := T) a) :=
+diff --git a/src/Lib/DiscreteSeries/Haar/SphereFibreIntegral.lean b/src/Lib/DiscreteSeries/Haar/SphereFibreIntegral.lean
+index a80f0e8..6affb29 100644
+--- a/src/Lib/DiscreteSeries/Haar/SphereFibreIntegral.lean
++++ b/src/Lib/DiscreteSeries/Haar/SphereFibreIntegral.lean
+@@ -15,7 +15,7 @@ lemma lintegral_cayleyDensity_skewColumnEquiv {n} [Fintype n] (k₀ : n) η {a}
+     mul_rpow, rpow_neg_eq_inv_rpow, mul_left_comm, ENNReal.ofReal_mul, mul_assoc]
+   case' p => erw [← ENNReal.ofReal_mul, mul_div, ← mul_rpow, ← norm_mul, ← mul_assoc]; simp [
+     cayleyDensity, rpow_neg, rpow_mul, -norm_mul, -Complex.norm_mul, -Nat.cast_add]; congr
+-  any_goals first | fun_prop | finiteness | simp [*] <;> grind
++  any_goals first | fun_prop | finiteness | simp [*]; grind
+   convert det_updateCol_sum _ k₀ (val.extend w 1) ▸ twoBlockTriangular_det₀ _ (· = k₀)
+     (Subtype.forall'.2 _); aesop
+   repeat simp [*, toSquareBlockProp, entrywise, mk_eq_add_mul_I,
+diff --git a/src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean b/src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean
+index 5299e76..5072b38 100644
+--- a/src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean
++++ b/src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean
+@@ -99,7 +99,7 @@ include hv in lemma re_integratedRep_dsKernel_pos (hp : ∀ z, z.1.1.PosDef →
+   exact integrable_of_compactSpace (by fun_prop (disch := simp [P, ← mul_assoc]))
+ include hv hc hl
+ attribute [local simp] WithLp.ext_iff IsKHighest in
+-attribute [-simp] Complex.coe_smul coe_inner coe_norm Subtype.forall casimir ne_of_gt in
++attribute [-simp] Complex.coe_smul coe_inner Subtype.forall casimir ne_of_gt in
+ omit [CompleteSpace X] in
+ lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v) * l.dsCoeff g := by
+   obtain ⟨⟨H, _, _, j, f, U⟩⟩ := hu.exists_innerProductSpace, hd.form_E_eq_sign_mul hu; let x :=
+@@ -127,7 +127,7 @@ lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v
+     (by simpa [-sub_eq_zero, ← f, ← hg.toL2_spec.2, mem_orthogonal', ↓inner_smul_left] using!
+     mem_orthogonal_filtration_of_casimirK 0 I (W 1) _ (W
+     (-inner ℂ x x)).casimirK_eq_smul (by simp) ((W 1).filtration_le_of_word_mem (innerSLFlip ℂ
+-    _).ker (by simp +contextual [I.1, (W _).2, -neg_smul]) (by simp [*, word, coe_norm]))) g
++    _).ker (by simp +contextual [I.1, (W _).2, -neg_smul]) (by simp [*, word]))) g
+ include hf in
+ lemma integratedRep_fix_of_isKHighest (hr : ∀ g, ∫ y, f y * l.dsKernel (y⁻¹ * g) = l.dsKernel g) :
+   integratedRep π f (ι v) = ι v := by
+diff --git a/src/Lib/GLn/Dual/ClassSum.lean b/src/Lib/GLn/Dual/ClassSum.lean
+index c998b31..f25dea6 100644
+--- a/src/Lib/GLn/Dual/ClassSum.lean
++++ b/src/Lib/GLn/Dual/ClassSum.lean
+@@ -29,7 +29,7 @@ lemma map_cartanProduct (y : WeylIndex N kp → ℂ) (η : WeylIndex m km → 
+   funext (by simp_all [cartanProduct, ← mul_inclMatrix, ← map_inclMatrix f, schur_map, entrywise])
+ lemma mixedCartan_mulVec_cartanProduct y η : (mixedCartan n kp km).1.map (↑) *ᵥ cartanProduct ε 1 y
+   η = (vecMulVec (schur _ (fun _ ↦ inclMatrix K (ε ∘ inl)) *ᵥ y) (schur _ (fun _ ↦
+-  inclMatrix K (ε ∘ inr)) *ᵥ η))ᵀ.vec := by exact congr($((ext_schur_weylEval (rowPos N) fun u y _ ↦
++  inclMatrix K (ε ∘ inr)) *ᵥ η))ᵀ.vec :=  congr($((ext_schur_weylEval (rowPos N) fun u y _ ↦
+   ext_schur_weylEval (rowPos m) fun w η _ ↦ by
+   let δ := (((equivFin N).sumCongr ((equivFin m).trans Fin.revPerm)).trans finSumFinEquiv).trans
+     ((finCongr (by simp [← card_congr ε])).trans (equivFin n).symm)
+diff --git a/src/Lib/GLn/Dual/DualWeights.lean b/src/Lib/GLn/Dual/DualWeights.lean
+index 60a9848..6d4b9a7 100644
+--- a/src/Lib/GLn/Dual/DualWeights.lean
++++ b/src/Lib/GLn/Dual/DualWeights.lean
+@@ -1,5 +1,4 @@
+ import Lib.Weil.CompactLift.RallisFormula
+-import Lib.Cohomology.Etale.TestRings
+ open NumberField Matrix Finset Fintype
+ lemma exists_dual_pairing_of_isHCParam {E n} [Field E] [CMType E] [Fintype n] {κ κ' : InfinitePlace
+   E → _} {e e' l} [Nonempty n] (h : IsHCParam κ e l) (h' : IsHCParam κ' e' (-l)) : ∃ A : Matrix _
+diff --git a/src/Lib/GLn/SchurModule/Hook.lean b/src/Lib/GLn/SchurModule/Hook.lean
+index b2632ea..2a80c15 100644
+--- a/src/Lib/GLn/SchurModule/Hook.lean
++++ b/src/Lib/GLn/SchurModule/Hook.lean
+@@ -54,7 +54,7 @@ lemma schur_one_row_eq_symPowMatrix {a m σ} [Fintype m] [Fintype σ] {k} (q : 
+     grind [Fin]⟩ : ∃ d : Monomials σ a, nablaBasis ℂ m (fun () ↦ k) i =
+     bind₁ (X ⟨⟨(), q ·⟩, 0⟩) (monomial d 1))
+   have e : φ.Bijective := ⟨fun i j c ↦ (@linearIndependent_nablaBasis _ ℂ).injective (by grind),
+-    fun ⟨d, _⟩ ↦ Function.mtr (by simp_all [coeff_sum, Subtype.ext_iff, rename_bind₁])
++    fun ⟨d, _⟩ ↦ Function.mtr (by simp_all [Subtype.ext_iff, rename_bind₁])
+       congr((rename (q.symm ·.1.2) $(sum_coords_nablaBasis
+     (show bind₁ (X ⟨⟨(), q ·⟩, 0⟩) (monomial d 1) ∈ nablaFam ℂ m fun () ↦ k by
+       simp_all [mem_nabla, monomial_eq, borelMul, mul_pow, prod_pow_eq_pow_sum]
+diff --git a/src/Lib/GLn/SchurModule/Interlacing.lean b/src/Lib/GLn/SchurModule/Interlacing.lean
+index 7f75df6..be74b16 100644
+--- a/src/Lib/GLn/SchurModule/Interlacing.lean
++++ b/src/Lib/GLn/SchurModule/Interlacing.lean
+@@ -24,7 +24,7 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
+     (Polynomial.aeval (.C .X * .X)))).comp (aeval (mapAlgHom (Polynomial.aeval 0) ∘ (borelMul c b
+     (Ψ ∘ X) - Ψ ∘ X) + Ψ ∘ X)))]
+   simp [Ψ, aevalTower, eval₂_eq, b, -pow_ite, -Prod.mk.injEq, prod_pow_eq_pow_sum, -map_aeval,
+-    ↓if_mem_support, coeff_sum, Polynomial.coeff_X_pow_mul', ← Polynomial.comp_eq_aeval]
++    ↓if_mem_support, Polynomial.coeff_X_pow_mul', ← Polynomial.comp_eq_aeval]
+   rw [sum_eq_ite γ] <;> simp_all [X_pow_eq_monomial, Polynomial.coeff_mul_X_pow',
+     Finsupp.ext_iff, apply_ite Polynomial.coeff, DFunLike.ite_apply] <;> grind [coeff_eq_zero_of_lt,
+     degree_zero, coeff_degree_eq_zero_iff, columnOrder_lt_of_eq_above]
+diff --git a/src/Lib/GLn/SchurModule/MinorBasis.lean b/src/Lib/GLn/SchurModule/MinorBasis.lean
+index eceb0cf..4f8bd43 100644
+--- a/src/Lib/GLn/SchurModule/MinorBasis.lean
++++ b/src/Lib/GLn/SchurModule/MinorBasis.lean
+@@ -17,7 +17,7 @@ lemma PolyRep.exists_minorProduct_basis {Φ J m} [Fintype m] [Fintype J] c τ h
+   use Sigma ι, inferInstance, (B _ <| I _ ·.2), fun R ↦
+     have L γ a : HasLeadingTerm (rowExpansion y (sum a fun i (r : R) ↦ r • minorProduct R
+       (B γ (I γ i)))) γ (a.sum fun i ↦ (· • minorProduct R (I γ i))) := by simp_all [HasLeadingTerm,
+-      sum, coeff_sum, degree_le_iff, not_imp_comm]
++      sum, degree_le_iff, not_imp_comm]
+     ⟨.of_ker _ fun a _ ↦ by_contra fun H ↦ ?_, wellFounded_lt.onFun (f := columnOrder.toSyn ∘
+     columnOrder.degree ∘ rowExpansion y).fix fun f ih hf ↦ ?_⟩, @fun S t ↦
+     rec (nomatch ·.2 y) fun N _ f x ↦ ?_
+diff --git a/src/Lib/GaloisRep/BaseChange/BaseChangeWeight.lean b/src/Lib/GaloisRep/BaseChange/BaseChangeWeight.lean
+index baba3b0..98c458b 100644
+--- a/src/Lib/GaloisRep/BaseChange/BaseChangeWeight.lean
++++ b/src/Lib/GaloisRep/BaseChange/BaseChangeWeight.lean
+@@ -96,7 +96,7 @@ open NumberField ComplexEmbedding ComplexConjugate Finset Fin Equiv Function
+ attribute [local implicit_reducible] stdSpace
+ variable {E E' n : _} [Field E] [Field E'] [Algebra E E'] [IsGalois E E'] [Fintype n] {σ :
+   Gal(E'/E)}
+-noncomputable def Weight.baseChange (κ : Weight E) : Weight E' :=
++def Weight.baseChange (κ : Weight E) : Weight E' :=
+   ((κ.1 <| ·.comap (algebraMap ..)), (κ.2 <| ·.comap (algebraMap ..)))
+ lemma exists_twisted_weightRep_trace (hσ : σ ≠ 1) [hp : Fact (finrank E E').Prime] [CMType E] [c :
+   CMOver E E'] (κ : Weight E) : let j := U.map (J := 1) (algebraMap E E') (map_star_CM _)
+diff --git a/src/Lib/GaloisRep/BaseChange/WeilDataExtension.lean b/src/Lib/GaloisRep/BaseChange/WeilDataExtension.lean
+index b8008ed..22faaad 100644
+--- a/src/Lib/GaloisRep/BaseChange/WeilDataExtension.lean
++++ b/src/Lib/GaloisRep/BaseChange/WeilDataExtension.lean
+@@ -1,6 +1,6 @@
+ import Lib.GaloisRep.BaseChange.UnitaryRoots
+ seal Finset.univ Finset.sum Finset.prod
+-attribute [-simp] Subtype.forall multiplicity_eq_one_of_not_finiteMultiplicity
++attribute [-simp] Subtype.forall
+ open NumberField Matrix Polynomial UniqueFactorizationMonoid AdjoinRoot MulAction Function
+   Norms.L2Operator Algebra AlgEquiv MulDistribMulAction Ideal ComplexConjugate Ring
+ lemma exists_global_root {E E' n} [Field E] [CMType E] [Field E'] [Algebra E E'] [Fintype n]
+diff --git a/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean b/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean
+index 2bb3808..53eb68a 100644
+--- a/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean
++++ b/src/Lib/GaloisRep/LocalGlobal/LabelCompatibility.lean
+@@ -62,5 +62,5 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty
+     ((hs.exists_attached_descent r he' he).2.1 hr A).rec fun a ⟨b, d⟩ ↦ .imp a (.imp (b _) ((d ⟨σ,
+     H hσ, (hA.artinAt_trivial_iff_decompGroup_le _).1 D hσ.1⟩).rec fun d e ↦ .imp (e _) (d ▸ ·)))
+     (ih hf' he' r B ⟨h₁.map _, hχ, h₃, hl⟩ hq ⟨B, hg.2, hσ, φ, algebraMap _ _ π, _, _, k,
+-    (e · ▸ rfl), by simp [w, B.isUniformiser_iff, hA.isUniformiser_iff.1, *, w.3,
+-    ← w.valuation_liesOver _, ramificationIdx'_eq_ramificationIdx], hz⟩)
++    (e · ▸ rfl), by simp [w, B.isUniformiser_iff, hA.isUniformiser_iff.1, *,
++    ← w.valuation_liesOver _], hz⟩)
+diff --git a/src/Lib/GaloisRep/LocalGlobal/TypeFrobenius.lean b/src/Lib/GaloisRep/LocalGlobal/TypeFrobenius.lean
+index 8bb8dd6..d3f1a26 100644
+--- a/src/Lib/GaloisRep/LocalGlobal/TypeFrobenius.lean
++++ b/src/Lib/GaloisRep/LocalGlobal/TypeFrobenius.lean
+@@ -1,6 +1,6 @@
+ import Lib.GaloisRep.LocalGlobal.EigencharCompatibility
+ import Lib.Adelic.CuspForms.BaseLevel
+-open Nat Pi Algebra Finset Fintype Matrix NumberField Polynomial Valued Finset.Nat Finset.Pi
++open Nat Pi Algebra Finset Fintype Matrix NumberField Polynomial Valued Finset.Nat
+ attribute [local simp] algebraMap_eq_smul_one prod_eq_zero_iff mulSingle_apply eval_prod
+ variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Field E] [CMType E]
+   [Algebra E Ω] [Fintype n] [Nonempty n] {V : Space E n 1} {κ} [V.IsStd] [WeilData E] {w :
+diff --git a/src/Lib/GaloisRep/WeightCongruence/WeightCongruence.lean b/src/Lib/GaloisRep/WeightCongruence/WeightCongruence.lean
+index eeb3f81..e157353 100644
+--- a/src/Lib/GaloisRep/WeightCongruence/WeightCongruence.lean
++++ b/src/Lib/GaloisRep/WeightCongruence/WeightCongruence.lean
+@@ -99,7 +99,7 @@ lemma exists_padic_field_of_form_values {κ f} (hf : f ∈ (stdSpace E n).forms
+     rightStab f), .range (ιℓ ∘ f c.out)), ?_, fun g i ↦ ?_
+   rw [adjoin_union,
+     adjoin_iUnion]; apply +allowSynthFailures IntermediateField.finiteDimensional_sup
+-  simp [finiteDimensional_adjoin, IsGalois.integral]
++  simp
+   obtain ⟨_, _, k, rfl⟩ := exists_eq_map_mul_rep_mul stdEmbFin (Kf .. ⊓ rightStab f) (·.out_eq) g
+   rw [k.2.2, hf.2,
+     stdSpace_weightRep_apply]; apply ((adjoin ..).toSubring.comap ιℓ.toRingHom).sum_mem fun _ _ ↦
+diff --git a/src/Lib/General/Algebra/BlockFittingBound.lean b/src/Lib/General/Algebra/BlockFittingBound.lean
+index 7556236..cb82755 100644
+--- a/src/Lib/General/Algebra/BlockFittingBound.lean
++++ b/src/Lib/General/Algebra/BlockFittingBound.lean
+@@ -1,6 +1,4 @@
+-import Lib.General.Algebra.GeneralisedIndex
+ import Lib.General.Algebra.FittingDuality
+-import Lib.CM.LocalHeight.IsogenyIntegrality
+ open IsDiscreteValuationRing Matrix Module Submodule Fintype Ideal LinearMap
+ lemma exists_rows_addVal_det_le {O ι A d : Type} [CommRing O] [DVR O] [Fintype ι] [Ring A]
+   [Algebra O A] [Fintype d] (ψ : A →ₐ[O] Matrix d d O) (hψ : (⇑ψ).Surjective)
+diff --git a/src/Lib/General/Algebra/InertResidue.lean b/src/Lib/General/Algebra/InertResidue.lean
+index abfed8a..d12a9d4 100644
+--- a/src/Lib/General/Algebra/InertResidue.lean
++++ b/src/Lib/General/Algebra/InertResidue.lean
+@@ -1,4 +1,3 @@
+-import Lib.Adelic.Adeles.AdeleIdempotent
+ import Lib.Weil.Construction.GaussSumSign
+ open Nat NumberField StablyUnram FiniteField Ideal Quotient Fint selfAdjoint
+ lemma card_selfAdjoint {k} [Field k] [StarRing k] [Finite k] {i : k} (a : i * i = -1) (h :
+diff --git a/src/Lib/General/Algebra/JetRename.lean b/src/Lib/General/Algebra/JetRename.lean
+index f3c9fbc..6d80ddc 100644
+--- a/src/Lib/General/Algebra/JetRename.lean
++++ b/src/Lib/General/Algebra/JetRename.lean
+@@ -1,5 +1,4 @@
+ import Lib.General.Algebra.JetChainRule
+-import Lib.Weil.Fock.EntireTheta
+ lemma jet_rename {σ τ R} (e : σ ↪ τ) [CommRing R] {P Q} (h : .rename e P = Q) F :
+     jet R Q (F.rename e) = jet R P F := h ▸ P.induction_on' (by
+   simp [MvPolynomial.rename_monomial, ← Finsupp.embDomain_eq_mapDomain, Finsupp.prod]) (by aesop)
+diff --git a/src/Lib/General/Geometry/OpenSubfunctors.lean b/src/Lib/General/Geometry/OpenSubfunctors.lean
+index 0274e00..e76eaf4 100644
+--- a/src/Lib/General/Geometry/OpenSubfunctors.lean
++++ b/src/Lib/General/Geometry/OpenSubfunctors.lean
+@@ -1,4 +1,3 @@
+-import Lib.Cohomology.Hodge.CupProduct
+ import Lib.Cohomology.Etale.ClosedClasses
+ open CategoryTheory Function Set MonoidalCategory CommAlgCat RingHom Ideal Quotient
+ attribute [local simp] eq_zero_iff_mem Ideal.map_top range_comp
+diff --git a/src/Lib/General/Geometry/PointFunctions.lean b/src/Lib/General/Geometry/PointFunctions.lean
+index 49aad5e..2e725b8 100644
+--- a/src/Lib/General/Geometry/PointFunctions.lean
++++ b/src/Lib/General/Geometry/PointFunctions.lean
+@@ -64,7 +64,7 @@ lemma exists_ofSection_glue [Flat p] [Surjective p] [QuasiCompact p] (f : _ →
+   hom_ext_of_cover ((M.pull (a ≫ fst ..)).mul (M.pull (b ≫ fst ..))) (by simp_all [← assoc]; grind
+   [condition, landsIn_comp_incl])) ((ΓSpecIso _).2 (.of 0))), fun a A t _ _ ↦ by erw [← lift_fac U.ι
+   (t ≫ p) (by aesop), ← ofSection_appLE, IsIso.inv_hom_id_apply, ofSection_appTop, ← lift_snd_assoc
+-  (f := p) t, fac, e a, ofSection_eq, evalSection, ΓSpecIso_naturality] <;> simp [lift_fst, *]⟩
++  (f := p) t, fac, e a, ofSection_eq, evalSection, ΓSpecIso_naturality] <;> simp [*]⟩
+ include hf
+ namespace IsRegularOn
+ lemma exists_ofSection : ∃ s, ∀ A t, LandsIn t U → @ofSection X U s A t = f A t := by
+diff --git a/src/Lib/General/Geometry/ProperAtlas.lean b/src/Lib/General/Geometry/ProperAtlas.lean
+index e6b99cc..5002bcd 100644
+--- a/src/Lib/General/Geometry/ProperAtlas.lean
++++ b/src/Lib/General/Geometry/ProperAtlas.lean
+@@ -42,4 +42,4 @@ lemma isAffinelyCovered_algPoints {C} [Category C] {ι : C ⥤ CommAlg k} (h : 
+     ⟨homMk _ (by erw [assoc, condition, ← reassoc_of% E, ← map_comp]; rfl)⟩,
+     fun c x ↦ (H _ (h c) (lift _ _ (x.1.w.trans (map_comp (CommRingCat.ofHom _) _)))).elim fun u e ↦
+     ⟨⟨ofHom ⟨u.1, by simpa [← E] using! (e =≫ _).trans (lift_snd ..)⟩⟩,
+-    by exact congr(⟨$(OverMorphism.ext ((e =≫ _).trans (lift_fst ..)))⟩)⟩⟩
++     congr(⟨$(OverMorphism.ext ((e =≫ _).trans (lift_fst ..)))⟩)⟩⟩
+diff --git a/src/Lib/General/Geometry/ProperSchemes.lean b/src/Lib/General/Geometry/ProperSchemes.lean
+index 4c1a054..cf11895 100644
+--- a/src/Lib/General/Geometry/ProperSchemes.lean
++++ b/src/Lib/General/Geometry/ProperSchemes.lean
+@@ -22,7 +22,7 @@ lemma exists_finiteType_atlas [IsProper s] : ∃ T a, @LocallyOfFiniteType _ X a
+ lemma isProperOver_pointsToBase [IsProper s] :
+   IsProperOver (pointsToBase s) := have := X.isSeparated_iff.2 (comp_from s ▸ {})
+   ⟨fun C ⟨x⟩ ⟨y⟩ ↦ (exists_ideal_le_ker_iff_factors (diag X) (lift ..)).imp (by
+-    intros; simp_all [prod.hom_ext_iff, lift_fst, lift_snd]; exact ULift.up_inj),
++    intros; simp_all [prod.hom_ext_iff]; exact ULift.up_inj),
+                                     (exists_finiteType_atlas s).imp fun _ ⟨a, _, H⟩ ↦
+     ⟨⟨a⟩, fun O z h ↦ ((IsProper.eq_valuativeCriterion.le _ _ s ‹_›).1.1.1 ⟨O, _, z.1,
+     map (ofHom (.codRestrict _ _ h)), ⟨homEquiv.injective (by aesop)⟩⟩).elim fun ⟨⟨l⟩, _⟩ ↦
+diff --git a/src/Lib/General/Geometry/TensorPowers.lean b/src/Lib/General/Geometry/TensorPowers.lean
+index 450ae42..d798f91 100644
+--- a/src/Lib/General/Geometry/TensorPowers.lean
++++ b/src/Lib/General/Geometry/TensorPowers.lean
+@@ -1,5 +1,4 @@
+ import Lib.General.Geometry.ProjectiveSpace
+-noncomputable section
+ open AlgebraicGeometry CategoryTheory CommRingCat Finset PointFn Function MvPolynomial ProjSpace
+   TopologicalSpace Over
+ variable {X Y S ι κ} {L : LineBundle X ι} {s : X ⟶ S} {Λ : Type} [Fintype Λ] {ν : Λ → _}
+diff --git a/src/Lib/General/Groups/IndexOfProduct.lean b/src/Lib/General/Groups/IndexOfProduct.lean
+index 773ec78..72daf25 100644
+--- a/src/Lib/General/Groups/IndexOfProduct.lean
++++ b/src/Lib/General/Groups/IndexOfProduct.lean
+@@ -1,5 +1,3 @@
+-import Lib.CM.Sigma.PadicSeriesDefs
+-import Lib.DiscreteSeries.CuspKernel.BesselSchurBound
+ import Lib.Weil.Periods.DegreeOfT
+ lemma index_pi_univ {I G} [Fintype I] [∀ i, Group (G i)] H :
+     (@Subgroup.pi I G _ .univ H).index = ∏ i, (H i).index :=
+diff --git a/src/Lib/General/Groups/VirtualCharacters.lean b/src/Lib/General/Groups/VirtualCharacters.lean
+index aa7bc9b..108ded2 100644
+--- a/src/Lib/General/Groups/VirtualCharacters.lean
++++ b/src/Lib/General/Groups/VirtualCharacters.lean
+@@ -28,8 +28,7 @@ lemma IsChar.exists_sum_addChar_zpowers (g : G) : ∃ m : AddChar (Additive (zpo
+ lemma IsChar.apply_inv g : χ g⁻¹ = conj (χ g) := by
+   simp [← (h.exists_sum_addChar_zpowers g).choose_spec, ← map_neg_eq_conj]; rfl
+ lemma IsChar.isIntegral g : IsIntegral ℤ (χ g) :=
+-  (h.exists_sum_addChar_zpowers g).choose_spec g (by simp) ▸ .sum _
+-  fun l _ ↦ .nsmul (.of_pow (orderOf_pos l) (by simp [← pow_apply, isIntegral_one])) _
++  h.rec fun ρ e ↦ e ▸ ρ.isIntegral_character g
+ lemma IsChar.star : IsChar (conj <| χ ·) :=
+   h.imp' (.of <| .dual ·.ρ) (by aesop (add simp apply_inv))
+ include v
+diff --git a/src/Lib/General/LinearAlgebra/AdelicRingDefs.lean b/src/Lib/General/LinearAlgebra/AdelicRingDefs.lean
+index effff96..ed0362a 100644
+--- a/src/Lib/General/LinearAlgebra/AdelicRingDefs.lean
++++ b/src/Lib/General/LinearAlgebra/AdelicRingDefs.lean
+@@ -1,5 +1,4 @@
+ import Lib.General.LinearAlgebra.ExtendColumns
+-import Lib.General.Analysis.ZpowSum
+ noncomputable section
+ open Matrix Pi Submodule
+ variable {k l m n} [Field k] [Fintype l] [Fintype m] [Fintype n] {x : Matrix m n k}
+diff --git a/src/Lib/General/LinearAlgebra/PartialDerivComm.lean b/src/Lib/General/LinearAlgebra/PartialDerivComm.lean
+index 5198693..bbfdd8b 100644
+--- a/src/Lib/General/LinearAlgebra/PartialDerivComm.lean
++++ b/src/Lib/General/LinearAlgebra/PartialDerivComm.lean
+@@ -95,5 +95,5 @@ lemma hasDerivAt_det {γ : ℝ → Matrix n n ℂ} {Y s} (e : γ s = 1) (h : Has
+     HasDerivAt (γ · |>.det) Y.trace s := ((ContinuousMultilinearMap.hasFDerivAt ⟨(@detRowAlternating
+     n _ _ ℂ _).1.restrictScalars ℝ, continuous_id.matrix_det⟩ _).comp_hasDerivAt s h).congr_deriv
+     (by erw [_root_.sum_apply, ← _root_.funext fun _ ↦ cramer_transpose_apply ..]; aesop)
+-lemma pderiv_comm {σ} a b (p : MvPolynomial σ B) : (p.pderiv b).pderiv a = (p.pderiv a).pderiv
+-    b := by ext; simp [MvPolynomial.coeff_pderiv, Finsupp.single_apply]; grind
++lemma pderiv_comm {σ} a b (p : MvPolynomial σ B) :
++    (p.pderiv b).pderiv a = (p.pderiv a).pderiv b := MvPolynomial.pderiv_comm a b p
+diff --git a/src/Lib/General/NumberTheory/UpsilonValues.lean b/src/Lib/General/NumberTheory/UpsilonValues.lean
+index 2cd4978..33c76dd 100644
+--- a/src/Lib/General/NumberTheory/UpsilonValues.lean
++++ b/src/Lib/General/NumberTheory/UpsilonValues.lean
+@@ -23,7 +23,6 @@ variable [WeilData E]
+ variable {E}
+ def traceOne : E := (1 - j⁻¹) / 2
+ @[grind .] lemma j_ne_zero : (j : E) ≠ 0 := by cases ‹_›; aesop
+-attribute [-simp] multiplicity_eq_one_of_not_finiteMultiplicity
+ attribute [local simp] mem_span_singleton dvd_def locFullIdele
+ lemma _root_.exists_reduction_and_idele_generator {E : Type*} [Field E] [NumberField E] {I} (hI :
+   I ≠ ⊥) : ∃ ρ : Ô E →+* _ ⧸
+diff --git a/src/Lib/General/Topology/LocalDefs.lean b/src/Lib/General/Topology/LocalDefs.lean
+index b3d3182..d56df95 100644
+--- a/src/Lib/General/Topology/LocalDefs.lean
++++ b/src/Lib/General/Topology/LocalDefs.lean
+@@ -1,5 +1,4 @@
+ import Lib.Weil.GaussSum.LocalHomUnit
+-import Lib.Adelic.Witt.FrameAction
+ variable {X} [TopologicalSpace X] {s : Set X} {φ Γ Y Z} {F : Type} [TopologicalSpace Γ]
+   [TopologicalSpace Y]
+ def schwartzBruhat s := Submodule.ofLinearComb {f : X → ℂ | IsLocallyConstant f ∧
+diff --git a/src/Lib/LocalGL/Green/GreenTau.lean b/src/Lib/LocalGL/Green/GreenTau.lean
+index 942b036..17eb02b 100644
+--- a/src/Lib/LocalGL/Green/GreenTau.lean
++++ b/src/Lib/LocalGL/Green/GreenTau.lean
+@@ -25,7 +25,7 @@ omit [IsFaithfulMulChar K T] in
+ lemma rankPart_greenCuspidal_pow {a} [NeZero a] : let d := P.natDegree; (greenCuspidal k
+     (thetaChar T (.card k ^ d) (x ^ a))).rankPart d = (greenCuspidal k (thetaChar T (.card k ^ d)
+     x <| · ^ a)).rankPart d := by
+-  simp [ext_iff]; intros; split_ifs <;> [subst_vars; rfl]
++  simp; intros; split_ifs <;> [subst_vars; rfl]
+   rw [greenCuspidal_congr, one_mul]; intro z; by_cases z =
+   0 <;> simp_all [thetaChar_eq_apply_norm_pow T _ _ _ (pow_one _).symm rfl,
+   root_pow_card_pow_pred_eq_one hP h0 hx, MulChar.map_zero, NeZero.ne]
+diff --git a/src/Lib/PadicComparison/CrystallineFrobenius/CrystallineCohomology.lean b/src/Lib/PadicComparison/CrystallineFrobenius/CrystallineCohomology.lean
+index 9cf3010..8f40b66 100644
+--- a/src/Lib/PadicComparison/CrystallineFrobenius/CrystallineCohomology.lean
++++ b/src/Lib/PadicComparison/CrystallineFrobenius/CrystallineCohomology.lean
+@@ -228,6 +228,6 @@ lemma ellAdicCohom.isCrystalline_and_linearFrob_rel {p} [ThePrime p] {R :
+     _ i) ≫ Subfunctor.fromPreimage ..) ..))))) (H.sum_map_eq_zero_of_relationLocus _ _ (A fun c w ↦
+     (hM _ _ hN hy c (T.ι.1 c w) · · |>.imp fun _ ↦ .imp_right fun e B f b ↦ ((congrArg _
+     (by funext; exact ((_ ≫= Category.assoc ..).trans (Spec.map_comp_assoc ..).symm))).mpr (e _
+-    (CrysTest.p_eq_zero_mod_pdIdeal _) _ (by exact b.map (testToThickening B).hom)
++    (CrysTest.p_eq_zero_mod_pdIdeal _) _ ( b.map (testToThickening B).hom)
+     ((((testToThickening B).hom.comp f).2 _).trans (congr(pdQuotientMap _ $h0).trans (map_zero
+     _))))).mono fun _ _ e ↦ Subtype.ext (down_injective (Over.OverMorphism.ext e)))).isCohomEquiv _)
+diff --git a/src/Lib/PadicHodge/BlochKato/CocycleContinuity.lean b/src/Lib/PadicHodge/BlochKato/CocycleContinuity.lean
+index 1b7d27a..811385b 100644
+--- a/src/Lib/PadicHodge/BlochKato/CocycleContinuity.lean
++++ b/src/Lib/PadicHodge/BlochKato/CocycleContinuity.lean
+@@ -25,7 +25,7 @@ lemma IsPotCrys.exists_hodge_basis {ι} [Fintype ι] (h : IsPotCrys ρ) e : ∃
+   simp [L, funext_iff, hodgeMatrix, mulVec_apply_eq_sum]; field_simp
+ open Filter Module LinearMap PadicInt crysCocycles
+ variable (a : C →ₗ[R] crysCocycles ρ) [Free ℤ_[p] T]
+-@[local simp] noncomputable def extensionRep : Representation R Γ (T × C) := ⟨⟨fun g ↦
++@[local simp] def extensionRep : Representation R Γ (T × C) := ⟨⟨fun g ↦
+   ((ρ g).coprod (proj g ∘ₗ (crysCocycles ρ).subtype ∘ₗ a)).prod (snd ..), by
+   ext <;> simp; simpa using apply_mul (a _).2 1 1⟩, by
+   intros; ext <;> simp [apply_mul (a _).2, add_comm]⟩
+diff --git a/src/Lib/PadicHodge/Characters/UnramifiedPeriods.lean b/src/Lib/PadicHodge/Characters/UnramifiedPeriods.lean
+index 3aa441e..9bd40f9 100644
+--- a/src/Lib/PadicHodge/Characters/UnramifiedPeriods.lean
++++ b/src/Lib/PadicHodge/Characters/UnramifiedPeriods.lean
+@@ -1,4 +1,3 @@
+-import Lib.GaloisRep.Pseudocharacter.FibreSum
+ import Lib.PadicHodge.Crystalline.GoodCriterion
+ seal Finset.univ Finset.sum Finset.prod
+ open Polynomial Finset Ideal Quotient PiTensorProduct Matrix Topology Multiset
+diff --git a/src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean b/src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean
+index 0d7d48a..ea1fa3b 100644
+--- a/src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean
++++ b/src/Lib/PadicHodge/Crystalline/HodgeTateFrame.lean
+@@ -52,7 +52,7 @@ lemma exists_tate_twist_unit : ∃ t P : Bcrisˣ, P.1 = p ∧ ∀ (n : ℕ) g y,
+   y ↦ by rw [_root_.zpow_mul, ← mul_zpow, eq_mul_inv_of_mul_eq (Units.ext _ : t * _ * (χ g).map
+   (algebraMap ..).1 = t.map (MulDistribMulAction.toMonoidHom _ (ofAdd n, toGp g)))] <;> induction y
+   <;> simp_all [mul_zpow, ← map_zpow, Algebra.smul_def, FrobGal.smul_def n _ τ ▸
+-  Function.Commute.iterate_eq_of_map_eq (map_nsmul _ p) n (by simp [B, ← smul_frobEnd])] <;> ring!⟩
++  Function.Commute.iterate_eq_of_map_eq (map_nsmul _ p) n (by simp [B, ← smul_frobEnd])]; ring!⟩
+ include h e in
+ lemma IsAdmissible.tate_twist : IsAdmissible σ F :=
+   (exists_tate_twist_unit c e).elim fun _ ⟨_, _, H⟩ ↦ eq_top_mono (span_le.2 fun _
+diff --git a/src/Lib/PadicHodge/Crystalline/PairingDefs.lean b/src/Lib/PadicHodge/Crystalline/PairingDefs.lean
+index acb1276..9273268 100644
+--- a/src/Lib/PadicHodge/Crystalline/PairingDefs.lean
++++ b/src/Lib/PadicHodge/Crystalline/PairingDefs.lean
+@@ -1,12 +1,11 @@
+ import Lib.PadicHodge.WachGamma.KisinModuleDefs
+-noncomputable section
+ namespace Lift
+ variable {p} [ThePrime p] (O Γ : Type) [CommRing O] [Algebra ℤ_[p] O] [Group Γ]
+ open Module Submodule GalLattice TensorProduct Polynomial AdjoinRoot IsWeilPair
+ variable {O Γ} [OverGp Γ p] (F) (K : Γ → _ → Prop) (U : _ → Finset ℤ) (Y L : GalLattice O Γ)
+ variable {Y L} (P : Pairing Y L)
+ attribute [-simp] nsmul_eq_mul
+-attribute [local simp] Pairing.CupBounds Units.smul_def
++attribute [local simp] Units.smul_def
+ variable [Module.Finite ℤ_[p] O] {F K U K' U'} (h : InClass F K U Y) (h' :
+   InClass F K' U' L)
+ lemma InClass.of_cyclotomic_pow c (h : ∀ g x, L.ρ g x = χ g ^ c • x := by simp) :
+diff --git a/src/Lib/PadicHodge/Crystalline/RegularityFrobenius.lean b/src/Lib/PadicHodge/Crystalline/RegularityFrobenius.lean
+index 66b62f6..26f72bb 100644
+--- a/src/Lib/PadicHodge/Crystalline/RegularityFrobenius.lean
++++ b/src/Lib/PadicHodge/Crystalline/RegularityFrobenius.lean
+@@ -26,7 +26,7 @@ include hi in
+ open AlgebraTensorModule in
+ lemma exists_retraction : ∃ Ψ : _ →ₗ[Bcris] _, LeftInverse Ψ fun x i ↦ (f i).baseChange Bcris x :=
+   ⟨liftBaseChange _ (curry (lTensor ℚ_[p] Bcris (pi f)).leftInverse 1) ∘ₗ piRightInv .., fun x ↦ by
+-  induction x <;> simp_all [← Pi.add_def, ← Pi.zero_def]
++  induction x <;> simp_all [← Pi.add_def]
+   erw [leftInverse_apply_of_inj (ker_eq_bot.2 (Flat.lTensor_preserves_injective_linearMap _
+     (.of_ker _ (hi · ∘ congrFun)))) (1 ⊗ₜ _), ← tmul_eq_smul_one_tmul]⟩
+ section
+diff --git a/src/Lib/PadicHodge/Herr/GaloisLattices.lean b/src/Lib/PadicHodge/Herr/GaloisLattices.lean
+index 4fc28d5..9d25e1a 100644
+--- a/src/Lib/PadicHodge/Herr/GaloisLattices.lean
++++ b/src/Lib/PadicHodge/Herr/GaloisLattices.lean
+@@ -8,7 +8,7 @@ structure GalLattice where
+   [isScalarTower : IsScalarTower ℤ_[p] O Carrier] [free : Module.Free O Carrier] [module_finite :
+     Module.Finite O Carrier]
+   ρ : Representation O Γ Carrier
+-open Module Submodule GalLattice TensorProduct Polynomial AdjoinRoot
++open Module Submodule GalLattice TensorProduct
+ attribute [instance] GalLattice.addCommGroup moduleO moduleZp GalLattice.isScalarTower free
+   module_finite
+ instance : CoeSort (GalLattice O Γ) Type := ⟨Carrier⟩
+diff --git a/src/Lib/Shimura/IntegralModel/UniversalPoints.lean b/src/Lib/Shimura/IntegralModel/UniversalPoints.lean
+index f969bd1..488d0d4 100644
+--- a/src/Lib/Shimura/IntegralModel/UniversalPoints.lean
++++ b/src/Lib/Shimura/IntegralModel/UniversalPoints.lean
+@@ -13,7 +13,7 @@ lemma exists_level_conj_mem (h : 𝔑 ≠ 0) (s : Finset ((𝓞 E)⁰ × GUPlus
+     (isOpen_congruenceGL_span (coe_ne_zero x.1))).mem_nhds (by simp))))
+   ⟨⟨M, by simpa⟩, by
+     simp_all [levelGU]; rintro _ _ _ ⟨a, b⟩ s k c d
+-    simp [mul_mem, inv_mem, *, (H k d).2 _ _ _ _ s]⟩
++    simp [mul_mem, *, (H k d).2 _ _ _ _ s]⟩
+ abbrev NonzeroTorsion n := {s : torsionBy _ (AdelicTorsion E n) 𝔪.1 // s ≠ 0}
+ instance finite_torsionBy :
+   Finite (torsionBy _ (AdelicTorsion E n) 𝔪.1) := Nat.finite_of_card_ne_zero
+diff --git a/src/Lib/Shimura/ThetaNormality/RiemannRelation.lean b/src/Lib/Shimura/ThetaNormality/RiemannRelation.lean
+index 0efb008..60d218a 100644
+--- a/src/Lib/Shimura/ThetaNormality/RiemannRelation.lean
++++ b/src/Lib/Shimura/ThetaNormality/RiemannRelation.lean
+@@ -6,7 +6,7 @@ open Complex Finite LatticeForm Finset Fint Function Module MvPolynomial NNReal
+ variable {V E k K : Type} [FinComplexSpace V] {v} [Field E] [CMBase E] {D : PEL E} {g ℓ} (x :
+   ThetaTorus D g ℓ V) [Fintype K] (a : K → 𝓞 E) {μ μ' : K → D.T} {w t} (p : K → 𝓞 E × 𝓞 E)
+ namespace ThetaTorus
+-attribute [-simp] iInf_neg map_eq_zero map_smul nsmul_eq_mul
++attribute [-simp] map_eq_zero map_smul nsmul_eq_mul
+ instance : Module (𝓞 E) D.T := module ⟨_, by
+   rintro a ⟨y⟩ h; exact (D.mem_T _).2 fun z k ↦ by simpa [xiForm, ↓star_smul] using
+     ((D.mem_T y).1 h (algebraMap E (𝔸f E) (star a) • z) (torsionClass.ker.smul_mem (star a) k))⟩
+diff --git a/src/Lib/Shimura/Transfer/PELDataExistence.lean b/src/Lib/Shimura/Transfer/PELDataExistence.lean
+index 7b8dc8f..8c616df 100644
+--- a/src/Lib/Shimura/Transfer/PELDataExistence.lean
++++ b/src/Lib/Shimura/Transfer/PELDataExistence.lean
+@@ -208,7 +208,7 @@ lemma exists_pel n {d E} [Field E] [NumberField E] [IsCMField E] [HasQuadSubfiel
+     obtain ⟨⟨C, p, -, _, b, -, -, h⟩, ⟨γ, -, i, k, -⟩, μ, e⟩ :=
+       exists_hasFundDomain_toAdele (E := E), ‹StablyUnram E›.exists_i_c₀,
+       IsDedekindDomain.exists_add_spanSingleton_mul_eq (@coeIdeal_le_one (𝓞 F) _ _ F _ _ (span
+-      {↑s})) (by simp [spanSingleton_eq_zero_iff, s]) (dual_ne_zero ℤ ℚ one_ne_zero)
++      {↑s})) (by simp [s]) (dual_ne_zero ℤ ℚ one_ne_zero)
+     choose c a o e' using by simpa [mem_add, mem_singleton_mul, -Subtype.exists] using one_le.1 e.ge
+     obtain ⟨⟨μ, hμ, rfl⟩, y, h, -⟩ := (coeIdeal_differentIdeal ..).ge (spanSingleton_le_iff_mem.1 ((
+       le_div_iff_mul_le (by simp)).2 (e ▸ le_add_self))), h ((Φ · (a * γ / 2 / s) - ⟨0, C + C⟩), 0)
+diff --git a/src/Lib/Shimura/Uniformisation/UniformisationExists.lean b/src/Lib/Shimura/Uniformisation/UniformisationExists.lean
+index 06283a4..70f1337 100644
+--- a/src/Lib/Shimura/Uniformisation/UniformisationExists.lean
++++ b/src/Lib/Shimura/Uniformisation/UniformisationExists.lean
+@@ -58,7 +58,7 @@ lemma eq_pull_zero_section c (h : pull (f ▷ A').1 c = 0) : c = pull (A₁ ◁
+   have ⟨r, hr⟩ := (H (y ▷ _) rfl).exists_eq_mul (H (x ▷ _) (by aesop)).1
+   have H j a h := (hr j _ (lift (𝟙 (mk s)) a).1 h).trans congr($(hasConstFunctions_of_isPullback
+     (.paste_horiz (.flip
+-    (.of_hasPullback ..)) hp) r _ _ (lift (𝟙 _) z).1 (by simp [Limits.pullback.lift_fst])) * _)
++    (.of_hasPullback ..)) hp) r _ _ (lift (𝟙 _) z).1 (by simp)) * _)
+   simp_all [← comp_left, -lift_left]; grind
+ lemma pairing_eq_of_fpqc_cover {c c'} a (b : _ ⟶ B) [IsAdditive b] a' (b' : A' ⟶ B') [IsAdditive b']
+   (h : ∀ ⦃T⦄ (x : T ⟶ A) y, pairing c (x ≫ f ≫ a) (y ≫ b) =
+diff --git a/src/Lib/SiegelWeil/Mass/TorusMajorant.lean b/src/Lib/SiegelWeil/Mass/TorusMajorant.lean
+index 789566a..d30b923 100644
+--- a/src/Lib/SiegelWeil/Mass/TorusMajorant.lean
++++ b/src/Lib/SiegelWeil/Mass/TorusMajorant.lean
+@@ -1,4 +1,3 @@
+-import Lib.Adelic.Adeles.OneSidedPoisson
+ import Lib.General.Algebra.LatticeComplement
+ import Lib.Weil.Construction.FiniteVacuum
+ noncomputable section
+diff --git a/src/Lib/Weil/CompactLift/RallisFormula.lean b/src/Lib/Weil/CompactLift/RallisFormula.lean
+index b17c730..81012e5 100644
+--- a/src/Lib/Weil/CompactLift/RallisFormula.lean
++++ b/src/Lib/Weil/CompactLift/RallisFormula.lean
+@@ -1,6 +1,3 @@
+-import Lib.Shimura.IntegralModel.NeatLevel
+-import Lib.LocalGL.Green.LabelIdempotents
+-import Lib.CM.FormalGroup.FormalHeight
+ import Lib.Weil.Periods.BesselIntegral
+ import Lib.SiegelWeil.RallisInner.SharpData
+ import Lib.SiegelWeil.Mass.MassRatio
+diff --git a/src/Lib/Weil/DualPair/TwoLineTerms.lean b/src/Lib/Weil/DualPair/TwoLineTerms.lean
+index 37629d0..de10647 100644
+--- a/src/Lib/Weil/DualPair/TwoLineTerms.lean
++++ b/src/Lib/Weil/DualPair/TwoLineTerms.lean
+@@ -142,4 +142,4 @@ lemma tsum_lineTerm [hA : IsBaseAdapted A] [hX : IsBaseAdapted X] : ∀ β,
+     ← smul_eq_mul_diagonal, -fromRows_map] <;> congr 1 <;> apply zeroTerm_congr
+   repeat simp [hom, hypSum, homSource, homTarget, conjTranspose_J, ← W'.J⁻¹.mul_assoc,
+     ← Matrix.mul_assoc _ (i _), -Matrix.mul_assoc] <;> simp [entrywise, A.card_eq,
+-    X.card_eq] <;> ring
++    X.card_eq]; ring
+diff --git a/src/Lib/Weil/Fock/FockTensor.lean b/src/Lib/Weil/Fock/FockTensor.lean
+index 10aaa22..0a004a3 100644
+--- a/src/Lib/Weil/Fock/FockTensor.lean
++++ b/src/Lib/Weil/Fock/FockTensor.lean
+@@ -99,7 +99,7 @@ attribute [local simp ←] exp_sum sum_div integral_fintype_prod_eq_prod volume_
+ def realBoxProd : fockSpace ε₁ →L[ℂ] fockSpace ε₂ →L[ℂ] fockSpace ε := (realCoordSum he).tmul
+ @[local simp] lemma pi_realMeasure : .pi (fun _ ↦ realMeasure ι) =
+   (realMeasure _).map (MeasurableEquiv.curry T ..) :=
+-  pi_eq (by simp [realMeasure, pow_mul', -inv_pow, map_smul,
++  pi_eq (by simp [realMeasure, pow_mul', -inv_pow,
+     measurePreserving_curry.2, (MeasurableEquiv.measurable _).aemeasurable])
+ def piTensor :
+   ContinuousMultilinearMap ℂ (fun _ : T ↦ fockSpace ε) (fockSpace (ε <| @Prod.snd T _ ·)) :=
+diff --git a/src/Lib/Weil/MixedModel/EquivariantCoefficients.lean b/src/Lib/Weil/MixedModel/EquivariantCoefficients.lean
+index 86c1be1..76b063e 100644
+--- a/src/Lib/Weil/MixedModel/EquivariantCoefficients.lean
++++ b/src/Lib/Weil/MixedModel/EquivariantCoefficients.lean
+@@ -35,7 +35,7 @@ lemma integrable_coneIntegrand β {σ} (h : 1 ≤ σ) {v} (hv : IsRapidDatum v)
+     toReal_add, pairHomInf, realMultiplier] <;> fun_prop [kroneckerMap]
+   obtain := continuous_pi_iff.1 ((@Units.continuous_val (_ → ℂ)).snd' (X := maxCompact E t'))
+   unfold coneIntegrand lineTermReal IsAdapted.mixedModel ideleAbs; dsimp; fun_prop
+-    (disch := simp [h.trans'])
++    (disch := simp)
+ variable {F : Type} [V : SemilocalField F] {S : Set (FinPlace E)} {π : 𝔸f E →+* F} {p : Type} {T :
+   Space E r t}
+ section
+diff --git a/src/New/Columns/SizeEstimates.lean b/src/New/Columns/SizeEstimates.lean
+index 0f5e6af..faecc47 100644
+--- a/src/New/Columns/SizeEstimates.lean
++++ b/src/New/Columns/SizeEstimates.lean
+@@ -41,7 +41,7 @@ lemma card_stdClasses_le_exp_mul_log (G : ℕ) [NeZero G] (hn : Fintype.card n 
+     ← relIndex, relIndex_le_of_le_left h, relIndex_principalLevel_le, Ideal.absNorm_span_natCast,
+     RingOfIntegers.rank, finrank_eq_two_mul_card_infinitePlace,
+     card_classes_le P.cycloConductor_mem_different, shortBasisConst, hn, hn, ← le_exp_of_log_le] <;>
+-    simp [-cast_add, NeZero.one_le, NeZero.pos, ne, log_mul, mul_add, ← mul_assoc]
++    simp [-cast_add, NeZero.pos, ne, log_mul, mul_add, ← mul_assoc]
+   gcongr <;> use D.le_of_hasLogBound
+ lemma card_stdClasses_le_exp (h : principalLevel n (D.piGBar * D.π) ≤ K) (hn : Fintype.card n ≤
+   D.n D.m := by simpa using D.nat_le_of_hasLogBound) : Nat.card (StdClasses K) ≤ exp (D.x ^ 30) :=
+diff --git a/src/New/Core/ClassCountBound.lean b/src/New/Core/ClassCountBound.lean
+index 05953aa..b4898cd 100644
+--- a/src/New/Core/ClassCountBound.lean
++++ b/src/New/Core/ClassCountBound.lean
+@@ -18,7 +18,7 @@ lemma Space.card_classes_le {E} [Field E] [CMType E] {N}
+   obtain ⟨⟨⟩⟩ := k, b (l _), b (by simpa [A, mul_assoc, ↓val_inv] using IsIntMatrix.one.sub (o g
+     g)) <;> simp_all [mul_apply, ← algebraMap_mem_Ô]
+   obtain ⟨⟨⟩⟩ := k, Inhabited.mk i <;> simp_all [mul_apply, X, G] <;>
+-  · repeat grw [norm_sum_le] <;> simp
++  · repeat grw [norm_sum_le]; simp
+     grw [hY, hY]; try grw [hr]
+     simp; ring_nf; gcongr <;> norm_num [NeZero.one_le]
+   simp [funext_iff, ext_iff] at e
+diff --git a/src/New/Endgame/ShortAndEnough.lean b/src/New/Endgame/ShortAndEnough.lean
+index 825c131..ededecd 100644
+--- a/src/New/Endgame/ShortAndEnough.lean
++++ b/src/New/Endgame/ShortAndEnough.lean
+@@ -15,26 +15,15 @@ def Data.mainAsk :=
+   D.a * (log D.a - 1 - chowlaSelbergConst P.d - (∑ τ, (D.nominalWeight τ).log) / D.f)
+ def Data.remainder := ∑ τ ∈ D.tops, (D.primeSum D.a τ - D.mainAsk)
+ lemma Data.heightPerRow_le : D.heightPerRow ≤ D.mainHeight - D.m * D.remainder + D.budget := by
+-  set w := (∑ τ, (D.nominalWeight τ).log) / D.f
+-  set G := (D.gProd * D.rootDisc / (2 * π)).log with hG
+-  have stirling : log D.a.factorial ≤ D.a * log D.a - D.a + (1 + log D.a / 2) := by
+-    have S := log_stirlingSeq'_antitone D.a.pred.zero_le
+-    simp [log_stirlingSeq_formula, log_div, log_mul, log_sqrt, (HasLogBound.pos D).ne',
+-      (D.nat_le_of_hasLogBound : 1 ≤ D.a)] at S
+-    bound
+-  have excess : D.jetSize D.a - D.mainAsk ≤ D.a * (w + G) + (1 + log D.a / 2) := by
+-    simp [jetSize, mainAsk, hG, bigOmega, log_div, log_mul, (HasLogBound.pos D).ne']
+-    bound
+-  have level : D.m * (w + G) - (G + 15 / 2 * D.logB) ≤
+-    log D.N := by grind [D.log_N_mem_window.1, logLevelTarget]
+-  calc D.heightPerRow = D.mainHeight - D.m * D.remainder + #_ *
+-      (D.m * (D.jetSize D.a - D.mainAsk) - D.a * log D.N) := by
+-        simp [heightPerRow, mainHeight, remainder]
+-        ring
+-    _ ≤ D.mainHeight - D.m * D.remainder + #D.tops * (D.m * (_ + (1 + log D.a / 2)) -
+-        D.a * (_ - (G + _))) := by bound
+-    _ = _ + #D.tops * (D.m * (1 + log D.a / 2) + D.a * (G + 15 / 2 * D.logB)) := by ring
+-    _ ≤ _ := add_le_add_right D.le_of_hasLogBound _
++  have stirling := log_stirlingSeq'_antitone D.a.pred.zero_le
++  simp [log_stirlingSeq_formula, log_div, log_mul, log_sqrt, (HasLogBound.pos D).ne',
++    (D.nat_le_of_hasLogBound : 1 ≤ D.a)] at stirling
++  have err : (#D.tops : ℝ) * (D.m * (1 + log D.a / 2) + D.a *
++      (log (D.gProd * D.rootDisc / (2 * π)) + 15 / 2 * D.logB)) ≤ D.budget := D.le_of_hasLogBound
++  grw [heightPerRow, ← D.log_N_mem_window.1]
++  simp [mainHeight, remainder, mainAsk, jetSize, logLevelTarget,
++    bigOmega, log_div, log_mul, (HasLogBound.pos D).ne'] at err ⊢
++  linear_combination (#D.tops * (D.m : ℝ)) * stirling + err
+ lemma Data.abs_mainHeight_add_remainder_le : |D.mainHeight| + D.m * |D.remainder| ≤
+   D.b ^ 2 * D.x ^ 99 := by
+   have := D.hasLogUpper_of_abs_le (by grind [c, sum_nonneg] : |chowlaSelbergConst P.d| ≤ P.c)
+@@ -50,21 +39,13 @@ lemma Data.remainder_eq : D.remainder = D.a * (#D.thick *
+     rw [card_filter, tops, sum_filter, ← (Equiv.divRight (D.placeOfInt (-ν))).sum_comp]
+     simp +contextual [← sum_filter, lambdaClass, filter_inter, Unique.eq_default,
+       placeClass_of_thick, @eq_comm _ˣ (-1), apply_ite card, div_eq_one, Set.indicator]
+-  have asks : ∑ τ ∈ D.tops, D.primeSum D.a τ = D.a * (#D.thick * (primeError P.d P.N₀ D.x -
+-    primeError P.d P.N₀ D.x₁) + #D.tops * primeError P.d 1 D.x₁ + (#D.thick *
+-    ((D.logX - D.logX₁) / P.N₀.totient) + #D.tops * (D.logX₁ - 1 - chowlaSelbergConst P.d))) := by
+-    simp [A, @sum_ite D.Φ, filter_not, cast_card_sdiff, sub_mul, re_logDerivMean_one, ← mul_sum,
+-      primeSum, nominalWeight, D.tops.sum_comm, primeError_eq_sum D.a D.logX₁.exp_pos
+-      D.le_of_hasLogBound, primeError_eq_sum D.a D.logX.exp_pos D.le_of_hasLogBound, div_ite,
+-      sub_ite, apply_ite posPart, ← sum_div]
+-    field [(HasLogBound.pos D).ne']
+-  have main : #D.tops * D.mainAsk = D.a * (#D.thick * ((D.logX - D.logX₁) / P.N₀.totient) +
+-      #D.tops * (D.logX₁ - 1 - chowlaSelbergConst P.d)) := by
+-    simp [mainAsk, nominalWeight, apply_ite, log_div, (HasLogBound.pos D).ne', sum_ite, filter_not,
+-      cast_card_sdiff, card_infinitePlace_E, show #D.tops = _ by apply card_placeClass_eq]
+-    field [(HasLogBound.pos D).ne']
+-  simp [*, remainder]
+-  ring
++  simp [remainder, mainAsk, A, @sum_ite D.Φ, filter_not, cast_card_sdiff, sub_mul,
++    re_logDerivMean_one, ← mul_sum, primeSum, nominalWeight, D.tops.sum_comm,
++    primeError_eq_sum D.a D.logX₁.exp_pos D.le_of_hasLogBound,
++    primeError_eq_sum D.a D.logX.exp_pos D.le_of_hasLogBound, div_ite, sub_ite, apply_ite posPart,
++    apply_ite log, log_div, (HasLogBound.pos D).ne', ← sum_div]
++  simp [card_infinitePlace_E, show #D.tops = _ by apply card_placeClass_eq]
++  field [(HasLogBound.pos D).ne']
+ def Data.scaledInclusion := D.seesaw.choose.1 • D.ramifiedColumns.subtype
+ abbrev Data.projectedPoincare (s : D.G) : D.ramifiedColumns →ₗ[ℂ] D.rows :=
+   D.goodProjTranslate s ∘ₗ D.poincare ∘ₗ D.scaledInclusion
+diff --git a/src/New/Exchange/ChainNorms.lean b/src/New/Exchange/ChainNorms.lean
+index 41210a8..d1780a1 100644
+--- a/src/New/Exchange/ChainNorms.lean
++++ b/src/New/Exchange/ChainNorms.lean
+@@ -21,7 +21,7 @@ lemma stdLevelIndex_lastResLevel_eq : ∃ C, ∃ k : ℤ, ∀ ϑ :
+     card_levelModulus_resRing, card_GL_levelModulus, field, card_ResField,
+     relIndex_levelOf, Nat.card_pi, index_pi_univ, div_pow,
+     prod_eq_zero_iff, zpow_sub₀, zpow_add₀, zpow_mul, prod_pow,
+-    -Nat.card_eq_fintype_card, Bool.cond_false, -Bool.cond_eq_ite,
++    -Nat.card_eq_fintype_card, Bool.cond_false,
+     @univ_eq_empty (D.levelPlaces .one).TwistIndex _ ⟨nofun⟩]
+   field_simp [prod_eq_zero_iff, NeZero.ne]; ring!
+ lemma inner_iotaAtLevel x y : let u := weightedChain (D.triangleOrder false) (D.triLift _) ϑ 0 D.m;
+diff --git a/src/New/Exchange/EqualRankValue.lean b/src/New/Exchange/EqualRankValue.lean
+index 14c2080..3564aab 100644
+--- a/src/New/Exchange/EqualRankValue.lean
++++ b/src/New/Exchange/EqualRankValue.lean
+@@ -112,7 +112,7 @@ lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fi
+     (by simp [*])) j i e 1 (by simp) _).2)))
+     g) using 1 <;> simp [thetaIntegral, isForm_neg_iff_and_integral_neg U (flipSpace U), pairTheta,
+     pairWeil, rankTwist, ↓this, *, ← integral_const_mul]
+-  repeat congr with <;> field
++  repeat congr with; field
+ open Space Equiv Subsingleton ENNReal MixedModel Heisenberg Sum OrthogonalSum IsIntMatrix Finset
+ variable {E n} [Field E] [CMType E] [WeilData E] [Fintype n] {s} (W : Space E n s) (μ : _ → ℤ)
+ lemma name_vacElem_of_isEmpty [IsEmpty n] (𝔠 : SplitTameChar E μ) Φ : W.name 𝔠.S Φ W.vacElem =
+diff --git a/src/New/Exchange/NonnegativeVanishing.lean b/src/New/Exchange/NonnegativeVanishing.lean
+index ba4d85b..c798820 100644
+--- a/src/New/Exchange/NonnegativeVanishing.lean
++++ b/src/New/Exchange/NonnegativeVanishing.lean
+@@ -51,7 +51,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
+       r ᵥ* posProj s = 0 := by simp +contextual [funext_iff, posProj, *]
+     convert k (U.of IsHermInvolution.isUnit (1 + (conj η - 1) • vecMulVec (star r) r) ?_)
+       (ext ?_) ?_ _
+-    any_goals simp [← Matrix.ext_iff, signMatrix_eq_posProj_sub, *] <;> clear * - h0 <;> grind
++    any_goals simp [← Matrix.ext_iff, signMatrix_eq_posProj_sub, *] <;> grind
+     rw [realPairWeil_apply_apply, weilRep_heisOp, ← map_smul, ← realPairWeil_apply_apply,
+       ← vacVector, ← polyVector_one, realPairWeil_polyVector,
+       Fintype.prod_eq_single τ, map_smul]; congr! 3
+diff --git a/src/New/Exchange/TriangleNorms.lean b/src/New/Exchange/TriangleNorms.lean
+index 0563eec..9dcbb20 100644
+--- a/src/New/Exchange/TriangleNorms.lean
++++ b/src/New/Exchange/TriangleNorms.lean
+@@ -13,7 +13,7 @@ structure IsTriangle where
+     (∀ y, ⟪a t i _ y, z⟫ = ⟪y, x⟫) ∧ ∀ y, ⟪d t i n x, y⟫ = κ t * ⟪d t i _ z, a t _ n y⟫)
+   length_one i (h : i < m) t y : (∀ z, ⟪z, a t i 0 (j i y)⟫ = ⟪d t i 0 z, j _ y⟫) ∧
+     ∃ v, j _ v = d t i 0 (a t i 0 (j i y)) ∧ (v = 0 → y = 0)
+-noncomputable abbrev weightedChain t i := compUpTo fun n ↦ (w t n : ℂ) • a t i n
++abbrev weightedChain t i := compUpTo fun n ↦ (w t n : ℂ) • a t i n
+ variable {m w M a d j G} (h : IsTriangle m w M a d j G) [∀ t n, NeZero (w t n)]
+ include h
+ lemma IsTriangle.weightedChain_descent i n (hi : i + n < m) : ∃ β κ, (∀ t y,
+diff --git a/src/New/Main.lean b/src/New/Main.lean
+index 931e3c7..16054e2 100644
+--- a/src/New/Main.lean
++++ b/src/New/Main.lean
+@@ -4,25 +4,19 @@ import New.Endgame.LongForms
+ open DirichletCharacter Real Finset Filter Data Parameters ZMod Module
+ lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget :=
+   D.exists_family_covolumeSq_le.elim fun n ⟨y, i, big, ⟨δ, index, I⟩, short⟩ ↦ by
+-  have d0 : (0 : ℝ) < D.rowDim := mod_cast D.finrank_rows_ne_zero.pos
+-  set d := (D.rowDim : ℝ)
+-  set L := D.logB * D.budget
+-  set h := D.mainHeight - D.m * D.remainder + L with def_h
+-  have crude : -h ≤ D.b ^ 2 * D.x ^ 99 := by
+-    grw [def_h, ← abs_mainHeight_add_remainder_le, ← neg_le_abs, ← le_abs_self,
+-      ← (HasLogBound.pos D : 0 < L)]
+-    simp
+-  have both : d * (D.mainHeight - 3 * L) ≤ d * (D.mainHeight - D.m * D.remainder + L + 4 *
+-    D.x ^ 99 + 10 * log (1 + D.b ^ 2) * D.budget) := calc
+-    _ ≤ d * h + (d - n) * -h + 2 * δ := (integral_forms_long i big I short).trans_eq (by ring)
+-    _ ≤ d * h + 4 / D.b ^ 2 * d * (D.b ^ 2 * D.x ^ 99) + 2 *
+-      (5 * d * log (1 + D.b ^ 2) * D.budget) := by
+-      grw [crude, index, show d - n ≤ 4 / D.b ^ 2 * d by linarith]
+-      exact sub_nonneg.2 (mod_cast Fintype.card_fin n ▸ i.fintype_card_le_finrank : (n : ℝ) ≤
+-        D.rowDim)
+-    _ = _ := by rw [def_h]; field [exp_ne_zero]
++  have d : (0 : ℝ) < D.rowDim := mod_cast D.finrank_rows_ne_zero.pos
++  have small : (n : ℝ) ≤ D.rowDim := mod_cast Fintype.card_fin n ▸ i.fintype_card_le_finrank
++  let L := D.logB * D.budget
++  have h : 0 ≤ D.b ^ 2 * D.x ^ 99 + (D.mainHeight - D.m * D.remainder + L) := by
++    grw [← D.abs_mainHeight_add_remainder_le, ← neg_le_abs, ← le_abs_self]
++    linarith only [(HasLogBound.pos D : 0 < L)]
++  have vol := integral_forms_long i big I short
++  field_simp at big
+   calc D.m * D.remainder ≤ 4 * L + 4 * D.x ^ 99 + 10 * log (1 + D.b ^ 2) * D.budget := by
+-        linarith [le_of_mul_le_mul_left both d0]
++        apply le_of_mul_le_mul_left _ d
++        dsimp [L] at h ⊢
++        linarith only [vol, index, mul_le_mul_of_nonneg_right small h,
++          mul_le_mul_of_nonneg_right big (show 0 ≤ D.x ^ 99 by positivity)]
+     _ ≤ _ := D.le_of_hasLogBound
+ lemma eventually_primeError_le_rpow (P : Parameters) {ε : ℝ} (h : 0 < ε / 6 ∧ ε < 1 / 100) :
+     ∀ᶠ x in atTop, primeError P.d P.N₀ x ≤ x ^ (8 * ε + 2⁻¹ - 1) := by
+diff --git a/src/New/RealPlace/GramSectionBounds.lean b/src/New/RealPlace/GramSectionBounds.lean
+index 82ecc6f..ab1c7ac 100644
+--- a/src/New/RealPlace/GramSectionBounds.lean
++++ b/src/New/RealPlace/GramSectionBounds.lean
+@@ -30,7 +30,7 @@ lemma isOpen_openCell : IsOpen 𝔰.openCell :=
+ include h
+ lemma differentiableAt_sectionMatrix_uncurry (o : W ∈ openCell) :
+   DifferentiableAt ℂ (sectionMatrix · ·).uncurry (Z, W) := by
+-  repeat erw [differentiableAt_pi] <;> intro
++  repeat erw [differentiableAt_pi]; intro
+   have : ∀ i j, Differentiable ℂ (@diagLast 𝔰 · i j) := by simp [diagonal, eq_comm]
+   have := mul_lt_mul'' h.2 o.2
+   simp_all only [uncurry, sectionMatrix, sectionFrame, sectionCoeff, invCorner,
+diff --git a/src/New/RealPlace/LocalTheorem.lean b/src/New/RealPlace/LocalTheorem.lean
+index 0b810b5..1831608 100644
+--- a/src/New/RealPlace/LocalTheorem.lean
++++ b/src/New/RealPlace/LocalTheorem.lean
+@@ -69,7 +69,7 @@ lemma Gauge.lintegral_selfNorm_le [F.groupMeasure.IsHaarMeasure] {k d c} (hK :
+     Φ l g y ∂ρ ∂descConv F.floorMeasure 0 (l + 1) ≤ c) (fun l h _ ⟨ρ, _, z, e, i⟩ ↦ (fun a ↦ ⟨_,
+     inferInstance, .trans ?_ z, a⟩) ⟨e ▸ mconv_assoc .., .trans ?_ i⟩) hj.step ⟨F.upperMeasure 0,
+     inferInstance, by simp [selfNorm, weightedSquareSum], by simp [stackMeasure_zero_eq, ascConv],
+-    e ▸ by gcongr ?_ * ∫⁻ g, ∫⁻ y, ?_ ∂_ ∂_ <;> simp [Φ, upperPairing, descConv]⟩).choose_spec.2.1
++    e ▸ by gcongr ?_ * ∫⁻ g, ∫⁻ y, ?_ ∂_ ∂_ <;> simp [upperPairing, descConv]⟩).choose_spec.2.1
+   · simp [hK.selfNorm_eq_add_succ h.le_pred, weightedSquare, add_one_mul, add_assoc]
+     grw [lintegral_add_left, ← add_le_add_left a.2, lintegral_lintegral_swap, ← lintegral_const_mul]
+     gcongr with g
+diff --git a/src/New/Rows/GluedFormTheta.lean b/src/New/Rows/GluedFormTheta.lean
+index 65dba3c..3ebd07b 100644
+--- a/src/New/Rows/GluedFormTheta.lean
++++ b/src/New/Rows/GluedFormTheta.lean
+@@ -1,5 +1,4 @@
+ import New.Curve.KatzDivisibility
+-import New.Columns.SizeEstimates
+ import New.Rows.MemberKernels
+ noncomputable section
+ seal Finset.univ Finset.sum Finset.prod
+diff --git a/src/New/Rows/MemberKernels.lean b/src/New/Rows/MemberKernels.lean
+index cbf3766..9d8b11b 100644
+--- a/src/New/Rows/MemberKernels.lean
++++ b/src/New/Rows/MemberKernels.lean
+@@ -1,4 +1,3 @@
+-import New.Seesaw.MovedVacuumComb
+ import New.Forms.AuxiliaryPair
+ import New.Exchange.CrudeModularData
+ noncomputable section
+diff --git a/src/New/Rows/Separation.lean b/src/New/Rows/Separation.lean
+index 0d8f8f3..e0d7932 100644
+--- a/src/New/Rows/Separation.lean
++++ b/src/New/Rows/Separation.lean
+@@ -1,6 +1,5 @@
+ import New.Rows.NaturalFormNear
+ import New.Exchange.AlgebraicPartConjugates
+-import New.Filling.DegreeBounds
+ import New.Rows.MonomialCoefficientVector
+ import New.Selmer.HeckeStableSubspaces
+ noncomputable section
+diff --git a/src/New/Seesaw/NamesAtSplitLevel.lean b/src/New/Seesaw/NamesAtSplitLevel.lean
+index a4f0306..224ed7f 100644
+--- a/src/New/Seesaw/NamesAtSplitLevel.lean
++++ b/src/New/Seesaw/NamesAtSplitLevel.lean
+@@ -74,7 +74,7 @@ omit [WeilData E]
+ lemma lastRowDatum_conj_u₀ (S : Matrix (n' ⊕ _) (n ⊕ _) (LocProd P)) : lastRowDatum
+   ((Λ.diagNInv (n := n'))⁻¹.1 * S * Λ.diagNInv (n := n).1) = lastColDatum lastBasisVector S := by
+   simp [diagNInv, diagN, ← map_inv, reduction_eq_iff, @funext_iff (_ ⊕ _), ↓mem_O_locProd,
+-    Λ.v_natCast, field, mul_left_comm, -WithZero.exp_neg]
++    Λ.v_natCast, field, mul_left_comm]
+   grind [mul_le_one', show exp (-1) ≤ 1 by tauto]
+ lemma exists_inclGL_eq {f} {g : GL n (LocProd P)} (a : Λ.liftFn f g ≠ 0) (b : liftFn f ↑g⁻¹ ≠ 0) :
+     ∃ k, f (reductionGL k).1 ≠ 0 ∧ inclGL k = g := (mem_intGL.2 (by aesop) : g ∈ _).imp (by aesop)
+diff --git a/src/New/Seesaw/SeesawTheorem.lean b/src/New/Seesaw/SeesawTheorem.lean
+index ba4420c..d1d8f14 100644
+--- a/src/New/Seesaw/SeesawTheorem.lean
++++ b/src/New/Seesaw/SeesawTheorem.lean
+@@ -81,7 +81,7 @@ lemma exists_isAdmissibleComb_unfolding k l {X s} [Fintype X] (Y : Grading (D.sp
+       (by simp)).1⟩⟧) (fun _ _ d ↦ by simpa using QuotientGroup.eq.2 (D.chosenLevel_inf_trivialOn_le
+       ϑ ⟨D.principalLevel_le_chosenLevel dvd_rfl (QuotientGroup.eq.1 d :), by
+       simp [e]⟩)) (absurd · (have := Fact.mk D.piGBar_ne_zero; relIndex_ne_zero_of_isLevel _))),
+-      absNorm_piGBar, ← pow_mul, card_Y_le] <;> simp [m_eq_two_mul_varrho_add_two, NeZero.one_le,
++      absNorm_piGBar, ← pow_mul, card_Y_le] <;> simp [m_eq_two_mul_varrho_add_two,
+       Nat.cast_inv_le_one, NeZero.pos]; omega
+   simp [e]
+   refine sum_equiv (toPerm _) (c₁ ϑ ⟨_, Y.snd_mem_besselFin (Y.inclX_mem_besselGroup _)⟩ (hA' (b
+diff --git a/src/New/Seesaw/UnfoldingStages.lean b/src/New/Seesaw/UnfoldingStages.lean
+index d4591a1..6a87f49 100644
+--- a/src/New/Seesaw/UnfoldingStages.lean
++++ b/src/New/Seesaw/UnfoldingStages.lean
+@@ -1,6 +1,5 @@
+ import New.Columns.TwistedHeckeType
+ import New.Seesaw.StandardLatticeLevel
+-import New.Trace.LabelRigidity
+ import New.Filling.FillingAdmissible
+ import New.Seesaw.LinesStep
+ namespace Data
+diff --git a/src/New/Selmer/FitTwists.lean b/src/New/Selmer/FitTwists.lean
+index 1e8ce05..1e84ee3 100644
+--- a/src/New/Selmer/FitTwists.lean
++++ b/src/New/Selmer/FitTwists.lean
+@@ -1,5 +1,4 @@
+ import New.Heights.Heights
+-import Lib.LocalGL.TraceFormula.ChangingSigns
+ import New.Exchange.AlgebraicPartDefs
+ noncomputable section
+ seal Finset.univ Finset.sum Finset.prod
+diff --git a/src/New/Selmer/ReciprocityLaw.lean b/src/New/Selmer/ReciprocityLaw.lean
+index 0437631..b94f307 100644
+--- a/src/New/Selmer/ReciprocityLaw.lean
++++ b/src/New/Selmer/ReciprocityLaw.lean
+@@ -9,7 +9,7 @@ lemma eq_zero_of_mem_evenClasses {ℓ} [ThePrime ℓ] {E} [Field E] [UnramCMFiel
+ open Classical Finset Function NumberField selmerZ1 Subgroup IsCMField
+ variable {ℓ} [ThePrime ℓ] {E : Type} [Field E] [UnramCMField E] (r : ℕ) (w : FinPlace E)
+ def IsSplitPlace (x : FrobeniusDatum E) := ↑ℓ ∉ x.w.1 ∧ cycCharMod Ω (ℓ ^ r) x.frob = 1
+-noncomputable abbrev primeBelowPlus := w.below (maximalRealSubfield E)
++abbrev primeBelowPlus := w.below (maximalRealSubfield E)
+ structure IsLaw e (Φ : Set _) (T : Finset _) (z : Gal(Ω/E) → ZMod (ℓ ^ r)) where
+   isLocallyConstant : IsLocallyConstant z
+   map_conj_mul g a b : cycCharMod Ω (ℓ ^ r) a = 1 → cycCharMod Ω (ℓ ^ r) b = 1 →
+diff --git a/src/New/Selmer/ValueFamilies.lean b/src/New/Selmer/ValueFamilies.lean
+index 3b2022d..b8ccd05 100644
+--- a/src/New/Selmer/ValueFamilies.lean
++++ b/src/New/Selmer/ValueFamilies.lean
+@@ -58,7 +58,7 @@ lemma coprime_q_of_isAuxiliary {I} (c : IsAuxiliary (badPlaces D ℓ) I) :
+     ℓ.Coprime (∏ w ∈ I, w.q) ∧ (D.gProd * D.N).Coprime (∏ w ∈ I, w.q) := Nat.coprime_mul_iff_left.1
+     (.symm (.prod_left fun w h ↦ (c w h).2.1.coprime_iff_not_dvd.2 ((c w h).1 <| by
+     simpa [badPlaces] using w.1.mem_of_dvd ·.natCast w.1.absNorm_mem)))
+-@[simp] noncomputable def tameCharOfAuxiliary I (c : IsAuxiliary (badPlaces D ℓ) I) (χ :
++@[simp] def tameCharOfAuxiliary I (c : IsAuxiliary (badPlaces D ℓ) I) (χ :
+   tameChars I) : D.TameChar := ⟨_, I, _, χ.2.1, χ.2.2, by grind, (coprime_q_of_isAuxiliary c).2⟩
+ lemma invAvatar_eq_of_artinMap_eq [PadicIso ℓ] {τ : D.TameChar} {x} {g : AbsGal D} (H :
+   artinMap (AbsGal D) x = g) : τ.invAvatar g = ιℓ
+diff --git a/src/New/TwistedHecke/ClassMeans.lean b/src/New/TwistedHecke/ClassMeans.lean
+index ef6a006..bd70390 100644
+--- a/src/New/TwistedHecke/ClassMeans.lean
++++ b/src/New/TwistedHecke/ClassMeans.lean
+@@ -62,7 +62,7 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
+   have hv b : _ = kroneckerPi fun _ ↦ (Y.map (eval b)).map ι :=
+     (E (aeval (ι ∘ b)).toLinearMap).trans (ext (by simp [g, kroneckerPi]))
+   have L (a : levi W τ) : Y.map (eval (vec a.1)) = a.1 :=
+-    ext (by simp_all [Y, apply_ite, ite_apply, a.2 _])
++    ext (by simp_all [Y, apply_ite, a.2 _])
+   choose ev he using (mem_range.2 ⟨_, L · ▸ hv _⟩)
+   have sp p (hp' : ∀ {c} a, S c = S (ev a) → c ∈ p) := eq_top_of_eval_monomial ι d (Y.det_apply' ▸
+     IsHomogeneous.sum _ _ _ fun _ _ ↦ .C_mul
+diff --git a/src/New/TwistedHecke/Counting.lean b/src/New/TwistedHecke/Counting.lean
+index 96f5084..85715fd 100644
+--- a/src/New/TwistedHecke/Counting.lean
++++ b/src/New/TwistedHecke/Counting.lean
+@@ -25,7 +25,7 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a'
+   volume.real (T.excessCone a' (h + N * (k + 1)) ∩ slab k fun _ ↦ n + k + 1) := by
+   refine ge_of_tendsto_of_frequently (.const_mul _ (tendsto_card_div_pow_atTop_volume _ ?B (by
+     unfold excessCone slab dotProduct; measurability) (Convex.addHaar_frontier _
+-    (by exact fun _ ⟨X, _, A⟩
++    ( fun _ ⟨X, _, A⟩
+     _ ⟨Y, _, B⟩ _ _ s t e ↦ ⟨fun _ _ _ _ ↦ by simp; grw [X .., Y ..] <;> simp [↓← add_mul, *],
+     by positivity, fun j ↦ by simpa [univ.mul_sum] using convex_Icc _ _ (A j) (B j) s t e⟩))))
+     (frequently_atTop'.2 fun t ↦ let m := T.q ^ t; ⟨m, t.lt_pow_self (mod_cast T.one_lt_q), ?_⟩)
+@@ -48,7 +48,7 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a'
+   let w (x : Fin k × _) : ℝ := ite (T.isEven x.2) x.1 (-x.1)
+   have ⟨⟨x, α⟩, hα, H⟩ := (univ.sigma fun x : R ↦ (T.polyAction x (p F)).support).exists_min_image
+     (weight w ·.2) ⟨⟨⟨1, h1⟩, m • exponentOf β + γ u⟩, by
+-    simp [p, polyOfCoeffs, coeff_sum]
++    simp [p, polyOfCoeffs]
+     rw [Fintype.sum_eq_single u fun v n ↦ Finset.sum_eq_zero fun _ _ ↦ ite_eq_right fun e ↦ n (by
+     ext x; simpa [γ, mod_eq_of_lt, -mul_ite] using congr($e x % m))]; simpa [m1.ne']⟩
+   refine absurd (congrFun f0 ⟨x, (α · / m), ?_, BoxIntegral.unitPartition.mem_smul_span_iff.2
+@@ -58,7 +58,7 @@ lemma TwistingData.finrank_excessCond_le_volume [CharP K T.p] (ha : a.1 + 1 = a'
+       (by simp [m, ↓← pow_mul, polyAction_X, sum_pow_char_pow, mul_pow, ← C_pow, letterMatrix,
+       ← (by simpa [← pow_mul, p0] using T.frobenius_pow_congr (N * t))]) : Commute (T.polyAction _)
+       (expand m)), (expand m).mul_apply, polyAction_polyOfCoeffs, monomial_eq, polyAction_X] at hα
+-    simp [coeff_sum, polyOfCoeffs, univ.sum_mul, ← sum_prod_type'] at hα
++    simp [polyOfCoeffs, univ.sum_mul, ← sum_prod_type'] at hα
+     simpa [coeff_monomial_mul', le_iff_exists_add] using exists_ne_zero_of_sum_ne_zero hα
+   have he s : ∑ b, ε (b, s) ∈ Set.Icc (m * k) (m * k + m) := by
+     apply IsWeightedHomogeneous.prod _ _ _ fun j _ ↦ .pow (.sum _ _ (ite (j.2 = s) 1 0) fun b _ ↦
+diff --git a/src/New/TwistedHecke/DeepFormCost.lean b/src/New/TwistedHecke/DeepFormCost.lean
+index bca3878..848172b 100644
+--- a/src/New/TwistedHecke/DeepFormCost.lean
++++ b/src/New/TwistedHecke/DeepFormCost.lean
+@@ -48,7 +48,7 @@ lemma TwistingData.exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ F} (h
+     F0 (by ext β; simpa [polyOfCoeffs, coeff_sum] using congrArg (·.coeff (exponentOf β)) (by
+            simpa [h, x] using congr(($(show x = .comp (eval (x ∘ X)) ι by
+            ext <;> simp [ι, apply_ite])) (polyOfCoeffs F)) : polyOfCoeffs F = 0))) fun y ↦ ?_
+-  simp [polyOfCoeffs, coeff_sum, ι, prod_fintype, prod_ite, ← map_pow, ← map_prod,
++  simp [polyOfCoeffs, ι, prod_fintype, prod_ite, ← map_pow, ← map_prod,
+     coeff_prod_X_pow] at h
+   obtain ⟨β, rfl, h, -⟩ := by simpa [x] using exists_ne_zero_of_sum_ne_zero h
+   use β, h, H.trans (by simp [weight_eq_sum, κ, deepIndicator]; bound)

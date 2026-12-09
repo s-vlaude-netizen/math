@@ -1,0 +1,35 @@
+# raw log of compact-tools/final_pipeline.sh; the script was restarted several times (container restarts), so some lines repeat
+build: ok (453 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+fb0458d66e3a076854eb6d21bf11f0180e4ffd521c3bf5757dcda1c1ebf7c741  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+build: ok (453 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+fb0458d66e3a076854eb6d21bf11f0180e4ffd521c3bf5757dcda1c1ebf7c741  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+1-nanoda-0.4.33-built-here kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 04:48:58
+con-ron: accepted 204577 declarations (--verified)
+con-leche: accepted 204577 declarations (--verified)
+checked 204574 declarations
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+1-nanoda-0.4.33-built-here kernel accepts the solution
+2-nanoda_bin-0.4.19-bundled kernel accepts the solution
+con-ron: accepted 204577 declarations (--verified)
+3-con-ron kernel accepts the solution
+con-leche: accepted 204577 declarations (--verified)
+4-con-leche kernel accepts the solution
+checked 204574 declarations
+5-lean4lean kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 07:45:12
+COMPLETE COMPARATOR RUN ok: Your solution is okay! (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own kernel)

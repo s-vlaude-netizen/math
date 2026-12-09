@@ -1,0 +1,87 @@
+Lib/Adelic/Adeles/AdelicModulus	1	1	20	simparg=1
+Lib/Adelic/Adeles/AdeleTopology	1	1	61	noattr=1
+Lib/Adelic/Hecke/ClassMean	1	1	15	simparg=1
+Lib/Adelic/QuotientMeasure/Packing	1	1	2	seq=1
+Lib/Adelic/Adeles/IdeleHilbert90	1	0	0	
+Lib/Adelic/Cartan/ProjectiveModules	1	0	0	
+Lib/Adelic/Witt/FrameAction	1	0	0	
+Lib/CM/LocalHeight/IntegralParameter	1	0	0	
+Lib/CM/LocalHeight/IsogenyIntegrality	1	1	10	simparg=1
+Lib/Analytic/QuadraticTwist/ZeroFreeTwist	2	0	0	
+Lib/CM/Sigma/SigmaFunction	1	1	11	simparg=1
+Lib/CM/Sigma/CurveTheta	1	1	11	simparg=1
+Lib/ClassField/Local/ArtinMapAtPlace	1	1	8	simparg=1
+Lib/Cohomology/Hodge/PointClass	1	0	0	
+Lib/DiscreteSeries/Bruhat/BigCell	1	1	2	seq=1
+Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure	1	0	0	
+Lib/DiscreteSeries/Haar/HaarColumnChart	3	0	0	
+Lib/DiscreteSeries/Haar/SphereFibreIntegral	2	1	2	seq=1
+Lib/DiscreteSeries/Rigidity/KernelFixes	2	2	17	noattr=1 simparg=1
+Lib/ClassField/Global/CMNorms	1	0	0	
+Lib/DiscreteSeries/Theta/FischerDecomposition	1	0	0	
+Lib/CM/KroneckerLimit/LogTheta	1	0	0	
+Lib/GLn/SchurModule/Hook	1	1	10	simparg=1
+Lib/GLn/SchurModule/Interlacing	1	1	10	simparg=1
+Lib/GaloisRep/BaseChange/WeilDataExtension	1	1	45	noattr=1
+Lib/GaloisRep/LocalGlobal/LabelCompatibility	1	1	40	simparg=1
+Lib/GLn/SchurModule/MinorBasis	2	1	10	simparg=1
+Lib/GLn/Branching/Branching	2	0	0	
+Lib/GaloisRep/WeightCongruence/WeightCongruence	1	1	44	simparg=1
+Lib/General/Geometry/PointFunctions	1	1	9	simparg=1
+Lib/General/Geometry/ProperSchemes	1	1	18	simparg=1
+Lib/General/LinearAlgebra/HuaIntegral	1	0	0	
+Lib/General/NumberTheory/UpsilonValues	1	1	61	noattr=1
+Lib/LocalGL/Green/GreenTau	1	1	9	simparg=1
+Lib/GaloisRep/Pseudocharacter/FibreSum	2	0	0	
+Lib/General/LinearAlgebra/ColumnLattices	2	0	0	
+Lib/LocalGL/TaylorWiles/HeckeAlgebra	1	0	0	
+Lib/PadicHodge/Crystalline/HodgeTateFrame	1	1	2	seq=1
+Lib/PadicHodge/Crystalline/RegularityFrobenius	1	1	13	simparg=1
+Lib/Shimura/IntegralModel/UniversalPoints	1	1	8	simparg=1
+Lib/PadicComparison/HodgeTate/HodgeTatePairs	1	0	0	
+Lib/Shimura/ThetaModuli/UniversalFamily	1	0	0	
+Lib/Shimura/ThetaNormality/RiemannRelation	2	1	8	noattr=1
+Lib/Shimura/ThetaModuli/FamilyFromPoints	1	0	0	
+Lib/Shimura/Transfer/PELDataExistence	1	1	26	simparg=1
+Lib/SiegelWeil/SingularForms/AdaptedHom	1	0	0	
+Lib/Shimura/Uniformisation/UniformisationExists	1	1	26	simparg=1
+Lib/Weil/CompactLift/RallisFormula	1	0	0	
+Lib/SiegelWeil/RallisInner/SharpData	1	0	0	
+Lib/Weil/DualPair/Flip	1	0	0	
+Lib/Weil/DualPair/TwoEdgesOnePair	1	0	0	
+Lib/Weil/DualPair/PairReal	1	0	0	
+Lib/Weil/Construction/FiniteMultiplier	3	0	0	
+Lib/Weil/Fock/FockTensor	1	1	9	simparg=1
+Lib/Weil/Fock/ReproducingFormula	1	0	0	
+Lib/Weil/MixedModel/EquivariantCoefficients	2	1	10	simparg=1
+Lib/Weil/MixedModel/NameWeilAction	1	0	0	
+New/Columns/SizeEstimates	1	1	14	simparg=1
+New/Core/ClassCountBound	1	1	2	seq=1
+New/Data/Different	1	0	0	
+New/DiscreteSeries/MinorExpansion	1	0	0	
+New/Exchange/ChainNorms	1	1	18	noattr=1
+New/DiscreteSeries/RestrictionLemma	1	0	0	
+New/Exchange/EqualRankValue	1	1	2	seq=1
+New/Exchange/CrudeRows	1	0	0	
+New/Exchange/PartnersMatch	1	0	0	
+New/Filling/Moments	1	0	0	
+Lib/Weil/DualPair/TwoLineTerms	4	1	2	seq=1
+New/Filling/NearTerms	1	0	0	
+New/Lift/ExponentTheorems	1	0	0	
+New/RealPlace/CellNeighbourhood	1	0	0	
+New/Lift/LongGap	1	0	0	
+New/RealPlace/GramSectionBounds	1	1	2	seq=1
+New/RealPlace/LocalTheorem	1	1	2	simparg=1
+New/RealPlace/ComplexGauge	1	0	0	
+New/Exchange/NonnegativeVanishing	4	1	12	seqdead=1
+New/Rows/ComparisonForms	1	0	0	
+New/Seesaw/DoubleLiftValue	1	0	0	
+New/Rows/Separation	1	0	0	
+New/Seesaw/SeesawTheorem	1	1	14	simparg=1
+New/Selmer/ThickSpacing	1	0	0	
+New/Seesaw/NamesAtSplitLevel	1	1	18	noattr=1
+New/Rows/Carrier	3	0	0	
+New/TwistedHecke/ClassMeans	1	1	10	simparg=1
+New/Selmer/ValueFamilies	1	0	0	
+New/TwistedHecke/Counting	2	2	20	simparg=2
+New/TwistedHecke/DeepFormCost	1	1	10	simparg=1

@@ -1,0 +1,25 @@
+# sanity.sh output, 2026-12-06 05:02:57 UTC, toolchain Lean 4.35.0; nanoda built here = v0.4.33 (master 7aa17cf), bundled nanoda_bin = v0.4.19
+=== small_ok
+nanoda 0.4.33 (built here)   exit   0      "Unable to print axioms", ] 
+nanoda 0.4.19 (bundled)      exit   0      "Unable to print axioms", ] 
+con-ron --verified           exit   0  con-ron: accepted 39 declarations (--verified) 
+con-leche --verified         exit   0  con-leche: accepted 39 declarations (--verified) 
+leanchecker --from-export    exit   0  Lean default kernel accepts the solution 
+leanchecker-paranoid         exit   0  Lean default kernel accepts the solution 
+lean4lean --import           exit   0  checked 39 declarations 
+=== small_bad_thm
+nanoda 0.4.33 (built here)   exit 101  assertion failed: self.def_eq(u, v) note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace 
+nanoda 0.4.19 (bundled)      exit 101  assertion failed: self.def_eq(u, v) note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace 
+con-ron --verified           exit   1  con-ron: rejected: type mismatch in theorem [at theorem bogus, fold position 47] (--verified) t=0.127s 
+con-leche --verified         exit   1  con-leche: invalid: type mismatch in theorem bogus [at theorem bogus, fold position 47] (--verified) t=0.0s 
+leanchecker --from-export    exit   1  but it is expected to have type   False 
+leanchecker-paranoid         exit   1  but it is expected to have type   False 
+lean4lean --import           exit   1    [Error pretty printing expression: (`Inhabited.default` for `IO.Error`). Falling back to raw printer.]   False 
+=== small_bad_axiom
+nanoda 0.4.33 (built here)   exit   1  Error: export file declares unpermitted axiom "bogus" run with `-h` or `--help` for help 
+nanoda 0.4.19 (bundled)      exit   1  Error: export file declares unpermitted axiom "bogus" run with `-h` or `--help` for help 
+con-ron --verified           exit   2  con-ron: declined: non-standard axiom [at axiom bogus, fold position 47] (--verified) t=0.065s 
+con-leche --verified         exit   2  con-leche: not implemented yet: non-standard axiom (bogus) [at axiom bogus, fold position 47] (--verified) t=0.0s 
+leanchecker --from-export    exit   0  Lean default kernel accepts the solution 
+leanchecker-paranoid         exit   0  Lean default kernel accepts the solution 
+lean4lean --import           exit   0  checked 40 declarations 

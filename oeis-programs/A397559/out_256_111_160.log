@@ -1,0 +1,82 @@
+n=111 count=0 (balanced supports found 0, nodes 64764933)
+   wall 2 s
+n=112 count=0 (balanced supports found 0, nodes 45686638)
+   wall 2 s
+n=113 count=0 (balanced supports found 0, nodes 86750394)
+   wall 3 s
+n=114 count=0 (balanced supports found 0, nodes 61143819)
+   wall 2 s
+n=115 count=0 (balanced supports found 0, nodes 116223643)
+   wall 3 s
+n=116 count=0 (balanced supports found 0, nodes 81966631)
+   wall 3 s
+n=117 count=0 (balanced supports found 0, nodes 155616980)
+   wall 5 s
+  support: 52 53 54 55   (size 4, f = 55)
+n=118 count=1 (balanced supports found 1, nodes 109198788)
+   wall 4 s
+n=119 count=0 (balanced supports found 0, nodes 208389786)
+   wall 6 s
+n=120 count=0 (balanced supports found 0, nodes 146754300)
+   wall 5 s
+n=121 count=0 (balanced supports found 0, nodes 279130524)
+   wall 9 s
+n=122 count=0 (balanced supports found 0, nodes 196448587)
+   wall 6 s
+n=123 count=0 (balanced supports found 0, nodes 373868756)
+   wall 12 s
+n=124 count=0 (balanced supports found 0, nodes 262729414)
+   wall 9 s
+n=125 count=0 (balanced supports found 0, nodes 500453514)
+   wall 17 s
+n=126 count=0 (balanced supports found 0, nodes 352074992)
+   wall 11 s
+n=127 count=0 (balanced supports found 0, nodes 670286296)
+   wall 25 s
+n=128 count=0 (balanced supports found 0, nodes 470910110)
+   wall 16 s
+n=129 count=0 (balanced supports found 0, nodes 897306486)
+   wall 31 s
+n=130 count=0 (balanced supports found 0, nodes 630251331)
+   wall 21 s
+n=131 count=0 (balanced supports found 0, nodes 1201214568)
+   wall 38 s
+n=132 count=0 (balanced supports found 0, nodes 843522074)
+   wall 26 s
+n=133 count=0 (balanced supports found 0, nodes 1608421784)
+   wall 48 s
+n=134 count=0 (balanced supports found 0, nodes 1127564953)
+   wall 33 s
+n=135 count=0 (balanced supports found 0, nodes 2152430848)
+   wall 64 s
+n=136 count=0 (balanced supports found 0, nodes 1510401266)
+   wall 46 s
+n=137 count=0 (balanced supports found 0, nodes 2881177512)
+   wall 88 s
+n=138 count=0 (balanced supports found 0, nodes 2020805842)
+   wall 63 s
+n=139 count=0 (balanced supports found 0, nodes 3856496597)
+   wall 127 s
+n=140 count=0 (balanced supports found 0, nodes 2704365139)
+   wall 90 s
+  support: 63 64 65 66   (size 4, f = 67)
+n=141 count=1 (balanced supports found 1, nodes 5155166901)
+   wall 173 s
+n=142 count=0 (balanced supports found 0, nodes 3616515112)
+   wall 109 s
+n=143 count=0 (balanced supports found 0, nodes 6907697428)
+   wall 213 s
+n=144 count=0 (balanced supports found 0, nodes 4838372124)
+   wall 128 s
+n=145 count=0 (balanced supports found 0, nodes 9244378700)
+   wall 250 s
+n=146 count=0 (balanced supports found 0, nodes 6473456992)
+   wall 200 s
+n=147 count=0 (balanced supports found 0, nodes 12369793617)
+   wall 389 s
+n=148 count=0 (balanced supports found 0, nodes 8659230960)
+   wall 237 s
+n=149 count=0 (balanced supports found 0, nodes 16551874187)
+   wall 559 s
+n=150 count=0 (balanced supports found 0, nodes 11582485965)
+   wall 364 s

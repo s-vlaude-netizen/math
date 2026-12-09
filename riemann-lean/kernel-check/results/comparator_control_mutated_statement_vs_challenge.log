@@ -1,0 +1,3 @@
+== control mutated_statement_vs_challenge start 10:11:31: challenge /home/user/lsernau/kernel/exportcmp/challenge_mutated_2to3.ndjson solution /home/user/lsernau/kernel/exportcmp/comparator_challenge_export.ndjson
+error: Const does not match between challenge and target 'PrimitiveDirichletLZerosOnLine'
+== control mutated_statement_vs_challenge lake exit code 1 at 10:11:58

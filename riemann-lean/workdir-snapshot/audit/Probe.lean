@@ -1,0 +1,19 @@
+import Statements
+open Complex
+
+#check @DirichletCharacter.norm_le_one
+#check @Complex.norm_natCast_cpow_of_pos
+#check @Complex.Gamma_ne_zero
+#check @Complex.cpow_ne_zero_iff
+#check @Complex.cos_eq_zero_iff
+#check @Finset.prod_eq_zero_iff
+#check @riemannZeta_one_sub
+#check @riemannZeta_ne_zero_of_one_le_re
+#check @riemannZeta_zero
+#check @DirichletCharacter.LFunction_changeLevel
+#check @DirichletCharacter.changeLevel_primitiveCharacter
+#check @DirichletCharacter.primitiveCharacter_isPrimitive
+#check @DirichletCharacter.conductor_ne_zero
+#check @DirichletCharacter.LFunction_modOne_eq
+#check @Real.rpow_lt_one_of_one_lt_of_neg
+#check @Real.one_lt_rpow_iff

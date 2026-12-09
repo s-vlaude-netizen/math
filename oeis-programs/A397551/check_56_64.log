@@ -1,0 +1,9 @@
+n=60: 512   (sums 1073741824) wall 203 s
+n=59: 0   (sums 1073741824) wall 202 s
+n=58: 0   (sums 536870912) wall 96 s
+n=57: 0   (sums 536870912) wall 102 s
+n=56: 0   (sums 268435456) wall 51 s
+n=61: 134217728   (sums 2147483648) wall 400 s
+n=62: 0   (sums 2147483648) wall 375 s
+n=63: 64   (sums 4294967296) wall 786 s
+n=64: 0   (sums 4294967296) wall 645 s

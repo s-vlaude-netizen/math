@@ -1,0 +1,47 @@
+n=1 g=0
+n=2 g=1 UP   solves=1 new_circuits=0 total=0 wall=0.0s [2]
+n=3 g=2 UP   solves=1 new_circuits=0 total=0 wall=0.0s [2, 3]
+n=4 g=3 UP   solves=1 new_circuits=0 total=0 wall=0.0s [2, 3, 4]
+n=5 g=4 UP   solves=1 new_circuits=0 total=0 wall=0.0s [2, 3, 4, 5]
+n=6 g=4 same solves=2 new_circuits=1 total=1 wall=0.0s 
+n=7 g=5 UP   solves=1 new_circuits=0 total=1 wall=0.0s [2, 3, 4, 5, 7]
+n=8 g=5 same solves=3 new_circuits=2 total=3 wall=0.0s 
+n=9 g=6 UP   solves=1 new_circuits=0 total=3 wall=0.0s [4, 5, 6, 7, 8, 9]
+n=10 g=6 same solves=4 new_circuits=3 total=6 wall=0.0s 
+n=11 g=7 UP   solves=1 new_circuits=0 total=6 wall=0.0s [2, 3, 4, 5, 7, 9, 11]
+n=12 g=7 same solves=7 new_circuits=6 total=12 wall=0.0s 
+n=13 g=8 UP   solves=1 new_circuits=0 total=12 wall=0.0s [2, 4, 7, 9, 10, 11, 12, 13]
+n=14 g=8 same solves=7 new_circuits=6 total=18 wall=0.0s 
+n=15 g=8 same solves=17 new_circuits=16 total=34 wall=0.1s 
+n=16 g=9 UP   solves=2 new_circuits=1 total=35 wall=0.0s [3, 7, 8, 9, 11, 12, 13, 15, 16]
+n=17 g=10 UP   solves=1 new_circuits=0 total=35 wall=0.0s [3, 7, 8, 9, 11, 12, 13, 15, 16, 17]
+n=18 g=10 same solves=11 new_circuits=10 total=45 wall=0.1s 
+n=19 g=11 UP   solves=2 new_circuits=1 total=46 wall=0.0s [3, 6, 9, 10, 11, 12, 13, 14, 16, 17, 19]
+n=20 g=11 same solves=20 new_circuits=19 total=65 wall=0.1s 
+n=21 g=11 same solves=42 new_circuits=41 total=106 wall=0.2s 
+n=22 g=11 same solves=24 new_circuits=23 total=129 wall=0.2s 
+n=23 g=12 UP   solves=1 new_circuits=0 total=129 wall=0.0s [6, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 23]
+n=24 g=12 same solves=44 new_circuits=43 total=172 wall=0.3s 
+n=25 g=13 UP   solves=1 new_circuits=0 total=172 wall=0.0s [4, 6, 9, 11, 13, 15, 16, 17, 18, 19, 21, 23, 25]
+n=26 g=13 same solves=36 new_circuits=35 total=207 wall=0.3s 
+n=27 g=13 same solves=121 new_circuits=120 total=327 wall=1.3s 
+n=28 g=13 same solves=135 new_circuits=134 total=461 wall=1.2s 
+n=29 g=14 UP   solves=3 new_circuits=2 total=463 wall=0.0s [4, 5, 6, 11, 13, 16, 17, 18, 19, 22, 23, 25, 28, 29]
+n=30 g=14 same solves=172 new_circuits=171 total=634 wall=1.9s 
+n=31 g=15 UP   solves=2 new_circuits=1 total=635 wall=0.0s [3, 4, 5, 7, 11, 16, 17, 19, 23, 24, 25, 26, 27, 29, 31]
+n=32 g=16 UP   solves=122 new_circuits=121 total=756 wall=1.3s [6, 7, 11, 12, 13, 17, 19, 20, 21, 23, 25, 27, 28, 29, 31, 32]
+n=33 g=16 same solves=52 new_circuits=51 total=807 wall=1.6s 
+n=34 g=16 same solves=39 new_circuits=38 total=845 wall=1.9s 
+n=35 g=16 same solves=272 new_circuits=271 total=1116 wall=5.6s 
+n=36 g=16 same solves=214 new_circuits=213 total=1329 wall=6.4s 
+n=37 g=17 UP   solves=104 new_circuits=103 total=1432 wall=1.7s [6, 7, 13, 14, 15, 17, 19, 21, 23, 25, 27, 29, 31, 32, 33, 36, 37]
+n=38 g=17 same solves=72 new_circuits=71 total=1503 wall=9.2s 
+n=39 g=17 same solves=237 new_circuits=236 total=1739 wall=12.8s 
+n=40 g=17 same solves=305 new_circuits=304 total=2043 wall=16.7s 
+n=41 g=18 UP   solves=327 new_circuits=326 total=2369 wall=7.1s [6, 7, 14, 17, 21, 23, 24, 25, 27, 29, 31, 32, 33, 35, 37, 38, 39, 41]
+n=42 g=18 same solves=335 new_circuits=334 total=2703 wall=46.9s 
+n=43 g=19 UP   solves=5 new_circuits=4 total=2707 wall=0.5s [6, 7, 13, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 37, 38, 39, 41, 43]
+n=44 g=19 same solves=597 new_circuits=596 total=3303 wall=65.6s 
+n=45 g=19 same solves=804 new_circuits=803 total=4106 wall=63.3s 
+n=46 g=19 same solves=245 new_circuits=244 total=4350 wall=116.8s 
+n=47 g=20 UP   solves=159 new_circuits=158 total=4508 wall=7.4s [6, 14, 19, 21, 23, 25, 26, 27, 29, 31, 32, 33, 34, 37, 41, 42, 43, 44, 45, 47]

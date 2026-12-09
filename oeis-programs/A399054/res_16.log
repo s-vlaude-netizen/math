@@ -1,0 +1,37 @@
+start 2026-12-06 16:55:28
+1 2
+2 6
+# n=2 P=1 table=1024 slots, 0.0 s
+3 18
+# n=3 P=1 table=1024 slots, 0.0 s
+4 52
+# n=4 P=1 table=1024 slots, 0.1 s
+5 160
+# n=5 P=1 table=1024 slots, 0.0 s
+6 520
+# n=6 P=1 table=2048 slots, 0.0 s
+7 1752
+# n=7 P=1 table=4096 slots, 0.0 s
+8 5942
+# n=8 P=1 table=16384 slots, 0.0 s
+9 20458
+# n=9 P=1 table=65536 slots, 0.1 s
+10 71492
+# n=10 P=1 table=262144 slots, 0.2 s
+11 252322
+# n=11 P=1 table=1048576 slots, 0.4 s
+12 895248
+# n=12 P=1 table=2097152 slots, 1.4 s
+13 3196698
+# n=13 P=1 table=8388608 slots, 3.7 s
+14 11457038
+# n=14 P=1 table=33554432 slots, 12.8 s
+15 41226568
+# n=15 P=1 table=134217728 slots, 66.0 s
+16 148814488
+# n=16 P=2 table=268435456 slots, 531.2 s
+
+real	10m16.343s
+user	5m19.492s
+sys	0m4.222s
+end 2026-12-06 17:05:45

@@ -1,0 +1,56 @@
+permsp2 n=1 -> n=1 PREF=1 tasks=1 chunk=0/1 sym count=1 | published 1
+permsp3 n=1 -> n=1 PREF=1 tasks=1 chunk=0/1 sym count=1 | published 1
+permsp2 nosym n=1 -> n=1 PREF=1 tasks=1 chunk=0/1 nosym count=1
+permsp n=1 -> n=1 order=0 prefixes=1 count=1
+permsp2 n=2 -> n=2 PREF=2 tasks=1 chunk=0/1 sym count=1 | published 1
+permsp3 n=2 -> n=2 PREF=2 tasks=1 chunk=0/1 sym count=1 | published 1
+permsp2 nosym n=2 -> n=2 PREF=2 tasks=1 chunk=0/1 nosym count=1
+permsp n=2 -> n=2 order=0 prefixes=1 count=1
+permsp2 n=3 -> n=3 PREF=3 tasks=2 chunk=0/1 sym count=3 | published 3
+permsp3 n=3 -> n=3 PREF=3 tasks=2 chunk=0/1 sym count=3 | published 3
+permsp2 nosym n=3 -> n=3 PREF=3 tasks=3 chunk=0/1 nosym count=3
+permsp n=3 -> n=3 order=0 prefixes=3 count=3
+permsp2 n=4 -> n=4 PREF=4 tasks=5 chunk=0/1 sym count=7 | published 7
+permsp3 n=4 -> n=4 PREF=4 tasks=5 chunk=0/1 sym count=7 | published 7
+permsp2 nosym n=4 -> n=4 PREF=4 tasks=7 chunk=0/1 nosym count=7
+permsp n=4 -> n=4 order=0 prefixes=11 count=7
+permsp2 n=5 -> n=5 PREF=4 tasks=25 chunk=0/1 sym count=21 | published 21
+permsp3 n=5 -> n=5 PREF=4 tasks=25 chunk=0/1 sym count=21 | published 21
+permsp2 nosym n=5 -> n=5 PREF=4 tasks=37 chunk=0/1 nosym count=21
+permsp n=5 -> n=5 order=0 prefixes=31 count=21
+permsp2 n=6 -> n=6 PREF=4 tasks=83 chunk=0/1 sym count=61 | published 61
+permsp3 n=6 -> n=6 PREF=4 tasks=83 chunk=0/1 sym count=61 | published 61
+permsp2 nosym n=6 -> n=6 PREF=4 tasks=110 chunk=0/1 nosym count=61
+permsp n=6 -> n=6 order=0 prefixes=61 count=61
+permsp2 n=7 -> n=7 PREF=4 tasks=256 chunk=0/1 sym count=299 | published 299
+permsp3 n=7 -> n=7 PREF=4 tasks=256 chunk=0/1 sym count=299 | published 299
+permsp2 nosym n=7 -> n=7 PREF=4 tasks=309 chunk=0/1 nosym count=299
+permsp n=7 -> n=7 order=0 prefixes=121 count=299
+permsp2 n=8 -> n=8 PREF=4 tasks=579 chunk=0/1 sym count=1417 | published 1417
+permsp3 n=8 -> n=8 PREF=4 tasks=579 chunk=0/1 sym count=1417 | published 1417
+permsp2 nosym n=8 -> n=8 PREF=4 tasks=643 chunk=0/1 nosym count=1417
+permsp n=8 -> n=8 order=0 prefixes=206 count=1417
+permsp2 n=9 -> n=9 PREF=4 tasks=1260 chunk=0/1 sym count=8169 | published 8169
+permsp3 n=9 -> n=9 PREF=4 tasks=1260 chunk=0/1 sym count=8169 | published 8169
+permsp2 nosym n=9 -> n=9 PREF=4 tasks=1282 chunk=0/1 nosym count=8169
+permsp n=9 -> n=9 order=0 prefixes=319 count=8169
+permsp2 n=10 -> n=10 PREF=4 tasks=2453 chunk=0/1 sym count=48755 | published 48755
+permsp3 n=10 -> n=10 PREF=4 tasks=2453 chunk=0/1 sym count=48755 | published 48755
+permsp2 nosym n=10 -> n=10 PREF=4 tasks=2315 chunk=0/1 nosym count=48755
+permsp n=10 -> n=10 order=0 prefixes=478 count=48755
+permsp2 n=11 -> n=11 PREF=4 tasks=4485 chunk=0/1 sym count=374919 | published 374919
+permsp3 n=11 -> n=11 PREF=4 tasks=4485 chunk=0/1 sym count=374919 | published 374919
+permsp2 nosym n=11 -> n=11 PREF=4 tasks=3963 chunk=0/1 nosym count=374919
+permsp n=11 -> n=11 order=0 prefixes=689 count=374919
+permsp2 n=12 -> n=12 PREF=4 tasks=7181 chunk=0/1 sym count=2554873 | published 2554873
+permsp3 n=12 -> n=12 PREF=4 tasks=7181 chunk=0/1 sym count=2554873 | published 2554873
+permsp2 nosym n=12 -> n=12 PREF=4 tasks=6064 chunk=0/1 nosym count=2554873
+permsp n=12 -> n=12 order=0 prefixes=931 count=2554873
+permsp2 n=13 -> n=13 PREF=4 tasks=11633 chunk=0/1 sym count=23240879 | published 23240879
+permsp3 n=13 -> n=13 PREF=4 tasks=11633 chunk=0/1 sym count=23240879 | published 23240879
+permsp2 nosym n=13 -> n=13 PREF=4 tasks=9360 chunk=0/1 nosym count=23240879
+permsp n=13 -> n=13 order=0 prefixes=1254 count=23240879
+permsp2 n=14 -> n=14 PREF=4 tasks=17624 chunk=0/1 sym count=202949613 | published 202949613
+permsp3 n=14 -> n=14 PREF=4 tasks=17624 chunk=0/1 sym count=202949613 | published 202949613
+permsp2 nosym n=14 -> n=14 PREF=4 tasks=13651 chunk=0/1 nosym count=202949613
+permsp n=14 -> n=14 order=0 prefixes=1632 count=202949613

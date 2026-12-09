@@ -1,0 +1,53 @@
+baseline (unmutated): passes (3 s)
+mutant edge_to_walk [under]: an edge no longer starts a walk of length 1
+  -> KILLED (3 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 877 | random graphs: 400 graphs, 33 valid; mismatches 106 | 983 PROBLEMS
+mutant walk_len [under]: walk propagation one step short
+  -> KILLED (2 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 173 | random graphs: 400 graphs, 33 valid; mismatches 12 | 185 PROBLEMS
+mutant walk_step_2 [over]: a step of a walk adds 2 to the length (every edge u-v-u closes a walk of length 3)
+  -> KILLED (2 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 234 | random graphs: 400 graphs, 33 valid; mismatches 33 | 267 PROBLEMS
+mutant walk_noreturn [under]: a walk may not return to its start (closed walks are never derived)
+  -> KILLED (3 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 877 | random graphs: 400 graphs, 33 valid; mismatches 106 | 983 PROBLEMS
+mutant closed_short [under]: closed odd walks forbidden only up to length L - 2
+  -> KILLED (3 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 173 | random graphs: 400 graphs, 33 valid; mismatches 12 | 185 PROBLEMS
+mutant closed_no3 [same]: triangles (closed walks of length 3) not forbidden (a closed walk of length 3 gives one of length 5, by stepping back and forth along an edge, and that stays forbidden)
+  -> SURVIVED (3 s)
+mutant chords_free [same]: chords of the 9-cycle are no longer forbidden (each chord closes an odd cycle of length 3, 5 or 7, which stays forbidden)
+  -> SURVIVED (3 s)
+mutant cycle_wrap [other]: the closing edge of the cycle is (0, C - 2) instead of (0, C - 1)
+  -> KILLED (2 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 234 | random graphs: 400 graphs, 33 valid; mismatches 33 | 267 PROBLEMS
+mutant cycle_step [other]: cycle edges (i, i + 2) instead of (i, i + 1)
+  -> KILLED (2 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 234 | random graphs: 400 graphs, 33 valid; mismatches 33 | 267 PROBLEMS
+mutant min_up [over]: at least min + 1 edges
+  -> KILLED (3 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 101 | random graphs: 400 graphs, 33 valid; mismatches 7 | 108 PROBLEMS
+mutant min_down [under]: at least min - 1 edges
+  -> KILLED (3 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 105 | random graphs: 400 graphs, 33 valid; mismatches 9 | 114 PROBLEMS
+mutant card_atmost [other]: at most min edges instead of at least
+  -> KILLED (3 s): cells: 5120 graphs around valid graphs, 234 valid; mismatches 345 | random graphs: 400 graphs, 33 valid; mismatches 68 | 413 PROBLEMS
+mutant sym_chain [over]: lex-leader chain broken (every cell compared on its own)
+  -> KILLED (2 s): 30 generators, 3132 clauses; 400 graphs: 200 satisfy E <= g(E) for all generators, 200 violate one; mismatches 200 | leave-one-out: 480 graphs (local minima for all generators but one), 128 violate th
+mutant sym_equal [under]: the equality literal is not forced when both edges are present
+  -> KILLED (2 s): 30 generators, 2088 clauses; 400 graphs: 200 satisfy E <= g(E) for all generators, 200 violate one; mismatches 3 | leave-one-out: 480 graphs (local minima for all generators but one), 128 violate that
+mutant sym_swap_cycle [over]: swaps of a cycle vertex with outside vertices as generators
+  -> KILLED (2 s): 30 generators, 3852 clauses; 400 graphs: 200 satisfy E <= g(E) for all generators, 200 violate one; mismatches 191 | leave-one-out: 480 graphs (local minima for all generators but one), 128 violate th
+mutant sym_rot_drop [under]: rotation of the cycle no longer a generator
+  -> KILLED (3 s): leave-one-out: 480 graphs (local minima for all generators but one), 128 violate that generator; mismatches 9 | 9 PROBLEMS
+mutant sym_refl_drop [under]: reflection of the cycle no longer a generator
+  -> KILLED (2 s): leave-one-out: 480 graphs (local minima for all generators but one), 128 violate that generator; mismatches 8 | 8 PROBLEMS
+mutant sym_rot2 [equiv]: rotation by 2 instead of 1 (sound; the specified generator is rotation by 1)
+  -> KILLED (2 s): 30 generators, 3132 clauses; 400 graphs: 200 satisfy E <= g(E) for all generators, 200 violate one; mismatches 36 | leave-one-out: 480 graphs (local minima for all generators but one), 128 violate tha
+mutant sym_refl2 [equiv]: reflection about another axis (sound; the specified generator is i -> -i)
+  -> KILLED (2 s): 30 generators, 3132 clauses; 400 graphs: 200 satisfy E <= g(E) for all generators, 200 violate one; mismatches 52 | leave-one-out: 480 graphs (local minima for all generators but one), 128 violate tha
+mutant sym_order [equiv]: lex-max instead of lex-min leader (sound; the specified order is lex-min)
+  -> KILLED (2 s): 30 generators, 3132 clauses; 400 graphs: 200 satisfy E <= g(E) for all generators, 200 violate one; mismatches 200 | leave-one-out: 480 graphs (local minima for all generators but one), 128 violate th
+
+== summary
+over  : 4 of 4 killed
+under : 8 of 8 killed
+other : 3 of 3 killed
+equiv : 3 of 3 killed
+same  : 0 of 2 killed
+DANGEROUS MUTANTS (over-constraining) SURVIVING: none
+
+real	0m52.525s
+user	0m49.889s
+sys	0m0.543s

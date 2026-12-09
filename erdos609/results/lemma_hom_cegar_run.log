@@ -1,0 +1,10 @@
+G-solver: 5720 variables, 37967 clauses (0.0 s)
+iteration 50: graph with 35 edges, pullback of the improved labelling 40 edges, clause of 69 literals (0.5 s)
+iteration 100: graph with 34 edges, pullback of the improved labelling 38 edges, clause of 71 literals (0.8 s)
+iteration 1000: graph with 34 edges, pullback of the improved labelling 37 edges, clause of 72 literals (4.4 s)
+iteration 2000: graph with 34 edges, pullback of the improved labelling 37 edges, clause of 72 literals (9.4 s)
+iteration 4000: graph with 34 edges, pullback of the improved labelling 39 edges, clause of 70 literals (23.5 s)
+iteration 6000: graph with 34 edges, pullback of the improved labelling 37 edges, clause of 72 literals (46.6 s)
+iteration 7950: graph with 35 edges, pullback of the improved labelling 37 edges, clause of 72 literals (81.0 s)
+UNSAT after 7993 blocking clauses (81.9 s): every such graph maps to C_9
+final CNF (37967 constraint clauses + 7993 blocking clauses, 5720 variables) written to /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/lemma/final_noalpha.cnf

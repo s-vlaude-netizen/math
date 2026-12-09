@@ -1,0 +1,14 @@
+== verify-compare start 06:56:42  challenge /home/user/lsernau/kernel/exportcmp/comparator_challenge_export.ndjson  solution /home/user/lsernau/kernel/exportcmp/comparator_solution_export.ndjson
+./run_verify_compare.sh: line 6: 29922 Killed                  env -i HOME=/home/user/lsernau/home PATH=/usr/bin:/bin LANG=C.UTF-8 $G 9000 3600 $TC/bin/lean --run /home/user/lsernau/kernel/verify/VerifyCompare.lean "$1" "$2" 2>&1
+== verify-compare end 07:26:14
+challenge export parsed: 54235 constants
+solution export parsed:  209643 constants
+  riemannHypothesis: challenge is a theorem, solution is a theorem, statements (ConstantVal) equal: true
+  riemannZeta_eq_zero_re: challenge is a theorem, solution is a theorem, statements (ConstantVal) equal: true
+  LFunction_ne_zero_of_half_lt_re: challenge is a theorem, solution is a theorem, statements (ConstantVal) equal: true
+  LFunction_eq_zero_re: challenge is a theorem, solution is a theorem, statements (ConstantVal) equal: true
+  LFunction_eq_zero_re_of_isPrimitive: challenge is a theorem, solution is a theorem, statements (ConstantVal) equal: true
+compareAt: OK (same theorem statements; every constant in their dependency closure identical in challenge and solution)
+checkAxioms: OK (only propext, Quot.sound, Classical.choice are reachable from the five theorems)
+axioms occurring in the solution export: [propext, Quot.sound, Classical.choice]
+VERIFY-COMPARE: PASSED

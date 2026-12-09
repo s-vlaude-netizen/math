@@ -1,0 +1,41 @@
+baseline (unmutated): passes (50 s)
+mutant sat_hint_ok [unsound]: a satisfied hint clause is no longer an error (a fully assigned satisfied clause then counts as the conflict)
+  -> KILLED (53 s): MISMATCH in php3 (flip_lit): reference ('NOT', 29), lrat_check ('VERIFIED', None) | MISMATCH in php3 (flip_lit): reference ('NOT', 29), lrat_check ('VERIFIED', None) | MISMATCH in php3 (flip_lit): reference ('NOT', 31), 
+mutant unit_loose [unsound]: a hint with two or more unassigned literals is treated as a unit clause
+  -> KILLED (54 s): MISMATCH in php3 (swap_hints): reference ('NOT', 30), lrat_check ('VERIFIED', None) | MISMATCH in php3 (drop_hint): reference ('NOT', 30), lrat_check ('VERIFIED', None) | MISMATCH in php3 (drop_hint): reference ('NOT', 2
+mutant no_conflict_needed [unsound]: the hints need not lead to a conflict
+  -> KILLED (52 s): MISMATCH in php3 (replace_hint): reference ('NOT', 30), lrat_check ('VERIFIED', None) | MISMATCH in php3 (drop_hint): reference ('NOT', 29), lrat_check ('VERIFIED', None) | MISMATCH in php3 (drop_hint): reference ('NOT',
+mutant first_lemma_ends [unsound]: the first accepted lemma ends the proof as if it were the empty clause
+  -> KILLED (44 s): MISMATCH in php3 (drop_lit): reference ('NOT', 24), lrat_check ('VERIFIED', None) | MISMATCH in php3 (replace_hint): reference ('NOT', 30), lrat_check ('VERIFIED', None) | MISMATCH in php3 (neg_hint): reference ('NOT', 2
+mutant deleted_usable [unsound]: a deleted clause can still be used as a hint (it has no literals, so it counts as the conflict)
+  -> KILLED (48 s): MISMATCH in php3 (insert_del): reference ('NOT', 25), lrat_check ('NOT', 31) | MISMATCH in php3 (insert_del): reference ('NOT', 24), lrat_check ('NOT', 32) | php3: 300 mutants, 49 accepted, 251 rejected by lrat_check; di
+mutant sat_unit [unsound]: a satisfied clause with exactly one unassigned literal is used as a unit clause
+  -> KILLED (45 s): MISMATCH in php3 (flip_lit): reference ('NOT', 31), lrat_check ('VERIFIED', None) | MISMATCH in php3 (flip_lit): reference ('NOT', 27), lrat_check ('NOT', 28) | MISMATCH in php3 (shift_ids): reference ('NOT', 30), lrat_c
+mutant litval_sign [unsound]: the value of a negative literal is read with the wrong sign
+  -> KILLED (2 s): php3: 22 clauses, proof 15 lines; drup_check accepts; converted (10 lines); lrat_check NOT; Python reference VERIFIED  PROBLEM | php4: 45 clauses, proof 59 lines; drup_check accepts; converted (48 lines); lrat_check NOT;
+mutant negation_flipped [unsound]: the literals of the new clause are set to true instead of false
+  -> KILLED (2 s): php3: 22 clauses, proof 15 lines; drup_check accepts; converted (10 lines); lrat_check NOT; Python reference VERIFIED  PROBLEM | php4: 45 clauses, proof 59 lines; drup_check accepts; converted (48 lines); lrat_check NOT;
+mutant unit_sign [unsound]: the unit literal of a hint is set to false instead of true
+  -> KILLED (2 s): php3: 22 clauses, proof 15 lines; drup_check accepts; converted (10 lines); lrat_check NOT; Python reference VERIFIED  PROBLEM | php4: 45 clauses, proof 59 lines; drup_check accepts; converted (48 lines); lrat_check NOT;
+mutant trail_not_reset [unsound]: the assignment is not undone after a lemma
+  -> KILLED (2 s): php3: 22 clauses, proof 15 lines; drup_check accepts; converted (10 lines); lrat_check NOT; Python reference VERIFIED  PROBLEM | php4: 45 clauses, proof 59 lines; drup_check accepts; converted (48 lines); lrat_check NOT;
+mutant deletion_ignored [lenient]: deletions are counted but not applied
+  -> KILLED (56 s): MISMATCH in php3 (insert_del): reference ('NOT', 32), lrat_check ('VERIFIED', None) | MISMATCH in php3 (insert_del): reference ('NOT', 25), lrat_check ('VERIFIED', None) | MISMATCH in php3 (insert_del): reference ('NOT',
+mutant id_order_free [lenient]: ids need not increase
+  -> KILLED (51 s): MISMATCH in php3 (dup_line): reference ('NOT', 31), lrat_check ('VERIFIED', None) | MISMATCH in php3 (renumber): reference ('NOT', 31), lrat_check ('VERIFIED', None) | MISMATCH in php3 (dup_line): reference ('NOT', 26), 
+mutant taut_ok [lenient]: a lemma with two opposite literals is not rejected
+  -> KILLED (58 s): MISMATCH in php7 (add_lit): reference ('NOT', 6894), lrat_check ('VERIFIED', None) | php7: 100 mutants, 9 accepted, 91 rejected by lrat_check; disagreements with the reference: 1 | MISMATCH in L2_K5 (add_lit): reference 
+mutant after_conflict_ok [lenient]: hints after the conflict are not rejected
+  -> KILLED (66 s): MISMATCH in php3 (dup_hint): reference ('NOT', 28), lrat_check ('VERIFIED', None) | MISMATCH in php3 (dup_hint): reference ('NOT', 30), lrat_check ('VERIFIED', None) | php3: 300 mutants, 51 accepted, 249 rejected by lrat
+mutant rat_as_rup [lenient]: a negative (RAT) hint is used as if it were positive
+  -> KILLED (60 s): MISMATCH in php3 (neg_hint): reference ('NOT', 29), lrat_check ('VERIFIED', None) | MISMATCH in php3 (neg_hint): reference ('NOT', 31), lrat_check ('VERIFIED', None) | MISMATCH in php3 (neg_hint): reference ('NOT', 28), 
+mutant no_dedup_formula [strict]: repeated literals of the clauses of the formula are not removed
+  -> KILLED (59 s): lemma with a variable beyond the header (not supported): converter exit 2 as expected | proof without the empty clause: converter exit 1 as expected | lemma that is not RUP: converter exit 1 as expected
+mutant no_dedup_lemma [strict]: repeated literals of an added clause are not removed
+  -> KILLED (60 s): MISMATCH in random3sat_35_0 (add_lit): reference ('VERIFIED', None), lrat_check ('NOT', 197) | random3sat_35_0: 300 mutants, 40 accepted, 260 rejected by lrat_check; disagreements with the reference: 1 | MISMATCH in L2_K
+
+== summary
+unsound : 10 of 10 killed
+lenient : 5 of 5 killed
+strict  : 2 of 2 killed
+DANGEROUS MUTANTS (unsound) SURVIVING: none

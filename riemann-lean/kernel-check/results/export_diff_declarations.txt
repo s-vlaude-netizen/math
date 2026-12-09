@@ -1,0 +1,9 @@
+Binder-name differences between the original's and the compacter's comparator-style exports, by declaration (scripts/finddecl.py: the declaration record that follows the differing line in the original export; A = original, B = compacter).
+
+count  binder in A -> binder in B   declaration
+   58  fwd_1 -> fwd          Data.le_jetExponent._proof_1_42
+   12  fwd_1 -> fwd          Data.exists_isFrobPacking
+    8  fwd -> fwd_1          CMLattice.naiveHeight_spec
+    4  fwd_1 -> fwd          Data.le_jetExponent
+
+total 82 differing lam/forallE records in 4 declarations

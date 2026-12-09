@@ -1,0 +1,13 @@
+# Differential test of lrat_check.c against the formally verified LRAT checker of Lean 4 (lean/LratCheck.lean), 2026-12-04.
+# command: python3 lean/diff_test_lrat.py ./lrat_check ./lratcheck 7 small_k2_L7.cnf small_k2_L7.lrat 60 edge_17_11_34_15.cnf edge_17_11_34_15.lrat 120 edge_17_11_34_13.cnf edge_17_11_34_13.lrat 120
+# (seed 7; 60, 120 and 120 mutants of the three proofs, plus one truncated file each; CNFs from small_values_cert.py and edgebound_cert.py 17 11 34, proofs converted to LRAT by drup2lrat; 'OK' = accepted, 'REJ' = rejected, 'ERR' = Lean reports an input error)
+small_k2_L7.lrat unmutated: lrat_check OK Lean OK
+edge_17_11_34_15.lrat unmutated: lrat_check OK Lean OK
+edge_17_11_34_13.lrat unmutated: lrat_check OK Lean OK
+mutants: 277 same verdict: 249 different verdict: 28
+  flip         {'lrat_check REJ / Lean REJ': 60}
+  hint         {'lrat_check OK / Lean OK': 1, 'lrat_check REJ / Lean REJ': 59}
+  drophint     {'lrat_check REJ / Lean REJ': 60}
+  droplemma    {'lrat_check OK / Lean REJ': 25, 'lrat_check REJ / Lean REJ': 35}
+  dropliteral  {'lrat_check REJ / Lean REJ': 34}
+  truncate     {'lrat_check REJ / Lean ERR': 3}

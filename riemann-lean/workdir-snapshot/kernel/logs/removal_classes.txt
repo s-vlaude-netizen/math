@@ -1,0 +1,6 @@
+  64  lemma [with attribute] [:= rfl]
+  29  instance
+  13  lemma [:= rfl]
+   2  lemma [with attribute]
+   1  deriving
+total blocks 109

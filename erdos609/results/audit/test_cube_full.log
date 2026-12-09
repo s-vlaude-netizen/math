@@ -1,0 +1,68 @@
+== part 0: instance constants of configure() against the specification
+  constants checked for 11 combinations of (k, N, M)
+== part 1: complete comparison of the solution sets (tiny analogues)
+  (k, N, M) = (2, 5, 5) profile (1, 1, 1, 1, 1): build() 1 solutions, independent CNF 1, equal: True; solutions rejected by the oracle: 0
+  (k, N, M) = (3, 7, 7) profile (1, 1, 1, 1, 1, 1, 1): build() 352 solutions, independent CNF 352, equal: True; solutions rejected by the oracle: 0
+  (k, N, M) = (3, 9, 7) profile (2, 2, 1, 1, 1, 1, 1): build() 0 solutions, independent CNF 0, equal: True; solutions rejected by the oracle: 0
+== part 2: exact comparison on cells around valid colourings
+  (k, N, M) = (3, 7, 5) profile (2, 2, 1, 1, 1): 40 cells x 3^4 completions = 3240 assignments, 208 valid; mismatches 0 (0 s)
+  (k, N, M) = (3, 7, 5) profile (3, 1, 1, 1, 1): 40 cells x 3^4 completions = 3240 assignments, 157 valid; mismatches 0 (0 s)
+  (k, N, M) = (3, 7, 5) profile (2, 1, 2, 1, 1): 40 cells x 3^4 completions = 3240 assignments, 157 valid; mismatches 0 (0 s)
+  (k, N, M) = (3, 9, 5) profile (2, 2, 2, 2, 1): 40 cells x 3^4 completions = 3240 assignments, 189 valid; mismatches 0 (1 s)
+  (k, N, M) = (3, 9, 5) profile (3, 2, 1, 1, 2): 40 cells x 3^4 completions = 3240 assignments, 263 valid; mismatches 0 (1 s)
+  (k, N, M) = (3, 9, 5) profile (3, 3, 1, 1, 1): 40 cells x 3^4 completions = 3240 assignments, 229 valid; mismatches 0 (1 s)
+  (k, N, M) = (4, 17, 7) profile (5, 3, 1, 2, 2, 1, 3): 30 cells x 4^4 completions = 7680 assignments, 73 valid; mismatches 0 (36 s)
+  (k, N, M) = (4, 17, 7) profile (3, 3, 2, 3, 2, 2, 2): 30 cells x 4^4 completions = 7680 assignments, 58 valid; mismatches 0 (28 s)
+  (k, N, M) = (4, 17, 7) profile (4, 4, 2, 2, 2, 1, 2): 30 cells x 4^4 completions = 7680 assignments, 68 valid; mismatches 0 (35 s)
+  (k, N, M) = (4, 17, 7) profile (5, 4, 1, 2, 2, 1, 2): 30 cells x 4^4 completions = 7680 assignments, 92 valid; mismatches 0 (42 s)
+== part 3: sampled assignments at the real size (N = 17, k = 4)
+  M = 7, profile 0 (6, 4, 1, 1, 1, 1, 3): 664 assignments (89 valid), mismatches 0 (22 s)
+  M = 7, profile 5 (5, 4, 1, 1, 1, 2, 3): 664 assignments (74 valid), mismatches 0 (21 s)
+  M = 7, profile 12 (4, 3, 3, 2, 1, 1, 3): 664 assignments (71 valid), mismatches 0 (21 s)
+  M = 7, profile 20 (5, 5, 1, 2, 2, 1, 1): 664 assignments (90 valid), mismatches 0 (33 s)
+  M = 7, profile 37 (4, 4, 1, 3, 3, 1, 1): 664 assignments (77 valid), mismatches 0 (29 s)
+  M = 9, profile 0 (5, 3, 1, 1, 1, 1, 1, 1, 3): 300 assignments (0 valid), mismatches 0 (2 s)
+  M = 9, profile 10 (3, 3, 2, 2, 1, 1, 1, 2, 2): 300 assignments (0 valid), mismatches 0 (2 s)
+  M = 9, profile 20 (3, 3, 2, 2, 2, 2, 1, 1, 1): 300 assignments (0 valid), mismatches 0 (2 s)
+requirements violated by the assignments of parts 2 and 3 (as sets of violated requirements), counts:
+     5827  violates: 2^j + 1 vertices with only j colours; colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1
+     5234  violates: cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+     4880  violates: 2^j + 1 vertices with only j colours; odd cycle of length <= L in a colour 1..k-1
+     4812  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+     4798  violates: 2^j + 1 vertices with only j colours; colour 0 only on adjacent labels; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+     3850  violates: 2^j + 1 vertices with only j colours; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+     3402  violates: colour 0 only on adjacent labels; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+     3392  violates: odd cycle of length <= L in a colour 1..k-1
+     2652  violates: colour 0 only on adjacent labels
+     2286  violates: colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1
+     2024  violates: at least MINE pairs of colour 0; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+     1956  violates: colour 0 only on adjacent labels; cycle pair of colour 0
+     1895  valid
+     1505  violates: 2^j + 1 vertices with only j colours; colour 0 only on adjacent labels; cycle pair of colour 0
+     1472  violates: cycle pair of colour 0
+     1114  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; odd cycle of length <= L in a colour 1..k-1
+      973  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; colour 0 only on adjacent labels; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+      841  violates: 2^j + 1 vertices with only j colours; colour 0 only on adjacent labels
+      273  violates: at least MINE pairs of colour 0; odd cycle of length <= L in a colour 1..k-1
+      261  violates: at least MINE pairs of colour 0; cycle pair of colour 0
+      216  violates: one colour per pair
+      175  violates: at least MINE pairs of colour 0; colour 0 only on adjacent labels; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+      125  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1
+       82  violates: 2^j + 1 vertices with only j colours; odd cycle of length <= L in a colour 1..k-1; one colour per pair
+       73  violates: at least MINE pairs of colour 0; at most CAP pairs of colours 1..k-1; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+       45  violates: odd cycle of length <= L in a colour 1..k-1; one colour per pair
+       30  violates: at least MINE pairs of colour 0; one colour per pair
+       26  violates: at most CAP pairs of colours 1..k-1; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+       22  violates: 2^j + 1 vertices with only j colours; colour 0 only on adjacent labels; one colour per pair
+       20  violates: colour 0 only on adjacent labels; one colour per pair
+       18  violates: at most CAP pairs of colours 1..k-1; odd cycle of length <= L in a colour 1..k-1
+       18  violates: at least MINE pairs of colour 0; colour 0 only on adjacent labels; cycle pair of colour 0
+       17  violates: 2^j + 1 vertices with only j colours; colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1; one colour per pair
+       13  violates: at least MINE pairs of colour 0
+       11  violates: at least MINE pairs of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair
+       10  violates: 2^j + 1 vertices with only j colours; at least MINE pairs of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair
+        6  violates: 2^j + 1 vertices with only j colours; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1; one colour per pair
+        4  violates: at most CAP pairs of colours 1..k-1; colour 0 only on adjacent labels; cycle pair of colour 0; odd cycle of length <= L in a colour 1..k-1
+        4  violates: colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1; one colour per pair
+        3  violates: at most CAP pairs of colours 1..k-1; colour 0 only on adjacent labels; odd cycle of length <= L in a colour 1..k-1
+ALL CONSISTENT

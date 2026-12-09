@@ -1,0 +1,16 @@
+# Excerpt of the output of 'lake comparator --paranoid' on grh-compact (start 05:00:05 UTC; whole log 151 KB, mostly build warnings of the replayed modules)
+== comparator start 05:00:05 in /home/user/lsernau/grh-lean/grh-compact with /home/user/lsernau/kernel/comparator_paranoid.json
+{"challenge_module":"Challenge","solution_module":"Main",
+ "theorem_names":["riemannHypothesis","riemannZeta_eq_zero_re","LFunction_ne_zero_of_half_lt_re","LFunction_eq_zero_re","LFunction_eq_zero_re_of_isPrimitive"],
+ "definition_names":[],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}
+Resolving dependencies
+Building Challenge
+Build completed successfully (9049 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, riemannZeta_eq_zero_re, LFunction_ne_zero_of_half_lt_re, LFunction_eq_zero_re, LFunction_eq_zero_re_of_isPrimitive, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor,
+Building Main
+Build completed successfully (9841 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, riemannHypothesis, riemannZeta_eq_zero_re, LFunction_ne_zero_of_half_lt_re, LFunction_eq_zero_re, LFunction_eq_zero_re_of_isPrimitive, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor,
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+# ... the run was stopped at 06:55 UTC by the 2-hour limit of the background task that held it (my mistake), while lean4lean was running

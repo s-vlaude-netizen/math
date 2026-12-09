@@ -1,0 +1,7 @@
+n=10: 45376056 collections of trees (T_2..T_n), part 2/4
+  2000000 / 11344014 done, 3 s, fallbacks 104, fails 0, max nodes 6976, avg nodes 148.9
+  4000000 / 11344014 done, 6 s, fallbacks 285, fails 0, max nodes 6976, avg nodes 147.0
+  6000000 / 11344014 done, 9 s, fallbacks 458, fails 0, max nodes 6976, avg nodes 143.9
+  8000000 / 11344014 done, 12 s, fallbacks 636, fails 0, max nodes 11350, avg nodes 146.5
+  10000000 / 11344014 done, 15 s, fallbacks 704, fails 0, max nodes 11350, avg nodes 147.9
+RESULT n=10 part 2/4: 11344014 collections, 0 without packing, 738 needed fallback attempts, max nodes 15095, avg nodes 149.4, 17 s

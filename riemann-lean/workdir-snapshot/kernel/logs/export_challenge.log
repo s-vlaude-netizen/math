@@ -1,0 +1,4 @@
+== export start 04:38:21
+[exit 0, peak RSS 801 MB, 68 s]
+== export end 04:39:29
+-rw-r--r-- 1 root root 354906655 Dec  6 04:39 /home/user/lsernau/kernel/export_challenge.ndjson

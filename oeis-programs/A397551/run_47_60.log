@@ -1,0 +1,28 @@
+n=47: 524288   (subsets enumerated: 16777216 = 2^24, buckets 1)
+   wall 3 s
+n=48: 4096   (subsets enumerated: 16777216 = 2^24, buckets 1)
+   wall 3 s
+n=49: 0   (subsets enumerated: 33554432 = 2^25, buckets 1)
+   wall 5 s
+n=50: 32768   (subsets enumerated: 33554432 = 2^25, buckets 1)
+   wall 5 s
+n=51: 0   (subsets enumerated: 67108864 = 2^26, buckets 1)
+   wall 11 s
+n=52: 5242880   (subsets enumerated: 67108864 = 2^26, buckets 1)
+   wall 11 s
+n=53: 0   (subsets enumerated: 134217728 = 2^27, buckets 2)
+   wall 23 s
+n=54: 0   (subsets enumerated: 134217728 = 2^27, buckets 2)
+   wall 22 s
+n=55: 0   (subsets enumerated: 268435456 = 2^28, buckets 3)
+   wall 42 s
+n=56: 0   (subsets enumerated: 268435456 = 2^28, buckets 3)
+   wall 42 s
+n=57: 0   (subsets enumerated: 536870912 = 2^29, buckets 6)
+   wall 86 s
+n=58: 0   (subsets enumerated: 536870912 = 2^29, buckets 6)
+   wall 83 s
+n=59: 0   (subsets enumerated: 1073741824 = 2^30, buckets 11)
+   wall 164 s
+n=60: 512   (subsets enumerated: 1073741824 = 2^30, buckets 11)
+   wall 173 s

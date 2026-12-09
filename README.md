@@ -1,5 +1,11 @@
 # Two open Erdős problems, pushed a little further
 
+## Highlights (2026-12-07)
+
+* **Lean proof of the Riemann hypothesis, independently checked:** `riemann-lean/`. Three independent kernel implementations (nanoda, con-ron, con-leche) and the toolchain's `lake comparator` accepted the proof; the headline theorem has Mathlib's type `RiemannHypothesis`, checked against the standard statement in `riemann-lean/STATEMENTS_AUDIT.md`. A comment-free copy (76,159 lines, about 1,520 pages) is kept in `riemann-lean/grh-compacter-src/`. <!-- RECORD-T-BEGIN --> A further-compacted copy (`riemann-lean/grh-record-src/`: 4,503,490 non-whitespace characters, 20.7 % fewer than the authors' compact edition, of which 0.18 % from this run's own edits, the rest from removing comments) was rebuilt and re-checked: the complete `lake comparator` run (statement comparison against `Challenge`, axiom check, then nanoda 0.4.33, nanoda 0.4.19, con-ron, con-leche, lean4lean and Lean's own kernel) ended with `Your solution is okay!`. **Record status (2026-12-08, 16:10 UTC):** the fewest non-whitespace characters (4,502,928, comments blanked) of the complete public editions that keep the authors' names, but not the shortest by the public challenge's line score (76,344, against 49,372 for its first place, re-laid-out, and 36,970 claimed in an open pull request that also renames and merges); nothing was submitted anywhere: `riemann-lean/RECORD_STATUS.md`. <!-- RECORD-T-END -->
+* **New OEIS terms, not yet submitted to the OEIS** (published only here): drafts with verification notes in `SUBMISSIONS.md`, status table in `HANDOFF.md`. Among them A401472 (Erdős 795) a(44)-a(53), A399277 a(16)-a(17), A399054 a(16), A398356 a(13)-a(15), A398089 a(13)-a(15), A382382 a(9)-a(10). Anyone may submit them to the OEIS with a reference to this repository.
+
+
 This repository is the record of a search for open mathematical problems whose
 *computational frontier* is close enough to move, and of the attack on the two
 that were selected.

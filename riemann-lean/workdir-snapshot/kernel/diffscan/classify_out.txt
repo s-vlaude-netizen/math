@@ -1,0 +1,24 @@
+lines 94888225
+classes: {'name-record': 17, 'binder-name (forallE)': 41, 'binder-name (lam)': 41}
+
+   74  binder: fwd_1   ->   binder: fwd
+    8  binder: fwd   ->   binder: fwd_1
+    1  _private.Lib.ClassField.GaloisCohomology.ContinuousCocycles.0._auto_42   ->   _private.Lib.ClassField.GaloisCohomology.ContinuousCocycles.0._auto_41
+    1  _private.Lib.ClassField.GaloisCohomology.ContinuousCocycles.0._auto_47   ->   _private.Lib.ClassField.GaloisCohomology.ContinuousCocycles.0._auto_46
+    1  _private.Lib.General.Groups.ValuationPair.0._auto_120   ->   _private.Lib.General.Groups.ValuationPair.0._auto_119
+    1  _private.New.Data.Magnitudes.0._auto_104   ->   _private.New.Data.Magnitudes.0._auto_103
+    1  _private.New.Data.Magnitudes.0._auto_101   ->   _private.New.Data.Magnitudes.0._auto_100
+    1  _private.New.Data.Magnitudes.0._auto_110   ->   _private.New.Data.Magnitudes.0._auto_109
+    1  _private.New.Data.Magnitudes.0._auto_107   ->   _private.New.Data.Magnitudes.0._auto_106
+    1  _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_103   ->   _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_102
+    1  _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_105   ->   _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_104
+    1  _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_98   ->   _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_97
+    1  _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_100   ->   _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_99
+    1  _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_82   ->   _private.Lib.DiscreteSeries.Haar.CompactDualMeasure.0._auto_81
+    1  _private.Lib.General.Groups.ValuationPair.0._auto_128   ->   _private.Lib.General.Groups.ValuationPair.0._auto_127
+    1  _private.Lib.DiscreteSeries.CuspKernel.BumpConvolution.0._auto_20   ->   _private.Lib.DiscreteSeries.CuspKernel.BumpConvolution.0._auto_19
+    1  _private.Lib.DiscreteSeries.CuspKernel.BumpConvolution.0._auto_17   ->   _private.Lib.DiscreteSeries.CuspKernel.BumpConvolution.0._auto_16
+    1  _private.Lib.DiscreteSeries.CuspKernel.BumpConvolution.0._auto_28   ->   _private.Lib.DiscreteSeries.CuspKernel.BumpConvolution.0._auto_27
+    1  _private.Lib.DiscreteSeries.CuspKernel.BumpConvolution.0._auto_25   ->   _private.Lib.DiscreteSeries.CuspKernel.BumpConvolution.0._auto_24
+
+other:

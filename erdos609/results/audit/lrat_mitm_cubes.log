@@ -1,0 +1,54 @@
+cube 4: s VERIFIED ; cnf sha256 7e38eb3024f4e6c0d88ac47834d5a3bddca0813ac17792033bf6cb0124dd438d ; DRUP 1158132408 bytes, LRAT 1840197467 bytes ; 4455309 lemmas converted, 168453006 hints written ; 221276 clauses of the formula, 4455310 additions, 4465953 deleted, 168453006 hints; the last id is 4676586 ; solve+write 594 s (0 if the proof existed already), convert+check 1278 s
+cube 6: s VERIFIED ; cnf sha256 1a3287fce3bd4ce0f932c4250c977826dea9d11bc76c9610570e533b8ac82314 ; DRUP 881384157 bytes, LRAT 1541729940 bytes ; 3963732 lemmas converted, 146110318 hints written ; 221278 clauses of the formula, 3963733 additions, 3969786 deleted, 146110318 hints; the last id is 4185011 ; solve+write 517 s (0 if the proof existed already), convert+check 1175 s
+cube 7: s VERIFIED ; cnf sha256 fa248ceaff27acb6cd4d0fefdc70be397c14f8186ce949124cec9ce23746c5b4 ; DRUP 1172621373 bytes, LRAT 1930501397 bytes ; 4768575 lemmas converted, 178741360 hints written ; 221278 clauses of the formula, 4768576 additions, 4792521 deleted, 178741360 hints; the last id is 4989854 ; solve+write 736 s (0 if the proof existed already), convert+check 1378 s
+cube 9: s VERIFIED ; cnf sha256 ed1cee238a30559e3afdbda61b56e23a517c4de80984cdf1a63c2d24eef1b9aa ; DRUP 922866368 bytes, LRAT 1543382637 bytes ; 3993123 lemmas converted, 143806484 hints written ; 221279 clauses of the formula, 3993124 additions, 3991300 deleted, 143806484 hints; the last id is 4214403 ; solve+write 508 s (0 if the proof existed already), convert+check 1228 s
+cube 13: s VERIFIED ; cnf sha256 ae5531b2d630d5ed094ef8e7b7b96cc30f4385f8afaaebb508dac05e2de7080f ; DRUP 748900894 bytes, LRAT 1240896268 bytes ; 3188033 lemmas converted, 115871132 hints written ; 221280 clauses of the formula, 3188034 additions, 3197538 deleted, 115871132 hints; the last id is 3409314 ; solve+write 361 s (0 if the proof existed already), convert+check 761 s
+cube 15: s VERIFIED ; cnf sha256 70c0b65e93de66a4f36f3c2c491906d638bf74b29a414ea677d99a04608e4b15 ; DRUP 766155236 bytes, LRAT 1275802658 bytes ; 3457290 lemmas converted, 118616939 hints written ; 221280 clauses of the formula, 3457291 additions, 3486234 deleted, 118616939 hints; the last id is 3678571 ; solve+write 431 s (0 if the proof existed already), convert+check 906 s
+cube 16: s VERIFIED ; cnf sha256 7ab8de5f3ec21e5b3261baabf3b1626fa62b5c96a436fff907f81377bc620ecd ; DRUP 668385382 bytes, LRAT 1104220160 bytes ; 2940245 lemmas converted, 102747866 hints written ; 221280 clauses of the formula, 2940246 additions, 3015113 deleted, 102747866 hints; the last id is 3161526 ; solve+write 0 s (0 if the proof existed already), convert+check 623 s
+cube 17: s VERIFIED ; cnf sha256 5e037a4138310c82a5308389a34ff3398ebcde5dd2a883c7789722238884b85a ; DRUP 750918287 bytes, LRAT 1252326425 bytes ; 3421372 lemmas converted, 116104273 hints written ; 221280 clauses of the formula, 3421373 additions, 3462032 deleted, 116104273 hints; the last id is 3642653 ; solve+write 364 s (0 if the proof existed already), convert+check 887 s
+cube 18: s VERIFIED ; cnf sha256 b526dfc7174e779649b4fdb3707abd56944de12a427abbbb905021da912d97ea ; DRUP 773938692 bytes, LRAT 1382352963 bytes ; 3318707 lemmas converted, 140512893 hints written ; 221281 clauses of the formula, 3318708 additions, 3376562 deleted, 140512893 hints; the last id is 3539989 ; solve+write 356 s (0 if the proof existed already), convert+check 753 s
+
+== proof run of cube 4 (cube_mitm_proof.py)
+cube 4 profile (4, 3, 2, 1, 1, 1, 1, 1, 3): 7017 variables, 221276 clauses written to <scratch>/mitmcert/w/cube_mitm_4.cnf (1.4 s)
+cube 4: UNSAT with cadical153 (518.5 s)
+cube 4: proof of 8922082 lines written to <scratch>/mitmcert/w/cube_mitm_4.drup (593.1 s)
+
+== proof run of cube 6 (cube_mitm_proof.py)
+cube 6 profile (3, 3, 3, 2, 1, 1, 1, 1, 2): 7017 variables, 221278 clauses written to <scratch>/mitmcert/w/cube_mitm_6.cnf (1.5 s)
+cube 6: UNSAT with cadical153 (467.0 s)
+cube 6: proof of 7934371 lines written to <scratch>/mitmcert/w/cube_mitm_6.drup (516.0 s)
+
+== proof run of cube 7 (cube_mitm_proof.py)
+cube 7 profile (3, 3, 3, 3, 1, 1, 1, 1, 1): 7017 variables, 221278 clauses written to <scratch>/mitmcert/w/cube_mitm_7.cnf (1.6 s)
+cube 7: UNSAT with cadical153 (661.9 s)
+cube 7: proof of 9562083 lines written to <scratch>/mitmcert/w/cube_mitm_7.drup (734.5 s)
+
+== proof run of cube 9 (cube_mitm_proof.py)
+cube 9 profile (4, 3, 1, 1, 1, 1, 2, 2, 2): 7017 variables, 221279 clauses written to <scratch>/mitmcert/w/cube_mitm_9.cnf (1.8 s)
+cube 9: UNSAT with cadical153 (453.7 s)
+cube 9: proof of 7985303 lines written to <scratch>/mitmcert/w/cube_mitm_9.drup (506.1 s)
+
+== proof run of cube 13 (cube_mitm_proof.py)
+cube 13 profile (4, 3, 1, 1, 1, 2, 2, 1, 2): 7017 variables, 221280 clauses written to <scratch>/mitmcert/w/cube_mitm_13.cnf (1.1 s)
+cube 13: UNSAT with cadical153 (313.0 s)
+cube 13: proof of 6386540 lines written to <scratch>/mitmcert/w/cube_mitm_13.drup (359.4 s)
+
+== proof run of cube 15 (cube_mitm_proof.py)
+cube 15 profile (4, 3, 1, 2, 2, 1, 1, 1, 2): 7017 variables, 221280 clauses written to <scratch>/mitmcert/w/cube_mitm_15.cnf (1.4 s)
+cube 15: UNSAT with cadical153 (383.3 s)
+cube 15: proof of 6944469 lines written to <scratch>/mitmcert/w/cube_mitm_15.drup (429.9 s)
+
+== proof run of cube 16 (cube_mitm_proof.py)
+cube 16 profile (4, 4, 1, 1, 2, 2, 1, 1, 1): 7017 variables, 221280 clauses written to <scratch>/mitmcert/w/cube_mitm_16.cnf (1.0 s)
+cube 16: UNSAT with cadical153 (238.8 s)
+cube 16: proof of 5956308 lines written to <scratch>/mitmcert/w/cube_mitm_16.drup (272.7 s)
+
+== proof run of cube 17 (cube_mitm_proof.py)
+cube 17 profile (4, 4, 1, 2, 2, 1, 1, 1, 1): 7017 variables, 221280 clauses written to <scratch>/mitmcert/w/cube_mitm_17.cnf (1.3 s)
+cube 17: UNSAT with cadical153 (316.3 s)
+cube 17: proof of 6884357 lines written to <scratch>/mitmcert/w/cube_mitm_17.drup (363.2 s)
+
+== proof run of cube 18 (cube_mitm_proof.py)
+cube 18 profile (3, 2, 2, 3, 2, 1, 1, 1, 2): 7017 variables, 221281 clauses written to <scratch>/mitmcert/w/cube_mitm_18.cnf (1.9 s)
+cube 18: UNSAT with cadical153 (313.5 s)
+cube 18: proof of 6696606 lines written to <scratch>/mitmcert/w/cube_mitm_18.drup (354.5 s)

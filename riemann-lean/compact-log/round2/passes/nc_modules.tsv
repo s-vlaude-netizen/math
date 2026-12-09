@@ -1,0 +1,792 @@
+Lib.General.LinearAlgebra.Base	9	0	
+Lib.General.Analysis.ZpowSum	2	1	numInfPlaces
+Lib.Adelic.Adeles.CoprimeValuation	63	29	conjLoc Ô instCoe𝔸OfPlaceEmbedding instFieldResField._aux_11 finAdeleIncl instPlaceEmbedding uniformizer instFieldResField._aux_1 instMeasurableSpaceLocField instStarRingRingOfIntegers_lib reduceAt instCoe𝔸f instFieldResField._aux_3 toAdele adeleMap instFieldResField._aux_22 instMeasurableSpace𝔸f locMap instInvolutiveStarFinPlace FinPlace.q singleAdele evalAt instFieldResField._aux_18 instFieldResField instAlgebraRingOfIntegersResField LocInt instFieldResField._aux_5 instCommSemiringSubtypeAdicCompletionRingOfIntegersMemValuationSubringLocInt instFieldResField._aux_13
+Lib.General.NumberTheory.Embeddings	0	0	
+Lib.General.NumberTheory.QuadField	15	10	QuadField.embOfSqrt chowlaSelbergConst QuadField.sqrtNegD QuadField.instUniqueInfinitePlaceSubtypeComplexMemIntermediateFieldRat quadTwist QuadField.c₀ QuadField QuadField.sqrtNegDInt QuadField.nonempty_algHom_of_isPrimitiveRoot entireL
+Lib.General.NumberTheory.QuadFieldSplitting	3	1	nonsplitWeight
+Lib.Analytic.Landau.PolarLandau	2	0	
+New.Endgame.PrimeError	4	4	lambdaSum logDerivMean primeError lambdaClass
+Lib.General.Analysis.OstrowskiTaussky	7	3	strongIntegral rootCoeffEval genericSchur
+Lib.General.NumberTheory.ProcyclicImage	0	0	
+Lib.General.NumberTheory.ClassNumberBound	0	0	
+Lib.General.Algebra.SumOverUnits	0	0	
+Lib.General.NumberTheory.ZeroSymmetry	0	0	
+Lib.Analytic.PolyaVinogradov.PolyaVinogradov	1	0	
+Lib.Analytic.DirichletTheta.MellinTheta	6	4	gaussianTheta thetaTailIntegral gaussianMellin gaussianMonomial
+Lib.Analytic.Primes.AuxiliaryPrimes	6	0	
+Lib.Analytic.QuadraticTwist.ZeroFreeTwist	7	0	
+New.Endgame.OneSidedCriterion	7	0	
+Lib.General.Groups.ValuationPair	124	17	intGL transvectionGL diagGL congruenceGL USign U.conj inclMatrix signMatrix U.map instMeasureSpaceMatrixOfFintype_lib transposeGL U.mapEnd U.of cutGL U.cutAt U.det intGL.map
+Lib.General.LinearAlgebra.ValuedMatrix	3	0	
+Lib.Adelic.Adeles.AdeleTopology	4	2	instAlgebraRingOfIntegersSubtype𝔸fMemSubringÔ instStarRing𝔸f
+Lib.Adelic.Adeles.AdeleIdempotent	2	2	idem instStarRingSubtype𝔸fMemSubringÔ
+Lib.GaloisRep.Hilbert90.TameDescent	10	0	
+Lib.GaloisRep.Hilbert90.UnitaryHilbert90	1	0	
+Lib.General.LinearAlgebra.ExtendColumns	46	15	Shape.Form.splitGram Shape.Form.besselU agreeWithOneOn Filling.scaleAt levi Shape.Form.besselU0 wave Shape.Form.G hyperbolicGram leadingMinor Shape.Form.frameGram unitriangular Shape.middleGram blockHom parahoric
+Lib.General.LinearAlgebra.AdelicRingDefs	19	3	submoduleIndex unitaryLevel denomIndex
+Lib.General.LinearAlgebra.PartialDerivComm	12	3	heckeFun classSum heckeCoset
+Lib.Adelic.Hecke.HeckeBasic	2	0	
+Lib.General.LinearAlgebra.ColumnLattices	7	2	invTransposeGL liftIntegralFn
+Lib.Adelic.Witt.FrameAction	10	2	instStarRingResidueField_lib quasiReflection
+Lib.DiscreteSeries.Bruhat.EichlerMaps	1	1	eichlerMap
+Lib.ClassField.GaloisCohomology.ContinuousCocycles	27	2	instModuleH2 instAddCommGroupH2
+Lib.ClassField.Places.GaloisDefs	40	24	instFieldΩ instFieldΩ._aux_43 instFieldΩ._aux_20 cycCharIn instFieldΩ._aux_8 instFieldΩ._aux_66 instFieldΩ._aux_59 instFieldΩ._aux_70 valuationVia instFieldΩ._aux_1 instFieldΩ._aux_50 instFieldΩ._aux_52 instFieldΩ._aux_28 cycChar instCoeFunValuationSubringForallValueGroup_lib valRingBelow instFieldΩ._aux_3 instFieldΩ._aux_48 instFieldΩ._aux_32 instFieldΩ._aux_36 instFieldΩ._aux_13 instFieldΩ._aux_15 instFieldΩ._aux_61 instFieldΩ._aux_34
+Lib.ClassField.GaloisCohomology.CyclicClass	17	7	QZ.carry instDivisibleByQZInt instAddCommGroupQZ cyclicClass QZ.fracRep QZChar instDivisibleByQZInt._aux_1
+Lib.PadicHodge.Crystalline.NonUnitalUnits	1	0	
+Lib.ClassField.HeckeL.EulerProduct	17	8	locFullIdele ideleAt locIdele idelesUnitOff eulerProd principalIdele heckeCoeff finIdeleIncl
+Lib.Adelic.Adeles.AdelicAbs	1	1	ideleAbs
+Lib.General.Measure.SubgroupIntegral	17	4	addOrbitMeasure orbitMeasure Subgroup.qms AddSubgroup.qms
+Lib.Adelic.Adeles.AdditiveCharDefs	5	5	volÔ instMeasureSpace𝔸f ψf stdAddChar instMeasureSpaceLocField
+Lib.Adelic.Unitary.SpaceDefs	55	34	Space.embFin instMeasurableSpaceGf instMeasureSpaceGf Kf.map Space.Γ stdSpace instCoeOutGfMatrix𝔸f instGroupGf Kw Space.toRatCoords instCoeOutGfGeneralLinearGroup𝔸f Gf.atPlace G.mat locGL Gf.trivialOn mass Kf heckeGL mkAdelicGL Gf.supportedOn instTopologicalSpaceGf stdForm stdRatPoints atSplit Space.ratEmbed Space.Γf instCoeGfG instDistribMulActionGfForall𝔸f stdEmbFin evalInf G.toUnitary stdLevelIndex Kf.reduceAt Space.vecAtPoint
+Lib.Weil.Construction.SubmoduleNormedSpace	2	1	instNormedSpaceComplexSubmoduleElem
+Lib.DiscreteSeries.CuspKernel.CircleMean	15	0	
+Lib.Adelic.QuotientMeasure.PeriodicMean	4	1	quotMean
+Lib.Adelic.QuotientMeasure.Packing	11	0	
+Lib.Adelic.QuotientMeasure.Unimodular	10	1	cosetProdEquiv
+Lib.General.Analysis.FundamentalDomain	4	0	
+Lib.Adelic.Adeles.RationalPoints	14	4	ratAdeles ratVectors Space.xFin ratMatrices
+Lib.General.Measure.HaarModulus	2	1	genIndex
+Lib.General.Algebra.GeneralisedIndex	0	0	
+Lib.Weil.DualPair.Kronecker	2	2	kroneckerGL U.kron
+Lib.Weil.GaussSum.LocalHomUnit	18	1	matrixFourier
+Lib.Adelic.Unitary.SpaceGram	0	0	
+Lib.Weil.Construction.GaussSumSign	1	0	
+Lib.General.Algebra.InertResidue	1	0	
+Lib.Adelic.Adeles.AdelicModulus	1	1	finIdeleAbs
+Lib.Adelic.Witt.SpaceOperations	25	16	normNegOneIdele U.blockSumOne U.reindex G.sum U.sum Weil.normNegOne blockGL G.reindex U.block Space.move Space.neg G.neg signedSpace Space.reindex reindexGL Space.sum
+Lib.General.Combinatorics.Average	7	3	finMean groupAlgElem classInner
+Lib.General.Groups.VirtualCharacters	3	0	
+Lib.General.Groups.CentralProjections	2	1	piTensorElem
+Lib.General.Groups.IrreducibleCharacters	3	0	
+Lib.LocalGL.Green.MackeyFormula	50	22	instCommRingHall Hall.rankPart SimClass.charpoly Hall.brauerLift Hall.moebius Hall.skew fintypeLinearHom Hall.greenCuspidal instAddCommGroupHall fintypeStableSubspace Hall.mulMu SimClass.dim simClassOf instTopologicalSpaceHall._aux_1 instAlgebraComplexHall instTopologicalSpaceHall instOneHall instMulHall instModuleComplexHall Hall.evalGL Hall.rankInner Hall.blockAverage
+Lib.LocalGL.Green.InductionMean	4	0	
+Lib.LocalGL.Green.CuspidalFunction	1	0	
+Lib.LocalGL.Green.FrobeniusOrbits	12	8	monicsOfDegree labelChar greenTau faithfulChar labelIdem reflectionSum thetaChar detChar
+Lib.LocalGL.Green.CuspidalSupport	3	0	
+Lib.LocalGL.Green.CuspidalAtScalars	1	0	
+Lib.LocalGL.Green.CuspidalInnerProduct	3	1	charName
+Lib.LocalGL.Green.GreenTau	1	0	
+Lib.General.Algebra.FaithfulChar	0	0	
+Lib.LocalGL.Green.LabelDegree	1	0	
+Lib.LocalGL.Shintani.LabelCharacters	28	3	conjCount galActionGL induceClassFn
+Lib.LocalGL.Green.LabelIdempotents	3	2	tupleIdem scaleRootsEquiv
+Lib.General.Groups.CentralConvolution	0	0	
+New.Trace.BadShare	7	1	goodTuples
+Lib.General.Algebra.ZerosCostDegree	46	29	minor nabla PolyRep.genericMatrixAt detPow weylEval toPoly weylGram instFintypeStdTableau linSubst PolyRep.alternant exponentOf highestPoly rowSubst weylGramOver diagramWeight hookNumber tableauWeight PolyRep.rowPos PolyRep.nablaCombination fockPairing tableauPoly nablaFam jet schur polyOfCoeffs symPowMatrix instFintypeStdTableau._aux_1 weylKernel nablaBasis
+Lib.General.Analysis.HolomorphicIntegral	5	0	
+Lib.Shimura.Uniformisation.LieExponential	41	11	RealComplexForm.riemannPhase IsAppellHumbert.poincareTerm IsAppellHumbert.thetaShiftEnd RealComplexForm.riemannForm instFinComplexSpaceComplex instFinComplexSpaceForallOfFintype IsAppellHumbert.poincareSeries RealComplexForm.pullForm RealComplexForm.dualLattice RealComplexForm.thetaShift instFinComplexSpaceProd
+Lib.Shimura.ComplexTheta.CanonicalMultiplier	2	2	normalizedShift canonicalMultiplier
+Lib.Shimura.ComplexTheta.ThetaDimension	7	0	
+Lib.General.LinearAlgebra.HaarUnique	3	1	realMeasure
+Lib.General.LinearAlgebra.HuaIntegral	14	10	raiseOp heisDeriv glOp principalMinor weilDeriv lowerOp posProj realHeis holCoord realVac
+Lib.CM.Sigma.SigmaFunction	11	3	PeriodPair.hermitianForm PeriodPair.σ sigmaSign
+Lib.CM.Sigma.CurveTheta	37	14	linearSeries QuadField.latticeEquiv taylorVia QuadField.scaledIdeal quadGen CMLattice.θ CMLattice.translatedWp CMLattice.twistedTranslate CMLattice.phiThetaCube taylorAtZero quadInt CMLattice.multiplier CMLattice.sections CMLattice.translatedWpDeriv
+Lib.CM.Sigma.PadicSeriesDefs	5	3	CMLattice.monomialSection seriesToCp valRingCp
+Lib.General.Algebra.JetChainRule	1	0	
+Lib.General.Algebra.DepthBounds	5	0	
+Lib.General.Algebra.AdicRingHomExt	35	2	instPadicFieldPadicComplex instPadicFieldPadicAlgCl
+Lib.General.LinearAlgebra.SubmersionZero	1	0	
+Lib.General.LinearAlgebra.CommonEigenvectors	8	0	
+Lib.General.Algebra.RingActions	5	3	wittAction locAction adicMap
+Lib.ClassField.Places.LocalDefs	14	10	cycCharMod ordRat classOfInv residueCard QZChar.ker QZChar.abelianLift DiscreteUnits.ofBase placeOver QZChar.toHom localArtin
+Lib.ClassField.Places.ProfiniteGalois	5	1	Ω.fieldEmb
+Lib.PadicHodge.PeriodRings.CpIntegers	7	4	intQpBar instMulSemiringActionGpOC completionAction cyclotomicGp
+Lib.General.Groups.RatModInt	2	2	QZ.expUnit QZ.ofZMod
+Lib.General.Groups.ArtinDefs	5	4	artinMap algHeckeChars QZChar.ofZModCocycle artinAt
+Lib.ClassField.Places.CyclotomicCharacter	4	3	cycloGalGroup cycloField rootPowHom
+Lib.ClassField.Places.Places	4	0	
+Lib.ClassField.Places.LocalFrobenius	3	0	
+Lib.ClassField.Places.LocalExtension	2	0	
+Lib.ClassField.Places.UnramifiedCharacters	7	5	adeleExtension inducedPrime placeOfEmb weightEmbedding complexToCp
+Lib.ClassField.Places.PadicDecomposition	7	0	
+Lib.General.Algebra.SuccessiveApprox	0	0	
+Lib.PadicHodge.PeriodRings.Ainf	28	21	theta FrobGal.galAct instAlgebraAinfWittCFlat instCommRingOFlat mu instAlgebraPadicIntWittCFlat epsTilt instMulSemiringActionWittCFlatOfOFlat instAlgebraOFlatCFlat xi instAlgebraWittVector_lib epsRoot tau epsPow instCommRingWittCFlat instMulSemiringActionCFlat instAlgebraPadicIntWittVector_lib frobEnd OFlat.untiltRoot actOFlat instFieldCFlat
+Lib.PadicHodge.PeriodRings.ThetaKernel	3	1	toWittResidue
+Lib.PadicHodge.PeriodRings.AmaxStructure	108	78	instCommRingBdRPlus._aux_8 instAlgebraBdRPlusOfBPlus._aux_1 actAmax instCommRingAmax._aux_13 instCommRingBPlus._aux_3 instCommRingBcris._aux_15 thetaAmax instCommRingBdRPlus._aux_34 instAlgebraAmaxBPlus._aux_1 thetaBPlus instCommRingBdRPlus._aux_1 instCommRingBcris._aux_28 instAlgebraBdRPlusOfBPlus instCommRingBPlus._aux_1 instCommRingAmax._aux_15 instCommRingAmax._aux_20 instCommRingBcris._aux_34 instAlgebraPadicIntBPlus._aux_3 instCommRingBPlus._aux_34 instCommRingBcris instAlgebraBcrisOfBPlus._aux_1 instAlgebraAinfAmax instCommRingAmax._aux_8 instCommRingAmax._aux_28 instAlgebraAinfBPlus instCommRingBdRPlus._aux_3 instCommRingBcris._aux_36 instCommRingBPlus._aux_8 instCommRingBcris._aux_20 instCommRingAmax._aux_34 instCommRingBPlus instAlgebraAinfBPlus._aux_3 instCommRingBPlus._aux_20 instCommRingBcris._aux_8 actBcris instCommRingBPlus._aux_15 instAlgebraBcrisOfBPlus instAlgebraPadicIntAmax._aux_1 OC.toPadicIntAlgHom instCommRingAmax._aux_1 instCommRingBPlus._aux_43 instAlgebraPadicBPlus instCommRingAmax._aux_36 instAlgebraBdRPlusOfBPlus._aux_3 amaxImage instAlgebraAinfAmax._aux_1 instCommRingBdRPlus._aux_28 instCommRingBcris._aux_1 instAlgebraAmaxBPlus instCommRingAmax._aux_3 instAlgebraPadicIntAmax._aux_3 instCommRingBPlus._aux_13 instAlgebraAmaxBPlus._aux_3 instCommRingBdRPlus instCommRingBdRPlus._aux_32 instCommRingBPlus._aux_36 instCommRingAmax._aux_43 instAlgebraAinfAmax._aux_3 instCommRingBcris._aux_3 instCommRingBdRPlus._aux_36 instAlgebraPadicIntBPlus._aux_1 instAlgebraBcrisOfBPlus._aux_3 instCommRingBPlus._aux_32 instCommRingBcris._aux_32 instCommRingBcris._aux_43 instCommRingBdRPlus._aux_13 instCommRingBPlus._aux_28 instAlgebraAinfBPlus._aux_1 instCommRingAmax._aux_32 instAlgebraPadicIntAmax actBPlus instCommRingAmax instCommRingBcris._aux_13 instCommRingBdRPlus._aux_43 instAlgebraPadicIntBPlus instCommRingBdRPlus._aux_15 instCommRingBdRPlus._aux_20 Amax.X
+Lib.PadicHodge.PeriodRings.BdRPlus	14	2	thetaEquiv thetaBdR
+Lib.PadicHodge.PeriodRings.BdR	20	8	instFieldBdR instAlgebraBdROfBdRPlus actBdRPlus Lift.wittMaxIdeal actBdR instAlgebraPadicAlgClBdRPlus instAlgebraBcrisBdR tPeriod
+Lib.PadicHodge.Crystalline.Defs	39	7	linearFrob nearOne coefEnd matrixRep tensorAction χ jump
+Lib.Adelic.Hecke.ClassMean	12	1	classIntegral
+Lib.General.Groups.CompactMean	8	2	instModuleRat_lib compactMean
+Lib.Adelic.Adeles.LocalComponents	5	2	atSplits Gf.componentOn
+Lib.Adelic.Unitary.CongruenceLevel	25	12	levelOf.reduction Kf.reduceFamily residuePreimage blockParahoric iwahoriHeckeHom reduceGL normAbsChar principalLevel proIwahori permGL torusChar levelOf
+Lib.Weil.Unramified.HeckeGL	9	5	localCongruence residueOrZero residueKer instFintypeSubmoduleResFieldForall basicCosetRep
+Lib.Weil.Unramified.SphericalHecke	19	9	heckePolyOp heckePoly heckePolyEval sphericalAt heckeSplit jumps liftResidue maxCompactAt levelRep
+Lib.GaloisRep.Main.LocalEmbedding	18	1	decompRep
+Lib.CM.Genus.QuadraticZeta	4	0	
+Lib.CM.LocalHeight.IntegralParameter	10	3	expSubst CMLattice.naiveHeight CMLattice.phiSeriesRing
+Lib.CM.LocalHeight.IsogenyIntegrality	7	2	congruencePart thetaQuotient
+Lib.CM.MainTheorem.ConjugateCurve	7	1	CMLattice.galConjugate
+Lib.CM.KroneckerLimit.LogTheta	4	0	
+Lib.CM.FormalGroup.FormalHeight	4	0	
+New.Curve.FormalParameter	6	0	
+New.Data.Different	54	38	Parameters.instFieldE._aux_8 Parameters.toCycloField Parameters.instFieldE._aux_66 Parameters.instFieldE._aux_59 Parameters.c₀InE Parameters.instFieldE._aux_34 Parameters.bigOmega Parameters.instFieldE._aux_1 Parameters.instAlgebraSubtypeComplexMemIntermediateFieldRatKE._aux_1 Parameters.instFieldE._aux_52 Parameters.instAlgebraSubtypeComplexMemIntermediateFieldRatKE._aux_3 Parameters.instFieldE._aux_3 Parameters.instFieldE._aux_70 Parameters.relDifferentGen Parameters.placeMulEquiv Parameters.instFieldE._aux_50 Parameters.instFieldE._aux_28 Parameters.galOfPlace Parameters.placePerm Parameters.zetaInt Parameters.instCommGroupΦ Parameters.instFieldE._aux_32 Parameters.instFieldE Parameters.placeClass Parameters.instAlgebraSubtypeComplexMemIntermediateFieldRatKE Parameters.instFieldE._aux_48 Parameters.instFieldE._aux_36 Parameters.sqrtNegDInE Parameters.instCMTypeE Parameters.instFieldE._aux_61 Parameters.instFieldE._aux_13 Parameters.ϖ Parameters.ζ Parameters.instFieldE._aux_43 Parameters.instFieldE._aux_15 Parameters.instFieldE._aux_20 Parameters.K Parameters.placeOfInt
+Lib.ClassField.HeckeCharacter.CharacterDefs	11	3	AutChar.baseChange HeckeChar.finPart HeckeChar.atUnif
+Lib.General.NumberTheory.UpsilonValues	20	1	WeilData.scaleIdele
+Lib.GaloisRep.BaseChange.OrbitClassSum	5	0	
+Lib.Adelic.Reduction.MinkowskiSecond	11	6	Space.height dilationGroup twoAtInfinity Space.archCoords Space.firstMinimum dyadicDiag
+Lib.Adelic.Unitary.SpaceBasic	0	0	
+Lib.Adelic.Reduction.FirstMinimum	3	0	
+Lib.Adelic.Adeles.IdeleHilbert90	15	5	letterMinor adeleCombination heckePolyCoeff adeleAlgebra adeleBasis
+Lib.ClassField.Places.AdeleNorm	4	2	adeleNorm localNorm
+Lib.Adelic.Adeles.NormAbsValue	1	0	
+Lib.ClassField.HeckeL.IdelicThetaSum	6	3	adelicTent principalIdeles ideleModule
+Lib.Adelic.Adeles.AdditiveCharBasic	2	0	
+Lib.Adelic.Adeles.AdeleSelfDual	0	0	
+Lib.Adelic.Adeles.MatrixApprox	3	1	idemAdele
+Lib.ClassField.HeckeL.HeckeContinuation	4	0	
+Lib.ClassField.GaloisCohomology.DiscreteUnits	35	2	DiscreteModule.sum DiscreteModule.H0
+Lib.Adelic.Cartan.ProjectiveModules	15	0	
+Lib.ClassField.GaloisCohomology.CupProduct	9	3	instDivisibleByDiscreteUnitsInt cupProduct DiscreteModule.evalCup
+Lib.ClassField.GreenbergWiles.ExtendCharacter	3	1	cokerKerIndex
+Lib.ClassField.GaloisCohomology.SylowReduction	10	2	QZChar.comap DiscreteModule.corestrictH0
+Lib.ClassField.GaloisCohomology.CyclicNorm	5	0	
+Lib.ClassField.Places.TameInertia	4	0	
+Lib.ClassField.Places.FrobeniusOnRoots	2	0	
+Lib.ClassField.Places.DecompositionLocal	27	0	
+Lib.ClassField.LocalDuality.RealPlaceSymbols	12	0	
+Lib.ClassField.Local.ArtinMapAtPlace	17	1	IsPlaceOver.tameGenerator
+Lib.ClassField.Global.AlbertBrauerHasseNoether	9	0	
+Lib.ClassField.Global.ArtinReciprocity	9	0	
+Lib.ClassField.Global.NormTheorems	1	0	
+Lib.ClassField.Global.CMNorms	4	0	
+Lib.ClassField.HeckeCharacter.SplittingCharExists	2	0	
+New.Data.WeilDataOfE	6	5	Parameters.α Parameters.instWeilDataE Parameters.galOfPlaceInt Parameters.instSMulΦFinPlaceE Parameters.frobElem
+Lib.ClassField.HeckeCharacter.CharacterLevels	5	3	reduceU1 rationalU1 integralU1
+Lib.ClassField.HeckeCharacter.CharacterConjugates	11	1	AutChar.tameChars
+Lib.DiscreteSeries.Haar.UnitaryNorm	5	2	skewCoords skewOfReal
+Lib.DiscreteSeries.Haar.SkewCoordinates	0	0	
+Lib.DiscreteSeries.Haar.LogDerivative	4	2	circleScalar logDerivU
+Lib.DiscreteSeries.Haar.CompactDualMeasure	42	8	sphereDensity volU cayleyDensity cayleyChart cayleyDenom haarU cayleyChartInv measureSpaceU
+Lib.DiscreteSeries.FlenstedJensen.RepresentationDefs	59	21	entryMask haarK holMinors diagTorus blockDiagAlg GlModule.casimirK HCParam.dsCoeff HCParam.formalDegree diagChar expU weylDimensionPoly HCParam.flenstedJensen blockDiagPart maxCompactU weightMinors HCParam.kTypeNormSq HCParam.casimirValue HCParam.dsKernel holMinorsPi GlModule.casimir GlModule.E
+Lib.DiscreteSeries.Theta.OscillatorDefs	35	3	FockDualPair.polarisation FockDualPair.oscRows FockDualPair.fockLaplacian
+Lib.General.LinearAlgebra.ElementOfMatrix	1	1	G.ofMat
+Lib.Weil.Construction.AdelicHeisenberg	2	2	adelicHeis vacuumFn
+Lib.Weil.Construction.FiniteHeisenberg	8	7	stdLattice.half stdLattice.semichar stdLattice.finHeis stdLattice.traceOneAdele stdLattice.psi₀ stdLattice stdLattice.finVac
+Lib.Weil.Construction.FiniteVacuum	2	1	latticeMeasure
+Lib.Weil.Construction.FiniteMultiplier	7	5	chiAdelic glMultiplier finMultiplier saturatingElem chiFin
+Lib.Weil.Construction.Model	22	11	Heisenberg.instNormedAddCommGroupModel Heisenberg.Rep.integrated Heisenberg.IsVacuum.heisOp Heisenberg.IsVacuum.kernelIntegral Heisenberg.IsVacuum.toL1 Heisenberg.IsVacuum.modelEval Heisenberg.IsVacuum.modelInner Heisenberg.instAddCommGroupModel Heisenberg.instNormedSpaceComplexModel Heisenberg.instModuleComplexModel Heisenberg.IsVacuum.heisRep
+Lib.Weil.Construction.WeilOperators	3	2	Heisenberg.IsVacuum.weilOp Heisenberg.IsVacuum.weilRep
+Lib.Weil.Construction.OrthogonalSum	14	1	Heisenberg.OrthogonalSum.tmul
+Lib.Weil.Fock.FockVacuum	1	1	realMultiplier
+Lib.Weil.Fock.FockAction	2	2	realAction realCoordSum
+Lib.Weil.Fock.FockTensor	13	11	instCoeMvPolynomialComplexFockSpace vacVector blockMatrix piTensor polyVector realInner blockU realHeisOp Heisenberg.IsVacuum.transport realBoxProd realWeil
+Lib.Weil.MixedModel.AdelicSum	17	8	cosetIndicator schrodingerAct integralBox detOn schrodingerComb boxIndicator adelicSum localInner
+Lib.Weil.Construction.ThetaFunctional	14	7	finAction Space.ratVectors stdLattice.finProjAction vacuumMeasure adelicAction weilMultiplier instDistribMulActionGForall𝔸
+Lib.Weil.Construction.PairDefs	49	42	instNormedAddCommGroup𝒮._aux_14 lineTheta Space.vacElem Space.dataInner instNormedSpaceComplex𝒮._aux_1 AutChar.spaceChar instNormedAddCommGroup𝒮._aux_26 Space.instFunLike𝒮Forall𝔸Complex detFin Space.finHeisOp realCoord Space.ratMap instNormedAddCommGroup𝒮._aux_18 pairTheta Space.projReal instNormedAddCommGroup𝒮._aux_1 Space.heisRep instNormedAddCommGroup𝒮._aux_39 instNormedAddCommGroup𝒮._aux_5 Space.hom instNormedAddCommGroup𝒮._aux_3 Space.ω finVec Space.θ instNormedAddCommGroup𝒮._aux_45 finCoord instNormedAddCommGroup𝒮._aux_31 G.onHom rankTwist realVec instNormedAddCommGroup𝒮._aux_10 pairChar Space.integrated Space.rawTheta instNormedAddCommGroup𝒮 instNormedAddCommGroup𝒮._aux_16 WeilData.upsilonU1 pairWeil Space.projOn instNormedSpaceComplex𝒮 Space.ϱ G.det
+Lib.ClassField.HeckeCharacter.SplittingCharOnU1	1	0	
+Lib.ClassField.HeckeL.AutCharLFunction	3	3	AutChar.HasWeight.toAlgebraic AutChar.L IsHeckeOfType.toAlgebraic
+Lib.Shimura.GoodReduction.ThetaOrthogonality	23	2	LatticeForm.thetaNorm LatticeForm.sizeAt
+Lib.Shimura.Uniformisation.Frames	36	15	instAddCommGroupAdelicTorsion._aux_8 abelianDim instAddCommGroupAdelicTorsion._aux_12 instModuleRingOfIntegersAdelicTorsion._aux_1 GUPlus GU instAddCommGroupAdelicTorsion instAddCommGroupAdelicTorsion._aux_3 instAddCommGroupAdelicTorsion._aux_16 toFinGL ratConj instAddCommGroupAdelicTorsion._aux_14 instAddCommGroupAdelicTorsion._aux_1 torsionClass instModuleRingOfIntegersAdelicTorsion
+Lib.Shimura.Uniformisation.ModuliPoint	25	5	frameTorsionClass classLattice ModuliPoint.act frameLattice frameCoords
+Lib.Shimura.Uniformisation.PeriodLattice	2	0	
+Lib.GLn.SchurModule.Nabla	0	0	
+Lib.Weil.Fock.MixedFockModel	20	1	weightedNorm
+Lib.Weil.Fock.FockHarmonicCoeff	5	3	complexLinearPart instInvertibleMatrixComplexComplexLinearPart fockMatrixCoeff
+Lib.Weil.Construction.Projections	1	0	
+Lib.Weil.MixedModel.Names	2	2	Space.heisenbergComb Space.name
+Lib.Weil.Fock.RealData	0	0	
+Lib.GLn.SchurModule.Bordering	8	5	PolyRep.interlacing PolyRep.columnOrder PolyRep.minorProduct PolyRep.columnWeight PolyRep.rowExpansion
+Lib.GLn.SchurModule.Interlacing	2	0	
+Lib.GLn.SchurModule.MinorBasis	6	0	
+Lib.GLn.SchurModule.SchurMatrix	3	0	
+Lib.GLn.SchurModule.RationalRep	1	1	weylRep
+Lib.Weil.Construction.DataProduct	8	4	schurJet Space.jetSeries G.blockEmb Space.boxProd
+Lib.Weil.Fock.EntireTheta	1	1	Space.entireTheta
+Lib.Weil.Construction.FinitePart	1	1	Space.finitePart
+Lib.Weil.MixedModel.NameWeilAction	16	2	Std.map Std.realMap
+Lib.Weil.Construction.ConjugateJetDefs	16	1	finiteImage
+Lib.Weil.Construction.FockThetaFunctions	2	1	realImage
+New.Curve.PeriodDefs	6	6	Parameters.cmCurve Parameters.vacuumRoot Parameters.areaScale Parameters.Ω₀ Parameters.periodFactor Parameters.jetScale
+New.Curve.ThetaProducts	5	0	
+New.Curve.TightFrameExists	7	0	
+New.Curve.FrameSections	1	0	
+New.Curve.ConjugateGenerator	1	0	
+New.Data.AdmissibleData	48	18	Data.tops Data.w Data.nominalWeight Data.placeOfInt Parameters.c Data.b₁ Data.jetSize Data.primeSum Data.roundUp Data.f Data.a Data.x₁ Data.rootDisc Data.dirCost Data.b₂ Data.b Data.budget Data.x
+New.Data.Magnitudes	15	0	
+New.Data.Weights	0	0	
+New.Seesaw.IndexTypes	95	23	Data.instFintypeChosenPlace Data.ω Data.liftTamePart Data.π BlockIndex.equivSum._unsafe_rec Data.piGBar Data.logLevelTarget Data.muFlat Data.instDecidableEqRowIndex Data.goodTupleFamilies Data.χ Data.e₀ Data.μ₀ Data.instOneTwist Data.rowParameter Data.paramW Data.TameChar.levelNorm Data.N Data.basisNumber Data.instFintypeRowIndex Data.liftChar Data.TameChar.one Data.signsW
+New.Data.DataExist	7	0	
+Lib.DiscreteSeries.Rigidity.CasimirBound	12	4	GlModule.adTwist GlModule.generatedBy GlModule.filtration._unsafe_rec GlModule.word
+Lib.DiscreteSeries.FlenstedJensen.RightDerivatives	10	4	rightDeriv rightDerivMat GlModule.onRange unitaryLiePart
+Lib.DiscreteSeries.Haar.HaarColumnChart	1	1	skewColumnEquiv
+Lib.DiscreteSeries.Haar.SphereFibreIntegral	0	0	
+Lib.Adelic.QuotientMeasure.IwasawaIntegration	5	0	
+Lib.Adelic.QuotientMeasure.CocompactIntegrable	11	0	
+Lib.DiscreteSeries.Haar.HaarMass	0	0	
+Lib.General.LinearAlgebra.ExpSurjective	1	1	diagTorusK
+Lib.DiscreteSeries.Holomorphic.MinorEquivariance	1	0	
+Lib.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance	10	0	
+Lib.DiscreteSeries.FlenstedJensen.PsiSmooth	1	1	HCParam.dsCoeffSmooth
+Lib.General.LinearAlgebra.SmoothMatrices	5	0	
+Lib.DiscreteSeries.FlenstedJensen.CasimirOnPsi	3	0	
+Lib.DiscreteSeries.Rigidity.HighestVectors	5	1	wordWeight
+Lib.DiscreteSeries.Rigidity.CasimirGrowth	11	0	
+Lib.DiscreteSeries.Rigidity.AnalyticVectors	2	0	
+Lib.DiscreteSeries.Holomorphic.HolomorphicExtension	19	2	lowerLiePart lowerMask
+Lib.DiscreteSeries.FlenstedJensen.PsiBasic	0	0	
+Lib.General.LinearAlgebra.BlockDiagonalDet	2	0	
+Lib.DiscreteSeries.FlenstedJensen.PsiDecay	0	0	
+Lib.DiscreteSeries.FlenstedJensen.KTypeProjection	2	0	
+Lib.DiscreteSeries.Haar.RegularRepL2	5	2	rightRegularL2 instMetricSpaceSubtypeGeneralLinearGroupComplexMemSubgroupU
+Lib.DiscreteSeries.CuspKernel.BumpConvolution	12	2	smear bumpDeriv
+Lib.DiscreteSeries.CuspKernel.SchurOrthogonality	12	6	HCParam.dsAction HCParam.HasLargeGap.instInnerProductSpaceComplexSubmoduleElemForallSubtypeGeneralLinearGroupMemSubgroupUSignSmoothUDsModule HCParam.dsGenerator HCParam.HasLargeGap.instNormedAddCommGroupSubmoduleElemComplexForallSubtypeGeneralLinearGroupMemSubgroupUSignSmoothUDsModule HCParam.DsModule HCParam.HasLargeGap.toL2
+Lib.DiscreteSeries.Rigidity.KernelFixes	5	1	integratedRep
+Lib.General.LinearAlgebra.FramedCoefficient	18	5	HCParam.psiInFrame intDiagonal coordProj frameEquiv logOneAdd
+New.DiscreteSeries.MinorExpansion	4	0	
+Lib.DiscreteSeries.FlenstedJensen.TailBounds	2	0	
+New.DiscreteSeries.GaussianShape	5	1	gapWeightedNormSq
+New.DiscreteSeries.TwoFactorSetup	11	3	HCParam.phase subOnePair HCParam.laplaceIntegrand
+Lib.Adelic.Reduction.MahlerForms	6	0	
+Lib.Adelic.Reduction.Defs	48	11	Space.peterssonCore finRightRep Space.instAddCommGroupForm Space.petersson Space.instInnerProductSpaceComplexForm typeKernel Space.instModuleComplexForm realConv Space.quotMeasure Space.formRep Space.instNormedAddCommGroupForm
+Lib.Adelic.Transference.MassBasic	14	1	Space.shortBasisConst
+Lib.Adelic.CuspForms.Definite	6	1	Space.rapidFunctions
+Lib.Adelic.CuspForms.RealConvolution	8	1	bumpProduct
+Lib.Adelic.CuspForms.Petersson	5	0	
+Lib.Weil.DualPair.Lift	15	3	Space.lift ThetaKernel.liftBilin ThetaKernel.swap
+Lib.Adelic.Witt.MaximalCompact	2	2	U.inl maxCompact
+Lib.General.Algebra.LatticeComplement	3	0	
+Lib.Weil.MixedModel.NameModulus	22	7	Modulus.reduction Modulus.primAddChar Modulus.liftFn modKernel Modulus.instFintypeResRing modDatum Modulus.generator
+Lib.Adelic.Landherr.WeakApprox	1	1	Space.cayleyMap
+Lib.Weil.Fock.OscillatorPair	13	2	pairHom detTwist
+Lib.Adelic.Landherr.SumOfTwoSquares	1	0	
+Lib.Adelic.Landherr.Landherr	5	0	
+Lib.Weil.MixedModel.HyperbolicSpace	4	1	hypSpace
+Lib.Weil.MixedModel.ZeroTerm	38	15	Space.Splitting.kAdelic Space.Splitting.sliceDatum Space.Splitting.iAdelic Space.Splitting.lAdelic Space.Splitting.mixedTerm Space.Splitting.iCoord Space.Splitting.realMatrix Space.Splitting.frameAt Space.Splitting.lCoord Space.Splitting.finFrameVector Space.Splitting.levi Space.Splitting.kCoord Space.Splitting.zeroTerm Space.Splitting.radicalElt hypSum
+Lib.Weil.MixedModel.MixedModelIntegrable	0	0	
+Lib.Weil.MixedModel.ZeroTermLaw	0	0	
+Lib.Weil.MixedModel.HyperbolicSplitting	1	1	hyperbolicSplitting
+Lib.Weil.MixedModel.AdaptedSplitting	5	1	removePlanes
+Lib.Weil.DualPair.PairSplitting	7	5	Space.Splitting.homSource Space.instInvertibleMatrixJ Space.dualFrame Space.Splitting.homTarget Space.Splitting.sourceTerm
+Lib.Weil.DualPair.PairReal	4	3	pairHomInf pairThetaKer realPairWeil
+Lib.Weil.DualPair.DescentsVanishDef	1	0	
+Lib.Weil.DualPair.KernelDecay	4	1	Space.coordMatrix
+Lib.Weil.DualPair.ModularDataDecay	4	1	modulusResidue
+New.DiscreteSeries.RestrictionLemma	4	0	
+Lib.Weil.Periods.DegreeAndUnipotent	21	6	Grading.besselGroup Grading.ratBessel Space.ratCoordMatrix Grading.inclX gradedGram Grading.unipotent
+New.Seesaw.LatticeAndTorsionDefs	9	1	gradedLatticeBasis
+New.Seesaw.FramesForY	0	0	
+Lib.DiscreteSeries.Theta.FischerDecomposition	4	4	Fischer.polyDegreeLE Fischer.perpInDegree Fischer.instNormedAddCommGroupMvPolynomialComplex_lib Fischer.instInnerProductSpaceComplexMvPolynomial_lib
+Lib.DiscreteSeries.Theta.JointHarmonicUnique	6	0	
+Lib.DiscreteSeries.Theta.JointHarmonicExists	4	0	
+Lib.DiscreteSeries.Theta.HoweArgument	0	0	
+Lib.DiscreteSeries.Theta.LocalThetaCorrespondence	1	0	
+Lib.Adelic.Adeles.OneSidedPoisson	0	0	
+Lib.SiegelWeil.Mass.TorusMajorant	4	3	instMeasureSpaceSubtype𝔸fMemAddSubgroupSelfAdjoint idealZeta principalAdeleUnits
+Lib.SiegelWeil.SingularForms.AdaptedHom	11	3	adaptedHomBasis Space.Splitting.radicalCentre Space.Splitting.centreCoeff
+Lib.Weil.DualPair.FourierCoefficient	9	3	Space.Splitting.IsAdapted.mixedModel Space.Splitting.thetaTerm vacuumFactor
+Lib.Adelic.CuspForms.CuspStep	10	2	cuspConst Reduction.radicalElem
+Lib.Adelic.CuspForms.ReproducingKernel	8	0	
+Lib.Weil.Lift.Edge	12	1	jointHarmonic
+New.Exchange.GridParameters	30	11	Data.gridDiagEquiv Data.gridWeight Data.signsY Data.gridParam Data.gridNumber Data.instFintypeGridIndex Data.gridHarmonic Data.instFintypeGridIndex._aux_1 Data.gridBlockEquiv Data.paramY Data.gridSigns
+New.Curve.LiveSum	18	12	couplingCount Data.jetCeil Data.deltaP Data.localAsk Data.lastEntry Data.columnsY Data.gain Data.forcedPart Data.κ Data.o₀ Data.loss Data.collisionSum
+New.Curve.DepthPairs	6	1	Data.depthLossInt
+New.Exchange.LValueRatio	17	5	Data.chainChar Data.Pair.ratio Data.MFoldTwist.powTwist Data.TameChar.pow Data.instOneTws
+Lib.GLn.SchurModule.Hook	1	0	
+Lib.GLn.SchurModule.Gram	3	1	PolyRep.blockScalar
+Lib.GLn.Branching.BranchingVector	6	4	weylNormSq PolyRep.comulMatrix PolyRep.newRowOrder PolyRep.branchVector
+Lib.Adelic.CuspForms.DeltaForms	6	2	freeLevelEquiv deltaForm
+Lib.GLn.Branching.Branching	5	0	
+Lib.GLn.Dual.MixedCartan	12	1	mixedCartan
+Lib.General.LinearAlgebra.BlockMatrices	3	3	rangeParabolic residueDatum extendGL
+Lib.GLn.Dual.ClassSum	2	1	cartanProduct
+Lib.GLn.SchurModule.WeightRepBasic	12	10	algFormRep hcParameter gramForm Space.weightRep highestVector weylGauge AlgForm conjWeylMatrix integralAbove conjWeylRep
+Lib.Adelic.CuspForms.ClassReps	5	3	instFintypeStdClasses embValRing integralFormsAt
+Lib.Adelic.CuspForms.SmoothFormPairing	5	3	smoothPairing Space.formTranslation Space.forms
+Lib.Weil.Unramified.UniformiserScalar	1	1	AutChar.frobValue
+Lib.DiscreteSeries.Holomorphic.HolomorphicMinor	0	0	
+Lib.DiscreteSeries.Holomorphic.HolomorphicChamber	2	0	
+Lib.Adelic.CuspForms.LevelForms	43	22	LevelPlaces.instModuleComplexLevelForm LevelPlaces.LevelForm.pairingMatrix fockLetters LevelPlaces.instAddCommGroupLevelForm._aux_14 LevelPlaces.instNormedAddCommGroupLevelForm LevelPlaces.LevelForm.covolumeSq LevelPlaces.LevelForm.integralForms letterPoly stdClassSum LevelPlaces.instAddCommGroupLevelForm._aux_16 LevelPlaces.instAddCommGroupLevelForm._aux_12 LevelPlaces.instModuleComplexLevelForm._aux_1 LevelPlaces.instAddCommGroupLevelForm._aux_3 LevelPlaces.instAddCommGroupLevelForm LevelPlaces.instModuleRatLevelForm._aux_1 LevelPlaces.instInnerProductSpaceComplexLevelForm LevelPlaces.instAddCommGroupLevelForm._aux_1 LevelPlaces.LevelForm.innerAt LevelPlaces.instModuleRatLevelForm LevelPlaces.LevelForm.toSmoothForm LevelPlaces.LevelForm.normSqAt LevelPlaces.instAddCommGroupLevelForm._aux_8
+Lib.General.Algebra.JetRename	0	0	
+Lib.Adelic.CuspForms.HeckePolyEval	0	0	
+Lib.GLn.SchurModule.SchurContinuous	0	0	
+Lib.GLn.SchurModule.SchurOrthogonality	4	2	ofAlgForm algFormCoeff
+Lib.Adelic.CuspForms.WeightParameter	1	0	
+Lib.Adelic.CuspForms.AlgebraicForms	5	2	Space.algFormEquiv Space.toAlgForm
+Lib.Weil.DualPair.DatumLevel	0	0	
+Lib.Weil.CompactLift.BranchingPeriod	21	5	schurCoeffPoly Kernel.lift pairWeilFinite Space.heisFinPart thetaKernel
+Lib.General.Topology.LocalDefs	40	1	invOnUnits
+Lib.General.NumberTheory.LocalProduct	2	1	instSemilocalFieldLocProd
+Lib.Adelic.Adeles.ExtensionByZero	2	2	adeleOfLocal evalPlaces
+Lib.General.LinearAlgebra.PartnerAlgebra	9	2	invFirstRows invLastRows
+Lib.Weil.GaussSum.ShearInvariance	24	3	IntegralFrame.stdDatum stdColDatum stdRowDatum
+Lib.ClassField.HeckeCharacter.LineParabolic	33	11	lineLevi atPlaces localDatum SplitTameChar.χ thetaIntegral localChar lineRadical SplitTameChar.tameLocalChar namedVector residueAt componentsAt
+Lib.ClassField.HeckeCharacter.CharOfDet	0	0	
+Lib.ClassField.HeckeCharacter.LocalCharacters	0	0	
+Lib.Weil.DualPair.PairSumNegation	5	2	negSource scalarFin
+Lib.Weil.DualPair.TwoLineTerms	7	7	modKernelBilin renameRowsCols vacuumDatum Modulus.reductionK₀ modKernelI Modulus.normNegOne lineTerm
+Lib.Weil.DualPair.ThetaIntegralLaws	9	3	thetaLarge lineTermReal realSlice
+Lib.ClassField.HeckeCharacter.LevelModulus	11	5	Modulus.levelOfSubgroup pairedDetProd liftMod Modulus.charOfTamePart levelResidueAt
+Lib.Weil.Lift.Staircase	9	3	maxOpNorm rapidOfLevel traceChar
+New.Seesaw.NamesAtSplitLevel	37	23	IsSplitLevel.inclGL IsSplitLevel.lastBasisVector IsSplitLevel.reduction IsSplitLevel.liftFn IsSplitLevel.charDatum IsSplitLevel.diagNInv IsSplitLevel.detCharAt translateSum chain₂ IsSplitLevel.liftGL Space.projOnFinPart IsSplitLevel.embedGL IsSplitLevel.lastColDatum IsSplitLevel.reductionGL IsSplitLevel.name IsSplitLevel.diagN IsSplitLevel.psiN IsSplitLevel.fourierOp chain IsSplitLevel.residueEquiv residueOverN IsSplitLevel.lastRowDatum IsSplitLevel.mirabolic
+New.Seesaw.IntegralAway	0	0	
+New.Seesaw.AdmissibleComb	4	0	
+New.Rows.SemiInvariantNorm	3	0	
+New.Rows.PartnerCut	3	2	rowStabilizer columnDatum
+New.Rows.StackedDeterminants	71	29	AuxPair.resDetDatum auxLevel AuxPair.tensorPoly AuxPair.genIdele AuxPair.genIntAdele AuxPair.formAction AuxPair.θ AuxPair.fockDatum AuxPair.pairThetaKernel firstColsCoord carrierXi AuxPair.harmonicPoly AuxPair.b AuxPair.testValue AuxPair.levelChar AuxPair.conjKernel AuxPair.chosenGLRep AuxPair.auxDatum firstBlockHom inFirstCols twoSidedSubst carrierForm AuxPair.a AuxPair.heckePolyOnForms AuxPair.levelGroup stackedDet AuxPair.auxLevelChar DividedSplitting.genResidue stackedDetProd
+New.Curve.IntegralVacuum	4	3	Parameters.vacuumScale Parameters.intVacuum Parameters.standardData
+Lib.Shimura.HeckeTower.GroupRingOperators	4	3	Model.cosetSum cosetFn spanOn
+Lib.Shimura.TraceFormula.TraceFormula	2	0	
+Lib.Shimura.IntegralModel.NeatLevel	39	16	dualComponent unifNorm heckeSum numberedRoots countTerm heckeAlgebra heckeIsogeny localTerm heckeCosetFn lieRoots centralScalar levelGU conjAtSplit γ eigenReflection instMulActionGeneralLinearGroupMarkedTriple
+Lib.Weil.Lift.Arrow	4	1	formLift
+Lib.Weil.Unramified.HeckeTransfer	1	0	
+Lib.SiegelWeil.Formula.ZeroTermHeight	14	5	splitWeil mixedValue Lagrangian.completeSplitting normalisedTorus Lagrangian.zeroTerm
+Lib.SiegelWeil.Formula.SiegelSets	10	0	
+Lib.SiegelWeil.SingularForms.SingularForms	10	5	Space.Splitting.borderedCentreCoeff siegelBracket Space.Splitting.shearElt closurePart invDifferentIdele
+Lib.SiegelWeil.StrongApproximation.EqualRankConstant	5	0	
+Lib.Weil.MixedModel.EquivariantCoefficients	8	3	coneIntegrand adaptedFrame ReadsAt.ψ
+Lib.SiegelWeil.Formula.SiegelWeilFormula	3	0	
+New.Data.ChosenPlaceLevels	4	3	Data.chosenLevel Data.chosenEquiv Data.chosenGroupOrder
+New.Columns.ColumnDefs	9	9	Data.piPlaces Data.Stage Data.Column Data.branchExp Data.columnLevel Data.lastIndexEquiv Data.borderU Data.branching Data.restrictToY
+New.Trace.GoodIdempotent	17	16	Data.principalRep Data.auxPair Data.latticeScale Data.chosenIdele Shape.besselIndexEquiv Data.levelPlaces Data.principalForms Data.piIdele Data.rows Data.𝔪 Data.spaceY Data.indexEquivY Data.spaceW Data.rowDim Data.ideleA Data.goodForms
+New.Exchange.SteepParameters	0	0	
+Lib.DiscreteSeries.Bruhat.FloorGroups	16	8	floorWeyl Shape.Form.GT floorUnipotent weylOn orbitPoint weylElem Shape.Form.unipotentBelow Shape.Form.unitriGroup
+Lib.Adelic.Poincare.BesselSubgroup	3	2	Shape.Form.besselH Shape.Form.besselS
+Lib.General.Measure.Place	37	2	Place.flatChart Place.quadricMeasure
+Lib.DiscreteSeries.Bruhat.BigCell	45	10	floorVolume ascConv._unsafe_rec unitOrOne Place.heisenbergMeasure HyperbolicBasis.floorQuadric Filling.besselCharMatrix HyperbolicBasis.floorBasis Place.weylLaw TraceOne.heisenbergElem descConv._unsafe_rec
+Lib.Adelic.Poincare.MiddleGroupEmbedding	3	1	toBesselH
+Lib.DiscreteSeries.Bessel.UnipotentCoords	27	18	Shape.zCol Shape.definiteCols realFrameGram embedH Shape.frameCols Shape.dualCols actOnCols Shape.J₁ Shape.besselHaar Shape.G₁ liftUnitri Shape.dualFrameCols unitriMatrix Shape.isotropicCols Shape.besselHaar₀ frameVector unipotentOf besselQuotMeasure
+Lib.DiscreteSeries.CuspKernel.BesselSchurBound	5	2	convolve besselValueRep
+Lib.Weil.Periods.FiniteBesselGroup	13	6	Grading.shift Grading.stringMap Space.formAdjoint Space.ratCoordMatrixFin Grading.besselFin Grading.inclXFin
+Lib.Weil.Periods.DegreeOfT	1	1	ideleLogVal
+Lib.General.Groups.IndexOfProduct	0	0	
+Lib.Weil.DualPair.Flip	5	4	flipIdele flipCoords flipPoly flipSpace
+Lib.SiegelWeil.RallisInner.SharpData	26	12	cosetRep realZetaCoeff modDescent kernelPair cosetTerm weilMatrixCoeff graphSplitting Modulus.flipScalar doubleDatum vacuumCoeff partialIntegral modLift
+New.Exchange.BlockPartners	6	2	localSection matchingPairs
+New.Exchange.DeterminantVectors	7	2	detVectorFn posCoordMatrix
+New.Exchange.SquareLawFourier	12	4	inclusionDatum nextDatum blockInlGL graphKernel
+Lib.Weil.MixedModel.RapidSections	3	0	
+Lib.SiegelWeil.Tower.LineGaussSum	0	0	
+Lib.SiegelWeil.Tower.ConstantTerm	13	2	constTermAt radicalMeasure
+Lib.SiegelWeil.Tower.LargeSideConstantTerm	4	2	lValueProdInt lValueProd
+New.Exchange.PartnersMatch	1	0	
+New.Exchange.StableSpaces	1	0	
+New.Exchange.ExchangeDifference	3	1	thetaSmall
+New.Exchange.StandardCoefficients	4	0	
+New.Exchange.NonnegativeVanishing	3	0	
+New.Exchange.LowRankIdentity	8	2	thetaOnRealData equalRankThetaRatio
+New.Exchange.RealPair	6	0	
+New.Exchange.EqualRankValue	7	0	
+New.Exchange.ExchangeTheorem	3	0	
+New.Exchange.OneSquare	1	0	
+New.Exchange.TriangleNorms	5	1	weightedChain
+New.Forms.AuxiliaryPair	8	4	AuxPair.levelIndicator LevelPlaces.twistLift AuxPair.paramV instFintypeTwistGL
+New.Exchange.AlgebraicPartDefs	28	11	Data.Pair.trivialLift LValueData.kernelForm chosenIndexEmb LValueData.chosenLevel LValueData.trivialLift LValueData.kernelValue LValueData.liftKernel LValueData.auxPair Data.Pair.denomBound Data.Pair.lValueData Data.Pair.intAlgPart
+New.SiegelWeil.AuxPairVanishing	1	0	
+New.SiegelWeil.DescentsVanishPlanes	1	0	
+Lib.Weil.Periods.BesselIntegral	10	5	Space.homAtPoint Space.twistedPairWeil Space.homBicharacter Space.homHeisOp Grading.besselMeasure
+Lib.SiegelWeil.OneVector.OneVector	2	0	
+Lib.SiegelWeil.Mass.MassRatio	1	0	
+Lib.Weil.CompactLift.RallisFormula	8	1	Space.periodPairing
+Lib.Weil.DualPair.TwoEdgesOnePair	6	5	liftWeilFin arrowProduct tripleWeil flipSum arrowTensor
+New.Seesaw.EdgePair	34	10	stackedTFin zeroTermFin ArrowPair.splitting ArrowPair.homZeroPart GradeZeroPart.hom lastPair ArrowPair.finEval GradeZeroPart.splitting stackedT middlePair
+Lib.Weil.Periods.UnfoldingStep	18	5	Grading.unfoldStep Grading.instMulActionProdSubtypeGMemSubgroupRatBesselRatParabolicQuotientMatrix𝔸AddSubgroupRatMatricesNonnegMaps Grading.constTermAtT Grading.constTerm Space.ratParabolic
+New.Seesaw.IntegralAsCosetSum	11	1	coverMultiplicity
+New.Seesaw.DoubleLiftValue	2	0	
+New.Seesaw.GradingsOfY	28	18	Data.groupLift Data.liftTame Data.datumY Data.liftY Data.gradingY Data.lastResLevel Data.lastLevelChar Data.translatedUpsilon Data.iotaAtLevel Data.liftChainY Data.ι Data.thetaKernelY Data.cutBound Data.levelY Data.pairEvalY Data.lastGrading Data.evaluatedDatum Data.upsilonY
+New.Heights.Heights	3	0	
+Lib.GaloisRep.BaseChange.BaseChangePlaces	17	3	galoisGf baseChangeGf normKer
+Lib.LocalGL.TraceFormula.ChangingSigns	7	0	
+New.Selmer.FitTwists	25	7	Data.heckeOnGood Data.B₀ Data.goodLift Data.auxLift Data.eigenPart Data.heckeOperator AuxPair.groupAlgAction
+New.Exchange.CharacterLiftNorm	3	2	AuxPair.gramFactor Data.rallisTerm
+New.Filling.EichlerFlag	14	10	besselLatticeBasis latMiddleGram finHeadWeight linkMatrix frameDisc middleBaseChange isotropicFramePair headWeight framePair link
+New.Filling.BesselSystem	39	7	besselCorrelation cellMass gramDiscReal Shape.openCellConst Shape.bandConst besselSize normCorrelation
+New.RealPlace.FrameNorm	2	0	
+New.Filling.Setup	79	47	Filling.tailScale Filling.GFin Filling.h Filling.basisScale Filling.termDisc Filling.packetConst Filling.ratMiddle Filling.principalLevel Filling.columnDim Filling.mainEnergy Filling.besselEnergy Filling.inclHFin Filling.siegelConst Filling.reducedImage Filling.unipotentChar Filling.toLatBasis Filling.frameScaleSq Filling.gIdele Filling.amplitudeSum Filling.unipOrder Filling.termPosition Filling.selfDualChar Filling.frameProducts Filling.ratToAdelic Filling.reduction Filling.besselFn Filling.kappa Filling.adelicToFin Filling.codimFactor Filling.unipCovolume Filling.frameScaleProd Filling.ratToFin Filling.latBasis Filling.besselDegree Filling.instFintypeClasses Filling.G Filling.classUnip₀ Filling.ratToInf Filling.amplitude Filling.basisScaleGL Filling.classCutoff Filling.latMiddle Filling.besselKernel Filling.classUnip Filling.adelicToInf Filling.latStabilizer Filling.amplitudeAbs
+New.Filling.LevelBridge	8	3	Filling.classBasis Filling.idOrInvAdjoint Filling.reduceAboveG
+New.Filling.CrudeBoundDefs	18	8	Filling.termDiscNorm Filling.linkForm commonLink Filling.ratGram Filling.vectorFixer Filling.classCoordX₀ Filling.classCoord Filling.countWeight
+New.Filling.LatticeChart	0	0	
+New.Filling.GramLiouville	9	3	Filling.sublatticeBasis Filling.finAdeleMat Filling.sublatticeDisc
+New.Filling.StableCells	2	0	
+New.Filling.NearTerms	8	1	instTraceOne𝔸f_new
+New.Filling.BoxPartition	35	14	Filling.termWeight Filling.invPowWeight Filling.pairInvariant Filling.pairWeight Filling.linkMetric Filling.linkDiscSq Filling.termElem Filling.paddedLeading Filling.xRowsIndex Filling.classGauge Filling.saturationIndex Filling.minorNorm Filling.latticeDisc Filling.frameValueIndex
+New.Core.ClassCountBound	2	0	
+New.Columns.SizeEstimates	5	3	Data.nonsplitPrimes Data.allowedLoss Data.heightPerRow
+Lib.DiscreteSeries.Character.LaurentAlternants	11	3	HCParam.rootProd Orbital.torusEval Orbital.alternant
+Lib.DiscreteSeries.Character.KTypeMultiplicity	8	1	HCParam.kTypeChar
+Lib.DiscreteSeries.Character.SectorBound	11	1	twoPowDiagConj
+Lib.DiscreteSeries.Character.FormalDegree	11	1	Orbital.offOrbitIntegral
+Lib.LocalGL.TraceFormula.TraceComparison	13	3	frameClass Space.orbitalIntegral Space.geometricTerm
+Lib.Cohomology.Etale.Defs	65	6	H.push instModuleHOfCoeffAction Comparison.pull H.map H.pushHom isoOfAppBijective
+Lib.Cohomology.Etale.TestCohomology	20	2	pointsToBase HV.map
+Lib.Cohomology.Etale.TestRings	3	0	
+Lib.Adelic.Hecke.ClassSumBounds	0	0	
+New.Seesaw.MovedVacuumComb	0	0	
+Lib.CM.Reciprocity.SemilinearWeilLaw	1	1	multiplierRatio
+New.Curve.ConjugatesOfJets	7	0	
+New.Exchange.CrudeModularData	19	11	Data.liftKernel Data.homX Data.chainComb Data.Bμ Data.lowBoxes Data.evenPlaces Data.markExponent Data.translateDatum Data.inducedPlace Data.integralColumns Data.lowColumns
+New.Rows.MemberKernels	6	4	kernelVector rowFixingLevel pointForm cosetKernelSum
+New.Rows.LineCoordinates	32	18	Data.posEquiv Data.forgetTwist Data.fNatural Data.untwistedAuxPair Data.carrierChar Data.detRows Data.twistedChi Data.negIndex Data.posRowIndex Data.untwistedModulus Data.basisVec Data.linePoly Data.padSigns Data.lineMultiplier Data.shortRows Data.linePolyCoords Data.bigChar Data.lPlusDatum
+New.Rows.LineArithmetic	2	0	
+Lib.GLn.Dual.DualWeights	0	0	
+New.Columns.JetExponentBound	4	2	Data.IsMarked.markOperator Data.jetExponent
+New.Columns.ChainValuation	15	8	Data.centralGen Data.centralRep detKernel detPeriod Data.ramifiedColumns Data.ramifyingOp Data.pairTranslates algFormCentralRep
+New.Exchange.GridModuli	8	8	Data.gridModulus Data.reduceToTriangle Data.triangleModulus Data.orderW Data.kernelWeight Data.conjHolWeight Data.gridLevelGen Data.nStar
+New.Seesaw.PairTensorData	26	13	Data.gridKernel Data.descentMove Data.nodeLevel Data.levelIndex Data.reducedVacuum Data.gridSpace._unsafe_rec Data.iotaPlus._unsafe_rec Data.gridLevelForms Data.gridChar Data.gridTamePart Data.triangleOrder Data.liftMove Data.pointDescent
+New.Exchange.TriangleLevelExponent	8	2	Data.Pair.pointKernel Data.Pair.pointDatum
+New.Exchange.CostOfSquares	6	0	
+New.Exchange.TriangleArrows	6	4	Data.triLift Data.triBase formNegEquiv Data.triNegEquiv
+New.Exchange.RowsReached	5	0	
+New.Exchange.GridMove	47	22	Data.gridPeriod Data.tupleAction Data.endLevel Data.legEdges Data.edgeChar Data.endToAlgForm Data.endPeriod Data.endBranching Data.edgeCharProd Data.endBlockPoint Data.tupleBound Data.endPairing Data.endKernel Data.endDetExp Data.gridPathMap._unsafe_rec Data.legDescents._unsafe_rec Data.endWeightData Data.endDatum Data.path Data.endChain Data.gridPath Data.diagonalPeriodForm
+New.Exchange.RowLadder	1	0	
+New.Exchange.GridFirstColumns	7	0	
+New.Exchange.CrudeRows	5	0	
+New.Core.ModuleIndex	3	0	
+New.TwistedHecke.InterlacingCone	6	0	
+New.TwistedHecke.TwistingData	28	5	TwistingData.depth TwistingData.letterRep TwistingData.excessWeight TwistingData.polyAction TwistingData.letterMatrix
+New.TwistedHecke.DeepFormCost	3	0	
+New.TwistedHecke.ClassMeans	2	1	ClassMean.conjSubst
+New.TwistedHecke.RootLemma	12	0	
+New.TwistedHecke.FrobeniusFactors	6	4	TwistingData.frobGenericMatrix TwistingData.letterConj TwistingData.frobOperator TwistingData.indexWeight
+New.TwistedHecke.Counting	7	0	
+New.TwistedHecke.ElementaryDivisors	12	0	
+New.Curve.JetDivisibility	2	0	
+New.Seesaw.LiftCharacters	6	4	Data.diagPointN Data.conjEmbedGL Data.nonInducedPlaces Data.nonInducedRep
+New.Columns.TwistedHeckeType	3	0	
+New.Columns.MarkedPrimeType	0	0	
+New.Columns.LocalStatement	2	1	Data.liftLoss
+Lib.LocalGL.Shintani.ShintaniLifting	4	0	
+Lib.GaloisRep.LocalGlobal.ParahoricTypeLabel	2	0	
+Lib.GaloisRep.Pseudocharacter.SemisimpleReps	13	3	piMatrixUnit intertwiner blockDiagonalAlgHom
+Lib.GaloisRep.Pseudocharacter.FibreSum	5	2	twistByChar newtonPoly
+Lib.ClassField.Chebotarev.FrobeniusFilter	21	1	mostFrobeniiAt
+Lib.ClassField.Global.Avatars	7	2	AlgHeckeChar.avatar idelesPowAt
+Lib.GaloisRep.BaseChange.UnitaryRoots	3	0	
+Lib.GaloisRep.BaseChange.WeilDataExtension	3	0	
+Lib.General.Groups.CyclicSubrep	3	0	
+Lib.LocalGL.Iwahori.IwahoriConjugation	9	0	
+Lib.GaloisRep.Main.HeckeOperatorOfFunction	3	0	
+Lib.LocalGL.Iwahori.IwahoriInjective	3	0	
+Lib.LocalGL.Iwahori.HeckeCounts	6	2	partialHecke iwahoriDegree
+Lib.GaloisRep.BaseChange.ParahoricColumns	4	0	
+Lib.LocalGL.Iwahori.SortedExponents	10	0	
+Lib.Adelic.CuspForms.FormRepresentation	0	0	
+Lib.GaloisRep.LocalGlobal.LocalTranslates	6	3	localFormRep embedAtSplit offPartComap
+Lib.GaloisRep.BaseChange.TwistedTraceSum	4	0	
+Lib.GaloisRep.BaseChange.BaseChangeWeight	5	1	Weight.baseChange
+Lib.GaloisRep.BaseChange.BaseChangeLevel	4	1	intAdeleMap
+Lib.GaloisRep.BaseChange.BaseChangeEigenchar	17	0	
+Lib.GaloisRep.BaseChange.BaseChangeLabel	5	1	inflateConj
+Lib.GaloisRep.LocalGlobal.TameExponent	3	0	
+Lib.General.Algebra.FittingDuality	27	4	relLength relEval obeying mapRel
+Lib.General.NumberTheory.StableLattice	5	0	
+Lib.ClassField.Places.SelmerDefs	23	9	shaOdd twistRep ellVal cmConj cycInv conjGal instFintypeElemFinPlacePlacesDividing selmerModule tateTwist
+Lib.General.NumberTheory.Valuation	2	2	CoeffRing.instPadicIntegerRingSubtypePadicAlgClMemSubalgebraPadicIntValSetRangeFiniteGaloisIntermediateFieldPadicMinMkIntegerNNRealValuationRestrictScalars CoeffRing.normLength
+Lib.General.Groups.ResidualIrreducibility	2	0	
+Lib.ClassField.Places.CyclotomicRamification	0	0	
+Lib.PadicHodge.TateSen.NearOne	4	1	localFieldOf
+Lib.PadicHodge.TateSen.DeRhamFiltration	2	2	hodgeFil tUnit
+Lib.PadicHodge.WachKisin.HodgeFrame	42	17	Lift.instAlgebraWittFqAinf Lift.Chart.maxIdeal Lift.instFieldSubtypeOFlatMemSubringFlatFq Lift.Chart.frobE evalOnBasis Lift.Chart.oneIndex Lift.Chart.coord₀ Lift.instCommRingWittFq Lift.Chart.seriesEquiv Lift.Chart.φ Lift.instAlgebraWittFqWittCFlat Lift.Chart.S Lift.Chart.E Lift.flatFq Lift.Chart.adicBasis Lift.Chart.z hodgeMatrix
+Lib.PadicHodge.Crystalline.HodgeTateFrame	8	4	Lift.instLinearOrderIdealOb Lift.baseChangePairing overZp periodTensorMap
+Lib.PadicHodge.Limit.LimitDefs	14	1	applyVec
+Lib.PadicHodge.Crystalline.Jumps	8	4	hodgeTateMaps.pull repMatrix coordAction instFintypeAlgHomPadicIntPadicComplex_lib
+Lib.PadicHodge.WachKisin.ChartScalars	16	6	Lift.Chart.extendedCoord Lift.Chart.thetaPhiInvS Lift.Chart.ainfToBPlus Lift.Chart.bicommutant Lift.Chart.extendToBPlus Lift.thetaPhiInv
+Lib.PadicHodge.WachKisin.PeriodMatrixBasis	11	0	
+Lib.PadicHodge.WachKisin.KummerChartExists	27	3	Lift.instMulSemiringActionFrobGroupOFlat Lift.instGroupFrobGroup Lift.wittToQpBar
+Lib.PadicHodge.WachKisin.KummerChart	12	5	Lift.KummerChart.zTau Lift.KummerChart.frobEUnit Lift.KummerChart.instOverGpSubtypeGMemSubgroupΓ' Lift.KummerChart.galMonoid Lift.KummerChart.zTauUnit
+Lib.PadicHodge.Crystalline.RegularityFrobenius	9	0	
+Lib.PadicHodge.WachKisin.PeriodMatrixFrame	4	0	
+Lib.PadicHodge.PeriodRings.FundamentalKernel	3	0	
+Lib.PadicHodge.BlochKato.CocycleContinuity	3	1	extensionRep
+Lib.PadicHodge.WachKisin.CrystallinePeriodMatrix	2	0	
+Lib.PadicHodge.Comparison.CrystallineLimit	17	2	groupRingHom viaGroupRing
+Lib.PadicHodge.Limit.HodgeTateProjectors	10	2	pPowMultiples zmodPowToUnits
+Lib.PadicHodge.Limit.LocalLimit	2	0	
+Lib.PadicHodge.Crystalline.GoodCriterion	4	0	
+Lib.PadicHodge.Characters.UnramifiedPeriods	17	1	instMulSemiringActionFrobGalTensorProductPadicIntAinf
+Lib.PadicHodge.Characters.LocalCharacters	4	0	
+Lib.GaloisRep.Division.MultiplicityFreeSum	6	2	AlgHeckeChar.baseChange powMinor
+Lib.Shimura.ThetaModuli.CutOutIdeals	13	3	instFintypeElemFinsuppNatPreimageCoeAddMonoidHomDegreeSingletonSet_lib imageMod thetaRanks
+Lib.General.Geometry.ReducedClosure	34	6	instAlgebraPointFn PointFn.evalSection PointFn.pull specMap PointFn.ofSection LineBundle.pull
+Lib.General.Geometry.PointFunctions	0	0	
+Lib.General.Geometry.ProjectiveSpace	20	4	ProjSpace ProjSpace.coordRatio ProjSpace.hyperplaneBundle Pic.pull
+Lib.General.Geometry.TensorPowers	4	0	
+Lib.Shimura.AbelianScheme.KernelRing	45	8	Pic.pairing specOver pullbackAddObj Pic.atPoint instModuleObjObjOverSchemePullback instModuleObjInt translation specOver.map
+Lib.Shimura.IntegralModel.GroupBaseChange	25	4	xiForm IsGroupBaseChange.pullSection IsGroupBaseChange.pointEquiv PEL.levelTorsion
+Lib.Shimura.AbelianScheme.TangentCoords	16	2	tangentCoords sqZeroReduction
+Lib.Shimura.Uniformisation.HolomorphicFamily	46	3	atGeneric instValuativeArcComplex instValuativeArcSubtypeComplexMemValuationSubring
+Lib.General.Geometry.SeparatingPoints	9	0	
+Lib.Shimura.AbelianScheme.Specialisation	3	0	
+Lib.General.Algebra.TangentNakayama	0	0	
+Lib.General.Geometry.ConstantFunctions	4	0	
+Lib.Shimura.ThetaGroup.SectionLifts	12	2	instIsAbelianSchemeObjOverSchemePullback pullSections
+Lib.Shimura.ThetaGroup.ThetaStructure	3	0	
+Lib.Shimura.Uniformisation.UniformisationExists	8	0	
+Lib.Shimura.AbelianScheme.ThetaFamily	44	13	ThetaObject.instAddObjGroupScheme._aux_3 ThetaObject.lineBundle ThetaObject.toFamily ThetaObject.baseHom ThetaObject.instAddObjGroupScheme ThetaObject.instIsAbelianSchemeGroupScheme ThetaObject.instModuleObjRingOfIntegersGroupScheme._aux_1 ThetaObject.IsPullbackAlong.schemeMap ThetaObject.instModuleObjRingOfIntegersGroupScheme ThetaObject.instAddObjGroupScheme._aux_1 ThetaObject.groupScheme ThetaObject.levelPoints ThetaObject.instAddObjGroupScheme._aux_5
+Lib.Shimura.Uniformisation.ThetaCoords	6	0	
+Lib.Shimura.ThetaGroup.ComplexComparison	3	0	
+Lib.Shimura.CongruenceRelation.KernelReduction	11	2	placeTorsionMap placeTorsion
+Lib.Shimura.Deformation.DrinfeldLifting	5	1	absFrobenius
+Lib.General.Geometry.SmoothnessCriterion	6	0	
+Lib.Cohomology.Etale.Functoriality	7	2	H.mapₗ H.mapHom
+Lib.General.Geometry.LocalTerms	17	4	algPointsOf PointsIn.map specAlg algPoints
+Lib.Shimura.Uniformisation.RiemannFormAdelic	34	2	IsPeriodMap.complexMul polarisationForm
+Lib.Shimura.HeckeTower.WildType	11	2	entryConj tauHecke
+Lib.Shimura.Transfer.MarkedPairs	3	0	
+Lib.Shimura.TraceFormula.MarkedEqDefinite	5	0	
+Lib.General.Geometry.Lefschetz	26	1	ReducedClosure.proj
+Lib.LocalGL.Iwahori.ExponentOfLabel	1	0	
+Lib.GaloisRep.Main.AttachedDefs	3	0	
+Lib.GaloisRep.Main.SplitPlaceCount	1	0	
+Lib.Shimura.TraceFormula.DefiniteTrace	4	2	definiteForms.rep definiteForms
+Lib.DiscreteSeries.Character.WeylTrace	0	0	
+Lib.Shimura.Transfer.PELDataExistence	18	0	
+Lib.Shimura.Eigenspace.EigenQuotient	6	0	
+Lib.Cohomology.Hodge.WitnessCocycles	24	1	witnessed.cocycleClass
+Lib.General.Algebra.CechDescent	32	2	LongExactSeq.covariant LongExactSeq.contravariant
+Lib.General.Algebra.DisjointUnions	0	0	
+Lib.Cohomology.Etale.BijectiveComparisons	10	1	Comparison.homOfValue
+Lib.Cohomology.Hodge.CupProduct	19	11	H.add CategoryTheory.Abelian.Ext.toTotalH cup TotalH.map TotalH.cup TotalH.mapThenComp addCommGroupH TotalH.comp TotalH.pullbackAlong TotalH.sectionEquiv TotalH.homClass
+Lib.Cohomology.Etale.Partitions	9	0	
+Lib.Cohomology.Etale.Relations	1	0	
+Lib.Cohomology.Etale.RelativeChains	6	0	
+Lib.Cohomology.Etale.ClosedClasses	1	0	
+Lib.General.Geometry.OpenSubfunctors	51	0	
+Lib.General.Algebra.MultivariateHensel	0	0	
+Lib.PadicComparison.Crystalline.CrystallineTests	10	0	
+Lib.PadicComparison.Descent.ReductionModP	48	17	instAlgebraAinfOFlat PadicTest.instAlgebraOCProdRing instAlgebraZModCFlat PadicTest.instCategory periodAlg algCompletion instAlgebraAinfOC PadicTest.ringFunctor wittFunctor instAlgebraZModOFlat PadicTest.tilt PadicTest.algFunctor pFlat PadicTest.twist baseChangeMap PadicTest.instAlgebraOFlatTiltRing testPoints
+Lib.General.Algebra.TensorCohomology	3	1	Comparison.pullₗ
+Lib.Cohomology.Etale.TestEnvelope	16	0	
+Lib.Cohomology.Etale.FilteredColimits	3	1	cohFunctor
+Lib.Cohomology.Etale.AcyclicTests	16	1	locConstClass
+Lib.Cohomology.Etale.ContinuityAtlas	8	1	HV.antitoneFamily
+Lib.Cohomology.Etale.ConnectedComponents	15	3	PadicTest.tiltPiEquiv PadicTest.thetaIso cellPoint
+Lib.Cohomology.ProperBaseChange.ValuativeDensity	83	17	ResiduePlace.placesFiniteOn ResiduePlace.finiteSubring almostCoeff wittConstCoeff ResiduePlace.numerator ResiduePlace.prodValRing ResiduePlace.toFieldProd ResiduePlace.placeGraph homTiltIso ResiduePlace.placeSpaceMap ResiduePlace.denominator ResiduePlace.fractionGraph PadicTest.perfectTilt instAlgebraAinfCarrierOFlat ResiduePlace.placeSpace tensorCoeff ResiduePlace.projRing
+Lib.PadicComparison.Descent.TestCover	5	0	
+Lib.PadicComparison.Descent.VDescent	11	2	perfectAlmostCoeff tensorPush
+Lib.PadicComparison.Completion.RootSystems	20	7	algCompletion.of moduleCompletionIso rootSystems rootSystemsAt epsNonneg moduleCompletion underlyingSet
+Lib.PadicComparison.Crystalline.TestGenericFibre	9	1	Envelope
+Lib.PadicComparison.Crystalline.PeriodLifting	7	0	
+Lib.PadicComparison.Descent.AlmostAcyclic	5	0	
+Lib.Cohomology.Etale.GluingWithSupports	4	0	
+Lib.General.Geometry.EtaleCharts	31	1	EtaleChart.polyAlgebra
+Lib.Cohomology.Hodge.HodgeSite	30	5	HodgeH.scale Cocycle.cohomClass HodgeTest.formBasis HodgeH.map HodgeH.baseChange
+Lib.Cohomology.Duality.Contraction	72	5	lerayHirsch truncMap sliceEquiv degreeTrunc truncMap.longExact
+Lib.PadicComparison.HodgeTate.GenericFibreTests	28	18	PadicTest.mapGeneric PadicTest.uniqueLift PadicTest.genericAlg genericCoeff PadicTest.mapThickening thickeningOver instAlgebraPadicComplex_lib PadicTest.thetaGeneric PadicTest.algebraGenericRing thickeningOver.mulMu PadicTest.genericTest thickeningOver.teichmullerLift genericOver instCoeffActionPadicTestGenericCoeff PadicTest.structMap thickeningOver.proj PadicTest.thickeningProj instAlgebraThickening
+Lib.PadicComparison.HodgeTate.HodgeTatePairs	33	14	HodgeTatePair.toHodgeTest HodgeTatePair.contractionPow._unsafe_rec genericTestOver HodgeTatePair.GenericRing HodgeTatePair.instActF HodgeTatePair.formCoeff HodgeTatePair.contractionCocycle HodgeTatePair.toSqZero HodgeTatePair.instCategory HodgeTatePair.scalarCoeff HodgeTatePair.wedgePairing HodgeTatePair.toGeneric HodgeTatePair.PairRing HodgeTatePair.pairAlg
+Lib.PadicComparison.Primitive.TiltedTheory	7	4	tiltTheory oFlatLocConst primitiveMap locConstToTilt
+Lib.Cohomology.ProjectiveLine.PerfectLine	22	11	gluing projFirst monoidAlg twoDiscs discToTorus evalZero origin oneSub pointOrTorus charTwist tiltPointsSum
+Lib.Cohomology.ProjectiveLine.LineChernClass	28	13	TorsionCoeff.mulClass tateGen etaHomClass projLine.unimodularRow projLine.rowUnit cyclotomicRootSystem TorsionCoeff.tateAction TorsionCoeff.etaTensor TorsionCoeff.etaAt projLine.cocycle TorsionCoeff.cupClass TorsionCoeff.lineBasis etaClass
+Lib.PadicComparison.Duality.MovingKernel	6	2	IdealFamily.extendToZeros IdealFamily.zerosEquiv
+Lib.PadicComparison.Duality.IntegrationOverLine	46	2	NaturalOp.integrate TorsionCoeff.HasLineFormula.integrate
+Lib.Cohomology.ProperBaseChange.KummerLine	18	0	
+Lib.Cohomology.ProperBaseChange.SubringSplitting	6	0	
+Lib.Cohomology.Etale.ProperFunctors	7	0	
+Lib.Cohomology.ProperBaseChange.ProperBaseChange	10	0	
+Lib.General.Geometry.ProperSchemes	5	0	
+Lib.Cohomology.ProperBaseChange.FieldExtension	6	0	
+Lib.Cohomology.ProperBaseChange.PointwiseTests	4	0	
+Lib.Cohomology.Kunneth.LerayHirschBasis	3	1	IdealFamily.ofMaximalIdeal
+Lib.Cohomology.PointClass.LocusEquations	14	1	projSpace.stdChart
+Lib.General.Geometry.ProperAtlas	5	0	
+Lib.Cohomology.PointClass.HomogeneousCoords	13	1	CutsOutLocus.evalForms
+Lib.Cohomology.ProjectiveLine.NormalizationPullback	27	4	etaOneClass offClosedFibre ComparedTheory.mulClassOp affineToLines
+Lib.General.Geometry.ChartedSchemes	4	0	
+Lib.Cohomology.Etale.EllAdicCohomology	7	5	geomPoints ellAdicCohom.galoisAction ellAdicCoeff ellAdicCohom ellAdicPull
+Lib.PadicComparison.Primitive.PrimitivePeriods	1	1	instAlgebraPadicInt_lib
+Lib.Cohomology.SmoothBaseChange.SmoothBaseChange	9	1	algToBaseChange
+Lib.PadicComparison.Primitive.PrimitiveComparison	2	1	toGenericPoints
+Lib.PadicComparison.HodgeTate.HodgeTateMap	5	4	restrictToPairs HodgeTatePair.cross hodgeTateMap PairH.map
+Lib.PadicComparison.HodgeTate.GaloisTwist	11	3	HodgeTatePair.galTwist twistGenericCoeff HodgeTatePair.twistForms
+Lib.PadicComparison.HodgeTate.GaloisWeight	0	0	
+Lib.PadicComparison.CrystallineFrobenius.DenseRelation	2	0	
+Lib.PadicComparison.Crystalline.CrystallineEtale	18	5	crysPeriodCoeff crysThickening ocToAmaxModPd testToThickening toPdReduction
+Lib.PadicComparison.ToricTower.CrystallineLines	10	0	
+Lib.PadicComparison.Crystalline.CrystallineClasses	7	2	toCrysPoints crysComparison
+Lib.PadicComparison.CrystallineFrobenius.CrystallineCohomology	3	1	toTwistAlg
+Lib.PadicComparison.HodgeTate.HodgeTateVectors	0	0	
+Lib.Cohomology.WoodsHole.IsolatedCoincidences	5	0	
+Lib.Cohomology.Hodge.DepthVanishing	5	0	
+Lib.Cohomology.Hodge.Kunneth	6	0	
+Lib.Cohomology.Hodge.GrothendieckSymbol	23	3	detCochain detCocycle symbolClass
+Lib.Cohomology.Hodge.PointClass	10	1	pointClass
+Lib.Cohomology.PointClass.LinePointClass	7	2	thickeningOver.oneSubMu Gm.ofCoord
+Lib.Cohomology.Hodge.DiagonalClass	6	0	
+Lib.Cohomology.Hodge.FixedPointFormula	12	0	
+Lib.Cohomology.PointClass.PointClassProduct	1	0	
+Lib.Cohomology.PointClass.ProjectivePointClass	4	0	
+Lib.Cohomology.PointClass.GaloisRep	11	0	
+Lib.Shimura.ThetaNormality.NormalGeneration	11	1	HasGoodReduction.normBall
+Lib.General.Geometry.SerreSaturation	4	0	
+Lib.Shimura.Uniformisation.AppellHumbert	6	0	
+Lib.Shimura.ThetaModuli.FlatClosure	10	0	
+Lib.Shimura.ThetaModuli.ThetaTorus	28	11	PeriodMap.bicharacter PeriodMap.intAction PeriodMap.torsionLift ratLift PEL.rTorsion PeriodMap.periodLattice PeriodMap.thetaCoord PeriodMap.multiplier PeriodMap.latticeOver PeriodMap.exists_thetaSpace_lagrangian_le_span PEL.rescaledBeta
+Lib.Shimura.ThetaNormality.RiemannRelation	9	3	ThetaTorus.thetaProduct paddingTuple ThetaTorus.instModuleRingOfIntegersSubtypeAdelicTorsionFinRankMemAddSubgroupT
+Lib.Shimura.Extension.ArcExtension	6	0	
+Lib.Shimura.Uniformisation.ModelAlongArc	37	1	ThetaObject.TorusModel.fullStructure
+Lib.Shimura.Uniformisation.LiftedIsogenies	1	0	
+Lib.Shimura.ThetaGroup.RigidFibres	2	0	
+Lib.Shimura.Uniformisation.BallModel	11	4	AnalyticFamily.ballPoint formReflection ballPeriod AnalyticFamily.heckeTranslate
+Lib.Shimura.IntegralModel.UniversalPoints	28	4	UniversalFamily.datumPoint ThetaObject.pointOf ThetaFamily.proj ThetaFamily.fibrePower
+Lib.Shimura.CongruenceRelation.CongruenceStep	1	0	
+Lib.Shimura.GoodReduction.HermitianAction	10	3	IsHermitianAction.instFintypeMulKernel IsHermitianAction.multiplier IsHermitianAction.normShift
+Lib.Shimura.GoodReduction.GaussUnfolding	0	0	
+Lib.Shimura.GoodReduction.PeakContraction	15	0	
+Lib.Shimura.ThetaModuli.FamilyFromPoints	12	0	
+Lib.Shimura.GoodReduction.ArcReduction	2	0	
+Lib.Shimura.Deformation.TangentBound	6	2	toSqZeroSpec sqZeroSpecMap
+Lib.Shimura.ThetaModuli.UniversalFamily	14	0	
+Lib.Shimura.IntegralModel.ModelExistence	0	0	
+Lib.GaloisRep.HodgeTateCocharacter.HodgeTateCocharacter	1	0	
+Lib.GaloisRep.Main.SeedRepresentation	11	0	
+Lib.GaloisRep.WeightCongruence.WeightCongruence	13	2	padicModel padicComponents
+Lib.ClassField.Places.Conjugation	4	2	conjPlace idOrConjInv
+Lib.ClassField.Grunwald.Grunwald	3	2	QZChar.symmetrise QZChar.ideleChar
+Lib.GaloisRep.Main.AttachedDeterminant	14	2	QZChar.stepField instCMOverSubtypeΩMemIntermediateFieldStepField
+Lib.GaloisRep.Main.AvatarCompatibility	17	0	
+Lib.LocalGL.Iwahori.HeckeOnLineStabiliser	4	1	parahoricEigenspace
+Lib.LocalGL.Tadic.ChainLemma	4	0	
+Lib.GaloisRep.EvenRank.ThetaLift	2	0	
+Lib.GaloisRep.Main.SphericalAllRanks	3	0	
+Lib.GaloisRep.LocalGlobal.EigencharCompatibility	4	0	
+Lib.GaloisRep.LocalGlobal.LabelCompatibility	5	0	
+New.Selmer.LevelPlacesChosen	5	3	badPlaces instUnramCMFieldE Data.TameChar.invAvatar
+New.GaloisRep.LabelUniqueness	0	0	
+New.Exchange.ChainNorms	1	0	
+New.Trace.LabelRigidity	2	0	
+New.Trace.GoodFormTransfer	3	0	
+New.Rows.RowVolume	4	3	Data.𝔷 Data.Θ Data.liftVolume
+New.Heights.OneDeterminant	3	1	dyadSum
+Lib.DiscreteSeries.Bessel.RealMeasures	11	0	
+Lib.DiscreteSeries.Bessel.BesselNormInvariance	0	0	
+New.RealPlace.GramSectionBounds	8	6	sectionCoeff cornerDefect diagLast invCorner sectionFrame sectionMatrix
+New.RealPlace.GramSection	1	1	gramSection
+New.RealPlace.CellNeighbourhood	11	3	openCellChart besselTangent chartCoords
+New.RealPlace.BesselOrthonormal	0	0	
+New.RealPlace.SobolevCell	7	0	
+New.RealPlace.OpenCellBound	3	0	
+Lib.General.NumberTheory.FundamentalDomains	2	0	
+New.Filling.UnipotentCovolume	3	0	
+New.Filling.AmplitudeSums	4	1	Filling.instFintypeGRes
+New.Filling.LinkPairing	7	0	
+New.RealPlace.VolumeKernel	6	2	frameX₀Part frameVolume
+New.Filling.SchurTest	6	6	Filling.energy Filling.schurIntegral Filling.classSize Filling.linkEnergy Filling.boxCutoff Filling.schurWeight
+New.Filling.ThinClasses	0	0	
+New.Filling.BlockBound	17	0	
+New.Filling.CrudeEnergy	8	0	
+Lib.Adelic.Adeles.FinitePlaceDensity	25	5	Filling.ratIntegralOff ratToPlaces IntegralPlace.contentIndex instStarRingLocProd integralOff
+New.Filling.GlobalSieve	4	3	Filling.frequencyGain Filling.charOnPlaces Filling.ratPoint
+New.RealPlace.Size	19	1	weylRatio
+New.RealPlace.LevelGauge	56	12	Level.upperMeasure Level.floorModulus Level.groupMeasure Level.upperPairing Level.floorWeight Level.stackMeasure Level.pivotModulus Level.weightedSquareSum._unsafe_rec Level.floorMeasure Level.selfNorm Level.invWeight Level.weightedSquare
+New.RealPlace.FlatCharts	13	0	
+New.RealPlace.FloorKernels	5	0	
+New.RealPlace.WeightPlancherel	10	2	Gauge.floorConst Gauge.globalConst
+New.RealPlace.LocalTheorem	26	9	Level.formIntegrandOne Level.formIntegrand translatePairing Level.formMajorant Level.formModulus Level.pairingNorm Level.floorForm Gauge.selfNormProduct Level.headDensity
+New.Filling.StandardLevel	16	3	IntegralPlace.IsStdLevel.gauge Level.congGroup tailVector
+New.Filling.TopFloor	30	9	Level.unipotentMass IntegralPlace.phase Level.floorZeroForm Level.correlation Level.IntermediateGroup.massRatio instFintypeCosets Level.IntermediateGroup.besselVector Level.topKernel Level.energy
+New.Filling.GlobalToLocal	14	2	Filling.toPlaces Filling.cosetAmplitude
+New.Filling.FixedLines	2	0	
+New.Filling.FiniteSystem	6	0	
+New.Filling.Moments	6	0	
+New.Seesaw.EqualLinesOrbit	7	0	
+New.Seesaw.StandardLatticeLevel	0	0	
+Lib.DiscreteSeries.Bruhat.ComplexPlace	6	5	cellChart complexPlace cellLaw cellDensity complexBasis
+Lib.DiscreteSeries.Bruhat.ComplexFloorMeasure	2	1	freeGaussian
+New.RealPlace.ComplexGauge	9	3	RealPlaceSizes.gauge RealPlaceSizes.haarRatio RealPlaceSizes.complexLevel
+New.RealPlace.ComplexShells	10	1	IsCutBessel.formConst
+New.RealPlace.BandLimits	2	1	sieveVector
+New.DiscreteSeries.BesselExistence	21	4	Shape.besselGraphMeasure besselPairHom Shape.besselGraphChart Shape.besselGraph
+New.RealPlace.BesselCut	2	0	
+New.Filling.PoincareSeries	12	8	Filling.stdPrincipalLevel Filling.Fits.adelicEquiv Filling.Fits.realHomeo Filling.Fits.poincareMap Filling.Fits.poincare Filling.Fits.ratEquiv Filling.Fits.finiteEquiv Filling.Fits.cutBessel
+New.Filling.ColumnCoords	2	2	Filling.Fits.weylBesselEquiv Filling.Fits.columnCoords
+New.Filling.FillingData	6	2	Data.unitarySignFrameY Data.filling
+New.Seesaw.AdmissibleEvaluation	6	1	selfOrConj
+New.Seesaw.GoodDatumExists	1	0	
+New.Seesaw.BesselGeneric	5	2	Data.columnCoords Data.goodProjTranslate
+New.Filling.DegreeBounds	0	0	
+New.Filling.FillingAdmissible	0	0	
+New.Seesaw.LinesStep	4	0	
+New.Seesaw.UnfoldingStages	7	1	Data.unfoldStage
+New.Rows.RealMatching	6	3	posFockVector posBlockEmb matchedPoly
+New.Rows.Carrier	2	0	
+Lib.Weil.Fock.ReproducingFormula	0	0	
+New.Weil.FockCoeffDecay	0	0	
+Lib.DiscreteSeries.Holomorphic.NearMaximum	0	0	
+New.Rows.SparseThetaSum	3	0	
+New.Rows.NaturalFormNear	2	0	
+New.Exchange.AlgebraicPartConjugates	1	0	
+Lib.CM.LocalHeight.EulerAdditionFormula	3	1	CMLattice.multiPhiRing
+New.Curve.KatzDivisibility	1	0	
+New.Rows.GluedFormTheta	28	5	DividedLattice.weilScalar DividedSplitting.productForm DividedSplitting.stackOverGenScalar DividedLattice.reducedInverse DividedSplitting.congruenceGroup
+New.Selmer.RankOneDenominator	5	2	LValueData.centralRep LValueData.twistedCentralOp
+New.Rows.MonomialCoefficientVector	3	0	
+Lib.Adelic.CuspForms.BaseLevel	58	27	instCommRingEllAdicIntegers._aux_8 instAlgebraEllAdicIntegersPadicAlgCl._aux_3 BaseLevel.formsOfLevel Isotypic.heckeEigenvalues Isotypic.heckePolyAt instCommRingEllAdicIntegers._aux_34 instCommRingEllAdicIntegers._aux_1 BaseLevel.repOff instAlgebraEllAdicIntegersComplex BaseLevel.integralEnd instCommRingEllAdicIntegers._aux_3 BaseLevel.instSemiringFormEnd instAlgebraEllAdicIntegersPadicAlgCl._aux_1 instCommRingEllAdicIntegers._aux_28 localGroupAlgebra instCommRingEllAdicIntegers instCommRingEllAdicIntegers._aux_32 instAlgebraEllAdicIntegersPadicAlgCl instCommRingEllAdicIntegers._aux_36 eigenformsAt BaseLevel.instRingFormEnd BaseLevel.instAlgebraEllAdicIntegersFormEnd instCommRingEllAdicIntegers._aux_13 instCommRingEllAdicIntegers._aux_43 instCommRingEllAdicIntegers._aux_15 Isotypic.galRep instCommRingEllAdicIntegers._aux_20
+New.Selmer.BlocksAndCocycles	10	2	obeyingCocycles blockRep
+New.Selmer.DeterminantBound	15	7	localChart complexEmbOf coeffEmb blockLoss loss ZfAt cmSign
+New.Selmer.AptTupleDefs	22	5	twistedLabel crudeUnit chiOneInv normalisedRep tupleProj
+New.Selmer.AptTuples	1	0	
+New.Selmer.HeckeStableSubspaces	2	0	
+New.Rows.Separation	9	3	Data.heckeValueProd Data.linePair Data.tableTheta
+New.Filling.RowDimension	0	0	
+New.Filling.FillingTheorem	1	1	Data.poincare
+New.Seesaw.SeesawTheorem	5	0	
+New.Endgame.ShortAndEnough	9	5	Data.remainder Data.mainHeight Data.mainAsk Data.projectedPoincare Data.scaledInclusion
+Lib.Cyclotomic.Voronoi.StickelbergerInteger	2	0	
+Lib.Cyclotomic.Kolyvagin.Components	4	3	cycPowDirichlet component vanishingCocycles
+Lib.ClassField.Places.LocalBasics	3	2	principalUnits galUnitsRep
+Lib.Cyclotomic.Stickelberger.GaussSums	1	1	floorDiff
+Lib.ClassField.GreenbergWiles.SelmerBasic	35	6	fixedSUnits fixedSUnitsRep selmerZ1 instMulActionPlaceAboveS sUnits SplitPlaces.liftToSubgroup
+Lib.ClassField.GreenbergWiles.EquivariantUnits	3	0	
+Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity	3	0	
+Lib.ClassField.GreenbergWiles.ProjectiveCount	8	0	
+Lib.ClassField.GreenbergWiles.GreenbergWilesBound	3	0	
+Lib.ClassField.GreenbergWiles.SelmerRelations	9	0	
+Lib.ClassField.GreenbergWiles.SelmerMembership	1	0	
+Lib.ClassField.GaloisCohomology.TameCocycles	6	2	affineAction localCocycles
+New.Selmer.Corepresentable	41	3	unionWithConj withConjInv reduceModPow
+New.Selmer.ValueFamilies	7	1	tameCharOfAuxiliary
+Lib.PadicHodge.WachKisin.DeRhamValues	7	3	Lift.phiInvToBdR Lift.KummerChart.valueField Lift.KummerChart.instMulSemiringActionSubtypeFrobGroupMemSubmonoidGalMonoidBdR
+Lib.PadicHodge.Herr.GaloisLattices	35	4	Lift.Pairing.modPairing Lift.Pairing.thirdPairing Lift.GalLattice.tensor Lift.GalLattice.tateDual
+Lib.PadicHodge.WachGamma.KisinModuleDefs	85	40	Lift.KummerChart.JumpLattice.kisinAinf Lift.KummerChart.JumpLattice.letterPart Lift.instAddCommGroupDiagTensor Lift.instAddCommGroupDiagTensor._aux_14 Lift.KummerChart.JumpLattice.ainfLattice Lift.instAddCommGroupDiagTensor._aux_3 Lift.KummerChart.JumpLattice.letterOp Lift.instAddCommGroupDiagTensor._aux_16 Lift.smallPart Lift.KummerChart.Letter.stepBack Lift.KummerChart.instCommGroupLetter._aux_3 Lift.KummerChart.instInvertiblePadicIntCastCardLetter Lift.KummerChart.JumpLattice.valueAt Lift.DiagTensor.instModule Lift.KummerChart.instCommGroupLetter._aux_1 Lift.KummerChart.letterTeich Lift.DiagTensor.map Lift.KummerChart.JumpLattice.semilinearAct Lift.KummerChart.JumpLattice.kisinLocAinf Lift.KummerChart.instCommGroupLetter Lift.KummerChart.JumpLattice.Hom.wittMap Lift.DiagTensor.instDistribMulActionFrobGroup Lift.DiagTensor.pair Lift.KummerChart.instCommGroupLetter._aux_8 Lift.instAddCommGroupDiagTensor._aux_1 Lift.KummerChart.JumpLattice.frobKisinAinf Lift.KummerChart.JumpLattice.fracSpan Lift.KummerChart.JumpLattice.kisinModule Lift.KummerChart.JumpLattice.kisinLoc Lift.instAddCommGroupDiagTensor._aux_8 Lift.instAddCommGroupDiagTensor._aux_12 Lift.DiagTensor.mk Lift.KummerChart.instCommGroupLetter._aux_14 Lift.KummerChart.JumpLattice.wittMap Lift.KummerChart.JumpLattice.letterProj Lift.KummerChart.instFintypeLetter Lift.KummerChart.JumpLattice.jumpBound Lift.KummerChart.letterFrob Lift.KummerChart.JumpLattice.jumpMultiplicity Lift.KummerChart.instCommGroupLetter._aux_16
+Lib.PadicHodge.Crystalline.PairingDefs	3	0	
+Lib.PadicHodge.BlochKato.BlochKato	8	0	
+New.Lift.CupProductBound	23	5	Lift.KummerChart.PairingSide.tensorLattice Lift.KummerChart.PairingSide.wittFst Lift.KummerChart.PairingSide.extLattice Lift.Pairing.thirdSide Lift.Pairing.wittPairing
+Lib.PadicHodge.WachGamma.Letters	5	2	Lift.KummerChart.JumpLattice.conjForm Lift.KummerChart.JumpLattice.basisValues
+Lib.PadicHodge.WachKisin.FrameTheorem	6	0	
+Lib.PadicHodge.WachGamma.GaloisOnFrames	2	0	
+New.Lift.ExponentLattices	18	3	Lift.KummerChart.JumpLattice.withExponents Lift.KummerChart.JumpLattice.coordRetract Lift.KummerChart.JumpLattice.locLetterPart
+New.Lift.HodgeExpansion	15	4	Lift.KummerChart.JumpLattice.locKisinPart Lift.KummerChart.JumpLattice.instModulePadicIntSubmoduleElemSubtypeAinfMemSubalgebraWittFqFSAmbientKisinLoc_new Lift.KummerChart.JumpLattice.invariantsMod Lift.KummerChart.JumpLattice.wittPairing
+New.Lift.CokernelKillers	16	2	Lift.KummerChart.PairingSide.constantAt Lift.KummerChart.PairingSide.liftIdeal
+New.Lift.LongGap	26	5	Lift.KummerChart.PairingSide.projTrivLoc Lift.KummerChart.tateLattice Lift.KummerChart.JumpLattice.constantsModE Lift.KummerChart.PairingSide.kerWithExponents Lift.KummerChart.PairingSide.deepElements
+New.Lift.SparseThickLetters	14	0	
+New.Lift.FewLowJumps	5	1	Lift.KummerChart.PairingSide.deepConstants
+New.Lift.ExponentTheorems	6	2	Lift.KummerChart.letterJumps Lift.KummerChart.universalSide
+New.Selmer.ThickSpacing	2	0	
+Lib.ClassField.LocalDuality.CrystallineDuality	7	0	
+New.Selmer.CrystallineRank	1	1	matrixLattice
+New.Selmer.RootsOfUnityPoints	4	0	
+New.Selmer.LinePointPowers	2	0	
+New.Selmer.TiltingLemma	13	1	evalConjPair
+New.Selmer.TwistTheorem	9	0	
+New.Selmer.RowBalanced	5	0	
+New.Selmer.TwistForRows	6	0	
+New.Selmer.LabelledColumns	5	0	
+New.Selmer.RowsExist	4	0	
+Lib.Cyclotomic.Kolyvagin.ComponentBound	16	1	zeroSubgroup
+Lib.Cyclotomic.OddSha.OddShaBound	7	0	
+New.Selmer.ReciprocityLaw	16	1	primeBelowPlus
+New.Selmer.TrianglePrimes	8	0	
+New.Patching.OnePrime	3	0	
+New.Selmer.RibetCramer	2	1	ribetNormaliser
+Lib.General.Algebra.BlockFittingBound	1	0	
+New.Selmer.RibetFirstOrder	14	0	
+Lib.GaloisRep.LocalGlobal.TypeFrobenius	1	0	
+Lib.LocalGL.TaylorWiles.HeckeAlgebra	11	5	BaseLevel.heckeAlgebra BaseLevel.diagOp BaseLevel.systemAction BaseLevel.instFintypeElemIsotypicEigensystem BaseLevel.heckeAction
+Lib.LocalGL.TaylorWiles.AuxPlaceOperators	8	2	BaseLevel.reindexAux BaseLevel.residueRep
+New.Patching.OnePrimeTie	8	1	BaseLevel.traceElem
+New.Selmer.HeckeString	1	0	
+New.Selmer.CrystallineBound	1	0	
+New.Selmer.OnePlaceDefect	4	0	
+New.Selmer.TateTwistSteps	5	0	
+New.Selmer.RibetElement	8	1	rowBudget
+New.Selmer.BaseLevelOfLabel	1	0	
+New.Selmer.DenominatorBound	2	0	
+New.Selmer.FitTwistsExist	0	0	
+Lib.Shimura.ComplexTheta.PeriodVanishing	7	0	
+New.Rows.MemberOrthogonality	2	0	
+New.Rows.HeckeValueHeight	5	1	Data.Pair.xiSum
+New.Rows.CartanIntegrality	2	1	DividedSplitting.loss
+New.Rows.ComparisonForms	10	7	splittingV glueLattice lineScale smallHookNumber instNormedAddCommGroupSmallFormValues comparisonForm instInnerProductSpaceComplexSmallFormValues
+New.Rows.LiftVolumeHeight	4	1	Data.compressedGramOp
+New.Endgame.LongForms	1	0	
+New.Main	2	0	

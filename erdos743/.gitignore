@@ -1,0 +1,4 @@
+tpc
+check_tpc
+out/*.bin
+out/fifo*

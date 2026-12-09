@@ -1,0 +1,21 @@
+== nanoda start 04:32:00  config /home/user/lsernau/kernel/nanoda_config.json
+{
+  "export_file_path": "/home/user/lsernau/kernel/export_main.ndjson",
+  "use_stdin": false,
+  "num_threads": 4,
+  "stack_size_bytes": 1073741824,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true
+}
+Checked 209639 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[exit 0, peak RSS 7491 MB, 663 s]
+
+real	11m2.922s
+user	35m50.160s
+sys	0m54.737s
+== nanoda end 04:43:03

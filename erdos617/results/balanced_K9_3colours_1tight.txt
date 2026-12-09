@@ -1,0 +1,10 @@
+# balanced 3-colouring of K_9 with exactly 1 tight colour(s) (edges per colour [9, 12, 15]; Turan bound 9); row i, column j = colour of edge ij; checked with cayley/verify_balanced.py
+.21120201
+2.1021120
+11.202021
+102.12210
+2201.1012
+01221.102
+210201.22
+0221102.2
+10102222.

@@ -1,0 +1,524 @@
+== build start 05:01:15  (cgroup limit 8589934592)
+⚠ [9047/9843] Built Statements (7.4s)
+warning: src/Statements.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9048/9843] Built Lib.General.LinearAlgebra.Base (9.1s)
+warning: src/Lib/General/LinearAlgebra/Base.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [9049/9843] Built Lib.General.LinearAlgebra.SubmersionZero (9.3s)
+✖ [9050/9843] Building Lib.Cohomology.Etale.Defs (12s)
+trace: .> LEAN_PATH=/home/user/lsernau/grh-lean/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean --tstack=400000 /home/user/lsernau/grh-lean/grh-compacter/src/Lib/Cohomology/Etale/Defs.lean -o /home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean/Lib/Cohomology/Etale/Defs.olean -i /home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean/Lib/Cohomology/Etale/Defs.ilean -c /home/user/lsernau/grh-lean/grh-compacter/.lake/build/ir/Lib/Cohomology/Etale/Defs.c --setup /home/user/lsernau/grh-lean/grh-compacter/.lake/build/ir/Lib/Cohomology/Etale/Defs.setup.json --json
+error: src/Lib/Cohomology/Etale/Defs.lean:8:14: overloaded, errors 
+  Function expected at
+    { toPreadditive := ?m.16, toIsNormalMonoCategory := ?m.17, toIsNormalEpiCategory := ?m.18,
+      has_finite_products := ?m.19, has_kernels := ?m.20, has_cokernels := ?m.21 }
+  but this term has type
+    Abelian ?m.14
+  
+  Note: Expected a function because this term is being applied to the argument
+    ({ e : Fin (m + 1) → _ // ∀ i j, p.app · (e i) = p _ (e j) })
+  
+  8:65 Function expected at
+    p
+  but this term has type
+    E ⟶ Y
+  
+  Note: Expected a function because this term is being applied to the argument
+    _
+  
+  8:65 Function expected at
+    p
+  but this term has type
+    E ⟶ Y
+  
+  Note: Expected a function because this term is being applied to the argument
+    _
+  
+  8:65 Function expected at
+    p
+  but this term has type
+    E ⟶ Y
+  
+  Note: Expected a function because this term is being applied to the argument
+    _
+  
+  8:55 Application type mismatch: The argument
+    x✝
+  has type
+    α✝ → β✝
+  but is expected to have type
+    D
+  in the application
+    p.app x✝
+error: src/Lib/Cohomology/Etale/Defs.lean:10:36: Unknown identifier `cech`
+
+Note: It is not possible to treat `cech` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: src/Lib/Cohomology/Etale/Defs.lean:11:13: overloaded, errors 
+  Function expected at
+    { toPreadditive := ?m.14, toIsNormalMonoCategory := ?m.15, toIsNormalEpiCategory := ?m.16,
+      has_finite_products := ?m.17, has_kernels := ?m.18, has_cokernels := ?m.19 }
+  but this term has type
+    Abelian ?m.12
+  
+  Note: Expected a function because this term is being applied to the argument
+    (Σ i, X i ·)
+  
+  11:22 Function expected at
+    X i
+  but this term has type
+    C ⥤ Type 1
+  
+  Note: Expected a function because this term is being applied to the argument
+    x✝
+  
+  11:22 Function expected at
+    X i
+  but this term has type
+    C ⥤ Type 1
+  
+  Note: Expected a function because this term is being applied to the argument
+    x✝
+  
+  11:22 Function expected at
+    X i
+  but this term has type
+    C ⥤ Type 1
+  
+  Note: Expected a function because this term is being applied to the argument
+    x✝
+  
+  11:22 Function expected at
+    X i
+  but this term has type
+    C ⥤ Type 1
+  
+  Note: Expected a function because this term is being applied to the argument
+    x✝
+error: src/Lib/Cohomology/Etale/Defs.lean:12:22: Unknown identifier `sigma`
+
+Note: It is not possible to treat `sigma` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: src/Lib/Cohomology/Etale/Defs.lean:17:42: Function expected at
+  whiskeringRight ?m.37 ?m.39 ?m.41
+but this term has type
+  (?m.39 ⥤ ?m.41) ⥤ (?m.37 ⥤ ?m.39) ⥤ ?m.37 ⥤ ?m.41
+
+Note: Expected a function because this term is being applied to the argument
+  free
+error: src/Lib/Cohomology/Etale/Defs.lean:20:25: Function expected at
+  reprFunctor
+but this term has type
+  ?m.33ᵒᵖ ⥤ ?m.33 ⥤ Type 1
+
+Note: Expected a function because this term is being applied to the argument
+  ⟨A⟩
+error: src/Lib/Cohomology/Etale/Defs.lean:22:43: Function expected at
+  whiskeringLeft ?m.37 ?m.39 ?m.41
+but this term has type
+  (?m.37 ⥤ ?m.39) ⥤ (?m.39 ⥤ ?m.41) ⥤ ?m.37 ⥤ ?m.41
+
+Note: Expected a function because this term is being applied to the argument
+  φ
+error: src/Lib/Cohomology/Etale/Defs.lean:35:66: Function expected at
+  restrictAlong
+but this term has type
+  (?m.97 ⥤ ?m.101) ⥤ ?m.98 ⥤ ?m.101
+
+Note: Expected a function because this term is being applied to the argument
+  _
+error: src/Lib/Cohomology/Etale/Defs.lean:37:38: Function expected at
+  whiskeringRight C ?m.61 ?m.63
+but this term has type
+  (?m.61 ⥤ ?m.63) ⥤ (C ⥤ ?m.61) ⥤ C ⥤ ?m.63
+
+Note: Expected a function because this term is being applied to the argument
+  (cech Arrow.leftToRight m)
+error: src/Lib/Cohomology/Etale/Defs.lean:38:17: overloaded, errors 
+  Function expected at
+    { toPreadditive := ?m.34, toIsNormalMonoCategory := ?m.35, toIsNormalEpiCategory := ?m.36,
+      has_finite_products := ?m.37, has_kernels := ?m.38, has_cokernels := ?m.39 }
+  but this term has type
+    Abelian ?m.32
+  
+  Note: Expected a function because this term is being applied to the argument
+    ({ x // u.app · x.1 = p _ x.2 })
+  
+  38:41 Function expected at
+    p
+  but this term has type
+    E ⟶ Y
+  
+  Note: Expected a function because this term is being applied to the argument
+    _
+  
+  38:41 Function expected at
+    p
+  but this term has type
+    E ⟶ Y
+  
+  Note: Expected a function because this term is being applied to the argument
+    _
+  
+  38:41 Function expected at
+    p
+  but this term has type
+    E ⟶ Y
+  
+  Note: Expected a function because this term is being applied to the argument
+    _
+  
+  38:33 Application type mismatch: The argument
+    x✝
+  has type
+    α✝ → β✝
+  but is expected to have type
+    C
+  in the application
+    u.app x✝
+error: src/Lib/Cohomology/Etale/Defs.lean:40:20: Unknown identifier `fibreProd`
+
+Note: It is not possible to treat `fibreProd` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: src/Lib/Cohomology/Etale/Defs.lean:41:20: Unknown identifier `fibreProd`
+
+Note: It is not possible to treat `fibreProd` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: src/Lib/Cohomology/Etale/Defs.lean:42:22: Function expected at
+  Y
+but this term has type
+  C ⥤ Type 1
+
+Note: Expected a function because this term is being applied to the argument
+  A
+error: src/Lib/Cohomology/Etale/Defs.lean:42:29: Unknown identifier `reprBy`
+
+Note: It is not possible to treat `reprBy` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: src/Lib/Cohomology/Etale/Defs.lean:43:46: Unknown identifier `sigma`
+
+Note: It is not possible to treat `sigma` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: src/Lib/Cohomology/Etale/Defs.lean:43:35: Function expected at
+  X
+but this term has type
+  ?m.32
+
+Note: Expected a function because this term is being applied to the argument
+  i
+error: src/Lib/Cohomology/Etale/Defs.lean:44:44: Unknown identifier `sigma`
+error: src/Lib/Cohomology/Etale/Defs.lean:46:67: Unknown identifier `pointMap`
+error: src/Lib/Cohomology/Etale/Defs.lean:54:14: Function expected at
+  U
+but this term has type
+  Subfunctor Y
+
+Note: Expected a function because this term is being applied to the argument
+  B
+error: src/Lib/Cohomology/Etale/Defs.lean:55:34: Function expected at
+  IsLocallyEverything ι
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  U
+error: src/Lib/Cohomology/Etale/Defs.lean:56:45: Function expected at
+  IsLocallyEverything ι
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  U
+error: src/Lib/Cohomology/Etale/Defs.lean:57:2: Function expected at
+  IsLocallyEverything (φ ⋙ ι)
+but this term has type
+  Prop
+
+Note: Expected a function because this term is being applied to the argument
+  (U.whisker φ)
+error: src/Lib/Cohomology/Etale/Defs.lean:58:46: Function expected at
+  p
+but this term has type
+  E ⟶ Y
+
+Note: Expected a function because this term is being applied to the argument
+  A
+error: src/Lib/Cohomology/Etale/Defs.lean:60:43: Function expected at
+  freeAb
+but this term has type
+  (?m.53 ⥤ Type 1) ⥤ ?m.53 ⥤ Ab
+
+Note: Expected a function because this term is being applied to the argument
+  Y'
+error: src/Lib/Cohomology/Etale/Defs.lean:60:59: Function expected at
+  freeAb
+but this term has type
+  (?m.62 ⥤ Type 1) ⥤ ?m.62 ⥤ Ab
+
+Note: Expected a function because this term is being applied to the argument
+  Y
+error: src/Lib/Cohomology/Etale/Defs.lean:70:97: Function expected at
+  γ
+but this term has type
+  F ⟶ G
+
+Note: Expected a function because this term is being applied to the argument
+  x✝
+error: src/Lib/Cohomology/Etale/Defs.lean:71:30: Tactic `assumption` failed
+
+C✝ C' : Type 1
+inst✝⁹ : Category.{0, 1} C✝
+inst✝⁸ : Category.{0, 1} C'
+D : Type u_1
+T✝ : Type u_2
+inst✝⁷ : Category.{v_1, u_1} D
+inst✝⁶ : Category.{v_2, u_2} T✝
+Y✝ E✝ : D ⥤ Type 1
+p✝ : E✝ ⟶ Y✝
+J : Type 1
+X : J → C✝ ⥤ Type 1
+Y E W : C✝ ⥤ Type 1
+ι✝ : C✝ ⥤ CommRingCat
+R : Type ?u.54
+inst✝⁵ : Ring R
+N F✝¹ G✝ : AbFunctor C✝
+n : ℕ
+U : Subfunctor Y
+φ : C' ⥤ C✝
+u : W ⟶ Y
+p : E ⟶ Y
+ι : Type
+F✝ : ι → AbFunctor C✝
+I : Type ?u.82
+V : ?m.33
+V' : ?m.34
+inst✝⁴ : Fintype I
+C : Type ?u.85
+inst✝³ : Category.{?u.86, ?u.85} C
+P : D → D → Type ?u.107
+T : D → Type ?u.110
+inst✝² : (X Y : D) → FunLike (P X Y) (T X) (T Y)
+F G : C ⥤ D
+inst✝¹ : ConcreteCategory D P
+inst✝ : (forget D).ReflectsIsomorphisms
+γ : F ⟶ G
+h : AllBijective fun x ↦ sorry
+⊢ ∀ (X : C), Bijective ⇑(ConcreteCategory.hom (γ.app X))
+✖ [9051/9843] Building Lib.ClassField.Places.GaloisDefs (12s)
+trace: .> LEAN_PATH=/home/user/lsernau/grh-lean/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean --tstack=400000 /home/user/lsernau/grh-lean/grh-compacter/src/Lib/ClassField/Places/GaloisDefs.lean -o /home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean/Lib/ClassField/Places/GaloisDefs.olean -i /home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean/Lib/ClassField/Places/GaloisDefs.ilean -c /home/user/lsernau/grh-lean/grh-compacter/.lake/build/ir/Lib/ClassField/Places/GaloisDefs.c --setup /home/user/lsernau/grh-lean/grh-compacter/.lake/build/ir/Lib/ClassField/Places/GaloisDefs.setup.json --json
+error: src/Lib/ClassField/Places/GaloisDefs.lean:18:25: Function expected at
+  A
+but this term has type
+  ValuationSubring Ω
+
+Note: Expected a function because this term is being applied to the argument
+  (algebraMap K Ω x)
+error: src/Lib/ClassField/Places/GaloisDefs.lean:39:29: Function expected at
+  A'.comap j
+but this term has type
+  ValuationSubring Ω
+
+Note: Expected a function because this term is being applied to the argument
+  x
+error: src/Lib/ClassField/Places/GaloisDefs.lean:39:50: Function expected at
+  A'
+but this term has type
+  ValuationSubring Ω'
+
+Note: Expected a function because this term is being applied to the argument
+  (j x)
+error: src/Lib/ClassField/Places/GaloisDefs.lean:40:69: Unknown constant `val_comap_lt_one`
+error: src/Lib/ClassField/Places/GaloisDefs.lean:41:36: Function expected at
+  g • A
+but this term has type
+  ValuationSubring Ω
+
+Note: Expected a function because this term is being applied to the argument
+  (g • x)
+error: src/Lib/ClassField/Places/GaloisDefs.lean:41:58: Function expected at
+  A
+but this term has type
+  ValuationSubring Ω
+
+Note: Expected a function because this term is being applied to the argument
+  x
+error: src/Lib/ClassField/Places/GaloisDefs.lean:44:66: unsolved goals
+Γ : Type u_2
+Ω : Type u_4
+inst✝⁵ : Group Γ
+inst✝⁴ : Field Ω
+inst✝³ : MulSemiringAction Γ Ω
+q : ℕ
+Γ' : Type u_5
+Ω' : Type u_6
+inst✝² : Group Γ'
+inst✝¹ : Field Ω'
+inst✝ : MulSemiringAction Γ' Ω'
+φ : Γ' → Γ
+j : Ω →+* Ω'
+e : ∀ (g : Γ') (x : Ω), j (φ g • x) = g • j x
+A' : ValuationSubring Ω'
+s : Γ'
+⊢ (∀ (x : Ω'), s • x ∈ A' ↔ x ∈ A') →
+    (∀ x ∈ A', A'.valuation (s • x - x ^ q) < 1) → ∀ (x : Ω), j x ∈ A' → (A'.comap j).valuation (φ s • x - x ^ q) < 1
+warning: src/Lib/ClassField/Places/GaloisDefs.lean:47:79: aesop: failed to prove the goal after exhaustive search.
+error: src/Lib/ClassField/Places/GaloisDefs.lean:47:56: unsolved goals
+Γ : Type u_2
+Ω : Type u_4
+inst : Group Γ
+inst_1 : Field Ω
+inst_2 : MulSemiringAction Γ Ω
+A : ValuationSubring Ω
+q : ℕ
+σ g : Γ
+x : Ω
+a : g⁻¹ • x ∈ A
+left : ∀ (x : Ω), σ • x ∈ A ↔ x ∈ A
+right : ∀ x ∈ A, A.valuation (σ • x - x ^ q) < 1
+⊢ (A.comap (toRingHom Γ Ω g⁻¹)).valuation (g • σ • g⁻¹ • x - x ^ q) < 1
+error: src/Lib/ClassField/Places/GaloisDefs.lean:50:74: Unknown identifier `val_smul_lt_one`
+error: src/Lib/ClassField/Places/GaloisDefs.lean:50:68: invalid `▸` notation, the equality
+  h.left
+has type 
+  σ ∈ decompGroup Γ A
+but neither side of the equality is mentioned in the type
+  ?m.107
+error: src/Lib/ClassField/Places/GaloisDefs.lean:49:55: Tactic `rfl` failed: The left-hand side
+  A.valuation (σ • τ • x - (x ^ q') ^ q) < 1
+is not definitionally equal to the right-hand side
+  ?m.101 x x✝ + ((σ • x) ^ q' - (x ^ q') ^ q) ∈ A.nonunits
+
+Γ : Type u_2
+Ω : Type u_4
+inst✝² : Group Γ
+inst✝¹ : Field Ω
+inst✝ : MulSemiringAction Γ Ω
+A : ValuationSubring Ω
+q : ℕ
+σ τ : Γ
+q' : ℕ
+h : IsFrob A q σ
+x : Ω
+x✝ : A.valuation x ≤ 1
+⊢ A.valuation (σ • τ • x - (x ^ q') ^ q) < 1 ↔ ?m.101 x x✝ + ((σ • x) ^ q' - (x ^ q') ^ q) ∈ A.nonunits
+⚠ [9052/9843] Built Lib.General.Algebra.AdicRingHomExt (16s)
+warning: src/Lib/General/Algebra/AdicRingHomExt.lean:72:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9053/9843] Built Lib.General.Geometry.ReducedClosure (26s)
+✔ [9054/9843] Built Lib.General.Analysis.ZpowSum (31s)
+✔ [9055/9843] Built Lib.General.Analysis.OstrowskiTaussky (20s)
+✔ [9056/9843] Built Lib.ClassField.GaloisCohomology.ContinuousCocycles (27s)
+✖ [9058/9843] Building Lib.Adelic.Adeles.CoprimeValuation (26s)
+trace: .> LEAN_PATH=/home/user/lsernau/grh-lean/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean --tstack=400000 /home/user/lsernau/grh-lean/grh-compacter/src/Lib/Adelic/Adeles/CoprimeValuation.lean -o /home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean/Lib/Adelic/Adeles/CoprimeValuation.olean -i /home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean/Lib/Adelic/Adeles/CoprimeValuation.ilean -c /home/user/lsernau/grh-lean/grh-compacter/.lake/build/ir/Lib/Adelic/Adeles/CoprimeValuation.c --setup /home/user/lsernau/grh-lean/grh-compacter/.lake/build/ir/Lib/Adelic/Adeles/CoprimeValuation.setup.json --json
+error: src/Lib/Adelic/Adeles/CoprimeValuation.lean:99:47: Application type mismatch: The argument
+  x
+has type
+  K
+but is expected to have type
+  𝔸f K
+in the application
+  (adeleMap f) x
+error: src/Lib/Adelic/Adeles/CoprimeValuation.lean:99:51: Type mismatch
+  f x
+has type
+  L
+but is expected to have type
+  𝔸f L
+error: src/Lib/Adelic/Adeles/CoprimeValuation.lean:99:2: Cannot add `simp` attribute to `adeleMap_algebraMap`: It is not a proposition nor a definition (to unfold)
+
+Note: The `[simp]` attribute can be added to lemmas that should be automatically used by the simplifier and to definitions that the simplifier should automatically unfold
+✖ [9067/9843] Building Lib.General.Groups.ValuationPair (24s)
+trace: .> LEAN_PATH=/home/user/lsernau/grh-lean/grh-compact/.lake/packages/Cli/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/batteries/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/Qq/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/aesop/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/importGraph/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/plausible/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compact/.lake/packages/mathlib/.lake/build/lib/lean:/home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean --tstack=400000 /home/user/lsernau/grh-lean/grh-compacter/src/Lib/General/Groups/ValuationPair.lean -o /home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean/Lib/General/Groups/ValuationPair.olean -i /home/user/lsernau/grh-lean/grh-compacter/.lake/build/lib/lean/Lib/General/Groups/ValuationPair.ilean -c /home/user/lsernau/grh-lean/grh-compacter/.lake/build/ir/Lib/General/Groups/ValuationPair.c --setup /home/user/lsernau/grh-lean/grh-compacter/.lake/build/ir/Lib/General/Groups/ValuationPair.setup.json --json
+error: src/Lib/General/Groups/ValuationPair.lean:75:30: unsolved goals
+n : Type u_2
+R : Type u_3
+S : Type u_4
+inst✝² : Fintype n
+inst✝¹ : CommRing R
+inst✝ : CommRing S
+O : Subring R
+f : ↥O →+* S
+k : ↥(intGL n O)
+⊢ (∀ (i j : n), ↑((map f) k) i j = ↑((map f) 1) i j) ↔ ∀ (i j : n), f ⟨↑↑k i j, ⋯⟩ = f ⟨if i = j then 1 else 0, ⋯⟩
+error: src/Lib/General/Groups/ValuationPair.lean:97:24: failed to synthesize instance of type class
+  HMul (Matrix n n R) ↥(U J) ?m.48
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: src/Lib/General/Groups/ValuationPair.lean:97:76: Unknown identifier `g`
+error: src/Lib/General/Groups/ValuationPair.lean:98:49: Type mismatch
+  J * (↑↑g)ᴴ * J
+has type
+  Matrix n n R
+but is expected to have type
+  ↥(U J)
+error: src/Lib/General/Groups/ValuationPair.lean:98:70: incorrect number of universe levels form_mul_inv_eq
+error: src/Lib/General/Groups/ValuationPair.lean:100:2: Application type mismatch: The argument
+  g
+has type
+  ↥(U 1)
+but is expected to have type
+  Matrix n n R
+in the application
+  gᴴ
+error: src/Lib/General/Groups/ValuationPair.lean:102:43: Invalid `←` modifier: `form_mul_inv_eq` is a declaration name to be unfolded
+
+Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+                      or use the `←` simp modifier with an equational lemma for `form_mul_inv_eq`.
+error: src/Lib/General/Groups/ValuationPair.lean:102:16: unsolved goals
+n : Type u_2
+R : Type u_3
+inst✝² : Fintype n
+inst✝¹ : CommRing R
+inst✝ : StarRing R
+J : Matrix n n R
+g : ↥(U J)
+a : Type u_5
+b : Type u_6
+A : Matrix n a R
+B : Matrix n b R
+⊢ Aᴴ * ((↑↑g)ᴴ * (J * (↑↑g * B))) = Aᴴ * (J * B)
+error: src/Lib/General/Groups/ValuationPair.lean:103:53: Application type mismatch: The argument
+  g
+has type
+  ↥(U J)
+but is expected to have type
+  Matrix n n R
+in the application
+  mulVec g
+error: src/Lib/General/Groups/ValuationPair.lean:112:17: Type mismatch
+  g
+has type
+  ↥(U J')
+but is expected to have type
+  Matrix n n S
+error: src/Lib/General/Groups/ValuationPair.lean:135:50: Invalid `←` modifier: `form_mul_inv_eq` is a declaration name to be unfolded
+
+Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+                      or use the `←` simp modifier with an equational lemma for `form_mul_inv_eq`.
+error: src/Lib/General/Groups/ValuationPair.lean:135:4: Type mismatch: After simplification, term
+  IsClosedEmbedding.comp isClosedEmbedding_embedProduct (IsClosed.isClosedEmbedding_subtypeVal (isClosed_U ?m.161))
+ has type
+  IsClosedEmbedding fun x ↦ (↑↑x, (op ↑↑x)⁻¹)
+but is expected to have type
+  IsClosedEmbedding fun x ↦ (↑↑x, op J * (op (↑↑x)ᴴ * (op J)⁻¹))
+error: src/Lib/General/Groups/ValuationPair.lean:138:56: Unknown constant `U.inv_val_eq_conjTranspose`
+error: src/Lib/General/Groups/ValuationPair.lean:138:30: unsolved goals
+n : Type u_2
+inst✝ : Fintype n
+h : ↥(U 1)
+⊢ (↑↑h)ᴴ * ↑↑h = 1 ∧ ↑↑h * (↑↑h)ᴴ = 1
+✔ [9068/9843] Built Lib.General.Algebra.SuccessiveApprox (13s)
+✔ [9069/9843] Built Lib.General.LinearAlgebra.CommonEigenvectors (18s)
+✔ [9070/9843] Built Lib.General.LinearAlgebra.PartialDerivComm (33s)
+⚠ [9071/9843] Built Lib.General.Geometry.PointFunctions (26s)
+warning: src/Lib/General/Geometry/PointFunctions.lean:67:82: This simp argument is unused:
+  lift_fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [*]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9072/9843] Built Lib.General.Algebra.TangentNakayama (21s)
+✔ [9073/9843] Built Lib.General.NumberTheory.ProcyclicImage (9.1s)
+⚠ [9089/9843] Built Lib.General.Combinatorics.Average (23s)
+warning: src/Lib/General/Combinatorics/Average.lean:44:38: `SetLike.le_def` has been deprecated: Use `IsConcreteLE.le_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.le_def` to `IsConcreteLE.le_iff x`).
+⚠ [9093/9843] Built Lib.General.LinearAlgebra.HaarUnique (21s)
+warning: src/Lib/General/LinearAlgebra/HaarUnique.lean:48:2: syntax 'Mathlib.Tactic.Peel.peel' has been deprecated: use `gconvert` or `congr!` instead of `peel`
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+✔ [9094/9843] Built Lib.DiscreteSeries.CuspKernel.CircleMean (41s)

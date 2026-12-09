@@ -1,0 +1,8 @@
+#!/bin/bash
+# lk ARGS...  runs `lake ARGS` in the project folder (default: grh-compacter) in the clean sandbox environment of $LSERNAU/run.sh.
+# Folder layout: $LSERNAU (default ~/lsernau) holds run.sh, .elan and grh-lean/<project>.
+LSERNAU=${LSERNAU:-$HOME/lsernau}
+PROJ=${PROJ:-$LSERNAU/grh-lean/grh-compacter}
+TC=$LSERNAU/.elan/toolchains/leanprover--lean4---v4.35.0
+cd "$PROJ" || exit 1
+exec "$LSERNAU/run.sh" env PATH=$TC/bin:/usr/local/bin:/usr/bin:/bin lake "$@"

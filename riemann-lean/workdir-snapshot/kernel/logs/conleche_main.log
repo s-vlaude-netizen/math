@@ -1,0 +1,33 @@
+== con-leche start 04:49:52  export /home/user/lsernau/kernel/export_main.ndjson  args: --verified --jobs=4 --progress=20000
+con-leche: parse done: 204579 fold records — the file's 204579, 0 built-in prelude records synthesised t=28.5s (parse 28.5s)
+con-leche: install 0/204579 inductive Eq t=28.5s
+con-leche: install 20000/204579 theorem _private.Mathlib.LinearAlgebra.LinearIndependent.Defs.0.LinearIndependent.of_subsingleton'._simp_1_1 t=33.0s
+con-leche: install 40000/204579 theorem EMetric.mem_nhdsWithin_iff t=35.1s
+con-leche: install 60000/204579 theorem FractionalIdeal.isNoetherian_zero t=37.2s
+con-leche: install 80000/204579 theorem PolynomialModule.polynomialModule._proof_9 t=40.2s
+con-leche: install 100000/204579 theorem MvPolynomial.transcendental_supported_polynomial_aeval_X t=43.6s
+con-leche: install 120000/204579 theorem _private.Mathlib.RingTheory.MvPowerSeries.PiTopology.0.MvPowerSeries.WithPiTopology.variables_tendsto_zero._simp_1_3 t=47.5s
+con-leche: install 140000/204579 theorem exists_sq_add_sq_quadraticAlgebra t=53.4s
+con-leche: install 160000/204579 theorem TopCat.pullbackCone._proof_1 t=60.1s
+con-leche: install 180000/204579 def TorsionCoeff.HasLineFormula t=65.8s
+con-leche: install 200000/204579 theorem AddSubmonoidClass.coe_finsetSum._simp_1 t=75.8s
+con-leche: install done: 204579/204579 declarations installed, 202140 checks pending t=78.2s (install 49.7s)
+con-leche: check 20000/202140 theorem LinearMap.add_apply t=88.1s
+con-leche: check 40000/202140 theorem _private.Mathlib.Analysis.Analytic.Basic.0.HasFPowerSeriesWithinAt.mono_of_mem_nhdsWithin._simp_1_4 t=94.4s
+con-leche: check 60000/202140 definition CategoryTheory.Limits.IsColimit.uniq._autoParam t=103.3s
+con-leche: check 80000/202140 theorem Subgroup.orderIsoCon._proof_3 t=115.3s
+con-leche: check 100000/202140 theorem Action.leftRegularTensorIso._proof_4 t=132.1s
+con-leche: check 120000/202140 theorem Parameters.Ω₀.eq_1 t=157.1s
+con-leche: check 140000/202140 theorem dense_of_ae_orbitMeasure t=233.4s
+con-leche: check 160000/202140 theorem AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq._proof_2 t=319.3s
+con-leche: check 180000/202140 theorem testToThickening.eq_1 t=348.0s
+con-leche: check 200000/202140 theorem Finset.mul_expect t=507.8s
+con-leche: check done: 202140/202140 t=607.4s (check 529.1s)
+con-leche: done: parse 28.5s, install 49.7s, check 529.1s, 4 workers t=607.4s
+con-leche: accepted 204579 declarations (--verified)
+[exit 0, peak RSS 5656 MB, 608 s]
+
+real	10m8.449s
+user	31m58.363s
+sys	0m34.474s
+== con-leche end 05:00:00

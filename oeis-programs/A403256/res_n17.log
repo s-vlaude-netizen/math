@@ -1,0 +1,5 @@
+n=17 PREF=4 tasks=50324 chunk=0/12 sym count=18296095756 wall 1457 s
+n=17 PREF=4 tasks=50324 chunk=1/12 sym count=18537523495 wall 1514 s
+n=17 PREF=4 tasks=50324 chunk=2/12 sym count=18884352100 wall 1386 s
+n=17 PREF=4 tasks=50324 chunk=3/12 sym count=19298394010 wall 1489 s
+n=17 PREF=4 tasks=50324 chunk=4/12 sym count=19555154669 wall 1357 s

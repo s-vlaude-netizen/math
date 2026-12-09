@@ -1,0 +1,5 @@
+5ffe2ea 2026-12-09 03:39 golf campaign: final state before the full rebuild
+dc873bf 2026-12-09 02:43 single-use have inlined, tactic wrappers, simp only, unused open names and local attribute items
+ff51a09 2026-12-09 01:31 unused project imports
+225cedb 2026-12-09 01:27 lint-driven deletions: unused simp arguments, needless <;>, simp-attribute erasures that did nothing
+068c5b5 2026-12-09 00:28 Astra merge: seven proof-body edits (Mathlib lemmas pderiv_comm, card_primesOverFinset_le_finrank x2, isIntegral_character; shorter endgame proofs)
