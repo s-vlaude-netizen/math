@@ -247,8 +247,38 @@ def variants_auto(L):
     if nonws(body) < 70 or nonws(body) > 3000: return []
     return [('auto:' + t, s[:a + 2] + ' by ' + t + '\n') for t in AUTO]
 
+LIBCANDS = {}      # module path -> {theorem name: [library theorem names]}, from FuzzyMatch.lean's fuzzy_match.tsv
+def load_lib(path):
+    """fuzzy_match.tsv: module, theorem, first line, last line, proof size, binders, library theorems whose conclusion has the same shape"""
+    for l in open(path, encoding='utf-8'):
+        q = l.rstrip('\n').split('\t')
+        if len(q) < 7: continue
+        LIBCANDS.setdefault(q[0].replace('.', '/'), {})[q[1]] = q[6].split()
+
+def attach_lib(lemmas, rel):
+    """match by name (the source name is the theorem's full name minus the enclosing namespaces), so edits above a lemma cannot misplace candidates"""
+    tbl = LIBCANDS.get(rel, {})
+    for L in lemmas:
+        L.libs = []
+        if not getattr(L, 'is_lemma', False): continue
+        for full, names in tbl.items():
+            if full == L.name or full.endswith('.' + L.name): L.libs += [n.lstrip('*') for n in names]
+
+def variants_lib(L):
+    """the whole proof replaced by one library theorem whose conclusion has the shape of this lemma's (deprecated library theorems included:
+    `exact?` never suggests those)"""
+    names = getattr(L, 'libs', [])
+    if not names: return []
+    s = L.decl; a = L.assign
+    res = []
+    for n in names[:8]:
+        res.append(('lib:' + n + ':term', s[:a + 2] + ' ' + n + ' ..\n'))
+        res.append(('lib:' + n + ':apply', s[:a + 2] + ' by apply ' + n + ' <;> assumption\n'))
+    return res
+
 def make_variants(L, kinds):
     v = []
+    if 'lib' in kinds: v += variants_lib(L)
     if 'arg' in kinds: v += variants_lists(L)
     if 'line' in kinds: v += variants_lines(L)
     if 'auto' in kinds: v += variants_auto(L)
@@ -322,6 +352,9 @@ def check_file(path, timeout=3000):
 def one_round(path, kinds, only=None, workdir=None, log=None):
     text = open(path, encoding='utf-8').read()
     lines, lemmas = parse_file(text)
+    if 'lib' in kinds:
+        if os.environ.get('GOLF_LIB') and not LIBCANDS: load_lib(os.environ['GOLF_LIB'])
+        attach_lib(lemmas, module_rel(path))
     trial, variants = build_trial(lines, lemmas, kinds, only)
     if not variants: return text, set(), 0
     wd = workdir or tempfile.mkdtemp(prefix='golf_')
@@ -523,15 +556,17 @@ def prune_spans(text, comps, prefs):
     for m in ATTR_HEAD.finditer(text):
         spec = m.group(1).replace(',', ' ').split()
         if not spec or any(w not in ATTR_OK for w in spec) or '-' in m.group(1): continue
-        if 'local' not in spec and 'scoped' not in spec: continue      # a global attribute can matter for the modules downstream
+        if 'local' not in spec or 'scoped' in spec: continue           # a global or scoped attribute can matter for the modules downstream
         end = chunk_end(text, m.end())
         for t in TOKEN.finditer(text, m.end(), end):
             name = t.group(0).lstrip('←').strip()
             if not name or name.startswith(('(', '[', '@')): continue
             if name.split('.')[-1] not in comps: spans.append(('A', t.start(), t.end()))
+    if re.search(r"(?m)^[ \t]*export\b", text): return spans         # an `export` alias is resolved through the opens and the certificate cannot see it
     for m in re.finditer(r"(?m)^open\b([^\n]*)", text):
         body = m.group(1)
         words = body.split()
+        if text[m.end() + 1:m.end() + 2] in (' ', '\t'): continue       # the `open` goes on in the next line: leave it alone
         if any(w in ('hiding', 'renaming', 'scoped') or w.startswith('(') for w in words): continue
         pos = m.start(1)
         for w in re.finditer(r"\S+", body):
@@ -665,7 +700,7 @@ def golf_file(path, kinds, max_rounds=int(os.environ.get('GOLF_ROUNDS', '1')), l
 
 def golf_file_inner(path, kinds, max_rounds, log):
     start_size = nonws(open(path, encoding='utf-8').read())
-    lk = {k for k in kinds if k in ('arg', 'line', 'auto', 'ns', 'nsS')}
+    lk = {k for k in kinds if k in ('arg', 'line', 'auto', 'ns', 'nsS', 'lib')}
     only = None
     if lk:
         for r in range(max_rounds):
