@@ -707,7 +707,7 @@ def work_pass2(job):
         elif phase == 'inline':
             edits = scan_inline(text)
         elif phase == 'wrap':
-            edits = scan_wrap(text) + scan_only(text)
+            edits = scan_wrap(text) + (scan_only(text) if 'only' in kinds else [])      # `simp only` to `simp` fails more often: its own kind
         else:
             st, nt = load_stats(stats_path), load_notation(notation_path)
             sn, rf = load_scoped(scoped_path), load_rfl(rfl_path)

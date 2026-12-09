@@ -95,5 +95,7 @@ else
   res "COMPLETE COMPARATOR RUN ok: Your solution is okay! (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own kernel)"
 fi
 say "pipeline finished"
-cp "$LOG/final_result.txt" "$HERE/../compact-log/final_result.txt"
-tail -n 6 "$LOG/build.log" > "$HERE/../compact-log/build_tail.txt"
+CL=${COMPACT_LOG_DIR:-$HERE/../compact-log}      # round 2 sets COMPACT_LOG_DIR so that the results of round 1 in compact-log/ stay as they are
+mkdir -p "$CL"
+cp "$LOG/final_result.txt" "$CL/final_result.txt"
+tail -n 6 "$LOG/build.log" > "$CL/build_tail.txt"
