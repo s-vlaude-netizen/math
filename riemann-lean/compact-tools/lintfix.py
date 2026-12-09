@@ -541,6 +541,29 @@ def load_notation(path):
     return tab
 
 
+_SCOPED, _RFL = {}, {}
+
+
+def load_scoped(path):
+    """namespaces that have scoped entries (instances, simp lemmas, notations, ...) in the imported modules (ScopedInfo.lean)"""
+    if path not in _SCOPED:
+        _SCOPED[path] = {l.strip() for l in open(path, encoding='utf-8') if l.strip()} if path and os.path.exists(path) else set()
+    return _SCOPED[path]
+
+
+def scoped_ns_used(sn, w):
+    """does `open w` (w may be relative, so a dotted suffix matches both ways) switch scoped entries on?  Nothing in a proof term shows that."""
+    w = w[7:] if w.startswith('_root_.') else w
+    return any(k == w or k.endswith('.' + w) or w.endswith('.' + k) for k in sn)
+
+
+def load_rfl(path):
+    """last name components of the theorems whose proof is `rfl` (ScopedInfo.lean): simp and dsimp use them without leaving their name in the proof term"""
+    if path not in _RFL:
+        _RFL[path] = {l.strip() for l in open(path, encoding='utf-8') if l.strip()} if path and os.path.exists(path) else set()
+    return _RFL[path]
+
+
 def notation_in_use(tab, ns, text):
     """does the file contain a token of a scoped notation that `open ns` switches on?"""
     for k, toks in tab.items():
@@ -581,7 +604,7 @@ def nonoverlapping(edits):
 
 
 def work_pass2(job):
-    path, rel, used_path, kinds, stats_path, notation_path = job
+    path, rel, used_path, kinds, stats_path, notation_path, scoped_path, rfl_path = job
     import golf
     if used_path and not golf.USED:
         golf.load_used(used_path)
@@ -599,8 +622,11 @@ def work_pass2(job):
             edits = scan_wrap(text) + scan_only(text)
         else:
             st, nt = load_stats(stats_path), load_notation(notation_path)
+            sn, rf = load_scoped(scoped_path), load_rfl(rfl_path)
             edits = [e for e in prune_edits(text, golf.USED.get(rel))
-                     if not (e[3] == 'pruneO' and (needed(st, text[e[0]:e[1]].strip()) or notation_in_use(nt, text[e[0]:e[1]].strip(), text)))]
+                     if not (e[3] == 'pruneO' and (needed(st, text[e[0]:e[1]].strip()) or notation_in_use(nt, text[e[0]:e[1]].strip(), text)
+                                                   or scoped_ns_used(sn, text[e[0]:e[1]].strip())))
+                     and not (e[3] == 'pruneA' and text[e[0]:e[1]].strip().lstrip('←').strip().split('.')[-1] in rf)]
         edits = nonoverlapping(edits)
         if not edits:
             continue
@@ -645,7 +671,7 @@ def main_pass2(a):
             continue
         path = os.path.join(a.src, rel + '.lean')
         if os.path.exists(path):
-            jobs.append((path, rel, a.used, kinds, a.stats, a.notation))
+            jobs.append((path, rel, a.used, kinds, a.stats, a.notation, a.scopedns, a.rfl))
     print(f'{len(jobs)} files, kinds {sorted(kinds)}')
     out = open(a.out, 'a', encoding='utf-8') if a.out else None
     done_before = set()
@@ -736,6 +762,8 @@ def main():
     ap.add_argument('--stop', default=None, help='pass2: stop after the current files when this file exists')
     ap.add_argument('--until', default=None, help='pass2: stop after the file in progress once this UTC time (YYYY-MM-DDTHH:MM) has passed')
     ap.add_argument('--notation', default=None, help='pass2: table written by scoped_tokens.py (an `open` whose scoped notation the file uses is kept)')
+    ap.add_argument('--scopedns', default=None, help='pass2: scoped_ns.txt written by ScopedInfo.lean (an `open` of a namespace with scoped entries is kept)')
+    ap.add_argument('--rfl', default=None, help='pass2: rfl_names.txt written by ScopedInfo.lean (a local attribute item naming an rfl theorem is kept)')
     ap.add_argument('--stats', default=None, help='pass2: shared table of accepted/rejected `open` names (learns which namespaces are needed)')
     ap.add_argument('--log', default=None)
     ap.add_argument('--marker', default=None)
