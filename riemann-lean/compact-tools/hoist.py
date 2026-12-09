@@ -212,35 +212,110 @@ def line_start_if_alone(text, off):
     return b if not text[b:off].strip() else off
 
 
+def del_span(text, a, z):
+    """the span [a, z) widened for deletion: the blanks before it go too; when that leaves a blank line, the whole line goes"""
+    b = a
+    while b > 0 and text[b - 1] in ' \t':
+        b -= 1
+    y = z
+    while y < len(text) and text[y] in ' \t':
+        y += 1
+    if (b == 0 or text[b - 1] == '\n') and (y >= len(text) or text[y] == '\n'):
+        return b, min(len(text), y + 1)
+    return b, z
+
+
+def ins_at(text, off, body):
+    """(position, text) that inserts the lines `body` (ending in a newline) before the command that starts at off"""
+    b = text.rfind('\n', 0, off) + 1
+    if not text[b:off].strip():
+        return b, body
+    return off, '\n' + body
+
+
 def edits_for(text, toks, ds, cands_all, cmds_after=None):
     """edit list [(start, end, replacement)] for a set of candidates (all of them applied together)"""
     edits = []
     for c in cands_all:
         mem = [ds[i] for i in c['members']]
+        if c.get('kind') == 'omit':
+            for d, sp in zip(mem, c['spans']):
+                b, z = del_span(text, toks[sp[0][0]].s, toks[sp[-1][1]].e)
+                edits.append((b, z, ''))
+            off = toks[c['spans'][0][0][0]].s
+            body = ''.join(' '.join(text[toks[a].s:toks[j - 1].e].split()) + '\n' for a, j in c['spans'][0])    # the original spelling of the commands, `in` left off
+            pos, ins = ins_at(text, off, ('section\n' if c.get('wrap') else '') + body)
+            edits.append((pos, pos, ins))
+            if c.get('wrap'):
+                pos, ins = ins_at(text, c.get('next_off'), 'end\n')
+                edits.append((pos, pos, ins))
+            continue
         ng = len(c['P'])
         for d in mem:
-            a = toks[d['groups'][0][0]].s
-            z = toks[d['groups'][ng - 1][1]].e
-            b = a
-            while b > 0 and text[b - 1] in ' \t':
-                b -= 1
-            edits.append((b, z, '' if (b > 0 and text[b - 1] != '\n') else ''))
+            b, z = del_span(text, toks[d['groups'][0][0]].s, toks[d['groups'][ng - 1][1]].e)
+            edits.append((b, z, ''))
         first = mem[0]
         p_text = text[toks[first['groups'][0][0]].s: toks[first['groups'][ng - 1][1]].e]
         p_text = ' '.join(p_text.split())
         off = command_start(text, toks, first['kw'])
-        at_line = line_start_if_alone(text, off)
         wrap = c.get('wrap')
-        ins = ('section\n' if wrap else '') + 'variable ' + p_text + '\n'
-        if at_line == off:
-            ins = '\n' + ins
-        edits.append((at_line if at_line != off else off, at_line if at_line != off else off, ins))
+        pos, ins = ins_at(text, off, ('section\n' if wrap else '') + 'variable ' + p_text + '\n')
+        edits.append((pos, pos, ins))
         if wrap:
-            last = mem[-1]
-            # the next command after the last member: the next declaration (its command start) or the scope command that ends the scope
-            nxt = c.get('next_off')
-            edits.append((nxt, nxt, 'end\n'))
+            pos, ins = ins_at(text, c.get('next_off'), 'end\n')
+            edits.append((pos, pos, ins))
     return edits
+
+
+def prefix_cmds(toks, kw, text):
+    """leading `omit ... in` / `include ... in` commands of the declaration whose keyword is toks[kw]: list of (first token index, index of the `in`)"""
+    off = command_start(text, toks, kw)
+    i = next((q for q, t in enumerate(toks) if t.s >= off), kw)
+    out = []
+    while i < kw and toks[i].t in ('omit', 'include'):
+        j, depth = i, 0
+        while j < kw:
+            t = toks[j].t
+            if t in OPEN or t == '@[':
+                depth += 1
+            elif t in CLOSE:
+                depth -= 1
+            elif t == 'in' and depth == 0:
+                break
+            j += 1
+        if j >= kw or toks[j].t != 'in':
+            break
+        out.append((i, j))
+        i = j + 1
+    return out
+
+
+def plan_omit(text, minsave=1):
+    """runs of >= 2 adjacent declarations of one scope that carry the same `omit/include ... in` prefix commands: the prefix is written once, in a `section`"""
+    toks = lex(text)
+    ds = declarations(text, toks)
+    pre = [prefix_cmds(toks, d['kw'], text) for d in ds]
+    sig = [tuple(tuple(t.t for t in toks[a:b]) for a, b in p_) for p_ in pre]
+    cands = []
+    i = 0
+    while i < len(ds):
+        if not sig[i]:
+            i += 1
+            continue
+        j = i + 1
+        while j < len(ds) and sig[j] == sig[i] and ds[j]['scope'] == ds[i]['scope']:
+            j += 1
+        k = j - i
+        if k >= 2:
+            ntok = sum(len(c) + 1 for c in sig[i])
+            hoisted = sum(len(c) for c in sig[i])
+            last = all(d['idx'] <= j - 1 for d in ds if d['scope'] == ds[i]['scope'])
+            save = k * ntok - hoisted - (0 if last else 2)
+            if save >= minsave:
+                cands.append(dict(kind='omit', P=sig[i], members=list(range(i, j)), save=save, contiguous=True, scope=ds[i]['scope'], last=last,
+                                  wrap=not last, spans=[pre[m] for m in range(i, j)]))
+        i = j
+    return toks, ds, cands
 
 
 def apply_edits(text, edits):
@@ -250,20 +325,22 @@ def apply_edits(text, edits):
     return out
 
 
-def prepare(text, minsave=1):
-    toks, ds, cands = plan_file(text, minsave)
+def prepare(text, minsave=1, kind='hoist'):
+    toks, ds, cands = plan_omit(text, minsave) if kind == 'omit' else plan_file(text, minsave)
     # next command offsets for wrappers
     cmds = sorted([(d['kw'], 'decl') for d in ds])
     for c in cands:
         last = ds[c['members'][-1]]
         c['wrap'] = (not c['last']) and c['contiguous']
+        if c.get('kind') == 'omit':
+            c['wrap'] = not c['last']
         nxt_decls = [d for d in ds if d['idx'] > last['idx']]
         if nxt_decls:
-            c['next_off'] = line_start_if_alone(text, command_start(text, toks, nxt_decls[0]['kw']))
+            c['next_off'] = command_start(text, toks, nxt_decls[0]['kw'])
         else:
             c['next_off'] = len(text)
             c['wrap'] = False
-        if c['wrap']:
+        if c['wrap'] and c.get('kind') != 'omit':
             c['save'] -= 2
     cands = [c for c in cands if c['save'] >= minsave]
     return toks, ds, cands
