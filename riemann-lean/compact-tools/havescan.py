@@ -21,6 +21,29 @@ OPTS = ['--tstack=400000', '-DautoImplicit=false', '-DrelaxedAutoImplicit=false'
 HAVE = re.compile(r'^(\s*(?:·\s*)?)have\b')
 
 
+def run_json(lk, proj, scratch, timeout=3000, opts=None):
+    """Runs `lean --json` on the scratch file; returns ([(line, severity, text)], returncode).  Information messages (`Try this`, `trace`) carry no position in
+    the plain-text output, so the text output cannot be used to tell which block a message belongs to."""
+    import json
+    try:
+        r = subprocess.run([lk, 'env', 'lean', '--json'] + (opts or OPTS) + [scratch], capture_output=True, text=True, env=dict(os.environ, PROJ=proj), timeout=timeout)
+        out, rc = r.stdout + r.stderr, r.returncode
+    except subprocess.TimeoutExpired as e:
+        out, rc = (e.stdout.decode() if isinstance(e.stdout, bytes) else (e.stdout or '')), -9
+    msgs = []
+    for l in out.split('\n'):
+        l = l.strip()
+        if not l.startswith('{'):
+            continue
+        try:
+            j = json.loads(l)
+        except ValueError:
+            continue
+        sev = {'information': 'info'}.get(j.get('severity'), j.get('severity'))
+        msgs.append((j['pos']['line'], sev, j.get('data', '')))
+    return msgs, rc
+
+
 def nonws(s):
     return len(''.join(s.split()))
 
@@ -87,27 +110,19 @@ def probe(path, lines, cs, a):
     new.extend(lines[pos:])
     scratch = os.path.join(a.tmp, os.path.relpath(os.path.abspath(path), a.src).replace(os.sep, '_'))
     open(scratch, 'w', encoding='utf-8').write('\n'.join(new) + '\n')
-    r = subprocess.run([a.lk, 'env', 'lean'] + OPTS + [scratch], capture_output=True, text=True, env=dict(os.environ, PROJ=a.proj))
-    msgs, cur = [], None
-    for l in (r.stdout + r.stderr).split('\n'):
-        m = re.match(r'^(.*?):(\d+):(\d+): (info|error|warning): ?(.*)$', l)
-        if m and m.group(1).endswith(os.path.basename(scratch)):
-            cur = [int(m.group(2)), m.group(4), m.group(5)]
-            msgs.append(cur)
-        elif cur is not None:
-            cur[2] += '\n' + l
+    msgs, rc = run_json(a.lk, a.proj, scratch)
     res = {}
     for ln, sev, text in msgs:
         if ln in where:
             n = where[ln]
             t = text.strip()
             if sev == 'info' and t.startswith('Try this:'):
-                s = t[len('Try this:'):].strip()
-                s = re.sub(r'\s+', ' ', s)
-                res[n] = ('HIT', s)
+                sg = re.sub(r'\s+', ' ', t[len('Try this:'):].strip())
+                sg = re.sub(r'^\[apply\] ', '', sg)
+                res[n] = ('HIT', sg)
             elif n not in res or res[n][0] != 'HIT':
                 res[n] = ('MISS' if 'could not close' in t or 'exact?' in t else 'ERR', re.sub(r'\s+', ' ', t)[:120])
-    return res, r.returncode
+    return res, rc
 
 
 def main():

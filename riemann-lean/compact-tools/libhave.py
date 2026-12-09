@@ -34,15 +34,7 @@ def probe(path, lines, cs, a):
     new.extend(lines[pos:])
     scratch = os.path.join(a.tmp, os.path.relpath(os.path.abspath(path), a.src).replace(os.sep, '_'))
     open(scratch, 'w', encoding='utf-8').write('\n'.join(new) + '\n')
-    r = subprocess.run([a.lk, 'env', 'lean'] + havescan.OPTS + [scratch], capture_output=True, text=True, env=dict(os.environ, PROJ=a.proj))
-    msgs, cur = [], None
-    for l in (r.stdout + r.stderr).split('\n'):
-        m = re.match(r'^(.*?):(\d+):(\d+): (info|error|warning): ?(.*)$', l)
-        if m and m.group(1).endswith(os.path.basename(scratch)):
-            cur = [int(m.group(2)), m.group(4), m.group(5)]
-            msgs.append(cur)
-        elif cur is not None:
-            cur[2] += '\n' + l
+    msgs, rc = havescan.run_json(a.lk, a.proj, scratch)
     res = {}
     for ln, sev, text in msgs:
         if ln not in where:
@@ -55,7 +47,7 @@ def probe(path, lines, cs, a):
             res[n] = ('HIT', f':= {lib} ..' if kind == 'HIT' else f':= by apply {lib} <;> assumption')
         elif n not in res:
             res[n] = ('ERR' if sev == 'error' else 'MISS', re.sub(r'\s+', ' ', t)[:100])
-    return res, r.returncode
+    return res, rc
 
 
 def main():
