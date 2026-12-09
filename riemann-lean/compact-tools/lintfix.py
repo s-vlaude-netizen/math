@@ -590,7 +590,7 @@ def work_pass2(job):
     os.makedirs(LOGDIR, exist_ok=True)
     log = open(os.path.join(LOGDIR, rel.replace('/', '__') + '.pass2.log'), 'a')
     n_edits, done_all, tries_all = 0, [], 0
-    for phase in ('inline', 'wrap', 'prune'):
+    for phase in ('wrap', 'prune', 'inline'):          # cheapest and most often accepted first; `inline` (a `have` replaced by its value) fails most often
         if phase not in kinds:
             continue
         if phase == 'inline':
@@ -606,7 +606,7 @@ def work_pass2(job):
             continue
         n_edits += len(edits)
         rej = []
-        acc, tries = group_test(golf, path, text, edits, rel, log, [], 16, post=cleanup_empty, rej=rej)
+        acc, tries = group_test(golf, path, text, edits, rel, log, [], {'wrap': 8, 'prune': 10, 'inline': 4}[phase], post=cleanup_empty, rej=rej)
         tries_all += tries
         done = [edits[i] for i in acc]
         if stats_path:
