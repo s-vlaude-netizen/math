@@ -45,7 +45,7 @@ fi
 # 2. build, export, judge: no network, only WORK writable
 BW=()
 if command -v bwrap > /dev/null; then
-  T=(bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --bind "$W" "$W" --die-with-parent)
+  T=(bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --bind "$W" "$W" --ro-bind "$SRC" "$SRC" --die-with-parent)
   if "${T[@]}" --unshare-net true 2> /dev/null; then BW=("${T[@]}" --unshare-net); say "sandbox: bubblewrap, no network, only $W writable"
   elif "${T[@]}" true 2> /dev/null; then BW=("${T[@]}"); say "sandbox: bubblewrap, only $W writable (network not cut off)"; fi
 fi
