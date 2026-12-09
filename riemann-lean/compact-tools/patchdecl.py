@@ -3,8 +3,10 @@
 
 Adopt another edition's version of some declarations: for each NAME (the name as written after the keyword, e.g. `Data.remainder_eq`) the declaration is located in both files,
 the two token sequences are compared (raw tokens, `;` included, no synonyms), and every differing stretch of OURS is replaced by the text of THEIRS for that stretch, with
-THEIRS's own line breaks and indentation.  The rest of OURS is not touched.  Prints the replaced stretches and the token and character change; with --write the result goes to
-OUT (default: print only).  The result must be compiled (the isolated compile of `golf.py`) before it is believed: this tool only edits text."""
+THEIRS's own line breaks; the indentation of the lines after the first is shifted by the column difference between the two starting points, so that a tactic block keeps its
+alignment.  The rest of OURS is not touched.  Prints the replaced stretches and the token and character change; with --write the result goes to OUT (default: print only).
+The result must be compiled (the isolated compile of `golf.py`) before it is believed: this tool only edits text, and a difference that the token diff pairs up
+in an odd way (a kept token inside a replaced stretch) can still need a hand-made layout; round 3 of the record staged its three adoptions that way."""
 import difflib, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hoist, tokenscore as ts
@@ -48,6 +50,24 @@ def blank_comments(s):
     return ''.join(out)
 
 
+def col(text, pos):
+    """column of offset `pos` in its line"""
+    return pos - (text.rfind('\n', 0, pos) + 1)
+
+
+def reindent(seg, shift):
+    """the lines of `seg` after the first, indented `shift` columns more (less if negative); blank lines are kept"""
+    if shift == 0 or '\n' not in seg:
+        return seg
+    out = []
+    for k, l in enumerate(seg.split('\n')):
+        if k == 0 or not l.strip():
+            out.append(l)
+        else:
+            out.append(' ' * max(0, len(l) - len(l.lstrip(' ')) + shift) + l.lstrip(' '))
+    return '\n'.join(out)
+
+
 def locate(text, toks, name):
     """(first token index, end token index) of the declaration `name`"""
     starts = [i for i, t in enumerate(toks) if t.t in DECL and (i == 0 or toks[i - 1].t != 'deriving')]
@@ -80,12 +100,18 @@ def patch(ours, theirs, name):
             s, e = ro[i1].s, ro[i2 - 1].e
         else:
             s = e = ro[i1].s if i1 < len(ro) else ro[-1].e
-        new = theirs[rt[j1].s:rt[j2 - 1].e] if j1 < j2 else ''
-        if i1 == i2:                                   # insertion: keep the neighbours apart
-            new = new + ' '
-        elif j1 == j2:                                 # deletion: also take the blank before it
-            while s > 0 and ours[s - 1] in ' \t':
-                s -= 1
+        shift = (col(ours, ro[i1].s) - col(theirs, rt[j1].s)) if j1 < j2 and i1 < len(ro) else 0
+        new = reindent(theirs[rt[j1].s:rt[j2 - 1].e], shift) if j1 < j2 else ''
+        if i1 == i2:                                   # insertion: keep the neighbours apart, with THEIRS's line break if it has one
+            sep = theirs[rt[j2 - 1].e:rt[j2].s] if j2 < len(rt) else ' '
+            if '\n' in sep:
+                new = new + '\n' + ' ' * max(0, len(sep.rsplit('\n', 1)[1]) + shift)
+            else:
+                new = new + ' '
+        elif j1 == j2:                                 # deletion: also take the blank before it, unless the kept text on both sides would run together
+            if not (e < len(ours) and (ours[e].isalnum() or ours[e] in "_'.")):
+                while s > 0 and ours[s - 1] in ' \t':
+                    s -= 1
         edits.append((s, e, new, ' '.join(t.t for t in ro[i1:i2]), ' '.join(t.t for t in rt[j1:j2])))
     return edits
 
