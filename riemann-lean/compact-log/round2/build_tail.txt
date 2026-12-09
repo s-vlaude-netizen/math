@@ -1,0 +1,6 @@
+Build completed successfully (9843 jobs).
+
+real	56m21.041s
+user	171m39.370s
+sys	6m34.205s
+== build end 05:23:19 lake exit code 0  (cgroup peak usage 10737418240 bytes, failcnt 997813)
