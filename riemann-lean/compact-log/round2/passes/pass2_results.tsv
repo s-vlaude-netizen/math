@@ -1,0 +1,46 @@
+New/Selmer/LinePointPowers	4	0	0	
+Lib/General/LinearAlgebra/HaarUnique	3	0	0	
+New/DiscreteSeries/TwoFactorSetup	7	0	0	
+Lib/General/LinearAlgebra/ExpSurjective	7	0	0	
+Lib/PadicHodge/Herr/GaloisLattices	3	2	20	pruneO=2
+Lib/SiegelWeil/SingularForms/AdaptedHom	5	0	0	
+Lib/DiscreteSeries/FlenstedJensen/PsiSmooth	1	0	0	
+Lib/Weil/Fock/FockVacuum	2	0	0	
+Lib/Weil/MixedModel/HyperbolicSpace	3	0	0	
+Lib/Weil/MixedModel/ZeroTermLaw	2	0	0	
+New/DiscreteSeries/GaussianShape	1	0	0	
+Lib/Cohomology/Etale/BijectiveComparisons	2	0	0	
+Lib/General/Algebra/TensorCohomology	3	0	0	
+Lib/Weil/Construction/FockThetaFunctions	4	0	0	
+Lib/PadicComparison/Crystalline/CrystallineEtale	3	0	0	
+Lib/General/LinearAlgebra/CommonEigenvectors	2	0	0	
+Lib/PadicHodge/WachKisin/CrystallinePeriodMatrix	2	0	0	
+Lib/GaloisRep/Main/AttachedDefs	1	0	0	
+New/Endgame/ShortAndEnough	2	0	0	
+Lib/General/Geometry/ProperAtlas	1	1	7	wrapexact=1
+Lib/GaloisRep/LocalGlobal/TypeFrobenius	2	1	9	pruneO=1
+New/Main	3	1	4	onlysimp=1
+New/Selmer/RowBalanced	2	0	0	
+Lib/Shimura/ComplexTheta/CanonicalMultiplier	1	0	0	
+Lib/SiegelWeil/Tower/LineGaussSum	1	0	0	
+Lib/Adelic/CuspForms/AlgebraicForms	1	0	0	
+Lib/ClassField/Global/CMNorms	3	0	0	
+Lib/ClassField/GaloisCohomology/CupProduct	1	0	0	
+Lib/PadicHodge/WachKisin/PeriodMatrixFrame	1	0	0	
+Lib/Cohomology/Etale/AcyclicTests	2	0	0	
+Lib/PadicHodge/Crystalline/PairingDefs	1	1	17	pruneA=1
+New/Endgame/LongForms	1	0	0	
+Lib/Shimura/Uniformisation/LieExponential	2	0	0	
+Lib/Adelic/Hecke/ClassMean	1	0	0	
+Lib/Weil/Construction/ThetaFunctional	3	0	0	
+New/RealPlace/FloorKernels	1	0	0	
+Lib/GaloisRep/Pseudocharacter/SemisimpleReps	2	0	0	
+New/Filling/Setup	1	0	0	
+Lib/DiscreteSeries/Holomorphic/HolomorphicMinor	1	0	0	
+Lib/Cohomology/ProperBaseChange/FieldExtension	1	0	0	
+Lib/Adelic/Unitary/CongruenceLevel	1	0	0	
+Lib/General/LinearAlgebra/ColumnLattices	2	0	0	
+New/TwistedHecke/Counting	2	1	7	wrapexact=1
+Lib/PadicComparison/Crystalline/TestGenericFibre	1	0	0	
+Lib/Cohomology/Etale/ContinuityAtlas	1	0	0	
+New/Rows/SparseThetaSum	1	0	0	

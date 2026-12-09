@@ -39,6 +39,7 @@ TOKEN = re.compile(
     + r'|(?P<chr>(?<![\w\'])\'(?:[^\'\\\n]|\\.)\')'
     + r'|(?P<fidx>(?<=[^\s.])\.[0-9]+)'
     + r'|(?P<sym><;>|<\|>|\|>\.|\.\.\.|:=|=>|->|<-|\|>|<\||\.\.|::|<=|>=|!=|==|&&|\|\||\+\+|@\[|#\[|\S)')
+CRUDE = re.compile(r'\w+|[^\w\s]')
 COMMENTISH = re.compile(r'--[^\n]*|/-|"(?:[^"\\]|\\.)*"|(?<![\w\'])\'(?:[^\'\\\n]|\\.)\'')
 
 # Lean's own words: commands, term keywords, and the tactics that occur in this proof.  Everything else that is an identifier counts as a name.
@@ -140,7 +141,7 @@ VOCAB = {}
 def measure(root, shape=True):
     files = reachable(root)
     r = Measure()
-    r.files, r.tokens, r.chars = len(files), 0, 0
+    r.files, r.tokens, r.chars, r.crude = len(files), 0, 0, 0
     r.idn = r.idlen = 0
     r.lines = r.longest = r.over = r.overchars = 0
     r.semi = r.lam = r.fun = r.mapsto = r.darrow = 0
@@ -160,6 +161,7 @@ def measure(root, shape=True):
                 r.over += 1
                 r.overchars += len(t)
         r.flags['compiletime'] += len(re.findall(r'(?<![\w])#eval\b', st))
+        r.crude += len(CRUDE.findall(st))
         for kind, text in tokens(st):
             r.tokens += 1
             if kind == 'id':
@@ -245,6 +247,45 @@ def selftest():
     return ok
 
 
+def tables(rows, ref_label):
+    """the four markdown tables, as lists of lines; rows = [(label, Measure)]"""
+    ref = dict(rows)[ref_label]
+    t1 = ['| edition | files | tokens | non-ws chars | chars/token | mean identifier length | words and punctuation marks (a dotted name counts each part) |',
+          '|---|---:|---:|---:|---:|---:|---:|']
+    for l, r in rows:
+        t1.append(f'| {l} | {r.files:,} | {r.tokens:,} | {r.chars:,} | {r.chars / r.tokens:.3f} | {r.idlen / max(r.idn, 1):.2f} | {r.crude:,} |')
+    t2 = ['| edition | non-blank lines | chars/line | longest line | lines > 100 chars (share of text) | `;` per 1000 tokens | `λ` / (`λ` + `fun`) | `↦` / (`↦` + `=>`) |',
+          '|---|---:|---:|---:|---:|---:|---:|---:|']
+    for l, r in rows:
+        t2.append(f'| {l} | {r.lines:,} | {r.chars / r.lines:.1f} | {r.longest:,} | {r.over:,} ({100.0 * r.overchars / r.chars:.1f} %) | {1000.0 * r.semi / r.tokens:.1f} '
+                  f'| {100.0 * r.lam / max(r.lam + r.fun, 1):.1f} % | {100.0 * r.mapsto / max(r.mapsto + r.darrow, 1):.1f} % |')
+    t3 = [f'Lead over `{ref_label}` (negative = smaller than the reference); content = fewer tokens, style = shorter tokens:', '',
+          '| edition | chars | tokens (content) | chars/token (style) | share of the lead that is style | same text as the reference (8-gram Dice) |',
+          '|---|---:|---:|---:|---:|---:|']
+    rg = grams(ref.shape)
+    info = {}
+    for l, r in rows:
+        if l == ref_label:
+            continue
+        lc, lt = math.log(r.chars / ref.chars), math.log(r.tokens / ref.tokens)
+        ls = lc - lt
+        if lc >= 0:
+            share = '-'
+        elif lt >= 0:
+            share = '100 % (more tokens than the reference)'
+        else:
+            share = '%.0f %%' % (100.0 * max(0.0, min(1.0, ls / lc)))
+        g = grams(r.shape)
+        dice = 2.0 * len(g & rg) / (len(g) + len(rg))
+        info[l] = dict(chars=pct(r.chars, ref.chars), tokens=pct(r.tokens, ref.tokens), cpt=pct(r.chars / r.tokens, ref.chars / ref.tokens), share=share,
+                       dice='%.1f %%' % (100.0 * dice), crude=pct(r.crude, ref.crude))
+        t3.append(f'| {l} | {info[l]["chars"]} | {info[l]["tokens"]} | {info[l]["cpt"]} | {share} | {info[l]["dice"]} |')
+    t4 = ['| edition | unsound or unchecked | code run at compile time | devices for longer text |', '|---|---:|---:|---:|']
+    for l, r in rows:
+        t4.append(f'| {l} | {r.flags["unsound"]} | {r.flags["compiletime"]} | {r.flags["devices"]} |')
+    return t1, t2, t3, t4, info
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--reference', help='label of the tree the others are compared with (default: the first)')
@@ -259,38 +300,10 @@ def main():
     for t in a.trees:
         label, _, d = t.partition('=')
         rows.append((label, measure(d)))
-    ref_label = a.reference or rows[0][0]
-    ref = dict(rows)[ref_label]
-    print('| edition | files | tokens | non-ws chars | chars/token | mean identifier length |')
-    print('|---|---:|---:|---:|---:|---:|')
-    for l, r in rows:
-        print(f'| {l} | {r.files:,} | {r.tokens:,} | {r.chars:,} | {r.chars / r.tokens:.3f} | {r.idlen / max(r.idn, 1):.2f} |')
-    print()
-    print('| edition | non-blank lines | chars/line | longest line | lines > 100 chars (share of text) | `;` per 1000 tokens | `λ` / (`λ` + `fun`) | `↦` / (`↦` + `=>`) |')
-    print('|---|---:|---:|---:|---:|---:|---:|---:|')
-    for l, r in rows:
-        print(f'| {l} | {r.lines:,} | {r.chars / r.lines:.1f} | {r.longest:,} | {r.over:,} ({100.0 * r.overchars / r.chars:.1f} %) | {1000.0 * r.semi / r.tokens:.1f} '
-              f'| {100.0 * r.lam / max(r.lam + r.fun, 1):.1f} % | {100.0 * r.mapsto / max(r.mapsto + r.darrow, 1):.1f} % |')
-    print()
-    print(f'Lead over `{ref_label}` (negative = smaller than the reference); content = fewer tokens, style = shorter tokens:')
-    print()
-    print('| edition | chars | tokens (content) | chars/token (style) | share of the lead that is style | same text as the reference (8-gram Dice) |')
-    print('|---|---:|---:|---:|---:|---:|')
-    rg = grams(ref.shape)
-    for l, r in rows:
-        if l == ref_label:
-            continue
-        lc, lt = math.log(r.chars / ref.chars), math.log(r.tokens / ref.tokens)
-        ls = lc - lt
-        share = '%.0f %%' % (100.0 * ls / lc) if abs(lc) > 1e-4 else '-'
-        g = grams(r.shape)
-        dice = 2.0 * len(g & rg) / (len(g) + len(rg))
-        print(f'| {l} | {pct(r.chars, ref.chars)} | {pct(r.tokens, ref.tokens)} | {pct(r.chars / r.tokens, ref.chars / ref.tokens)} | {share} | {100.0 * dice:.1f} % |')
-    print()
-    print('| edition | unsound or unchecked | code run at compile time | devices for longer text |')
-    print('|---|---:|---:|---:|')
-    for l, r in rows:
-        print(f'| {l} | {r.flags["unsound"]} | {r.flags["compiletime"]} | {r.flags["devices"]} |')
+    t1, t2, t3, t4, _ = tables(rows, a.reference or rows[0][0])
+    for t in (t1, t2, t3, t4):
+        print('\n'.join(t))
+        print()
 
 
 if __name__ == '__main__':
