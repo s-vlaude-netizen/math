@@ -563,6 +563,12 @@ def prune_spans(text, comps, prefs):
             if not name or name.startswith(('(', '[', '@')): continue
             if name.split('.')[-1] not in comps: spans.append(('A', t.start(), t.end()))
     if re.search(r"(?m)^[ \t]*export\b", text): return spans         # an `export` alias is resolved through the opens and the certificate cannot see it
+    # an `open` word is usually relative (`open CategoryTheory Limits` opens `CategoryTheory.Limits`), while `prefs` holds full names:
+    # a word counts as used when it is a dotted suffix of some referenced prefix
+    sfx = set()
+    for p in prefs:
+        cs = p.split('.')
+        for i in range(len(cs)): sfx.add('.'.join(cs[i:]))
     for m in re.finditer(r"(?m)^open\b([^\n]*)", text):
         body = m.group(1)
         words = body.split()
@@ -571,7 +577,8 @@ def prune_spans(text, comps, prefs):
         pos = m.start(1)
         for w in re.finditer(r"\S+", body):
             if w.group(0) in ('in',): continue
-            if w.group(0) not in prefs: spans.append(('O', pos + w.start(), pos + w.end()))
+            word = w.group(0)[7:] if w.group(0).startswith('_root_.') else w.group(0)
+            if word not in sfx: spans.append(('O', pos + w.start(), pos + w.end()))
     return spans
 
 def apply_spans(text, spans):
