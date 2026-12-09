@@ -270,6 +270,84 @@ def scan_inline(text):
     return out
 
 
+def scan_nc(text):
+    """a `noncomputable section` line (no name, column 0): Lean compiles every definition that can be compiled, also without the section, so the line is dead weight in a
+    file where every definition compiles.  One edit per such line; a definition that does need it makes the compile fail and the edit is rejected."""
+    return [(m.start(), m.end(), '', 'ncsec') for m in re.finditer(r'(?m)^noncomputable section[ \t]*\n', code_mask(text))]
+
+
+def load_ncdef(path):
+    """module path -> last name components of the definitions Lean can compile although they are marked noncomputable (NcDefs.lean)"""
+    d = collections.defaultdict(set)
+    for l in open(path, encoding='utf-8'):
+        p = l.rstrip('\n').split('\t')
+        if len(p) == 3 and p[2] == '1':
+            d[p[0].replace('.', '/')].add(p[1].split('.')[-1])
+    return d
+
+
+def scan_ncdef(text, names):
+    """`noncomputable def/abbrev/instance` of a definition that Lean can compile after all (`names`: last components of such constants in this module): the modifier goes"""
+    mask = code_mask(text)
+    anon = any(n.startswith('inst') for n in names)
+    edits = []
+    for m in re.finditer(r"(?<![\w.'])noncomputable[ \t]+(def|abbrev|instance)\b(?:[ \t]+([^\s:\[({]+))?", mask):
+        nm = m.group(2)
+        ok = (nm.split('.')[-1] in names) if nm else (m.group(1) == 'instance' and anon)
+        if ok:
+            edits.append((m.start(), m.start(1), '', 'ncdef'))
+    return edits
+
+
+SETOPT_KEEP = re.compile(r'(linter|warning|pp|trace|diagnostics|profiler)\b')
+
+
+def scan_setopt(text):
+    """`set_option X V` as a line of its own, or `set_option X V in` in front of a command: the compile says whether it is needed (options that only silence warnings are kept)"""
+    mask = code_mask(text)
+    return [(m.start(), m.end(), '', 'setopt')
+            for m in re.finditer(r"(?m)^set_option[ \t]+([\w.]+)[ \t]+[\w.]+(?:[ \t]+in)?[ \t]*(?:\n|(?=\S))", mask)
+            if not SETOPT_KEEP.match(m.group(1))]
+
+
+ETA_BAD = {'by', 'fun', 'at', 'with', 'then', 'else', 'from', 'do', 'if', 'in', 'show', 'have', 'let', 'exact', 'exacts', 'intro', 'intros', 'match', 'calc', 'using', 'simp',
+           'rw', 'apply', 'refine', 'omega', 'norm_num', 'linarith', 'positivity', 'grind', 'aesop', 'decide', 'trivial', 'ring', 'tauto', 'cases', 'rcases', 'obtain',
+           'constructor', 'ext', 'funext', 'congr', 'gcongr', 'bound', 'use', 'induction', 'nlinarith', 'field_simp', 'simpa', 'norm_cast', 'push_cast', 'split', 'subst',
+           'specialize', 'unfold', 'change', 'left', 'right', 'exfalso', 'contradiction', 'push_neg', 'rintro', 'refine'}
+
+
+def scan_eta(text):
+    """`fun x ↦ f x` -> `f` (`f` an identifier that does not mention `x`; the lambda must be the whole of its enclosing term), the parentheses around it going too"""
+    mask = code_mask(text)
+    edits = []
+    pat = re.compile(r"(?<![\w.'])fun[ \t]+(\w+)[ \t]*(?:=>|↦)[ \t\n]*([A-Za-z_][\w.'₀-₉]*)[ \t]+(\w+)(?![\w.'])")
+    for m in pat.finditer(mask):
+        x, head, arg = m.group(1), m.group(2), m.group(3)
+        if arg != x or head == x or head.split('.')[0] == x or head in ETA_BAD:
+            continue
+        s0, e0 = m.start(), m.end()
+        j = e0
+        while j < len(mask) and mask[j] in ' \t':
+            j += 1
+        nxt = mask[j:j + 1]
+        if nxt not in (')', ',', ']', '⟩', '}', '\n', ''):
+            continue
+        if nxt == '\n':
+            ls = text.rfind('\n', 0, s0) + 1
+            ind = len(text[ls:]) - len(text[ls:].lstrip(' '))
+            m2 = re.match(r'\s*\n([ \t]*)\S', mask[j:])
+            if m2 and len(m2.group(1)) > ind:
+                continue                        # the next line may go on with an argument
+        k = s0
+        while k > 0 and mask[k - 1] in ' \t':
+            k -= 1
+        if mask[k - 1:k] == '(' and nxt == ')':
+            edits.append((k - 1, j + 1, head, 'eta'))
+        else:
+            edits.append((s0, e0, head, 'eta'))
+    return edits
+
+
 def enclosing_bracket(text, off, limit=6000):
     depth, i = 0, off - 1
     while i >= 0 and off - i < limit:
@@ -613,10 +691,20 @@ def work_pass2(job):
     os.makedirs(LOGDIR, exist_ok=True)
     log = open(os.path.join(LOGDIR, rel.replace('/', '__') + '.pass2.log'), 'a')
     n_edits, done_all, tries_all = 0, [], 0
-    for phase in ('wrap', 'prune', 'inline'):          # cheapest and most often accepted first; `inline` (a `have` replaced by its value) fails most often
+    for phase in ('nc', 'ncdef', 'setopt', 'wrap', 'eta', 'prune', 'inline'):          # cheapest and most often accepted first; `inline` (a `have` replaced by its value) fails most often
         if phase not in kinds:
             continue
-        if phase == 'inline':
+        if phase == 'nc':
+            ok = os.environ.get('LINTFIX_NC_OK')          # file with the modules whose build has no constant marked noncomputable (NcInfo.lean): only they can drop the section
+            edits = scan_nc(text) if not ok or rel in {l.strip() for l in open(ok, encoding='utf-8')} else []
+        elif phase == 'ncdef':
+            nd = os.environ.get('LINTFIX_NCDEF')
+            edits = scan_ncdef(text, load_ncdef(nd).get(rel, set())) if nd else []
+        elif phase == 'setopt':
+            edits = scan_setopt(text)
+        elif phase == 'eta':
+            edits = scan_eta(text)
+        elif phase == 'inline':
             edits = scan_inline(text)
         elif phase == 'wrap':
             edits = scan_wrap(text) + scan_only(text)
@@ -632,7 +720,7 @@ def work_pass2(job):
             continue
         n_edits += len(edits)
         rej = []
-        acc, tries = group_test(golf, path, text, edits, rel, log, [], {'wrap': 8, 'prune': 10, 'inline': 4}[phase], post=cleanup_empty, rej=rej)
+        acc, tries = group_test(golf, path, text, edits, rel, log, [], {'nc': 1, 'ncdef': 4, 'setopt': 6, 'wrap': 8, 'eta': 6, 'prune': 10, 'inline': 4}[phase], post=cleanup_empty, rej=rej)
         tries_all += tries
         done = [edits[i] for i in acc]
         if stats_path:
