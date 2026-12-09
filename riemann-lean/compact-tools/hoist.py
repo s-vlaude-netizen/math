@@ -375,20 +375,20 @@ def verify(path, rel, text, cands, toks, ds, log, budget=10):
 
 
 def work(job):
-    path, rel, out = job
+    path, rel, out, kind = job
     import io
     text = open(path, encoding='utf-8').read()
     log = io.StringIO()
     if ts.strip_comments(text) != text:
         return rel, 0, 0, 0, 'has comments'
-    toks, ds, cands = prepare(text)
+    toks, ds, cands = prepare(text, 1, kind)
     if not cands:
         return rel, 0, 0, 0, 'no candidates'
     acc, tries = verify(path, rel, text, cands, toks, ds, log)
     saved = sum(c['save'] for c in acc)
     if acc:
         new = apply_edits(text, edits_for(text, toks, ds, acc))
-        dst = os.path.join(out, rel + '.lean')
+        dst = path if out is None else os.path.join(out, rel + '.lean')
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, 'w', encoding='utf-8').write(new)
         got = check_tokens(text, new)
@@ -402,7 +402,8 @@ def main():
     ap.add_argument('src')
     ap.add_argument('--min', type=int, default=1)
     ap.add_argument('--show', type=int, default=0)
-    ap.add_argument('--out', default=None, help='run: folder that receives the accepted files (same layout as SRC)')
+    ap.add_argument('--out', default=None, help='run: folder that receives the accepted files (same layout as SRC); without it the files of SRC are changed in place')
+    ap.add_argument('--kind', choices=['hoist', 'omit'], default='hoist')
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--only', default=None, help='run/show: only this module, e.g. Lib.Shimura.IntegralModel.NeatLevel')
     ap.add_argument('--results', default=None)
@@ -412,7 +413,7 @@ def main():
     if a.cmd == 'show':
         p = files[a.only]
         text = open(p, encoding='utf-8').read()
-        toks, ds, cands = prepare(text)
+        toks, ds, cands = prepare(text, 1, a.kind)
         new = apply_edits(text, edits_for(text, toks, ds, cands))
         import difflib
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), new.splitlines(True), a.only, a.only + ' (hoisted)', n=1))
@@ -420,9 +421,13 @@ def main():
         return
     if a.cmd == 'run':
         import multiprocessing
-        out = os.path.expanduser(a.out)
+        out = os.path.expanduser(a.out) if a.out else None
         mods = [m for m in files if (a.only is None or m == a.only)]
-        jobs = [(files[m], m.replace('.', '/'), out) for m in mods]
+        done_before = set()
+        if a.results and os.path.exists(os.path.expanduser(a.results)):
+            done_before = {l.split('\t')[0] for l in open(os.path.expanduser(a.results), encoding='utf-8')}
+        jobs = [(files[m], m.replace('.', '/'), out, a.kind) for m in mods if m.replace('.', '/') not in done_before]
+        print(f'{len(jobs)} files to do ({len(done_before)} done before)', flush=True)
         res = []
         with multiprocessing.Pool(a.jobs) as pool:
             for r in pool.imap_unordered(work, jobs):
@@ -439,7 +444,7 @@ def main():
         text = open(p, encoding='utf-8').read()
         if ts.strip_comments(text) != text:
             continue
-        toks, ds, cands = prepare(text, a.min)
+        toks, ds, cands = prepare(text, a.min, a.kind)
         s = sum(c['save'] for c in cands)
         sc = sum(c['save'] for c in cands if c['contiguous'])
         if cands:
