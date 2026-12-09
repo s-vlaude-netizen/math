@@ -1,4 +1,3 @@
-import New.Seesaw.MovedVacuumComb
 import New.Forms.AuxiliaryPair
 import New.Exchange.CrudeModularData
 noncomputable section

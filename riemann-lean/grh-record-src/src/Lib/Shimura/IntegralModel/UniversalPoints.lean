@@ -13,7 +13,7 @@ lemma exists_level_conj_mem (h : 𝔑 ≠ 0) (s : Finset ((𝓞 E)⁰ × GUPlus 
     (isOpen_congruenceGL_span (coe_ne_zero x.1))).mem_nhds (by simp))))
   ⟨⟨M, by simpa⟩, by
     simp_all [levelGU]; rintro _ _ _ ⟨a, b⟩ s k c d
-    simp [mul_mem, inv_mem, *, (H k d).2 _ _ _ _ s]⟩
+    simp [mul_mem, *, (H k d).2 _ _ _ _ s]⟩
 abbrev NonzeroTorsion n := {s : torsionBy _ (AdelicTorsion E n) 𝔪.1 // s ≠ 0}
 instance finite_torsionBy :
   Finite (torsionBy _ (AdelicTorsion E n) 𝔪.1) := Nat.finite_of_card_ne_zero

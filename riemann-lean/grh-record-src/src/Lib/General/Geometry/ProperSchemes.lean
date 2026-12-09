@@ -22,7 +22,7 @@ lemma exists_finiteType_atlas [IsProper s] : ∃ T a, @LocallyOfFiniteType _ X a
 lemma isProperOver_pointsToBase [IsProper s] :
   IsProperOver (pointsToBase s) := have := X.isSeparated_iff.2 (comp_from s ▸ {})
   ⟨fun C ⟨x⟩ ⟨y⟩ ↦ (exists_ideal_le_ker_iff_factors (diag X) (lift ..)).imp (by
-    intros; simp_all [prod.hom_ext_iff, lift_fst, lift_snd]; exact ULift.up_inj),
+    intros; simp_all [prod.hom_ext_iff]; exact ULift.up_inj),
                                     (exists_finiteType_atlas s).imp fun _ ⟨a, _, H⟩ ↦
     ⟨⟨a⟩, fun O z h ↦ ((IsProper.eq_valuativeCriterion.le _ _ s ‹_›).1.1.1 ⟨O, _, z.1,
     map (ofHom (.codRestrict _ _ h)), ⟨homEquiv.injective (by aesop)⟩⟩).elim fun ⟨⟨l⟩, _⟩ ↦

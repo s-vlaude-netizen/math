@@ -1,6 +1,5 @@
 import New.Columns.TwistedHeckeType
 import New.Seesaw.StandardLatticeLevel
-import New.Trace.LabelRigidity
 import New.Filling.FillingAdmissible
 import New.Seesaw.LinesStep
 namespace Data

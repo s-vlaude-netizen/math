@@ -95,5 +95,5 @@ lemma hasDerivAt_det {γ : ℝ → Matrix n n ℂ} {Y s} (e : γ s = 1) (h : Has
     HasDerivAt (γ · |>.det) Y.trace s := ((ContinuousMultilinearMap.hasFDerivAt ⟨(@detRowAlternating
     n _ _ ℂ _).1.restrictScalars ℝ, continuous_id.matrix_det⟩ _).comp_hasDerivAt s h).congr_deriv
     (by erw [_root_.sum_apply, ← _root_.funext fun _ ↦ cramer_transpose_apply ..]; aesop)
-lemma pderiv_comm {σ} a b (p : MvPolynomial σ B) : (p.pderiv b).pderiv a = (p.pderiv a).pderiv
-    b := by ext; simp [MvPolynomial.coeff_pderiv, Finsupp.single_apply]; grind
+lemma pderiv_comm {σ} a b (p : MvPolynomial σ B) :
+    (p.pderiv b).pderiv a = (p.pderiv a).pderiv b := MvPolynomial.pderiv_comm a b p

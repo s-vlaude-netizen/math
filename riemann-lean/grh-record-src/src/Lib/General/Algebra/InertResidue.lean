@@ -1,4 +1,3 @@
-import Lib.Adelic.Adeles.AdeleIdempotent
 import Lib.Weil.Construction.GaussSumSign
 open Nat NumberField StablyUnram FiniteField Ideal Quotient Fint selfAdjoint
 lemma card_selfAdjoint {k} [Field k] [StarRing k] [Finite k] {i : k} (a : i * i = -1) (h :

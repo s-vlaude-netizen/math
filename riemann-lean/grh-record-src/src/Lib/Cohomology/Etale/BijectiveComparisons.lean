@@ -52,7 +52,7 @@ lemma pointMap_id_bijective_of_fullyFaithful (ψ : C ⥤ C') [ψ.Full] [ψ.Faith
   AllBijective (@pointMap _ _ (ψ ⋙ reprBy _) c ⟨𝟙 _⟩ ·) := fun _ ↦
   ULift.map_bijective.2 ((homFromEquiv (.refl _)).bijective.comp ⟨by grind, ψ.map_surjective⟩)
 namespace Comparison
-noncomputable def homOfValue := AddMonoidHom.mk' (fun x ↦
+def homOfValue := AddMonoidHom.mk' (fun x ↦
   freeAbMap u ≫ whiskerLeft _ ((homReprEquiv ..).symm x) ≫ c.coeffHom) (by bound)
 variable {c} {c' : Comparison F' F''} {α : N' ⟶ _ ⋙ N} {α' : N'' ⟶ _}
 lemma IsBijective.trans_iff (h : c'.IsBijective α') {γ} (e : α' ≫ whiskerLeft _ α =

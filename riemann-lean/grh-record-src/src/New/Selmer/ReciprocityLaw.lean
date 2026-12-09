@@ -9,7 +9,7 @@ lemma eq_zero_of_mem_evenClasses {ℓ} [ThePrime ℓ] {E} [Field E] [UnramCMFiel
 open Classical Finset Function NumberField selmerZ1 Subgroup IsCMField
 variable {ℓ} [ThePrime ℓ] {E : Type} [Field E] [UnramCMField E] (r : ℕ) (w : FinPlace E)
 def IsSplitPlace (x : FrobeniusDatum E) := ↑ℓ ∉ x.w.1 ∧ cycCharMod Ω (ℓ ^ r) x.frob = 1
-noncomputable abbrev primeBelowPlus := w.below (maximalRealSubfield E)
+abbrev primeBelowPlus := w.below (maximalRealSubfield E)
 structure IsLaw e (Φ : Set _) (T : Finset _) (z : Gal(Ω/E) → ZMod (ℓ ^ r)) where
   isLocallyConstant : IsLocallyConstant z
   map_conj_mul g a b : cycCharMod Ω (ℓ ^ r) a = 1 → cycCharMod Ω (ℓ ^ r) b = 1 →

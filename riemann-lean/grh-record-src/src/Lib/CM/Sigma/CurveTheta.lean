@@ -139,7 +139,7 @@ lemma CMLattice.exists_latticeModule_eq_scaledIdeal C : ∃ x, latticeModule C =
   have ⟨m, n, h⟩ := mem_lattice.1 (C.5 quadGen_mem_quadInt C.ω₂_mem_lattice)
   ⟨(.mk0 _ (C.indep.ne_zero 0), .mk0 (spanFinset _ {1, ↑m / (⟨quadGen _, (c₀ d).1.2⟩ - ↑n)} id) (by
   simp)), by erw [← C.latticeModule.span_eq, span_span_of_tower]; simp [scaledIdeal, map_span,
-    span_mul_span, image_pair]; grind [show quadGen d ≠ n by simp [quadGen, Complex.ext_iff, ne]]⟩
+    span_mul_span]; grind [show quadGen d ≠ n by simp [quadGen, Complex.ext_iff, ne]]⟩
 lemma CMLattice.exists_latticeModule_eq_scaledIdeal_mul 𝔠 C : ∃ D u, latticeModule D = scaledIdeal d
   (u, 𝔠) * latticeModule C := have ⟨(v, 𝔞), e⟩ := C.exists_latticeModule_eq_scaledIdeal
   (QuadField.exists_latticeModule_eq_scaledIdeal (𝔠 * 𝔞)).imp fun _ ↦

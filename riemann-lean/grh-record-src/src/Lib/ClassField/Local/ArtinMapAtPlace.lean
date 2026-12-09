@@ -193,7 +193,7 @@ lemma exists_localArtin_eq_tameGenerator : ∃ u a, localArtin _ A w u = ⟦⟨_
   use g, (mem_unitGroup_iff ..).2 hg, e, (eq_top_iff' _).1 (eq_top_of_le_card _ (by
     erw [Nat.card_zpowers, Nat.card_units, card_ResField]
     exact let r := _; Nat.le_of_dvd (orderOf_pos r) (p.2 _ ((eq_of_val_sub_lt_one ?N (by rw
-        [pow_right_comm, p.1, one_pow]) (by simp [exp_neg, -inv_exp])
+        [pow_right_comm, p.1, one_pow]) (by simp [-inv_exp])
         (inertia_pow_smul_div h.tameGenerator.2 ?N Y _ ▸ (h.localArtin_tame_symbol u
       (by aesop) (e ▸ map_pow ..) Y).1 (residue_eq_iff_valuation_sub_lt_one.1 (val_inj.2
       (pow_orderOf_eq_one r))))).trans (map_one _))))), hg

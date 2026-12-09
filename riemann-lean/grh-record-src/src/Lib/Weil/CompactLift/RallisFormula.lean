@@ -1,6 +1,3 @@
-import Lib.Shimura.IntegralModel.NeatLevel
-import Lib.LocalGL.Green.LabelIdempotents
-import Lib.CM.FormalGroup.FormalHeight
 import Lib.Weil.Periods.BesselIntegral
 import Lib.SiegelWeil.RallisInner.SharpData
 import Lib.SiegelWeil.Mass.MassRatio

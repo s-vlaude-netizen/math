@@ -43,7 +43,7 @@ lemma exists_val_coeff_le_val_eval {K σ n} [Field K] [IsAlgClosed K] (v : Valua
     choose! k w _ using Set.exists_upper_bound_image f.support
       (v.valuationSubring.valuation ∘ f.coeff) (by simp)
     use f.coeff k, MvPolynomial.monomial k 1 + ∑ n ∈ f.support \ {k}, MvPolynomial.monomial n (w n)
-    simp_all [coeff_sum, MvPolynomial.ext_iff]; use ⟨k, by simp⟩, by grind)
+    simp_all [MvPolynomial.ext_iff]; use ⟨k, by simp⟩, by grind)
   have := ((of_isIntegrallyClosedIn K).of_surjective
     (@residue_surjective v.valuationSubring _ _)).isAlgClosed
   peel residue_surjective.comp_left.exists.1 (not_forall.1 (finprod_ne_zero hg ∘ funext))

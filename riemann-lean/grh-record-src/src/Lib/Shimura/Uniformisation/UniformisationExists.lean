@@ -58,7 +58,7 @@ lemma eq_pull_zero_section c (h : pull (f ▷ A').1 c = 0) : c = pull (A₁ ◁ 
   have ⟨r, hr⟩ := (H (y ▷ _) rfl).exists_eq_mul (H (x ▷ _) (by aesop)).1
   have H j a h := (hr j _ (lift (𝟙 (mk s)) a).1 h).trans congr($(hasConstFunctions_of_isPullback
     (.paste_horiz (.flip
-    (.of_hasPullback ..)) hp) r _ _ (lift (𝟙 _) z).1 (by simp [Limits.pullback.lift_fst])) * _)
+    (.of_hasPullback ..)) hp) r _ _ (lift (𝟙 _) z).1 (by simp)) * _)
   simp_all [← comp_left, -lift_left]; grind
 lemma pairing_eq_of_fpqc_cover {c c'} a (b : _ ⟶ B) [IsAdditive b] a' (b' : A' ⟶ B') [IsAdditive b']
   (h : ∀ ⦃T⦄ (x : T ⟶ A) y, pairing c (x ≫ f ≫ a) (y ≫ b) =

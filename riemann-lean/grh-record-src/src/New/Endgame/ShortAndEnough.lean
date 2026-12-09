@@ -15,26 +15,15 @@ def Data.mainAsk :=
   D.a * (log D.a - 1 - chowlaSelbergConst P.d - (∑ τ, (D.nominalWeight τ).log) / D.f)
 def Data.remainder := ∑ τ ∈ D.tops, (D.primeSum D.a τ - D.mainAsk)
 lemma Data.heightPerRow_le : D.heightPerRow ≤ D.mainHeight - D.m * D.remainder + D.budget := by
-  set w := (∑ τ, (D.nominalWeight τ).log) / D.f
-  set G := (D.gProd * D.rootDisc / (2 * π)).log with hG
-  have stirling : log D.a.factorial ≤ D.a * log D.a - D.a + (1 + log D.a / 2) := by
-    have S := log_stirlingSeq'_antitone D.a.pred.zero_le
-    simp [log_stirlingSeq_formula, log_div, log_mul, log_sqrt, (HasLogBound.pos D).ne',
-      (D.nat_le_of_hasLogBound : 1 ≤ D.a)] at S
-    bound
-  have excess : D.jetSize D.a - D.mainAsk ≤ D.a * (w + G) + (1 + log D.a / 2) := by
-    simp [jetSize, mainAsk, hG, bigOmega, log_div, log_mul, (HasLogBound.pos D).ne']
-    bound
-  have level : D.m * (w + G) - (G + 15 / 2 * D.logB) ≤
-    log D.N := by grind [D.log_N_mem_window.1, logLevelTarget]
-  calc D.heightPerRow = D.mainHeight - D.m * D.remainder + #_ *
-      (D.m * (D.jetSize D.a - D.mainAsk) - D.a * log D.N) := by
-        simp [heightPerRow, mainHeight, remainder]
-        ring
-    _ ≤ D.mainHeight - D.m * D.remainder + #D.tops * (D.m * (_ + (1 + log D.a / 2)) -
-        D.a * (_ - (G + _))) := by bound
-    _ = _ + #D.tops * (D.m * (1 + log D.a / 2) + D.a * (G + 15 / 2 * D.logB)) := by ring
-    _ ≤ _ := add_le_add_right D.le_of_hasLogBound _
+  have stirling := log_stirlingSeq'_antitone D.a.pred.zero_le
+  simp [log_stirlingSeq_formula, log_div, log_mul, log_sqrt, (HasLogBound.pos D).ne',
+    (D.nat_le_of_hasLogBound : 1 ≤ D.a)] at stirling
+  have err : (#D.tops : ℝ) * (D.m * (1 + log D.a / 2) + D.a *
+      (log (D.gProd * D.rootDisc / (2 * π)) + 15 / 2 * D.logB)) ≤ D.budget := D.le_of_hasLogBound
+  grw [heightPerRow, ← D.log_N_mem_window.1]
+  simp [mainHeight, remainder, mainAsk, jetSize, logLevelTarget,
+    bigOmega, log_div, log_mul, (HasLogBound.pos D).ne'] at err ⊢
+  linear_combination (#D.tops * (D.m : ℝ)) * stirling + err
 lemma Data.abs_mainHeight_add_remainder_le : |D.mainHeight| + D.m * |D.remainder| ≤
   D.b ^ 2 * D.x ^ 99 := by
   have := D.hasLogUpper_of_abs_le (by grind [c, sum_nonneg] : |chowlaSelbergConst P.d| ≤ P.c)
@@ -50,21 +39,13 @@ lemma Data.remainder_eq : D.remainder = D.a * (#D.thick *
     rw [card_filter, tops, sum_filter, ← (Equiv.divRight (D.placeOfInt (-ν))).sum_comp]
     simp +contextual [← sum_filter, lambdaClass, filter_inter, Unique.eq_default,
       placeClass_of_thick, @eq_comm _ˣ (-1), apply_ite card, div_eq_one, Set.indicator]
-  have asks : ∑ τ ∈ D.tops, D.primeSum D.a τ = D.a * (#D.thick * (primeError P.d P.N₀ D.x -
-    primeError P.d P.N₀ D.x₁) + #D.tops * primeError P.d 1 D.x₁ + (#D.thick *
-    ((D.logX - D.logX₁) / P.N₀.totient) + #D.tops * (D.logX₁ - 1 - chowlaSelbergConst P.d))) := by
-    simp [A, @sum_ite D.Φ, filter_not, cast_card_sdiff, sub_mul, re_logDerivMean_one, ← mul_sum,
-      primeSum, nominalWeight, D.tops.sum_comm, primeError_eq_sum D.a D.logX₁.exp_pos
-      D.le_of_hasLogBound, primeError_eq_sum D.a D.logX.exp_pos D.le_of_hasLogBound, div_ite,
-      sub_ite, apply_ite posPart, ← sum_div]
-    field [(HasLogBound.pos D).ne']
-  have main : #D.tops * D.mainAsk = D.a * (#D.thick * ((D.logX - D.logX₁) / P.N₀.totient) +
-      #D.tops * (D.logX₁ - 1 - chowlaSelbergConst P.d)) := by
-    simp [mainAsk, nominalWeight, apply_ite, log_div, (HasLogBound.pos D).ne', sum_ite, filter_not,
-      cast_card_sdiff, card_infinitePlace_E, show #D.tops = _ by apply card_placeClass_eq]
-    field [(HasLogBound.pos D).ne']
-  simp [*, remainder]
-  ring
+  simp [remainder, mainAsk, A, @sum_ite D.Φ, filter_not, cast_card_sdiff, sub_mul,
+    re_logDerivMean_one, ← mul_sum, primeSum, nominalWeight, D.tops.sum_comm,
+    primeError_eq_sum D.a D.logX₁.exp_pos D.le_of_hasLogBound,
+    primeError_eq_sum D.a D.logX.exp_pos D.le_of_hasLogBound, div_ite, sub_ite, apply_ite posPart,
+    apply_ite log, log_div, (HasLogBound.pos D).ne', ← sum_div]
+  simp [card_infinitePlace_E, show #D.tops = _ by apply card_placeClass_eq]
+  field [(HasLogBound.pos D).ne']
 def Data.scaledInclusion := D.seesaw.choose.1 • D.ramifiedColumns.subtype
 abbrev Data.projectedPoincare (s : D.G) : D.ramifiedColumns →ₗ[ℂ] D.rows :=
   D.goodProjTranslate s ∘ₗ D.poincare ∘ₗ D.scaledInclusion

@@ -51,7 +51,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
       r ᵥ* posProj s = 0 := by simp +contextual [funext_iff, posProj, *]
     convert k (U.of IsHermInvolution.isUnit (1 + (conj η - 1) • vecMulVec (star r) r) ?_)
       (ext ?_) ?_ _
-    any_goals simp [← Matrix.ext_iff, signMatrix_eq_posProj_sub, *] <;> clear * - h0 <;> grind
+    any_goals simp [← Matrix.ext_iff, signMatrix_eq_posProj_sub, *] <;> grind
     rw [realPairWeil_apply_apply, weilRep_heisOp, ← map_smul, ← realPairWeil_apply_apply,
       ← vacVector, ← polyVector_one, realPairWeil_polyVector,
       Fintype.prod_eq_single τ, map_smul]; congr! 3

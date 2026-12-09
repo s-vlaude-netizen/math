@@ -208,7 +208,7 @@ lemma exists_pel n {d E} [Field E] [NumberField E] [IsCMField E] [HasQuadSubfiel
     obtain ⟨⟨C, p, -, _, b, -, -, h⟩, ⟨γ, -, i, k, -⟩, μ, e⟩ :=
       exists_hasFundDomain_toAdele (E := E), ‹StablyUnram E›.exists_i_c₀,
       IsDedekindDomain.exists_add_spanSingleton_mul_eq (@coeIdeal_le_one (𝓞 F) _ _ F _ _ (span
-      {↑s})) (by simp [spanSingleton_eq_zero_iff, s]) (dual_ne_zero ℤ ℚ one_ne_zero)
+      {↑s})) (by simp [s]) (dual_ne_zero ℤ ℚ one_ne_zero)
     choose c a o e' using by simpa [mem_add, mem_singleton_mul, -Subtype.exists] using one_le.1 e.ge
     obtain ⟨⟨μ, hμ, rfl⟩, y, h, -⟩ := (coeIdeal_differentIdeal ..).ge (spanSingleton_le_iff_mem.1 ((
       le_div_iff_mul_le (by simp)).2 (e ▸ le_add_self))), h ((Φ · (a * γ / 2 / s) - ⟨0, C + C⟩), 0)

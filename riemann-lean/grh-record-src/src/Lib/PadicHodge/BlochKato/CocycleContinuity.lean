@@ -25,7 +25,7 @@ lemma IsPotCrys.exists_hodge_basis {ι} [Fintype ι] (h : IsPotCrys ρ) e : ∃ 
   simp [L, funext_iff, hodgeMatrix, mulVec_apply_eq_sum]; field_simp
 open Filter Module LinearMap PadicInt crysCocycles
 variable (a : C →ₗ[R] crysCocycles ρ) [Free ℤ_[p] T]
-@[local simp] noncomputable def extensionRep : Representation R Γ (T × C) := ⟨⟨fun g ↦
+@[local simp] def extensionRep : Representation R Γ (T × C) := ⟨⟨fun g ↦
   ((ρ g).coprod (proj g ∘ₗ (crysCocycles ρ).subtype ∘ₗ a)).prod (snd ..), by
   ext <;> simp; simpa using apply_mul (a _).2 1 1⟩, by
   intros; ext <;> simp [apply_mul (a _).2, add_comm]⟩

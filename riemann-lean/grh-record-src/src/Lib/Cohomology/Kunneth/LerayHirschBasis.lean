@@ -3,7 +3,7 @@ seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
   CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv
   CategoryTheory.Abelian.Ext.mapExactFunctor
 open CategoryTheory Classical CommAlgCat Finsupp IsLocalRing TotalH ObjectProperty
-noncomputable def IdealFamily.ofMaximalIdeal {A} [CommRing A] [IsLocalRing A] :
+def IdealFamily.ofMaximalIdeal {A} [CommRing A] [IsLocalRing A] :
   IdealFamily (ringOf (𝟭 (TestOver A))) :=
   ⟨fun c ↦ (maximalIdeal A).map (algebraMap A c.1), (·.1.1.comp_algebraMap ▸ Ideal.map_map ..)⟩
 variable {ℓ A} [CommRing A] [InvertsPrime A ℓ] {D} [Category D] {g : D ⥤ TestOver A}

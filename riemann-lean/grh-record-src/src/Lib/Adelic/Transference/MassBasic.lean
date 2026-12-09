@@ -1,6 +1,5 @@
 import Lib.Adelic.Adeles.AdditiveCharBasic
 import Lib.Adelic.Reduction.FirstMinimum
-import Lib.Adelic.Reduction.MahlerForms
 open Fintype Function Matrix NumberField PiLp QuotientGroup RealInnerProductSpace Space Submodule U
 section
 variable {E n : Type*} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ}

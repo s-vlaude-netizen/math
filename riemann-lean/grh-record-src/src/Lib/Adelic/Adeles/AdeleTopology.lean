@@ -3,7 +3,6 @@ import Lib.General.Analysis.OstrowskiTaussky
 noncomputable section
 open Nat Set Fact IsIntegralClosure IsLocalRing NumberField RestrictedProduct Valued WithZero
   WithZeroTopology IsDedekindDomain.HeightOneSpectrum integer
-attribute [-simp] multiplicity_eq_one_of_not_finiteMultiplicity
 variable {E : Type*} [Field E] [NumberField E] (w : FinPlace E) (x : 𝔸f E) {a : 𝓞 E}
 lemma residue_eq_iff_valuation_sub_lt_one {F Γ} [Field F] [LinearOrderedCommGroupWithZero Γ] {v :
   Valuation F Γ} {a b : v.valuationSubring} :

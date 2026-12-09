@@ -1,6 +1,6 @@
 import Lib.GaloisRep.LocalGlobal.EigencharCompatibility
 import Lib.Adelic.CuspForms.BaseLevel
-open Nat Pi Algebra Finset Fintype Matrix NumberField Polynomial Valued Finset.Nat Finset.Pi
+open Nat Pi Algebra Finset Fintype Matrix NumberField Polynomial Valued Finset.Nat
 attribute [local simp] algebraMap_eq_smul_one prod_eq_zero_iff mulSingle_apply eval_prod
 variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Field E] [CMType E]
   [Algebra E Ω] [Fintype n] [Nonempty n] {V : Space E n 1} {κ} [V.IsStd] [WeilData E] {w :

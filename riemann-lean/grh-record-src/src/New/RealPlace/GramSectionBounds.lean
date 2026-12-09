@@ -30,7 +30,7 @@ lemma isOpen_openCell : IsOpen 𝔰.openCell :=
 include h
 lemma differentiableAt_sectionMatrix_uncurry (o : W ∈ openCell) :
   DifferentiableAt ℂ (sectionMatrix · ·).uncurry (Z, W) := by
-  repeat erw [differentiableAt_pi] <;> intro
+  repeat erw [differentiableAt_pi]; intro
   have : ∀ i j, Differentiable ℂ (@diagLast 𝔰 · i j) := by simp [diagonal, eq_comm]
   have := mul_lt_mul'' h.2 o.2
   simp_all only [uncurry, sectionMatrix, sectionFrame, sectionCoeff, invCorner,

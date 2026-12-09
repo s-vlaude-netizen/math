@@ -62,5 +62,5 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     ((hs.exists_attached_descent r he' he).2.1 hr A).rec fun a ⟨b, d⟩ ↦ .imp a (.imp (b _) ((d ⟨σ,
     H hσ, (hA.artinAt_trivial_iff_decompGroup_le _).1 D hσ.1⟩).rec fun d e ↦ .imp (e _) (d ▸ ·)))
     (ih hf' he' r B ⟨h₁.map _, hχ, h₃, hl⟩ hq ⟨B, hg.2, hσ, φ, algebraMap _ _ π, _, _, k,
-    (e · ▸ rfl), by simp [w, B.isUniformiser_iff, hA.isUniformiser_iff.1, *, w.3,
-    ← w.valuation_liesOver _, ramificationIdx'_eq_ramificationIdx], hz⟩)
+    (e · ▸ rfl), by simp [w, B.isUniformiser_iff, hA.isUniformiser_iff.1, *,
+    ← w.valuation_liesOver _], hz⟩)

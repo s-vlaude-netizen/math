@@ -21,7 +21,7 @@ lemma stdLevelIndex_lastResLevel_eq : ∃ C, ∃ k : ℤ, ∀ ϑ :
     card_levelModulus_resRing, card_GL_levelModulus, field, card_ResField,
     relIndex_levelOf, Nat.card_pi, index_pi_univ, div_pow,
     prod_eq_zero_iff, zpow_sub₀, zpow_add₀, zpow_mul, prod_pow,
-    -Nat.card_eq_fintype_card, Bool.cond_false, -Bool.cond_eq_ite,
+    -Nat.card_eq_fintype_card, Bool.cond_false,
     @univ_eq_empty (D.levelPlaces .one).TwistIndex _ ⟨nofun⟩]
   field_simp [prod_eq_zero_iff, NeZero.ne]; ring!
 lemma inner_iotaAtLevel x y : let u := weightedChain (D.triangleOrder false) (D.triLift _) ϑ 0 D.m;

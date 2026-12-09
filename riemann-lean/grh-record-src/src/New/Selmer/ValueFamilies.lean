@@ -58,7 +58,7 @@ lemma coprime_q_of_isAuxiliary {I} (c : IsAuxiliary (badPlaces D ℓ) I) :
     ℓ.Coprime (∏ w ∈ I, w.q) ∧ (D.gProd * D.N).Coprime (∏ w ∈ I, w.q) := Nat.coprime_mul_iff_left.1
     (.symm (.prod_left fun w h ↦ (c w h).2.1.coprime_iff_not_dvd.2 ((c w h).1 <| by
     simpa [badPlaces] using w.1.mem_of_dvd ·.natCast w.1.absNorm_mem)))
-@[simp] noncomputable def tameCharOfAuxiliary I (c : IsAuxiliary (badPlaces D ℓ) I) (χ :
+@[simp] def tameCharOfAuxiliary I (c : IsAuxiliary (badPlaces D ℓ) I) (χ :
   tameChars I) : D.TameChar := ⟨_, I, _, χ.2.1, χ.2.2, by grind, (coprime_q_of_isAuxiliary c).2⟩
 lemma invAvatar_eq_of_artinMap_eq [PadicIso ℓ] {τ : D.TameChar} {x} {g : AbsGal D} (H :
   artinMap (AbsGal D) x = g) : τ.invAvatar g = ιℓ

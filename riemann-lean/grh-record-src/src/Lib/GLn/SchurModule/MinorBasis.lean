@@ -17,7 +17,7 @@ lemma PolyRep.exists_minorProduct_basis {Φ J m} [Fintype m] [Fintype J] c τ h 
   use Sigma ι, inferInstance, (B _ <| I _ ·.2), fun R ↦
     have L γ a : HasLeadingTerm (rowExpansion y (sum a fun i (r : R) ↦ r • minorProduct R
       (B γ (I γ i)))) γ (a.sum fun i ↦ (· • minorProduct R (I γ i))) := by simp_all [HasLeadingTerm,
-      sum, coeff_sum, degree_le_iff, not_imp_comm]
+      sum, degree_le_iff, not_imp_comm]
     ⟨.of_ker _ fun a _ ↦ by_contra fun H ↦ ?_, wellFounded_lt.onFun (f := columnOrder.toSyn ∘
     columnOrder.degree ∘ rowExpansion y).fix fun f ih hf ↦ ?_⟩, @fun S t ↦
     rec (nomatch ·.2 y) fun N _ f x ↦ ?_

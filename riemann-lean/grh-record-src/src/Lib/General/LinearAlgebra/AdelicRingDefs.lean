@@ -1,5 +1,4 @@
 import Lib.General.LinearAlgebra.ExtendColumns
-import Lib.General.Analysis.ZpowSum
 noncomputable section
 open Matrix Pi Submodule
 variable {k l m n} [Field k] [Fintype l] [Fintype m] [Fintype n] {x : Matrix m n k}

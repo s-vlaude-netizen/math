@@ -1,5 +1,4 @@
 import Lib.Weil.CompactLift.RallisFormula
-import Lib.Cohomology.Etale.TestRings
 open NumberField Matrix Finset Fintype
 lemma exists_dual_pairing_of_isHCParam {E n} [Field E] [CMType E] [Fintype n] {κ κ' : InfinitePlace
   E → _} {e e' l} [Nonempty n] (h : IsHCParam κ e l) (h' : IsHCParam κ' e' (-l)) : ∃ A : Matrix _

@@ -48,7 +48,7 @@ lemma TwistingData.exists_le_weight_of_mem_deepForms [CharP K T.p] {n r τ F} (h
     F0 (by ext β; simpa [polyOfCoeffs, coeff_sum] using congrArg (·.coeff (exponentOf β)) (by
            simpa [h, x] using congr(($(show x = .comp (eval (x ∘ X)) ι by
            ext <;> simp [ι, apply_ite])) (polyOfCoeffs F)) : polyOfCoeffs F = 0))) fun y ↦ ?_
-  simp [polyOfCoeffs, coeff_sum, ι, prod_fintype, prod_ite, ← map_pow, ← map_prod,
+  simp [polyOfCoeffs, ι, prod_fintype, prod_ite, ← map_pow, ← map_prod,
     coeff_prod_X_pow] at h
   obtain ⟨β, rfl, h, -⟩ := by simpa [x] using exists_ne_zero_of_sum_ne_zero h
   use β, h, H.trans (by simp [weight_eq_sum, κ, deepIndicator]; bound)

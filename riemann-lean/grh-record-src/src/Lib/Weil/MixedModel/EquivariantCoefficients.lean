@@ -35,7 +35,7 @@ lemma integrable_coneIntegrand β {σ} (h : 1 ≤ σ) {v} (hv : IsRapidDatum v) 
     toReal_add, pairHomInf, realMultiplier] <;> fun_prop [kroneckerMap]
   obtain := continuous_pi_iff.1 ((@Units.continuous_val (_ → ℂ)).snd' (X := maxCompact E t'))
   unfold coneIntegrand lineTermReal IsAdapted.mixedModel ideleAbs; dsimp; fun_prop
-    (disch := simp [h.trans'])
+    (disch := simp)
 variable {F : Type} [V : SemilocalField F] {S : Set (FinPlace E)} {π : 𝔸f E →+* F} {p : Type} {T :
   Space E r t}
 section

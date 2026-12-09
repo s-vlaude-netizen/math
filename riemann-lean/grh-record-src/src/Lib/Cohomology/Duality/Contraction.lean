@@ -96,7 +96,7 @@ lemma lerayHirsch_bijective_of_repr [Finite I] {φ} {θ : ∀ i, H (restrictAlon
   (have j {D} [Category D] N {F} : Injective fun x c ↦
     pullbackAlong (G := F) (freeAb.map (@sigma.ι D _ _ N c)) x :=
     fun _ _ e ↦ DirectSum.ext fun m ↦ (sigma_bijective ..).1 (by simpa using congr(($e · m)))
-  .of_comp_left (by exact (funext₂ fun x c ↦
+  .of_comp_left ( (funext₂ fun x c ↦
     lerayHirsch_mapRange_comp θ map_homClass x).subst ((Bijective.piMap (h ∘'
     X)).comp ⟨fun x y e ↦ Finsupp.ext fun i ↦ j _ congr(($e · i)), fun w ↦ by
     choose y _ using fun i ↦ (sigma_bijective ..).2 (w · i 0)

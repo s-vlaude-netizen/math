@@ -30,7 +30,7 @@ lemma exists_transporter {Δ} {u : Δ → G} (i : Injective u := by exact inject
   g⁻¹ * u γ * h ∈ K) ∧ #s = if mk Γ K g = mk Γ K h then .card (classAut Γ K g) else 0 := by
   simp_rw [eq, card_eq_fintype_card]; split; choose a _ _ _ using ‹_›
   use ((univ.map ⟨_, (classAut Γ K g).subtype_injective⟩).map (Equiv.divRight a)).preimage u i.injOn
-  simp_all [card_preimage, filter_eq_self.2, ← mul_assoc, Set.subset_def]
+  simp_all [card_preimage, filter_eq_self.2, ← mul_assoc]
   aesop (add simp inv_mul_eq_iff_eq_mul.symm)
 variable {Γ K K' f} (hl : Γ.FixesLeft f) (free : ∀ g, classAut Γ K g = ⊥) (hK : K ≤ rightStab f)
 section

@@ -1,4 +1,3 @@
-import Lib.Adelic.Adeles.OneSidedPoisson
 import Lib.General.Algebra.LatticeComplement
 import Lib.Weil.Construction.FiniteVacuum
 noncomputable section

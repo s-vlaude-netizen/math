@@ -96,7 +96,7 @@ open NumberField ComplexEmbedding ComplexConjugate Finset Fin Equiv Function
 attribute [local implicit_reducible] stdSpace
 variable {E E' n : _} [Field E] [Field E'] [Algebra E E'] [IsGalois E E'] [Fintype n] {σ :
   Gal(E'/E)}
-noncomputable def Weight.baseChange (κ : Weight E) : Weight E' :=
+def Weight.baseChange (κ : Weight E) : Weight E' :=
   ((κ.1 <| ·.comap (algebraMap ..)), (κ.2 <| ·.comap (algebraMap ..)))
 lemma exists_twisted_weightRep_trace (hσ : σ ≠ 1) [hp : Fact (finrank E E').Prime] [CMType E] [c :
   CMOver E E'] (κ : Weight E) : let j := U.map (J := 1) (algebraMap E E') (map_star_CM _)

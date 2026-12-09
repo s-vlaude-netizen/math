@@ -23,7 +23,6 @@ variable [WeilData E]
 variable {E}
 def traceOne : E := (1 - j⁻¹) / 2
 @[grind .] lemma j_ne_zero : (j : E) ≠ 0 := by cases ‹_›; aesop
-attribute [-simp] multiplicity_eq_one_of_not_finiteMultiplicity
 attribute [local simp] mem_span_singleton dvd_def locFullIdele
 lemma _root_.exists_reduction_and_idele_generator {E : Type*} [Field E] [NumberField E] {I} (hI :
   I ≠ ⊥) : ∃ ρ : Ô E →+* _ ⧸

@@ -1,4 +1,3 @@
-import Lib.GaloisRep.Pseudocharacter.FibreSum
 import Lib.PadicHodge.Crystalline.GoodCriterion
 seal Finset.univ Finset.sum Finset.prod
 open Polynomial Finset Ideal Quotient PiTensorProduct Matrix Topology Multiset

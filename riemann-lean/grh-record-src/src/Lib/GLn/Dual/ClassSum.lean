@@ -29,7 +29,7 @@ lemma map_cartanProduct (y : WeylIndex N kp → ℂ) (η : WeylIndex m km → �
   funext (by simp_all [cartanProduct, ← mul_inclMatrix, ← map_inclMatrix f, schur_map, entrywise])
 lemma mixedCartan_mulVec_cartanProduct y η : (mixedCartan n kp km).1.map (↑) *ᵥ cartanProduct ε 1 y
   η = (vecMulVec (schur _ (fun _ ↦ inclMatrix K (ε ∘ inl)) *ᵥ y) (schur _ (fun _ ↦
-  inclMatrix K (ε ∘ inr)) *ᵥ η))ᵀ.vec := by exact congr($((ext_schur_weylEval (rowPos N) fun u y _ ↦
+  inclMatrix K (ε ∘ inr)) *ᵥ η))ᵀ.vec :=  congr($((ext_schur_weylEval (rowPos N) fun u y _ ↦
   ext_schur_weylEval (rowPos m) fun w η _ ↦ by
   let δ := (((equivFin N).sumCongr ((equivFin m).trans Fin.revPerm)).trans finSumFinEquiv).trans
     ((finCongr (by simp [← card_congr ε])).trans (equivFin n).symm)

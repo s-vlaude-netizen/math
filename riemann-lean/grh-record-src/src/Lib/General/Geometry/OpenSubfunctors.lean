@@ -1,4 +1,3 @@
-import Lib.Cohomology.Hodge.CupProduct
 import Lib.Cohomology.Etale.ClosedClasses
 open CategoryTheory Function Set MonoidalCategory CommAlgCat RingHom Ideal Quotient
 attribute [local simp] eq_zero_iff_mem Ideal.map_top range_comp

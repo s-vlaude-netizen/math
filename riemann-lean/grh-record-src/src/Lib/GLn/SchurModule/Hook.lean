@@ -54,7 +54,7 @@ lemma schur_one_row_eq_symPowMatrix {a m σ} [Fintype m] [Fintype σ] {k} (q : �
     grind [Fin]⟩ : ∃ d : Monomials σ a, nablaBasis ℂ m (fun () ↦ k) i =
     bind₁ (X ⟨⟨(), q ·⟩, 0⟩) (monomial d 1))
   have e : φ.Bijective := ⟨fun i j c ↦ (@linearIndependent_nablaBasis _ ℂ).injective (by grind),
-    fun ⟨d, _⟩ ↦ Function.mtr (by simp_all [coeff_sum, Subtype.ext_iff, rename_bind₁])
+    fun ⟨d, _⟩ ↦ Function.mtr (by simp_all [Subtype.ext_iff, rename_bind₁])
       congr((rename (q.symm ·.1.2) $(sum_coords_nablaBasis
     (show bind₁ (X ⟨⟨(), q ·⟩, 0⟩) (monomial d 1) ∈ nablaFam ℂ m fun () ↦ k by
       simp_all [mem_nabla, monomial_eq, borelMul, mul_pow, prod_pow_eq_pow_sum]

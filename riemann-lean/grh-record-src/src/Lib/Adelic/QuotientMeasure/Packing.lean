@@ -61,7 +61,7 @@ lemma integral_rpow_neg_le_of_layers {K} (A : ℝ) {e d : ℕ} {S} {_ : Measurab
                 repeat rw [lintegral_rpow_eq_lintegral_meas_le_mul]
                 nth_grw 1 [hc, ENNReal.ofReal_mul, mul_assoc, setLIntegral_mono' _ fun t o ↦ ?_]
   all_goals simp [*, EventuallyLE, (h _).trans', m.aemeasurable, hA.trans_le', mul_nonneg, field,
-    rpow_nonneg, (m.pow_const (-A)).aestronglyMeasurable] <;> try finiteness
+    rpow_nonneg, (m.pow_const (-A)).aestronglyMeasurable]; try finiteness
   by_cases t ≤ 1 <;> simp_all [le_inv_comm₀ o.out, (h _).trans_lt', ← one_le_inv₀, mt (h _).trans]
   grw [H] <;> simp (disch := bound) [*, rpow_sub, rpow_mul, mul_pow, division_def]
   ac_nf

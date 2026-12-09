@@ -212,7 +212,7 @@ lemma measurable_unitary_of_coe [H : IsHermUnit T.splitGram]
     Measurable (floorWeyl l : A → T.G) :=
   measurable_unitary_of_coe (by
   have : Measurable (@IsUnit A _) := measurableEmbedding_units_val.measurableSet_range.mem
-  repeat apply measurable_pi_lambda <;> intro
+  repeat apply measurable_pi_lambda; intro
   simp [floorWeyl, weylOn, eq_ite_iff]; apply_rules [Measurable.ite] <;> measurability)
 @[fun_prop] lemma continuous_heisenbergElem [H : IsHermUnit T.splitGram]
     {a} : Continuous (heisenbergElem (T := T) a) :=

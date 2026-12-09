@@ -1,6 +1,4 @@
 import Lib.PadicHodge.BlochKato.BlochKato
-import Lib.CM.FormalGroup.FormalHeight
-import Lib.Weil.Construction.FockThetaFunctions
 open Lift Module LE Submodule Function crysCocycles NeZero AddSubgroup Multiset Topology Nat Algebra
   LinearMap IsDiscreteValuationRing PadicInt MulAction Equiv DFunLike IsLocalGalois
 variable {ℓ} [ThePrime ℓ] {R Γ : Type} [CommRing R] [PadicIntegerRing R ℓ] [Group Γ]

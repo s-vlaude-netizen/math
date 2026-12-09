@@ -62,7 +62,7 @@ lemma ClassMean.exists_mean {p : ℕ} (pp : p.Prime) (hp : ¬IsUnit (p : O)) f (
   have hv b : _ = kroneckerPi fun _ ↦ (Y.map (eval b)).map ι :=
     (E (aeval (ι ∘ b)).toLinearMap).trans (ext (by simp [g, kroneckerPi]))
   have L (a : levi W τ) : Y.map (eval (vec a.1)) = a.1 :=
-    ext (by simp_all [Y, apply_ite, ite_apply, a.2 _])
+    ext (by simp_all [Y, apply_ite, a.2 _])
   choose ev he using (mem_range.2 ⟨_, L · ▸ hv _⟩)
   have sp p (hp' : ∀ {c} a, S c = S (ev a) → c ∈ p) := eq_top_of_eval_monomial ι d (Y.det_apply' ▸
     IsHomogeneous.sum _ _ _ fun _ _ ↦ .C_mul

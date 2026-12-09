@@ -1,6 +1,5 @@
 import Lib.Adelic.Adeles.LocalComponents
 import Lib.General.NumberTheory.StableLattice
-import Lib.ClassField.HeckeCharacter.CharacterLevels
 import Lib.ClassField.Local.ArtinMapAtPlace
 noncomputable section
 variable {ℓ : ℕ} [Fact ℓ.Prime] (E : Type) [Field E] [EmbeddedNumberField E]

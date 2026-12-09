@@ -15,7 +15,7 @@ lemma lintegral_cayleyDensity_skewColumnEquiv {n} [Fintype n] (k₀ : n) η {a} 
     mul_rpow, rpow_neg_eq_inv_rpow, mul_left_comm, ENNReal.ofReal_mul, mul_assoc]
   case' p => erw [← ENNReal.ofReal_mul, mul_div, ← mul_rpow, ← norm_mul, ← mul_assoc]; simp [
     cayleyDensity, rpow_neg, rpow_mul, -norm_mul, -Complex.norm_mul, -Nat.cast_add]; congr
-  any_goals first | fun_prop | finiteness | simp [*] <;> grind
+  any_goals first | fun_prop | finiteness | simp [*]; grind
   convert det_updateCol_sum _ k₀ (val.extend w 1) ▸ twoBlockTriangular_det₀ _ (· = k₀)
     (Subtype.forall'.2 _); aesop
   repeat simp [*, toSquareBlockProp, entrywise, mk_eq_add_mul_I,

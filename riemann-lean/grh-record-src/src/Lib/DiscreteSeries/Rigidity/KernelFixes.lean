@@ -99,7 +99,7 @@ include hv in lemma re_integratedRep_dsKernel_pos (hp : ∀ z, z.1.1.PosDef →
   exact integrable_of_compactSpace (by fun_prop (disch := simp [P, ← mul_assoc]))
 include hv hc hl
 attribute [local simp] WithLp.ext_iff IsKHighest in
-attribute [-simp] Complex.coe_smul coe_inner coe_norm Subtype.forall casimir ne_of_gt in
+attribute [-simp] Complex.coe_smul coe_inner Subtype.forall casimir ne_of_gt in
 omit [CompleteSpace X] in
 lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v) * l.dsCoeff g := by
   obtain ⟨⟨H, _, _, j, f, U⟩⟩ := hu.exists_innerProductSpace, hd.form_E_eq_sign_mul hu; let x :=
@@ -127,7 +127,7 @@ lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v
     (by simpa [-sub_eq_zero, ← f, ← hg.toL2_spec.2, mem_orthogonal', ↓inner_smul_left] using!
     mem_orthogonal_filtration_of_casimirK 0 I (W 1) _ (W
     (-inner ℂ x x)).casimirK_eq_smul (by simp) ((W 1).filtration_le_of_word_mem (innerSLFlip ℂ
-    _).ker (by simp +contextual [I.1, (W _).2, -neg_smul]) (by simp [*, word, coe_norm]))) g
+    _).ker (by simp +contextual [I.1, (W _).2, -neg_smul]) (by simp [*, word]))) g
 include hf in
 lemma integratedRep_fix_of_isKHighest (hr : ∀ g, ∫ y, f y * l.dsKernel (y⁻¹ * g) = l.dsKernel g) :
   integratedRep π f (ι v) = ι v := by

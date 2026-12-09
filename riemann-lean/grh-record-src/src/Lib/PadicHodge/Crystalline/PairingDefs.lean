@@ -1,12 +1,11 @@
 import Lib.PadicHodge.WachGamma.KisinModuleDefs
-noncomputable section
 namespace Lift
 variable {p} [ThePrime p] (O Γ : Type) [CommRing O] [Algebra ℤ_[p] O] [Group Γ]
 open Module Submodule GalLattice TensorProduct Polynomial AdjoinRoot IsWeilPair
 variable {O Γ} [OverGp Γ p] (F) (K : Γ → _ → Prop) (U : _ → Finset ℤ) (Y L : GalLattice O Γ)
 variable {Y L} (P : Pairing Y L)
 attribute [-simp] nsmul_eq_mul
-attribute [local simp] Pairing.CupBounds Units.smul_def
+attribute [local simp] Units.smul_def
 variable [Module.Finite ℤ_[p] O] {F K U K' U'} (h : InClass F K U Y) (h' :
   InClass F K' U' L)
 lemma InClass.of_cyclotomic_pow c (h : ∀ g x, L.ρ g x = χ g ^ c • x := by simp) :

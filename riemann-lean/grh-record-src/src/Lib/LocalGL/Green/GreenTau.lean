@@ -25,7 +25,7 @@ omit [IsFaithfulMulChar K T] in
 lemma rankPart_greenCuspidal_pow {a} [NeZero a] : let d := P.natDegree; (greenCuspidal k
     (thetaChar T (.card k ^ d) (x ^ a))).rankPart d = (greenCuspidal k (thetaChar T (.card k ^ d)
     x <| · ^ a)).rankPart d := by
-  simp [ext_iff]; intros; split_ifs <;> [subst_vars; rfl]
+  simp; intros; split_ifs <;> [subst_vars; rfl]
   rw [greenCuspidal_congr, one_mul]; intro z; by_cases z =
   0 <;> simp_all [thetaChar_eq_apply_norm_pow T _ _ _ (pow_one _).symm rfl,
   root_pow_card_pow_pred_eq_one hP h0 hx, MulChar.map_zero, NeZero.ne]

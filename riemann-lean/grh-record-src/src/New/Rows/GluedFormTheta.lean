@@ -1,5 +1,4 @@
 import New.Curve.KatzDivisibility
-import New.Columns.SizeEstimates
 import New.Rows.MemberKernels
 noncomputable section
 seal Finset.univ Finset.sum Finset.prod

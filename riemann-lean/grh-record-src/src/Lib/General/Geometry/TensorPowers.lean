@@ -1,5 +1,4 @@
 import Lib.General.Geometry.ProjectiveSpace
-noncomputable section
 open AlgebraicGeometry CategoryTheory CommRingCat Finset PointFn Function MvPolynomial ProjSpace
   TopologicalSpace Over
 variable {X Y S ι κ} {L : LineBundle X ι} {s : X ⟶ S} {Λ : Type} [Fintype Λ] {ν : Λ → _}

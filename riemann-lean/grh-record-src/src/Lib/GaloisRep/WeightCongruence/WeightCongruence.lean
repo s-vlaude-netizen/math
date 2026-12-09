@@ -99,7 +99,7 @@ lemma exists_padic_field_of_form_values {κ f} (hf : f ∈ (stdSpace E n).forms 
     rightStab f), .range (ιℓ ∘ f c.out)), ?_, fun g i ↦ ?_
   rw [adjoin_union,
     adjoin_iUnion]; apply +allowSynthFailures IntermediateField.finiteDimensional_sup
-  simp [finiteDimensional_adjoin, IsGalois.integral]
+  simp
   obtain ⟨_, _, k, rfl⟩ := exists_eq_map_mul_rep_mul stdEmbFin (Kf .. ⊓ rightStab f) (·.out_eq) g
   rw [k.2.2, hf.2,
     stdSpace_weightRep_apply]; apply ((adjoin ..).toSubring.comap ιℓ.toRingHom).sum_mem fun _ _ ↦

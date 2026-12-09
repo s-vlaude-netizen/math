@@ -13,7 +13,7 @@ structure IsTriangle where
     (∀ y, ⟪a t i _ y, z⟫ = ⟪y, x⟫) ∧ ∀ y, ⟪d t i n x, y⟫ = κ t * ⟪d t i _ z, a t _ n y⟫)
   length_one i (h : i < m) t y : (∀ z, ⟪z, a t i 0 (j i y)⟫ = ⟪d t i 0 z, j _ y⟫) ∧
     ∃ v, j _ v = d t i 0 (a t i 0 (j i y)) ∧ (v = 0 → y = 0)
-noncomputable abbrev weightedChain t i := compUpTo fun n ↦ (w t n : ℂ) • a t i n
+abbrev weightedChain t i := compUpTo fun n ↦ (w t n : ℂ) • a t i n
 variable {m w M a d j G} (h : IsTriangle m w M a d j G) [∀ t n, NeZero (w t n)]
 include h
 lemma IsTriangle.weightedChain_descent i n (hi : i + n < m) : ∃ β κ, (∀ t y,

@@ -1,0 +1,8 @@
+== lean4lean start 06:44:31  export /root/lsernau/kernel/record/comparator_solution_export.ndjson  args: --import
+/home/user/math/riemann-lean/compact-tools/../kernel-check/scripts/guard.sh: line 11: 13487 Killed                  "$@"
+[exit 137, peak RSS 7079 MB, 268 s]
+
+real	4m27.950s
+user	4m14.759s
+sys	0m10.265s
+== lean4lean end 06:48:59

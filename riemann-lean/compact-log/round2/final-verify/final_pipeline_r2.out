@@ -1,0 +1,112 @@
+== stage commit: start (2026-12-09 03:39:28)
+5ffe2ea golf campaign: final state before the full rebuild
+== stage commit: ok (2026-12-09 03:39:28)
+== stage build: start (2026-12-09 03:39:28)
+== stage commit: done before, skipped (2026-12-09 04:26:58)
+== stage build: start (2026-12-09 04:26:58)
+== build end 05:23:19 lake exit code 0  (cgroup peak usage 10737418240 bytes, failcnt 997813)
+== stage build: ok (2026-12-09 05:23:19)
+build: ok (383 warning lines in the log)
+== stage challenge: start (2026-12-09 05:23:19)
+== stage challenge: ok (2026-12-09 05:23:25)
+== stage axioms: start (2026-12-09 05:23:25)
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+== stage axioms: ok (2026-12-09 05:23:29)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+== stage export: start (2026-12-09 05:23:29)
+free disk before the export: 4568 MB
+== stage export: ok (2026-12-09 05:28:53)
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+3f8d1532563c790c453dfc30017d5e0ae232a7ab9d1d6b58a5c55b3d594dcaa6  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+== stage k1: start (2026-12-09 05:28:53)
+1-nanoda-0.4.33-built-here kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 06:30:01
+== stage k1: ok (2026-12-09 06:30:01)
+== stage d3: start (2026-12-09 06:30:01)
+con-ron: accepted 204706 declarations (--verified)
+== stage d3: ok (2026-12-09 06:34:29)
+== stage d4: start (2026-12-09 06:34:29)
+con-leche: accepted 204706 declarations (--verified)
+== stage d4: ok (2026-12-09 06:44:31)
+== stage d5: start (2026-12-09 06:44:31)
+== stage d5: FAILED (2026-12-09 06:48:59)
+kernel stage d5 FAILED (see /root/lsernau/grh-lean/final-verify-r2/comparator_D5.log or direct_d5.log)
+== stage commit: done before, skipped (2026-12-09 06:50:28)
+== stage build: done before, skipped (2026-12-09 06:50:28)
+build: ok (383 warning lines in the log)
+== stage challenge: done before, skipped (2026-12-09 06:50:28)
+== stage axioms: done before, skipped (2026-12-09 06:50:28)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+== stage export: done before, skipped (2026-12-09 06:50:28)
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+3f8d1532563c790c453dfc30017d5e0ae232a7ab9d1d6b58a5c55b3d594dcaa6  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+== stage k1: done before, skipped (2026-12-09 06:50:28)
+== stage d3: done before, skipped (2026-12-09 06:50:28)
+== stage d4: done before, skipped (2026-12-09 06:50:28)
+== stage d5: start (2026-12-09 06:50:28)
+checked 204703 declarations
+== stage d5: ok (2026-12-09 07:42:02)
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+== stage full: start (2026-12-09 07:42:02)
+== stage commit: done before, skipped (2026-12-09 11:03:03)
+== stage build: done before, skipped (2026-12-09 11:03:03)
+build: ok (383 warning lines in the log)
+== stage challenge: done before, skipped (2026-12-09 11:03:04)
+== stage axioms: done before, skipped (2026-12-09 11:03:04)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+== stage export: done before, skipped (2026-12-09 11:03:04)
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+3f8d1532563c790c453dfc30017d5e0ae232a7ab9d1d6b58a5c55b3d594dcaa6  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+== stage k1: done before, skipped (2026-12-09 11:03:04)
+== stage d3: done before, skipped (2026-12-09 11:03:04)
+== stage d4: done before, skipped (2026-12-09 11:03:04)
+== stage d5: done before, skipped (2026-12-09 11:03:04)
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+== stage full: start (2026-12-09 11:03:04)
+== stage commit: done before, skipped (2026-12-09 12:08:11)
+== stage build: done before, skipped (2026-12-09 12:08:11)
+build: ok (383 warning lines in the log)
+== stage challenge: done before, skipped (2026-12-09 12:08:11)
+== stage axioms: done before, skipped (2026-12-09 12:08:11)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+== stage export: done before, skipped (2026-12-09 12:08:11)
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+3f8d1532563c790c453dfc30017d5e0ae232a7ab9d1d6b58a5c55b3d594dcaa6  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+== stage k1: done before, skipped (2026-12-09 12:08:11)
+== stage d3: done before, skipped (2026-12-09 12:08:11)
+== stage d4: done before, skipped (2026-12-09 12:08:11)
+== stage d5: done before, skipped (2026-12-09 12:08:11)
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+== stage full: start (2026-12-09 12:08:11)
+1-nanoda-0.4.33-built-here kernel accepts the solution
+2-nanoda_bin-0.4.19-bundled kernel accepts the solution
+con-ron: accepted 204706 declarations (--verified)
+3-con-ron kernel accepts the solution
+con-leche: accepted 204706 declarations (--verified)
+4-con-leche kernel accepts the solution
+checked 204703 declarations
+5-lean4lean kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 14:56:55
+== stage full: ok (2026-12-09 14:56:55)
+COMPLETE COMPARATOR RUN ok: Your solution is okay! (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own kernel)
+== pipeline finished (2026-12-09 14:56:55)

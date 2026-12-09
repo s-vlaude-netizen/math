@@ -18,7 +18,7 @@ lemma Space.card_classes_le {E} [Field E] [CMType E] {N}
   obtain ⟨⟨⟩⟩ := k, b (l _), b (by simpa [A, mul_assoc, ↓val_inv] using IsIntMatrix.one.sub (o g
     g)) <;> simp_all [mul_apply, ← algebraMap_mem_Ô]
   obtain ⟨⟨⟩⟩ := k, Inhabited.mk i <;> simp_all [mul_apply, X, G] <;>
-  · repeat grw [norm_sum_le] <;> simp
+  · repeat grw [norm_sum_le]; simp
     grw [hY, hY]; try grw [hr]
     simp; ring_nf; gcongr <;> norm_num [NeZero.one_le]
   simp [funext_iff, ext_iff] at e

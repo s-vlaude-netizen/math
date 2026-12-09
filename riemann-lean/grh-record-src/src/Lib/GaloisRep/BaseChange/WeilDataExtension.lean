@@ -1,6 +1,6 @@
 import Lib.GaloisRep.BaseChange.UnitaryRoots
 seal Finset.univ Finset.sum Finset.prod
-attribute [-simp] Subtype.forall multiplicity_eq_one_of_not_finiteMultiplicity
+attribute [-simp] Subtype.forall
 open NumberField Matrix Polynomial UniqueFactorizationMonoid AdjoinRoot MulAction Function
   Norms.L2Operator Algebra AlgEquiv MulDistribMulAction Ideal ComplexConjugate Ring
 lemma exists_global_root {E E' n} [Field E] [CMType E] [Field E'] [Algebra E E'] [Fintype n]

@@ -32,7 +32,7 @@ lemma IsRapid.comp_mul_right (h : V.IsRapid F) {x} : V.IsRapid (F <| · * x) | B
     le_abs_self (_ ^ B), (h B).choose_spec] <;> aesop)⟩
 lemma IsRapid.integrable : V.IsRapid F → Continuous F → MeasureTheory.Integrable F V.quotMeasure :=
   (IsBoundedMeasurable.of ·.bounded · |>.memLp_top.integrable le_top)
-noncomputable def rapidFunctions : Subrepresentation (finRightRep E s) := ⟨.ofLinearComb {y |
+def rapidFunctions : Subrepresentation (finRightRep E s) := ⟨.ofLinearComb {y |
   V.IsAutomorphic y ∧ V.IsRapid y} ⟨0, isAutomorphic_const .., (⟨·, by simp⟩)⟩ fun _ ⟨a, c⟩ _ ⟨b,
   d⟩ u v ↦ ⟨a.map₂ b
   (u * · + v * ·), fun _ ↦ ⟨_, (by simp; grw [norm_add_le, add_mul] <;> simp; grw [(c _).choose_spec

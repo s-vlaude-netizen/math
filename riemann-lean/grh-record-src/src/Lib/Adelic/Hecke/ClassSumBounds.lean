@@ -1,9 +1,4 @@
-import Lib.Weil.Construction.FockThetaFunctions
-import Lib.CM.FormalGroup.FormalHeight
-import Lib.LocalGL.Green.LabelIdempotents
-import Lib.SiegelWeil.Formula.ZeroTermHeight
 import Lib.ClassField.HeckeCharacter.LevelModulus
-import Lib.Cohomology.Etale.TestRings
 open NumberField HasFiniteType Nat
 variable {E V} [Field E] [CMType E] [Fintype V] {p} [Fact (Nat.Prime p)] {κ : InfinitePlace E → _}
   {G} [Group G] [TopologicalSpace G] {Γ K} [@HasFiniteType G _ Γ K _] {B} {f : G →

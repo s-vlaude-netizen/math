@@ -1,6 +1,5 @@
 import New.Rows.NaturalFormNear
 import New.Exchange.AlgebraicPartConjugates
-import New.Filling.DegreeBounds
 import New.Rows.MonomialCoefficientVector
 import New.Selmer.HeckeStableSubspaces
 noncomputable section

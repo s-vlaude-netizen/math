@@ -99,7 +99,7 @@ attribute [local simp ←] exp_sum sum_div integral_fintype_prod_eq_prod volume_
 def realBoxProd : fockSpace ε₁ →L[ℂ] fockSpace ε₂ →L[ℂ] fockSpace ε := (realCoordSum he).tmul
 @[local simp] lemma pi_realMeasure : .pi (fun _ ↦ realMeasure ι) =
   (realMeasure _).map (MeasurableEquiv.curry T ..) :=
-  pi_eq (by simp [realMeasure, pow_mul', -inv_pow, map_smul,
+  pi_eq (by simp [realMeasure, pow_mul', -inv_pow,
     measurePreserving_curry.2, (MeasurableEquiv.measurable _).aemeasurable])
 def piTensor :
   ContinuousMultilinearMap ℂ (fun _ : T ↦ fockSpace ε) (fockSpace (ε <| @Prod.snd T _ ·)) :=

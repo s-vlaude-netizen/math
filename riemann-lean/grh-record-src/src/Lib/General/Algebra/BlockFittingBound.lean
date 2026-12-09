@@ -1,6 +1,4 @@
-import Lib.General.Algebra.GeneralisedIndex
 import Lib.General.Algebra.FittingDuality
-import Lib.CM.LocalHeight.IsogenyIntegrality
 open IsDiscreteValuationRing Matrix Module Submodule Fintype Ideal LinearMap
 lemma exists_rows_addVal_det_le {O ι A d : Type} [CommRing O] [DVR O] [Fintype ι] [Ring A]
   [Algebra O A] [Fintype d] (ψ : A →ₐ[O] Matrix d d O) (hψ : (⇑ψ).Surjective)

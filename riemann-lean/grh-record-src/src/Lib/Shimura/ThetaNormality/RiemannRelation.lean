@@ -6,7 +6,7 @@ open Complex Finite LatticeForm Finset Fint Function Module MvPolynomial NNReal 
 variable {V E k K : Type} [FinComplexSpace V] {v} [Field E] [CMBase E] {D : PEL E} {g ℓ} (x :
   ThetaTorus D g ℓ V) [Fintype K] (a : K → 𝓞 E) {μ μ' : K → D.T} {w t} (p : K → 𝓞 E × 𝓞 E)
 namespace ThetaTorus
-attribute [-simp] iInf_neg map_eq_zero map_smul nsmul_eq_mul
+attribute [-simp] map_eq_zero map_smul nsmul_eq_mul
 instance : Module (𝓞 E) D.T := module ⟨_, by
   rintro a ⟨y⟩ h; exact (D.mem_T _).2 fun z k ↦ by simpa [xiForm, ↓star_smul] using
     ((D.mem_T y).1 h (algebraMap E (𝔸f E) (star a) • z) (torsionClass.ker.smul_mem (star a) k))⟩

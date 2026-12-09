@@ -6,7 +6,7 @@ variable {k L ι A B C : Type} [Field k] [Field L] [Algebra k L] [CommRing A] [A
   + 1) → homogeneousSubmodule ι k 1) {F : MvPolynomial ι k} (φ : A →ₐ[k] C) (ψ : A →ₐ[k] L)
 variable (k g v) in def IsHomogSolution := ∀ ⦃n F⦄, @IsHomogeneous _ k _ F n → F.aeval g = 0 →
   F.aeval v = 0
-noncomputable abbrev evalForms v j := ((Λ j).1.aeval v : A)
+abbrev evalForms v j := ((Λ j).1.aeval v : A)
 @[grind =>] lemma aeval_smul_of_isHomogeneous {n} : F.IsHomogeneous n → aeval (u • v) F =
   u ^ n * aeval v F := (eval₂_mul_of_isHomogeneous · ..)
 lemma IsHomogSolution.of_ker {D} [CommRing D] [Algebra k D] (ψ : A →ₐ[k] D) : (∀ r, φ r = 0 →

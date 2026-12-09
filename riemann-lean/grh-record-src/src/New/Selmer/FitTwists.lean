@@ -1,5 +1,4 @@
 import New.Heights.Heights
-import Lib.LocalGL.TraceFormula.ChangingSigns
 import New.Exchange.AlgebraicPartDefs
 noncomputable section
 seal Finset.univ Finset.sum Finset.prod

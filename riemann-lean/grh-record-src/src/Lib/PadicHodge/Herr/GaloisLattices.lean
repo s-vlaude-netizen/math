@@ -8,7 +8,7 @@ structure GalLattice where
   [isScalarTower : IsScalarTower ℤ_[p] O Carrier] [free : Module.Free O Carrier] [module_finite :
     Module.Finite O Carrier]
   ρ : Representation O Γ Carrier
-open Module Submodule GalLattice TensorProduct Polynomial AdjoinRoot
+open Module Submodule GalLattice TensorProduct
 attribute [instance] GalLattice.addCommGroup moduleO moduleZp GalLattice.isScalarTower free
   module_finite
 instance : CoeSort (GalLattice O Γ) Type := ⟨Carrier⟩
