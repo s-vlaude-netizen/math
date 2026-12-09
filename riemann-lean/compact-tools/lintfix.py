@@ -227,6 +227,49 @@ def scan_only(text):
             for m in re.finditer(r"(?<![\w.'])(simp|simpa|simp_all|dsimp) only(?![\w'])", mask)]
 
 
+def scan_inline(text):
+    """a one-line `have h : T := v` whose `h` is mentioned exactly once afterwards in the same declaration: the line goes and `(v)` takes the place of `h`
+    (the type `T` is dropped with it; the compile decides).  One edit per site: from the start of the `have` line to the end of the use."""
+    mask = code_mask(text)
+    edits = []
+    bounds = [m.start() for m in re.finditer(r'(?m)^(?=[^\s])', mask)] + [len(mask)]
+    for a, b in zip(bounds, bounds[1:]):
+        ch = mask[a:b]
+        for m in re.finditer(r'(?m)^([ \t]*)have[ \t]+(\w+)[ \t]*(?::[^\n]*?)?:=[ \t]*([^\n]*[^\s])[ \t]*$', ch):
+            name, val = m.group(2), m.group(3)
+            if name == 'this' or re.search(r'(by|=>|↦|:=|,|\(|\[|\{|⟨|<;>|;)$', val):
+                continue
+            nxt = re.match(r'[ \t]*\n([ \t]*)\S', ch[m.end():])
+            if not nxt or len(nxt.group(1)) <= len(m.group(1)) and False:
+                pass
+            if nxt and len(nxt.group(1)) > len(m.group(1)):
+                continue                      # the value goes on in the next line
+            uses = [u for u in re.finditer(r"(?<![\w.'@])" + re.escape(name) + r"(?![\w'])", ch[m.end():])]
+            if len(uses) != 1:
+                continue
+            u0, u1 = a + m.end() + uses[0].start(), a + m.end() + uses[0].end()
+            before, after = mask[max(a, u0 - 8):u0], mask[u1:u1 + 1]
+            plain = re.search(r'(exact|using|from|:=)[ \t]$', before) is not None and (after in ('', '\n', ')', ']', ',', ';', ' '))
+            if after == ' ':
+                plain = plain and re.match(r'[ \t]*(\n|\)|\]|,|;|<;>)', mask[u1:u1 + 8]) is not None
+            repl = text[a + m.start(3):a + m.end(3)]
+            atomic = re.fullmatch(r"[\w.'₀-₉]+", repl) is not None
+            if not (plain or atomic):
+                repl = '(' + repl + ')'
+            l0 = a + m.start()
+            l1 = a + m.end() + 1
+            if u0 < l1:
+                continue
+            edits.append((l0, u1, text[l1:u0] + repl, 'inline'))
+    edits.sort()
+    out, last = [], -1
+    for e in edits:
+        if e[0] >= last:
+            out.append(e)
+            last = e[1]
+    return out
+
+
 def enclosing_bracket(text, off, limit=6000):
     depth, i = 0, off - 1
     while i >= 0 and off - i < limit:
@@ -547,10 +590,12 @@ def work_pass2(job):
     os.makedirs(LOGDIR, exist_ok=True)
     log = open(os.path.join(LOGDIR, rel.replace('/', '__') + '.pass2.log'), 'a')
     n_edits, done_all, tries_all = 0, [], 0
-    for phase in ('wrap', 'prune'):
+    for phase in ('inline', 'wrap', 'prune'):
         if phase not in kinds:
             continue
-        if phase == 'wrap':
+        if phase == 'inline':
+            edits = scan_inline(text)
+        elif phase == 'wrap':
             edits = scan_wrap(text) + scan_only(text)
         else:
             st, nt = load_stats(stats_path), load_notation(notation_path)
