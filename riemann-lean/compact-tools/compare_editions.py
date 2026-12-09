@@ -12,7 +12,10 @@ Main.lean reaches, Statements.lean left out).  Only the last column compares edi
 
     python3 compare_editions.py --counter PATH/TO/count_lines.py  mine=PATH/TO/src  other=PATH/TO/other/src
 
-Needs Python 3.8 or newer and nothing else."""
+Needs Python 3.8 or newer and nothing else.
+
+The characters and lines measured here can be moved by renaming, packing code onto long lines and swapping synonyms (`fun`/`λ`); tokenscore.py measures what these
+cannot move (the number of Lean tokens) and splits an edition's lead into text that is gone and text that is spelled shorter."""
 import argparse, json, os, subprocess, sys, tempfile
 
 
