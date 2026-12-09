@@ -33,7 +33,7 @@ differences between them are meaningful, absolute values are not exactly Lean's.
 import argparse, collections, math, os, re, sys
 
 FIRST = r"(?![λΠΣ\u2080-\u209c\u1d62-\u1d6a])[^\W\d]"        # subscript letters continue an identifier but cannot start one (`⊗ₖschur` is `⊗ₖ` and `schur`)
-REST = r"(?![λΠΣ])[\w'!?]"
+REST = r"(?:(?![λΠΣ])[\w'!?])"       # grouped: the `*` of COMP must repeat the lookahead too (without the group `usingλw` was one token, but Lean ends an identifier at `λ`)
 COMP = r'(?:%s%s*|«[^»]*»)' % (FIRST, REST)
 TOKEN = re.compile(
     r'(?P<id>%s(?:\.%s)*)' % (COMP, COMP)
@@ -247,7 +247,11 @@ def selftest():
         ('two lines joined by a `;`', SAMPLE.replace('simp only [ne_eq] at h2\n  exact', 'simp only [ne_eq] at h2; exact'), 0),
         ('a `<|` in place of a pair of parentheses (still moves the count: listed in table 2)', SAMPLE.replace('h2 (by simpa using x)', 'h2 <| by simpa using x'), -1),
     ]
-    ok = True
+    # a `λ` glued to the identifier before it (`usingλw`) ends that identifier, as in Lean: three tokens, not one
+    glued = [t for k, t in tokens('simp using fun w => w') ] , [t for k, t in tokens('simp usingλw => w')]
+    glued_ok = glued[1] == ['simp', 'using', 'λ', 'w', '=>', 'w']
+    print(f'{"ok  " if glued_ok else "FAIL"} an identifier ends at a glued `λ`: {glued[1]}')
+    ok = glued_ok
     for what, text, delta in cases:
         d = count(text) - base
         print(f'{"ok  " if d == delta else "FAIL"} {what}: token count {count(text):+d} vs {base} (expected change {delta:+d}, got {d:+d})'.replace('count +', 'count '))
