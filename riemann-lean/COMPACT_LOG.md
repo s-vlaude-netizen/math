@@ -1,5 +1,7 @@
 # Compacting the Lean proof of the Riemann hypothesis further (2026-12-07/08)
 
+**A second round followed on 2026-12-09: `COMPACT_LOG_ROUND2.md`. The figures on this page are those of the first round.**
+
 **In one paragraph.** Starting from `grh-compacter` (the authors' `grh-compact`, commit `72fead10`, with comments and blank lines removed), I shortened the text
 once more with Lean as the judge of every edit: 4,511,710 to 4,503,490 non-whitespace characters (-8,220 characters, 0.18 % fewer). That is small. The edits only change notation
 (shorter names where a namespace is already open, one `noncomputable section` per file instead of `noncomputable` on every definition, a few dropped `end`s

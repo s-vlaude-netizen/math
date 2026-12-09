@@ -347,4 +347,21 @@ those two files had the same number of lines).
 The kernels were run singly because the container restarted three times in 24 hours, which a three-hour run does not survive. `lake comparator` always runs Lean's own kernel after the external
 ones (about 43 minutes each time), so the other kernels were started directly on the export file; the statement comparison and the axiom check happen once, in the first run, and in the full run at the end.
 The 204,577 declarations are 6 fewer than for the compacter (204,583), the same 6 auxiliary theorem records as in the name comparison above.
+## 9. The tree of the second round (2026-12-09)
+
+`grh-record-src/` after `COMPACT_LOG_ROUND2.md` (3,800 characters fewer than the tree of section 8). Same procedure as in section 8, the driver is `compact-tools/final_pipeline.sh` with `COMPACT_LOG_DIR=compact-log/round2`; the logs are in `compact-log/round2/final-verify/`, the result lines in `compact-log/round2/final_result.txt`. The build ran from 03:39:28 to 05:23:19 UTC; a restart of the container at 04:26 UTC killed it at module 9,550 of 9,843, Lake resumed from the finished modules and ended with `Build completed successfully (9843 jobs)`, no errors.
+
+Exports. `Challenge`: sha256 `20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694`, **identical** to the stored one. `Main` (solution): 5,175,194,688 bytes, 94,941,945 lines, sha256 `3f8d1532563c790c453dfc30017d5e0ae232a7ab9d1d6b58a5c55b3d594dcaa6`; it differs from the compacter's (`6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b`), as expected after changing proofs.
+
+| run | what ran | result |
+|---|---|---|
+| `lake comparator` (1) | statement comparison and axiom check, nanoda 0.4.33 built here, Lean's own `leanchecker --from-export` | `Your solution is okay!` (05:28:53 to 06:30:01 UTC, 1:01:08) |
+| con-ron `--verified`, on the export file | | accepted 204,706 declarations (0:04:28) |
+| con-leche `--verified`, on the export file | | accepted 204,706 declarations (0:10:02) |
+| lean4lean `--import`, on the export file | | checked 204,703 declarations (0:51:34; see the note below) |
+| `lake comparator` (full) | all five external kernels (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean) and Lean's own kernel, in one run | `Your solution is okay!` (12:08:11 to 14:56:55 UTC, 2:48:44) |
+
+The count of accepted declarations (204,706) is larger than in section 8 (204,577): the proofs changed, and with them the closure of the five theorems. The checkers' counts differ among themselves as in section 8.
+
+Note on lean4lean. The first attempt (06:44:31 to 06:48:59 UTC) was **killed by the container's memory limit** after 4 minutes (peak resident size 7,079 MB, exit 137; log `direct_d5.oom_killed.log`): I had a search job (`autohave.py`, one Lean process) running next to it, which I should not have, because the pipeline's own check only looks for golf campaigns. That is not a verdict of the checker. The stage was run again alone at 06:50:28 and is the one in the table; the other stages and the full run were not affected, and no search job ran during them.
 <!-- RECORD-K-END -->
