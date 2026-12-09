@@ -7,9 +7,12 @@ through `import`, `Statements.lean` left out, as in the challenge's scorer.
 
 The token score
     number of Lean tokens in those files, comments and whitespace ignored: an identifier, a numeral, a string or an operator counts one, whatever its length.
+`;` does not count: between two tactics it is a separator that a line break replaces (the formatted edition `mhuisi/grh-lean-formatted` is the authors' text with
+4,413 of its 7,638 `;` turned into line breaks, which lowered a count that included `;` by 4,413 tokens, and the first version of this tool counted them).
 It does not change when identifiers are renamed (to anything that is still one identifier), when code is packed onto long lines or split over short ones,
-when `fun` becomes `λ`, `=>` becomes `↦` or `theorem` becomes `lemma`.  It does go down when text really goes (a dropped import, `open`, simp argument,
-`have`, lemma) and it goes up when something is added (an alias, a notation, a `;`).  So of two editions of the same proof the one with the lower token score has
+when `;` becomes a line break or the reverse, when `fun` becomes `λ`, `=>` becomes `↦` or `theorem` becomes `lemma`.  It does go down when text really goes
+(a dropped import, `open`, simp argument, `have`, lemma) and it goes up when something is added (an alias, a notation).  What it can still be talked down by,
+without any text going: `f <| g x` for `f (g x)` (one token for two), and similar spellings; `<|` and `$` are counted per edition in table 2 so that this shows.  So of two editions of the same proof the one with the lower token score has
 the shorter text, and an edition with fewer characters but not fewer tokens has them from shorter tokens.
 
 For every tree the tool prints four markdown tables:
@@ -144,7 +147,7 @@ def measure(root, shape=True):
     r.files, r.tokens, r.chars, r.crude = len(files), 0, 0, 0
     r.idn = r.idlen = 0
     r.lines = r.longest = r.over = r.overchars = 0
-    r.semi = r.lam = r.fun = r.mapsto = r.darrow = 0
+    r.semi = r.lam = r.fun = r.mapsto = r.darrow = r.pipe = 0
     r.flags = collections.Counter()
     r.shape = []
     vocab = VOCAB
@@ -161,8 +164,11 @@ def measure(root, shape=True):
                 r.over += 1
                 r.overchars += len(t)
         r.flags['compiletime'] += len(re.findall(r'(?<![\w])#eval\b', st))
-        r.crude += len(CRUDE.findall(st))
+        r.crude += sum(1 for x in CRUDE.findall(st) if x != ';')
         for kind, text in tokens(st):
+            if kind == 'sym' and text == ';':
+                r.semi += 1                 # a separator that a line break replaces: counted in table 2, not a token of the score
+                continue
             r.tokens += 1
             if kind == 'id':
                 if text not in KEYWORDS:
@@ -177,9 +183,9 @@ def measure(root, shape=True):
                 if text == 'fun':
                     r.fun += 1
             elif kind == 'sym':
-                if text == ';':
-                    r.semi += 1
-                elif text == 'λ':
+                if text in ('<|', '$', '|>'):
+                    r.pipe += 1
+                if text == 'λ':
                     r.lam += 1
                 elif text == '↦':
                     r.mapsto += 1
@@ -218,9 +224,9 @@ theorem baz : True := trivial
 
 
 def selftest():
-    """the claims of the docstring on a small sample: renaming, packing, `λ`, `↦`, `lemma` do not move the token count; a dropped argument lowers it, a `;` raises it"""
+    """the claims of the docstring on a small sample: renaming, packing, `;`, `λ`, `↦`, `lemma` do not move the token count; a dropped argument lowers it"""
     def count(t):
-        return len(tokens(strip_comments(t)))
+        return sum(1 for k, x in tokens(strip_comments(t)) if not (k == 'sym' and x == ';'))
     base = count(SAMPLE)
     toks = tokens(strip_comments(SAMPLE))
 
@@ -237,7 +243,9 @@ def selftest():
         ('everything on one line', glue([t for _, t in toks], toks), 0),
         ('fun to λ, ↦ to =>, lemma to theorem', SAMPLE.replace('fun ', 'λ ').replace('↦', '=>').replace('lemma', 'theorem'), 0),
         ('`only [ne_eq]` dropped from a simp call', SAMPLE.replace('simp only [ne_eq] at h2', 'simp at h2'), -4),
-        ('a `;` added', SAMPLE.replace('simp only [ne_eq] at h2\n', 'simp only [ne_eq] at h2;\n'), 1),
+        ('a `;` added (a separator is not a token)', SAMPLE.replace('simp only [ne_eq] at h2\n', 'simp only [ne_eq] at h2;\n'), 0),
+        ('two lines joined by a `;`', SAMPLE.replace('simp only [ne_eq] at h2\n  exact', 'simp only [ne_eq] at h2; exact'), 0),
+        ('a `<|` in place of a pair of parentheses (still moves the count: listed in table 2)', SAMPLE.replace('h2 (by simpa using x)', 'h2 <| by simpa using x'), -1),
     ]
     ok = True
     for what, text, delta in cases:
@@ -254,10 +262,10 @@ def tables(rows, ref_label):
           '|---|---:|---:|---:|---:|---:|---:|']
     for l, r in rows:
         t1.append(f'| {l} | {r.files:,} | {r.tokens:,} | {r.chars:,} | {r.chars / r.tokens:.3f} | {r.idlen / max(r.idn, 1):.2f} | {r.crude:,} |')
-    t2 = ['| edition | non-blank lines | chars/line | longest line | lines > 100 chars (share of text) | `;` per 1000 tokens | `λ` / (`λ` + `fun`) | `↦` / (`↦` + `=>`) |',
-          '|---|---:|---:|---:|---:|---:|---:|---:|']
+    t2 = ['| edition | non-blank lines | chars/line | longest line | lines > 100 chars (share of text) | `;` (not counted) | `<|`, `$`, `|>` | `λ` / (`λ` + `fun`) | `↦` / (`↦` + `=>`) |',
+          '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for l, r in rows:
-        t2.append(f'| {l} | {r.lines:,} | {r.chars / r.lines:.1f} | {r.longest:,} | {r.over:,} ({100.0 * r.overchars / r.chars:.1f} %) | {1000.0 * r.semi / r.tokens:.1f} '
+        t2.append(f'| {l} | {r.lines:,} | {r.chars / r.lines:.1f} | {r.longest:,} | {r.over:,} ({100.0 * r.overchars / r.chars:.1f} %) | {r.semi:,} | {r.pipe:,} '
                   f'| {100.0 * r.lam / max(r.lam + r.fun, 1):.1f} % | {100.0 * r.mapsto / max(r.mapsto + r.darrow, 1):.1f} % |')
     t3 = [f'Lead over `{ref_label}` (negative = smaller than the reference); content = fewer tokens, style = shorter tokens:', '',
           '| edition | chars | tokens (content) | chars/token (style) | share of the lead that is style | same text as the reference (8-gram Dice) |',
