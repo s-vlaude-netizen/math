@@ -74,11 +74,23 @@ def line_starts(text):
     return offs
 
 
+TERM_KINDS = {'Lean.Parser.Term.have', 'Lean.Parser.Term.let', 'Lean.Parser.Term.suffices', 'Lean.Parser.Term.let_fun', 'Lean.Parser.Term.letrec',
+              'Lean.Parser.Term.show_', 'Lean.Parser.Term.let_delayed', 'Lean.Parser.Term.let_tmp'}
+
+
+def allowed_kind(kind):
+    """the `;` of a tactic, conv or do sequence, or of a term-level `have`/`let`/`suffices`; not, for example, the row separator of `!![1, 2; 3, 4]`"""
+    return kind.endswith('Seq1Indented') or kind == 'doSeq' or kind in TERM_KINDS
+
+
 def plan(text, sites):
     """edits (start, end, replacement, line) for the `;` sites; and a list of (line, why) for the sites that are left alone"""
     offs = line_starts(text)
     edits, left = [], []
     for (ln, col, sl, sc, kind) in sites:
+        if not allowed_kind(kind):
+            left.append((ln, f'`;` in a {kind.rsplit(".", 1)[-1]}'))
+            continue
         if sc < 0:
             left.append((ln, 'no position for the first item'))
             continue
@@ -277,7 +289,7 @@ def main():
     r.add_argument('--src', required=True)
     r.add_argument('--dst', required=True)
     r.add_argument('--jobs', type=int, default=2)
-    r.add_argument('--shard', type=int, default=12)
+    r.add_argument('--shard', type=int, default=1, help='files per Lean process; keep 1 (a second import of Mathlib in one process can fail)')
     r.add_argument('--only', nargs='*')
     r.add_argument('--list')
     r.add_argument('--report')

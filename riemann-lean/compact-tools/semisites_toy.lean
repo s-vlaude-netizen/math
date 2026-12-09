@@ -27,3 +27,12 @@ theorem t6 (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
 
 open Nat in
 example : True := by skip; trivial
+
+def g (n : Nat) : Nat :=
+  let a := n; a + 1
+
+theorem t7 (p : Prop) (hp : p) : p ∧ p :=
+  suffices h : p from ⟨h, h⟩; hp
+
+theorem t8 (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
+  exact have h := hp; ⟨h, hq⟩

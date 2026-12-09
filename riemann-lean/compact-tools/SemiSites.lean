@@ -13,7 +13,7 @@ Output, tab separated, one line per item:
 
     F  FILE                                   start of a file
     S  LINE COL SEQLINE SEQCOL KIND           a `;` atom inside a tactic, conv or do block
-    U  LINE COL                               a `;` atom that no rule classified (term-level `have`/`let`/`show` bodies, for example)
+    U  LINE COL                               a `;` atom that no rule classified
     C  STARTLINE HASH                         (with --canon) the fingerprint of one command's syntax tree, separators (`;`) left out
     E  FILE MESSAGE                           the file could not be processed
     D  FILE                                   end of a file
@@ -84,6 +84,14 @@ partial def walk (fm : FileMap) (out : IO.Ref (Array Site)) (parent : Name) (stx
           if isSemi b then
             if let some p := posOf fm b then
               out.modify (·.push { line := p.line, col := p.column, seqLine := sl, seqCol := sc, kind := `doSeq })
+    -- (C) a keyword construct with an optional `;` before its body: `have h := v; body`, `let x := v; body`, `suffices h : T from v; body`;
+    -- a line break in the column of the keyword does the same (the keyword's `withPosition` makes the body a new item, not an argument)
+    if k != nullKind && k != `Lean.Parser.Term.doSeqItem then
+      for a in args do
+        if isSemi a then
+          let (sl, sc) := lineCol (posOf fm stx)
+          if let some p := posOf fm a then
+            out.modify (·.push { line := p.line, col := p.column, seqLine := sl, seqCol := sc, kind := k })
     for a in args do
       walk fm out k a
   | _ => pure ()
@@ -98,6 +106,11 @@ partial def allSemis (fm : FileMap) (stx : Syntax) (acc : Array (Nat × Nat)) : 
     | none => acc
   | _ => acc
 
+/-- the keyword constructs whose body may follow a `;` -/
+def termKws : List Name :=
+  [`Lean.Parser.Term.have, `Lean.Parser.Term.let, `Lean.Parser.Term.suffices, `Lean.Parser.Term.let_fun, `Lean.Parser.Term.letrec,
+   `Lean.Parser.Term.let_delayed, `Lean.Parser.Term.let_tmp]
+
 /-- a string that identifies a syntax tree without positions and without the separators of `sepByIndent` and `doSeqItem` -/
 partial def canon (stx : Syntax) : String :=
   match stx with
@@ -107,6 +120,9 @@ partial def canon (stx : Syntax) : String :=
   | .node _ k args =>
     if k == `Lean.Parser.Term.doSeqItem then
       "(doItem " ++ canon args[0]! ++ ")"
+    else if termKws.contains k then
+      -- the optional `;` before the body of `have`/`let`/`suffices` is a separator (an empty node when a line break stands for it)
+      "(" ++ k.toString ++ " " ++ " ".intercalate ((args.filter fun a => !(isSemi a || (a.isOfKind nullKind && a.getNumArgs == 0))).toList.map canon) ++ ")"
     else if k == nullKind && isSepList args then
       "(sep " ++ " ".intercalate ((List.range ((args.size + 1) / 2)).map fun i => canon args[2 * i]!) ++ ")"
     else
@@ -129,7 +145,10 @@ partial def loop (full : Bool) : FrontendM Unit := do
   unless Parser.isTerminalCommand cmd do
     loop full
 
-def processFile (path : String) (full canonOut : Bool) : IO Unit := do
+unsafe def processFile (path : String) (full canonOut dump : Bool) : IO Unit := do
+  -- `importModules` switches initializer execution off again when it is done, so it is enabled for every file; a second import of the same
+  -- Mathlib modules in one process may still fail (the initializers run twice): `semisplit.py` starts one process per file
+  enableInitializersExecution
   let input ← IO.FS.readFile path
   let inputCtx := Parser.mkInputContext input path
   let (header, parserState, messages) ← Parser.parseHeader inputCtx
@@ -147,6 +166,9 @@ def processFile (path : String) (full canonOut : Bool) : IO Unit := do
     found := allSemis fm c found
   let sites ← out.get
   IO.println s!"F\t{path}"
+  if dump then
+    for c in s.commands do
+      IO.println (toString c)
   for x in sites do
     IO.println s!"S\t{x.line}\t{x.col}\t{x.seqLine}\t{x.seqCol}\t{x.kind}"
   let classified := sites.map fun x => (x.line, x.col)
@@ -157,16 +179,17 @@ def processFile (path : String) (full canonOut : Bool) : IO Unit := do
     for c in s.commands do
       let l := (posOf fm c).map (·.line) |>.getD 0
       IO.println s!"C\t{l}\t{hash (canon c)}"
+      if dump then IO.println (canon c)
   IO.println s!"D\t{path}"
 
 unsafe def main (args : List String) : IO UInt32 := do
-  enableInitializersExecution
   let full := args.contains "--full"
   let canonOut := args.contains "--canon"
+  let dump := args.contains "--dump"
   let files := args.filter (fun a => !a.startsWith "--")
   for path in files do
     try
-      processFile path full canonOut
+      processFile path full canonOut dump
     catch e =>
       IO.println s!"E\t{path}\t{e}"
   return 0
