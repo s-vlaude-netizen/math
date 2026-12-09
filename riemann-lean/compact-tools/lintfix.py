@@ -316,6 +316,50 @@ ETA_BAD = {'by', 'fun', 'at', 'with', 'then', 'else', 'from', 'do', 'if', 'in', 
            'specialize', 'unfold', 'change', 'left', 'right', 'exfalso', 'contradiction', 'push_neg', 'rintro', 'refine'}
 
 
+ASCR_BAD = re.compile(r"(by|fun|λ|mod_cast|exact_mod_cast|[⟨.\d_?])")
+
+
+def scan_ascr(text):
+    """`have h : T := v` -> `have h := v` and `obtain pat : T := v` -> `obtain pat := v`: one-line steps whose value is a name or an application, so that Lean may be
+    able to read the type off the value.  The value does not start like something that needs the expected type (`by`, `fun`, `⟨`, `mod_cast`, a numeral, `.name`, `_`); the compile decides the rest."""
+    mask = code_mask(text)
+    edits = []
+    pat = re.compile(r"(?m)^[ \t]*(?:have|obtain)[ \t]+(⟨[^\n]*?⟩|[\w']+)([ \t]*:(?!=)[ \t]*([^\n]*?))[ \t]*:=[ \t]*([^\n]*[^\s])[ \t]*$")
+    for m in pat.finditer(mask):
+        v = m.group(4)
+        if ASCR_BAD.match(v) or re.search(r"(by|:=|,|\(|\[|\{|⟨|<;>|;)$", v) or ' := ' in m.group(3):
+            continue
+        edits.append((m.start(2), m.end(2), '', 'ascr'))
+    return edits
+
+
+def scan_show(text):
+    """a `show T` tactic that stands alone (its line goes) or is followed by `;` (it goes with the `;`).  `show T from e` and `show T by ..` are terms and stay."""
+    mask = code_mask(text)
+    edits = []
+    for m in re.finditer(r"(?m)^([ \t]*)show(?![\w'])[ \t]", mask):
+        ind = len(m.group(1))
+        end = term_end(mask, m.end(), ind)
+        body = mask[m.end():end]
+        if re.search(r"(?<![\w'])(from|by|with)(?![\w'])", body):
+            continue
+        j = end
+        while j < len(mask) and mask[j] in ' \t':
+            j += 1
+        if mask.startswith('<;>', j):
+            continue
+        if mask.startswith(';', j):
+            k = j + 1
+            while k < len(mask) and mask[k] in ' \t':
+                k += 1
+            edits.append((m.start() + ind, k, '', 'show'))
+        elif j >= len(mask) or mask[j] == '\n':
+            l1 = mask.find('\n', end)
+            edits.append((m.start(), len(mask) if l1 < 0 else l1 + 1, '', 'show'))
+    return edits
+
+
+
 def scan_eta(text):
     """`fun x ↦ f x` -> `f` (`f` an identifier that does not mention `x`; the lambda must be the whole of its enclosing term), the parentheses around it going too"""
     mask = code_mask(text)
@@ -691,7 +735,7 @@ def work_pass2(job):
     os.makedirs(LOGDIR, exist_ok=True)
     log = open(os.path.join(LOGDIR, rel.replace('/', '__') + '.pass2.log'), 'a')
     n_edits, done_all, tries_all = 0, [], 0
-    for phase in ('nc', 'ncdef', 'setopt', 'wrap', 'eta', 'prune', 'inline'):          # cheapest and most often accepted first; `inline` (a `have` replaced by its value) fails most often
+    for phase in ('nc', 'ncdef', 'setopt', 'wrap', 'eta', 'ascr', 'show', 'prune', 'inline'):          # cheapest and most often accepted first; `inline` (a `have` replaced by its value) fails most often
         if phase not in kinds:
             continue
         if phase == 'nc':
@@ -704,6 +748,10 @@ def work_pass2(job):
             edits = scan_setopt(text)
         elif phase == 'eta':
             edits = scan_eta(text)
+        elif phase == 'ascr':
+            edits = scan_ascr(text)
+        elif phase == 'show':
+            edits = scan_show(text)
         elif phase == 'inline':
             edits = scan_inline(text)
         elif phase == 'wrap':
@@ -720,7 +768,7 @@ def work_pass2(job):
             continue
         n_edits += len(edits)
         rej = []
-        acc, tries = group_test(golf, path, text, edits, rel, log, [], {'nc': 1, 'ncdef': 4, 'setopt': 6, 'wrap': 8, 'eta': 6, 'prune': 10, 'inline': 4}[phase], post=cleanup_empty, rej=rej)
+        acc, tries = group_test(golf, path, text, edits, rel, log, [], {'nc': 1, 'ncdef': 4, 'setopt': 6, 'wrap': 8, 'eta': 6, 'ascr': 8, 'show': 6, 'prune': 10, 'inline': 4}[phase], post=cleanup_empty, rej=rej)
         tries_all += tries
         done = [edits[i] for i in acc]
         if stats_path:
