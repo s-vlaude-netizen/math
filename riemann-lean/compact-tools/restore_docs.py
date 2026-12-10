@@ -89,6 +89,7 @@ def add_missing_docs(merged, theirs):
     docs = theirs_docs(theirs)
     lines = merged.split('\n')
     decls = declarations(merged)
+    masked = mask(merged).split('\n')
     ours_count = {}
     for _, k, n in decls:
         ours_count[(k, n)] = ours_count.get((k, n), 0) + 1
@@ -104,6 +105,9 @@ def add_missing_docs(merged, theirs):
     for i, k, n in decls:
         if not n or (k, n) not in docs or len(docs[(k, n)]) != ours_count[(k, n)]:
             continue
+        head = HEAD.match(masked[i])
+        if head and '/--' in lines[i][:head.start(1)]:
+            continue                                # the doc comment sits on the declaration's own line, in front of the keyword
         j = i                                       # climb over attribute and modifier lines that belong to the declaration
         while j > 0 and re.fullmatch(r'\s*(?:@\[[^\n]*\]|(?:private|protected|noncomputable|unsafe|partial|nonrec))\s*', lines[j - 1]):
             j -= 1
@@ -172,9 +176,9 @@ def main():
                 merged, kept, dropped = drop_misplaced(merged)
                 dropped_all += dropped
                 m2, added, added_mod = add_missing_docs(merged, t)
-                if same_code(m2, o):
+                if same_code(m2, o) and drop_misplaced(m2)[2] == 0:     # no doc comment may be doubled or misplaced
                     merged, kept = m2, kept + added
-                if same_code(merged, o):
+                if same_code(merged, o) and drop_misplaced(merged)[2] == 0:
                     res, ok = merged, True
                     docs_after += kept
                     mods_after += merged.count('/-!')
