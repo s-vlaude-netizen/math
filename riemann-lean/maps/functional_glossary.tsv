@@ -20,3 +20,8 @@ phrase	(?<![a-z])WeylRep	HighestWeightRep
 phrase	weylRep	highestWeightRep	rep of GL_n on the Schur module of weight (kappa, e): det^e times the Schur matrix
 phrase	weyl(Gram|GramOver|NormSq|Gauge|Eval|Kernel|DimensionPoly)	highestWeightRep\1	
 phrase	conjWeylMatrix	conjHighestWeightMatrix	
+# A Kummer chart is a chart adapted to the tower of p-power roots of the element z (Kisin's Kummer tower): for every l there is a Galois element g with g z = [eps]^l z.
+phrase	KummerChart	RootTowerChart	Kummer chart = chart adapted to the tower of p-power roots of z (class doc: a chart plus a subgroup of index prime to p containing, for each l, a g with g z = [eps]^l z)
+phrase	kummerChart	rootTowerChart	same, lowerCamel
+phrase	kummer_chart	rootTower_chart	same, snake case (exists_kummer_chart)
+phrase	kummerSeq	nthPowerSeq	Kummer sequence = the exact sequence of the n-th power map on the multiplicative group

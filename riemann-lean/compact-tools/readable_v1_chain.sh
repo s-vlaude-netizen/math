@@ -1,0 +1,60 @@
+#!/bin/bash
+# usage: [SRCPROJ=dir] [DST=dir] [LOG=dir] [V0LOG=dir] [KREC=dir] [GLOSSARY=file] readable_v1_chain.sh
+# Version 1 of the readable edition = version 0 (the record tree with the authors' doc comments, built and export-checked by edition_chain.sh) plus the
+# functional names of maps/functional_glossary.tsv.  Stages (resumable: stage_<name>.done in $LOG; the kernel stages are those of final_pipeline.sh):
+#   v0       the v0 chain has to be finished (it is resumed if a restart killed it): build, `lake build Challenge`, axioms, export hashes
+#   rename   name map from the exact references (.ilean files) of the v0 build; rename_consts.py on the code; rename_docs.py on the comments
+#   keep     the .ilean files of v0 and the name map are copied to $LOG (the v0 build is deleted next to make room for v1)
+#   project  $DST = copy of the v0 project with the standard lakefile, the renamed tree as src and the shared package folder
+#   free     delete the v0 build folder (about 8 GB; the disk has no room for two builds)
+#   then final_pipeline.sh on $DST: build, Challenge, axioms, export kept in $KREC, and, because the export differs from the record tree's, all kernels.
+L=${LSERNAU:-$HOME/lsernau}
+HERE=$(cd "$(dirname "$0")" && pwd)
+SRCPROJ=${SRCPROJ:-$L/grh-lean/grh-readable}
+DST=${DST:-$L/grh-lean/grh-readable-v1}
+LOG=${LOG:-$L/grh-lean/final-verify-readable-v1}
+V0LOG=${V0LOG:-$L/grh-lean/final-verify-readable}
+KREC=${KREC:-$L/kernel/readable-v1}
+GLOSSARY=${GLOSSARY:-$HERE/../maps/functional_glossary.tsv}
+B=$SRCPROJ/.lake/build/lib/lean
+mkdir -p "$LOG" "$KREC"
+say() { echo "== $* ($(date -u +%F\ %T))" | tee -a "$LOG/pipeline.log"; }
+res() { echo "$*" | tee -a "$LOG/chain_result.txt"; }
+stage() { local n=$1; shift
+  if [ -e "$LOG/stage_$n.done" ]; then say "stage $n: done before, skipped"; return 0; fi
+  say "stage $n: start"
+  if "$@"; then touch "$LOG/stage_$n.done"; say "stage $n: ok"; return 0; else say "stage $n: FAILED"; return 1; fi; }
+
+st_v0() {
+  while pgrep -f 'edition_chain[.]sh' > /dev/null; do sleep 30; done
+  [ -e "$V0LOG/stage_export.done" ] || PROJ=$SRCPROJ LOG=$V0LOG OUT=$V0LOG/export "$HERE/edition_chain.sh" >> "$V0LOG/chain.out" 2>&1
+  [ -e "$V0LOG/stage_export.done" ]; }
+st_rename() {
+  python3 -I "$HERE/make_name_map.py" "$GLOSSARY" "$B" "$SRCPROJ/src" "$LOG/names.map.tsv" "$LOG/names.table.tsv" > "$LOG/make_name_map.log" 2>&1 || return 1
+  rm -rf "$LOG/renamed_code" "$LOG/renamed_src"
+  python3 -I "$HERE/rename_consts.py" "$SRCPROJ/src" "$B" "$LOG/names.map.tsv" "$LOG/renamed_code" > "$LOG/rename.log" 2>&1 || return 1
+  grep -q 'problems: 0' "$LOG/rename.log" || return 1
+  python3 -I "$HERE/rename_docs.py" "$LOG/renamed_code" "$LOG/renamed_src" "$LOG/names.map.tsv" > "$LOG/rename_docs.log" 2>&1 || return 1
+  cat "$LOG/make_name_map.log" "$LOG/rename.log" "$LOG/rename_docs.log" | tail -n 6 | cut -c1-300 | tee -a "$LOG/pipeline.log"; }
+st_keep() {
+  mkdir -p "$LOG/v0_ileans"
+  (cd "$B" && find . -name '*.ilean' -print0 | xargs -0 cp --parents -t "$LOG/v0_ileans") || return 1
+  [ "$(find "$LOG/v0_ileans" -name '*.ilean' | wc -l)" -ge 790 ]; }
+st_project() {
+  rm -rf "$DST"; mkdir -p "$DST/.lake"
+  (cd "$SRCPROJ" && tar cf - --exclude=./.lake --exclude=./src .) | (cd "$DST" && tar xf -) || return 1
+  cp "$HERE/../grh-record-src/lakefile.toml" "$DST/lakefile.toml"                    # standard options: no profiler flags
+  ln -s "$(readlink -f "$SRCPROJ/.lake/packages")" "$DST/.lake/packages"
+  cp -a "$LOG/renamed_src" "$DST/src"
+  [ "$(find "$DST/src" -name '*.lean' | wc -l)" = "$(find "$SRCPROJ/src" -name '*.lean' | wc -l)" ]; }
+st_free() { rm -rf "$SRCPROJ/.lake/build"; df -h "$L" | tail -1 | tee -a "$LOG/pipeline.log"; }
+
+stage v0      st_v0      || { res "the v0 chain did not finish: no v1"; exit 2; }
+stage rename  st_rename  || { res "RENAME FAILED (see $LOG/rename.log)"; exit 2; }
+stage keep    st_keep    || { res "keeping the v0 ileans FAILED"; exit 2; }
+stage project st_project || { res "setting up the v1 project FAILED"; exit 2; }
+stage free    st_free
+touch "$LOG/final_result.txt" "$LOG/stage_commit.done"           # the working copy is no git repository: skip the commit stage of final_pipeline.sh
+"$HERE/warm_cache.sh" > /dev/null 2>&1
+PROJ=$DST LOG=$LOG KREC=$KREC COMPACT_LOG_DIR=$HERE/../compact-log/readable-v1 "$HERE/final_pipeline.sh"
+say "v1 chain finished (exit $?)"
