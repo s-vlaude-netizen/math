@@ -12,6 +12,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 KC=$HERE/../kernel-check/scripts
 P=${PROJ:-$L/grh-lean/grh-compacter}
 LOG=${LOG:-$L/grh-lean/final-verify}
+KREC=${KREC:-$L/kernel/record}   # folder of the export files and their hashes (give an edition its own folder)
 TC=$L/.elan/toolchains/leanprover--lean4---v4.35.0
 AMMKRN=${AMMKRN:-$(dirname "$(readlink -f "$L")")/ammkrn}
 NANODA=$AMMKRN/nanoda_lib/target/release/nanoda_bin
@@ -39,8 +40,8 @@ st_export() {
     echo "deleting the original's solution export to make room (hash kept in exportcmp/comparator_exports.sha256)" | tee -a "$LOG/pipeline.log"
     rm -f "$L/kernel/exportcmp/comparator_solution_export.ndjson"
   fi
-  KEEP=1 PROJ=$P "$KC/export_record.sh" > "$LOG/export.log" 2>&1
-  [ "$(grep -c '^RESULT' "$LOG/export.log")" = 1 ] && [ "$(stat -c %s "$L/kernel/record/comparator_solution_export.ndjson")" -gt 4000000000 ]; }
+  KEEP=1 PROJ=$P OUT=$KREC "$KC/export_record.sh" > "$LOG/export.log" 2>&1
+  [ "$(grep -c '^RESULT' "$LOG/export.log")" = 1 ] && [ "$(stat -c %s "$KREC/comparator_solution_export.ndjson")" -gt 4000000000 ]; }
 mkcfg() { # name, external kernels (JSON object body)
   cat > "$LOG/cfg_$1.json" <<EOT
 {"challenge_module":"Challenge","solution_module":"Main",
@@ -54,13 +55,13 @@ kernels() { # name, kernels JSON; runs the comparator from the two export files,
   mkcfg "$1" "$2"
   while pgrep -f "cfg_$1.json" >/dev/null; do sleep 30; done      # a run of this very configuration that outlived a restart of this script: wait for it
   if ! grep -q 'Your solution is okay!' "$LOG/comparator_$1.log" 2>/dev/null; then
-    "$KC/run_integrated.sh" "$L/kernel/record/comparator_challenge_export.ndjson" "$L/kernel/record/comparator_solution_export.ndjson" "$LOG/cfg_$1.json" > "$LOG/comparator_$1.log" 2>&1
+    "$KC/run_integrated.sh" "$KREC/comparator_challenge_export.ndjson" "$KREC/comparator_solution_export.ndjson" "$LOG/cfg_$1.json" > "$LOG/comparator_$1.log" 2>&1
   fi
   grep -E 'Your solution is okay|accepts the solution|accepted|checked [0-9]+ declarations|lake exit code|rejected|error' "$LOG/comparator_$1.log" | tail -12 | tee -a "$LOG/final_result.txt"
   grep -q 'Your solution is okay!' "$LOG/comparator_$1.log"; }
 direct() { # name, success regex, tool, extra args: one bundled checker straight on the solution export (no statement check, no Lean kernel)
   local n=$1 re=$2; shift 2
-  "$KC/run_bundled.sh" "$1" "$L/kernel/record/comparator_solution_export.ndjson" "${@:2}" > "$LOG/direct_$n.log" 2>&1
+  "$KC/run_bundled.sh" "$1" "$KREC/comparator_solution_export.ndjson" "${@:2}" > "$LOG/direct_$n.log" 2>&1
   grep -E "$re" "$LOG/direct_$n.log" | tail -2 | tee -a "$LOG/final_result.txt"
   grep -qE "$re" "$LOG/direct_$n.log"; }
 # k1: statement comparison + axiom check + nanoda 0.4.33 + Lean's own kernel (leanchecker --from-export), one `lake comparator` run

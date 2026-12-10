@@ -1,0 +1,22 @@
+# kind	pattern or stem	replacement	note
+# Names that echo Mathlib's own terms stay as they are, so that a lemma about `IsHaarMeasure` still says so.
+exclude	(?i)(IsHaarMeasure|IsAddHaarMeasure|haarMeasure|addHaar|HaarChar|distribHaar|IsUnimodular)	-	Mathlib terms
+# A Hecke character is a character of the idele class group; a Hecke algebra is an algebra of double coset operators; a Tate twist is a twist by the cyclotomic character.
+phrase	HeckeChar	IdeleClassChar	Hecke character = idele class character (continuous circle-valued character of the ideles, trivial on principal ideles)
+phrase	heckeChar	ideleClassChar	same, lowerCamel
+phrase	heckeAlgebra	doubleCosetAlgebra	Hecke algebra = algebra of double coset operators
+phrase	HeckeAlgebra	DoubleCosetAlgebra	same, UpperCamel
+phrase	tateTwist	cyclotomicTwist	Tate twist = twist by powers of the cyclotomic character
+phrase	TateTwist	CyclotomicTwist	same, UpperCamel
+phrase	tateLattice	cyclotomicLattice	the lattice O(1): the group acts through the cyclotomic character
+word	gram	pairingMatrix	Gram matrix = matrix of the values of the pairing (inner product, hermitian form) on a basis
+word	artin	reciprocity	Artin map = reciprocity map (class field theory)
+word	haar	invariantMeasure	Haar measure = translation-invariant measure
+# Weyl: two unrelated uses. (1) elements that swap the isotropic vectors with their duals on the first l hyperbolic pairs (`weylElem`, doc: e_a -> p_a e*_a, e*_a -> e_a / conj p_a) are swap elements;
+# (2) the representation of GL_n on the Schur module of weight (kappa, e) and what is built from it (Gram matrix, norm, gauge, evaluation, kernel, dimension polynomial) is the highest-weight representation.
+phrase	weyl(Elem|Ratio|Law|On)	swap\1	Weyl group element of a hyperbolic basis = swap element
+phrase	floorWeyl	floorSwap	the Weyl element of floor l
+phrase	(?<![a-z])WeylRep	HighestWeightRep	
+phrase	weylRep	highestWeightRep	rep of GL_n on the Schur module of weight (kappa, e): det^e times the Schur matrix
+phrase	weyl(Gram|GramOver|NormSq|Gauge|Eval|Kernel|DimensionPoly)	highestWeightRep\1	
+phrase	conjWeylMatrix	conjHighestWeightMatrix	
