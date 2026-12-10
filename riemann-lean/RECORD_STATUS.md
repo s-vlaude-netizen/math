@@ -1,8 +1,76 @@
 # Record status of `grh-record-src/`, with date and time
 
-**Status as of 2026-12-09 18:30 UTC.** A claim of "shortest" is a statement about the world on a given day. It can stop being true without any file in this
+**Status as of 2026-12-10 10:21 UTC (section 0); sections 1 to 7 are the state of 2026-12-09 18:30 UTC, the tree of round 2.** A claim of "shortest" is a statement about the world on a given day. It can stop being true without any file in this
 repository changing. So every number here carries its date, section 7 says how to renew it, and the claim should not be quoted later without renewing it.
 Nothing was submitted to any challenge, leaderboard or journal, and nobody was contacted.
+
+## 0. State of 2026-12-10 10:21 UTC: round 3, and an entry that the token score alone would mislead about
+
+Sections 1 to 7 below are the state of 2026-12-09 18:30 UTC (the tree of round 2, commit `7538525`) and are kept as written; where they differ from this section, this section is current.
+
+**The tree.** Round 3 (`COMPACT_LOG_ROUND3.md`) adopted three proofs of the computerality edition, hoisted binders into `variable` lines and wrote runs of identical `omit`/`include` prefixes once. Built in full (exit 0, 9,843 jobs), the axioms of the five theorems are
+`propext`, `Classical.choice`, `Quot.sound`, and all six kernels accepted the export (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own) in one `lake comparator` run that ended 2026-12-10 09:58:15 UTC (`KERNEL_CHECK.md` section 10,
+`compact-log/round3/final-verify/`). Against round 2: 597 fewer tokens (0.04 %), 903 fewer non-whitespace characters (0.02 %), 12 bytes less xz, and **119 more lines** by the challenge's scorer.
+
+**Measured 2026-12-10 10:21 UTC** with `compact-tools/tokenscore.py` and `compact-tools/xzscore.py` (the first table: tokens and characters of the files `Main` reaches, comments blanked; the second: compressed size of the same text with white space normalised):
+
+| edition | files | tokens | non-ws chars | chars/token | mean identifier length | words and punctuation marks (a dotted name counts each part) |
+|---|---:|---:|---:|---:|---:|---:|
+| authors' compact | 793 | 1,453,147 | 4,511,148 | 3.104 | 5.39 | 1,673,304 |
+| this tree (round 3) | 793 | 1,451,641 | 4,498,225 | 3.099 | 5.38 | 1,670,089 |
+| this tree, round 2 | 793 | 1,452,238 | 4,499,128 | 3.098 | 5.38 | 1,670,728 |
+| Astra | 793 | 1,452,577 | 4,509,417 | 3.104 | 5.39 | 1,672,528 |
+| leaderboard #1 | 793 | 1,459,937 | 4,509,489 | 3.089 | 5.39 | 1,665,865 |
+| pull request #3 | 271 | 1,465,727 | 3,287,304 | 2.243 | 3.31 | 1,656,691 |
+| pull request #4 | 271 | 1,149,146 | 2,372,699 | 2.065 | 3.16 | 1,282,058 |
+| pull request #4, keywords expanded | 271 | 1,563,804 | 2,899,863 | 1.854 | 2.47 | 1,729,096 |
+| Lean v4.33 backport | 795 | 1,454,959 | 4,517,679 | 3.105 | 5.39 | 1,675,500 |
+| mhuisi formatted | 793 | 1,453,107 | 4,506,695 | 3.101 | 5.39 | 1,673,264 |
+| dimatr | 473 | 1,453,682 | 4,496,064 | 3.093 | 5.36 | 1,670,421 |
+| Ahalikai | 487 | 1,452,458 | 4,414,186 | 3.039 | 5.23 | 1,670,367 |
+| computerality | 781 | 1,452,899 | 4,509,974 | 3.104 | 5.39 | 1,672,873 |
+
+| edition | files | text, white space normalised (bytes) | xz (bytes) | xz against `authors' compact` |
+|---|---:|---:|---:|---:|
+| authors' compact | 793 | 5,733,522 | 1,409,700 | +0.00 % |
+| this tree (round 3) | 793 | 5,719,425 | 1,408,332 | -0.10 % |
+| this tree, round 2 | 793 | 5,720,724 | 1,408,344 | -0.10 % |
+| Astra | 793 | 5,731,306 | 1,409,400 | -0.02 % |
+| leaderboard #1 | 793 | 5,223,828 | 1,406,252 | -0.24 % |
+| pull request #3 | 271 | 4,279,240 | 1,365,024 | -3.17 % |
+| pull request #4 | 271 | 3,463,954 | 1,360,460 | -3.49 % |
+| pull request #4, keywords expanded | 271 | 4,480,414 | 1,401,068 | -0.61 % |
+| Lean v4.33 backport | 795 | 5,741,612 | 1,411,380 | +0.12 % |
+| mhuisi formatted | 793 | 5,736,185 | 1,409,932 | +0.02 % |
+| dimatr | 473 | 5,718,973 | 1,409,772 | +0.01 % |
+| Ahalikai | 487 | 5,605,113 | 1,408,656 | -0.07 % |
+| computerality | 781 | 5,732,127 | 1,409,564 | -0.01 % |
+
+The challenge's own score (`scripts/count_lines.py` at `c656ca4`):
+
+| entry | lines | state |
+|---|---:|---|
+| this tree, round 3 | 76,393 | measured here |
+| this tree, round 2 | 76,274 | measured here |
+| authors' compact edition (the baseline) | 76,194 | |
+| first place | 49,372 | merged 2026-11-30 |
+| pull request #3 | 36,970 | open; accepted by the challenge's verifier on my machine, 2026-12-09 (`analysis/pr3/` of the public `grh` workspace) |
+| pull request #4 | 25,643 | open, opened 2026-12-10; the count is confirmed by the scorer; I have not built it |
+
+**What is claimed now.** (1) The fewest Lean tokens among the editions in ordinary Lean spelling: 1,451,641, which I read as a tie within the noise of my measure (817 fewer than Ahalikai, 936 fewer than Astra, 1,506 fewer than the authors' edition).
+(2) The fewest non-whitespace characters among the editions that keep the authors' file structure and identifiers: 4,498,225 (12,923 fewer than the authors' edition). (3) By compressed size every edition that keeps the names is within 0.25 % of the authors' edition; this tree is 0.10 % under it.
+Not claimed: the challenge's own score, and anything about a shorter proof than the authors'.
+
+**Pull request #4 and the blind spot of the token score.** On 2026-12-10 the challenge got a fourth pull request, claiming 25,643 lines on both tracks, pinned to commit `e933b40` of its author's repository. I read its `SUBMISSION.md` and its tree
+and ran only static checks: the challenge's scorer gives 25,643 (271 files, 637 lines of code, 308 of them over 100 characters) and the challenge's `scripts/flags.py` finds nothing. **I have not built or judged it**, so nothing here says that it verifies. By its own text the proof scripts are those of pull request #3 token for token and only the spelling changed: a prelude of Lean parser extensions gives about 250 keywords and symbols a second, one-character spelling (some
+stand for several tokens, such as `by simp [ * ]`), 2,343 constants of Lean and Mathlib a one-character `notation` and 424 theorems a short `alias` (`maps/keywords.tsv` of the entry, 3,075 lines). `PROBLEM.md` accepts "macros, tactics and other metaprograms written out in your files" and rejects
+"proof or code stored as data and turned into Lean at build time"; the prelude registers its parsers from a table of keyword strings, and the entry itself doubts that tables are within the rule for another of its branches. That is for the maintainers.
+
+What the respelling does to the measures, against pull request #3: lines -31 %, non-whitespace characters -28 %, **tokens -22 % (1,149,146 against 1,465,727)**. With every character that stands for several tokens written out again (`compact-tools/expandmap.py`, from the entry's own map) the entry has
+1,563,804 tokens, 6.7 % **more** than pull request #3, since the tables are part of the text. So the token score, which renaming, packing and `fun`/`λ` swaps cannot move, **can be moved by a respelling that merges tokens**: it counted a character as one token, and Python's `\w`
+glued the Cyrillic characters to the names next to them. I did not see this when I introduced the measure. The compressed size does not have this weakness: 1,360,460 bytes for the entry as it is, 1,401,068 with the keywords written out, 1,365,024 for pull request #3, so the whole respelling is worth 0.33 %.
+The compressed size does shorten names (pull request #3 renamed 9,704 identifiers and is 3.2 % under the authors' edition), so it is not a measure of proof size either, but a respelling cannot buy more than a fraction of a percent with it. Both tables are in this section from now on; `tokenscore.py` still counts
+tokens as it did, and the claim above is therefore limited to ordinary spelling.
 
 ## 1. What is claimed, and what is not
 
@@ -284,5 +352,8 @@ python3 -I riemann-lean/compact-tools/compare_editions.py \
 # 3. the token score, with the same trees (first label = reference unless --reference says otherwise):
 python3 -I riemann-lean/compact-tools/tokenscore.py --reference "authors' compact" \
   "authors' compact=~/lsernau/grh-lean/grh-compact/src" "this tree=riemann-lean/grh-record-src/src" "other=~/path/to/other/src"
-# 4. edit the date and time, sections 1, 2 and 2b in this file, and the marked blocks (RECORD-S) in README.md, riemann-lean/README.md, riemann-lean/grh-record-src/README.md
+# 3b. the compressed size; for an entry that respells keywords, also the tree written out again with the entry's own map
+python3 -I riemann-lean/compact-tools/xzscore.py --reference "authors' compact" "authors' compact=~/lsernau/grh-lean/grh-compact/src" "this tree=riemann-lean/grh-record-src/src" "other=~/path/to/other/src"
+python3 -I riemann-lean/compact-tools/expandmap.py ~/path/to/other/maps/keywords.tsv ~/path/to/other/src /tmp/other-expanded
+# 4. edit the date and time, sections 0, 1, 2 and 2b in this file, and the marked blocks (RECORD-S) in README.md, riemann-lean/README.md, riemann-lean/grh-record-src/README.md
 ```

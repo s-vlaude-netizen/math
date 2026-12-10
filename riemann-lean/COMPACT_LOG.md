@@ -84,3 +84,5 @@ Reading: the authors' text is already at a local optimum for cheap mechanical sh
 ## 8. Reproducing
 
 `compact-tools/` holds everything: `golf.py` (the trial-and-check engine), `campaign.py` (runs it over all files, resumable), `OleanDiff.lean`, `OleanStrict.lean`, `strict_check.py`, `metrics.py`, `checkpoint.sh`, `final_pipeline.sh` (rebuild, axioms, export, kernels). The final source tree is `grh-record-src/` next to `grh-compacter-src/`. Build it like the other copies: `lake exe cache get && lake build`, then `lake env lean scripts/PrintAxioms.lean`.
+
+**Third round (2026-12-10):** `COMPACT_LOG_ROUND3.md`.

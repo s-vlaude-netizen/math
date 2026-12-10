@@ -365,3 +365,11 @@ The count of accepted declarations (204,706) is larger than in section 8 (204,57
 
 Note on lean4lean. The first attempt (06:44:31 to 06:48:59 UTC) was **killed by the container's memory limit** after 4 minutes (peak resident size 7,079 MB, exit 137; log `direct_d5.oom_killed.log`): I had a search job (`autohave.py`, one Lean process) running next to it, which I should not have, because the pipeline's own check only looks for golf campaigns. That is not a verdict of the checker. The stage was run again alone at 06:50:28 and is the one in the table; the other stages and the full run were not affected, and no search job ran during them.
 <!-- RECORD-K-END -->
+
+## 10. The tree of the third round (2026-12-10)
+
+Tree: `grh-record-src/`, committed in `c46449f` (the working copy's branch `round3` at `0d58ed9`); what was done to it: `COMPACT_LOG_ROUND3.md`. `lake build`: exit 0 at 2026-12-10 02:11:22 UTC (9,843 jobs, fifth start of the build). `#print axioms`:
+the five theorems depend on `propext`, `Classical.choice` and `Quot.sound` only. Export: `Challenge` byte-identical to the earlier ones (sha256 `20eb99a0...`), `Main` new (`4ea53551...`), so every kernel ran again. Kernels: nanoda 0.4.33
+and Lean's own kernel through `lake comparator` with statement comparison and axiom check (stage k1, 02:17 to 03:26 UTC), con-ron (d3, to 03:30), con-leche (d4, to 03:39), lean4lean (d5, to 04:46); then one `lake comparator` run with all six
+kernels (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own): `Your solution is okay!` at 09:58:15 UTC. It was started at 04:46 and cut by a restart of the container (kernel 2 was running), and repeated from the
+start at 07:06:46. Logs: `compact-log/round3/final-verify/` (`final_result.txt`, `pipeline.log`, `comparator_FULL.log`, the direct kernel logs, the build log of all five starts as `build.log.gz`); the change against round 2: `compact-log/round3/round3.patch`.
