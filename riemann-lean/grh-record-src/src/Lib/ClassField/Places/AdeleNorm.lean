@@ -93,7 +93,8 @@ lemma finAdeleIncl_adeleNorm [IsGalois K' L] : ∀ y, finAdeleIncl K' L (adeleNo
 variable {L}
 def localNorm :=
   ((ideleAt (w.below K')).comp (Units.map (adeleNorm ..))).comp (locIdele w)
-lemma adeleNorm_mem_Ohat {y} (h : y ∈ Ô L) : adeleNorm K L y ∈ Ô K :=
+variable {y}
+lemma adeleNorm_mem_Ohat (h : y ∈ Ô L) : adeleNorm K L y ∈ Ô K :=
   Set.MapsTo.closure_left (by simpa using
   (isIntegral_norm K ·.2)) (by fun_prop) isCompact_Ô.isClosed (Subtype.dense_iff.1 dense_Ô h)
 lemma adeleNorm_locIdele y : (locIdele w y).map (adeleNorm K L) = locIdele _ (localNorm K w y) := by
@@ -101,7 +102,7 @@ lemma adeleNorm_locIdele y : (locIdele w y).map (adeleNorm K L) = locIdele _ (lo
   simpa [adeleNorm_finAdeleIncl, *] using congr(adeleNorm K
     L $(show SemiconjBy (finAdeleIncl K L (idem {v})) _ 1 by
     simp_all [SemiconjBy, DFunLike.ext_iff, ← and_forall_ne w, adeleMap_apply, eq_comm]) v)
-lemma v_adeleNorm_eq_one {y} (h : y ∈ idelesUnitOff ∅) v : Valued.v (adeleNorm K L y.1 v) = 1 :=
+lemma v_adeleNorm_eq_one (h : y ∈ idelesUnitOff ∅) v : Valued.v (adeleNorm K L y.1 v) = 1 :=
   mem_idelesUnitOff (a := y.map _).1 (coe_idelesUnitOff_empty.ge
   ((coe_idelesUnitOff_empty.le h).imp adeleNorm_mem_Ohat adeleNorm_mem_Ohat)) v id
 variable [IsCMField K] [IsCMField L]

@@ -3,7 +3,8 @@ import New.Seesaw.BesselGeneric
 import New.Selmer.RankOneDenominator
 import New.Exchange.RowLadder
 open Nat Fint Fintype Function PolyRep Ideal LValueData Matrix MvPolynomial AuxPair LevelPlaces Real
-lemma Data.Pair.norm_conj_intAlgPart_le {P} {D} {p : @Pair P D} {n} [Fintype n] (H :
+variable {P}
+lemma Data.Pair.norm_conj_intAlgPart_le {D} {p : @Pair P D} {n} [Fintype n] (H :
   p.IsFlat n) (σ : ℂ ≃+* ℂ) : ‖σ (intAlgPart H.2 .one)‖ ≤ exp (D.x ^ 34) := by
   let X := trivialLift H.2 .one
   have k σ : X.normSqAt σ ≤ _ :=
@@ -20,11 +21,11 @@ lemma Data.Pair.norm_conj_intAlgPart_le {P} {D} {p : @Pair P D} {n} [Fintype n] 
     D.card_stdClasses_le_exp (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.2.1) nofun))
     (H.2.1 ▸ D.nat_le_of_hasLogBound), ← le_exp_of_log_le]
   simpa [denomBound, H, log_mul, NeZero.ne] using D.le_of_hasLogBound
-lemma Data.iota_goodProjTranslate_apply {P} {D : Data P} ϑ s z g : (ι ϑ (D.goodProjTranslate s
+lemma Data.iota_goodProjTranslate_apply {D : Data P} ϑ s z g : (ι ϑ (D.goodProjTranslate s
   z).1).1 g = ∑ t, (Nat.card D.G * D.e₀.coeff t) • (ι ϑ z).1 (g * groupLift ϑ (t * s)) := by
   simp [asAlgebraHom_eq_sum, ← Module.End.mul_apply, ← map_mul, iota_principalRep, Finset.smul_sum,
     mul_smul]
-lemma Data.goodProjTranslate_mem_integralForms {P} {D : Data P} {l} [Fact l.Prime] (j :
+lemma Data.goodProjTranslate_mem_integralForms {D : Data P} {l} [Fact l.Prime] (j :
   PadicPlace l) {ϑ} {a : ℂ} {z} (h : a • iotaAtLevel ϑ z ∈ LevelForm.integralForms j) s :
   a • iotaAtLevel ϑ (D.goodProjTranslate s z).1 ∈ LevelForm.integralForms j := fun _ ↦ by
   erw [weylGauge_smul, iota_goodProjTranslate_apply, ← weylGauge_smul,
@@ -32,7 +33,7 @@ lemma Data.goodProjTranslate_mem_integralForms {P} {D : Data P} {l} [Fact l.Prim
   grw [smul_comm, weylGauge_smul, norm_le_one_of_isIntegral, one_mul, ← weylGauge_mul]
   exacts [h _, Kf_le_localLevel (groupLift ..).2, norm_nonneg _,
     D.isCentralProj_e₀.isChar.isIntegral _]
-lemma Data.normSqAt_goodProjTranslate_le {P} {D : Data P} {σ : ℂ ≃+* ℂ} {z s B} (h : ∀ g,
+lemma Data.normSqAt_goodProjTranslate_le {D : Data P} {σ : ℂ ≃+* ℂ} {z s B} (h : ∀ g,
   weylNormSq (σ ∘ (D.ι .one z).1 g)
   ≤ exp B) : (D.iotaAtLevel .one (D.goodProjTranslate s z).1).normSqAt σ ≤ exp (D.x ^ 99 + B) := by
   have k s := by simpa [apply_ite, inv_mul_eq_one] using (Finset.single_le_sum (by simp)
@@ -48,7 +49,7 @@ lemma Data.normSqAt_goodProjTranslate_le {P} {D : Data P} {σ : ℂ ≃+* ℂ} {
 attribute [-simp] map_nablaBasis
 attribute [local simp↓] Finsupp.prod_mapDomain_index_inj Injective.eq_1 coeff_map rename_monomial
   fockPairing_monomial fockPairing_rowSubst diagramWeight mem_nabla mul_pow pow_add borelMul
-lemma exists_int_vector_harmonicPoly_eq {P} {D : Data P} {n} [Fintype n] (X :
+lemma exists_int_vector_harmonicPoly_eq {D : Data P} {n} [Fintype n] (X :
   LValueData D.E n) {r} (e : Fin r ↪ n) {α : _ →₀ ℕ} (hα : ∀ τ, ∑ i, α (τ, i, ()) = X.jetDeg τ) :
   ∃ v : _ → ℤ, X.auxPair.harmonicPoly (star ((↑) ∘ v)) = ((∏ τ, (X.jetDeg τ)!) / α.prod fun _ k ↦
   (k ! : ℂ)) • renameRowsCols e id (monomial α 1) ∧ ∀ {R} [Field R] [CharZero R]

@@ -81,8 +81,9 @@ lemma firstMinimum_mul_le_hom {N} [NeZero N] (hd : ↑N ∈ differentIdeal ℤ (
   grw [firstMinimum_le (a _ (by simp_all [baseLattice]) (hY _)) (Function.ne_iff.1 fun H :
     (vecToMat z * Y.1)ᵀ = 0 ↦
     o (by simpa using! congr(matToVec ($Hᵀ * Y.2)))).choose_spec, b, hY']; simp [field]
+variable [WeilData E]
 omit [Nonempty n] [Nonempty n'] in
-lemma dataInner_traceChar [WeilData E] {𝔪} t v w z : dataInner _ (modDatum S T 𝔪 (traceChar t) v)
+lemma dataInner_traceChar {𝔪} t v w z : dataInner _ (modDatum S T 𝔪 (traceChar t) v)
   (ϱ _ z (modDatum S T 𝔪 (traceChar t) w)) = 𝔪.liftFn (traceChar t ∘ vecToMat) (finCoord z) *
   (realInner v (realHeisOp (realCoord z) w) * vacuumFn (0, z · |>.2)) := by
   obtain ⟨u, rfl : of _ = _⟩ := 𝔪.reduction_surjective.comp_left.comp_left t
@@ -93,7 +94,7 @@ lemma dataInner_traceChar [WeilData E] {𝔪} t v w z : dataInner _ (modDatum S 
     stdAddChar, dotProduct, fst_sum, snd_sum, ← coe_pow, ← AddChar.map_nsmul_eq_pow, two_mul,
     ← add_mul, ← map_add, mul_mem] <;> simp [stdLattice.psi₀_apply, mul_sum, sum_prod_type,
     mul_assoc, mul_left_comm, mul_comm (u ..).1]
-lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (ha : a.HasWeight γ ψ) (hb :
+lemma norm_modKernel_sub_realInner_le {a b γ γ' ψ ψ' 𝔪 g} (ha : a.HasWeight γ ψ) (hb :
   b.HasWeight γ' ψ') {c : E} (c0 : c ≠ 0) (hc : ∀ z, 𝔪.reduction z = 0 → ↑c * (α.1 * ↑z) ∈ Ô E) h m
   q (m0 : 0 < m) (hm : ∀ w, m * ‖Φ w c‖ ≤ √(2 * .pi * (Φ w j).im) * ((S.move g).hom (T.move
   h)).firstMinimum) (hq : Fintype.card (InfinitePlace E × n' × n) < q) Q {v} (hv : v = polyVector _

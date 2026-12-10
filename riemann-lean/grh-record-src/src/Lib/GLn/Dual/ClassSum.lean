@@ -23,8 +23,9 @@ lemma HasColumnsBelow.schur_mul_schur (hN : HasColumnsBelow n N kp) (A : Φ → 
 variable (hN : HasColumnsBelow n N kp) (hm : HasColumnsBelow n m km) (ε :
   N ⊕ m ≃ n) {K : Type} [Field K] [CharZero K]
 include hN hm
+variable (y : WeylIndex N kp → ℂ) (η : WeylIndex m km → ℂ)
 omit [CharZero K] in
-lemma map_cartanProduct (y : WeylIndex N kp → ℂ) (η : WeylIndex m km → ℂ) (f : ℂ →+* K) :
+lemma map_cartanProduct (f : ℂ →+* K) :
   f ∘ cartanProduct ε 1 y η = cartanProduct ε 1 (f ∘ y) (f ∘ η) :=
   funext (by simp_all [cartanProduct, ← mul_inclMatrix, ← map_inclMatrix f, schur_map, entrywise])
 lemma mixedCartan_mulVec_cartanProduct y η : (mixedCartan n kp km).1.map (↑) *ᵥ cartanProduct ε 1 y
@@ -47,7 +48,7 @@ lemma weylRep_cartanProduct y η (g : _ → GL n K) :
   cartanProduct ε g y η := leftInv_mulVec_mixedCartan.symm.trans (congrArg _ (funext (by
   simp_all [↓MixedCartanEmbedding.intertwines, mixedCartan_mulVec_cartanProduct, mul_inclMatrix,
     HasColumnsBelow, mul_comm])))
-lemma weylNormSq_cartanProduct (y : WeylIndex N kp → ℂ) (η : WeylIndex m km → ℂ)
+lemma weylNormSq_cartanProduct
     : weylNormSq (cartanProduct ε 1 y η) =
   weylNormSq y * weylNormSq η := have h := mixedCartan_mulVec_cartanProduct hN hm ε y η
   by convert congr((star $h ⬝ᵥ weylGramOver ⊗ₖ weylGramOver *ᵥ $h).re)

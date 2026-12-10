@@ -7,7 +7,9 @@ seal Finset.univ Finset.sum Finset.prod
 open Finset Ideal Set AutChar Fint MatMul Matrix Modulus MulChar MvPolynomial NumberField Subgroup
   Ideal.IsPrime
 variable {E n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {𝔪 : Modulus E}
-lemma exists_reductionK₀_eq (g : GL n 𝔪.ResRing) : ∃ k, ↑k ∈ Gf.supportedOn n 𝔪.places ∧
+section
+variable (g : GL n 𝔪.ResRing)
+lemma exists_reductionK₀_eq : ∃ k, ↑k ∈ Gf.supportedOn n 𝔪.places ∧
   𝔪.reductionK₀ k = g := by
   choose M hM using (𝔪.reduction_surjective <| g · ·)
   use ⟨_, (atSplits_mem_Kf (by grind [disjoint_places_star]) _).2 fun w ↦ ⟨(isUnit_of_mapMatrix
@@ -16,9 +18,10 @@ lemma exists_reductionK₀_eq (g : GL n 𝔪.ResRing) : ∃ k, ↑k ∈ Gf.suppo
   exact hM .. ▸ reduction_congr _ fun w
     h ↦ by set_option synthInstance.maxHeartbeats 200000 in
       simpa using! congr($(atPlace_atSplits _ _ ⟨w, by simpa⟩) _ _)
-def liftMod (g : GL n 𝔪.ResRing) := (exists_reductionK₀_eq g).choose
-@[simp] lemma reductionK₀_liftMod (g : GL n 𝔪.ResRing) : 𝔪.reductionK₀ (liftMod g) =
+def liftMod := (exists_reductionK₀_eq g).choose
+@[simp] lemma reductionK₀_liftMod : 𝔪.reductionK₀ (liftMod g) =
   g := by grind [liftMod]
+end
 @[simp] lemma reductionK₀_surjective : Function.Surjective (𝔪.reductionK₀ (n := n)) :=
   (⟨_, reductionK₀_liftMod ·⟩)
 abbrev Modulus.levelOfSubgroup 𝔪 H :=

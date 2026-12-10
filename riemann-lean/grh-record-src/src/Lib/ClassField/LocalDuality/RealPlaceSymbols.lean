@@ -199,12 +199,11 @@ lemma IsTotallyPositive.exists_resH2_cyclicClass_eq_zero {χ} {x : Kˣ} (p : IsT
   DiscreteModule.resH2_cyclicClass_eq_zero · (·.2.imp DiscreteUnits.ext (two_nsmul _).trans)⟩)
 lemma IsComplexConj.false_of_isTotallyComplex (h : IsComplexConj c) [t : IsTotallyComplex K] :
     False := t.complexEmbedding_not_isReal _ (isReal_comp_algebraMap h.choose_spec)
-omit [TopologicalSpace Γ] in
+omit [TopologicalSpace Γ]
 lemma IsComplexConj.cycCharMod_eq_neg_one (h : IsComplexConj c) {N} [NeZero N] :
   _root_.cycCharMod Ω N c = -1 := h.rec fun j _ ↦ ext
   (.trans (cycCharMod_eq_iff.2 fun ζ e ↦ left_inv_eq_right_inv (j.injective (by simp_all [conj_mul',
   ← map_pow, norm_eq_one_of_pow_eq_one _ (ne N)])) (e ▸ mul_pow_sub_one out _)) (by simp [pos]))
-omit [TopologicalSpace Γ] in
 lemma IsComplexConj.cycChar_eq_neg_one (h : IsComplexConj c) l [Fact (Nat.Prime l)] :
   _root_.cycChar Ω l c = -1 := ext (PadicInt.ext_of_toZModPow.1
   (by simpa [cycCharMod_prime_pow_eq, ← val_inj] using h.cycCharMod_eq_neg_one (N := l ^ ·)))

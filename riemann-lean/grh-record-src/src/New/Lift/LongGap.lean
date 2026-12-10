@@ -313,13 +313,14 @@ lemma JumpLattice.coeff_mem_constantsModE {l A : ℕ} {i : Letter} {o : ℤ → 
   simpa using ih _ .refl _ f.divX ((sub_one_lt _).le.trans <| ho ·) (Eq.subst (by
     simp [inv_smul_eq_iff]; rfl) (frobEUnit_zpow_mem_withExponents 0 (-1)
     (sub_mem K (mem_withExponents_of_le (ih 0 bot_le _ _ ho H).2))))
-lemma JumpLattice.letterProj_mem_constantsModE {l : ℕ} (hl : 0 < l) i
+variable {l : ℕ}
+lemma JumpLattice.letterProj_mem_constantsModE (hl : 0 < l) i
     (H : x ∈ L.valueFieldPoints (frobKisinAinf l) ∧ ∀ μ ∈ L.forms, ∀ g : k.Γ', toGp g • μ x - μ x ∈
   hodgeFil A) : L.letterProj i x ∈ L.constantsModE l A i := (fun y ↦ ⟨y, fun ⟨_, γ, rfl⟩ ↦
   mem_withExponents_of_mem_hodgeFil (smul_sub_mem_withExponents y.2 _) (·.rec (fun _ _ _ _ m ↦ by
   simpa [shiftedStd, stdExponent, hl, ↓valueAt_smul_sub y.1.1 m.1] using!
     H.2 _ (comp_letterProj_mem_forms m.1) γ) (by simp))⟩) (letterProj_mem_of_valueFieldPoints H.1)
-lemma PairingSide.pointsOver_nonempty_of_long_gap {l : ℕ} (hl : 0 < l) (hk :
+lemma PairingSide.pointsOver_nonempty_of_long_gap (hl : 0 < l) (hk :
   IsUnramified) {κ s g δ N : ℕ} (hK : S.KillsCokernel (i.stepBack l) κ 0) (hz : S.KillsCokernel i
   0 s) (hN : s + g * ∑ t ∈ Finset.range l, p ^ t = N) (hg : ∀ t < l, ∀ u ∈ S.U (i.stepBack t), u ≤
   g) (hA : N < A) (hq : 3 * k.e ≤ p ^ l) (hδ : k.e * A ≤ p ^ l * δ) c : (S.pointsOver c i

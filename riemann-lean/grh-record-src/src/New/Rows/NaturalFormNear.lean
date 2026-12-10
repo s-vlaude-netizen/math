@@ -30,13 +30,14 @@ lemma carrierForm_ne_zero : carrierForm E m ≠ 0 := by
     inr_injective, MeasureTheory.measureReal_univ_ne_zero, Function.injective_id,
     Space.isAutomorphic_const, NeZero.pos]
 attribute [local simp] prod_smul HasHolGap IsKDominant pairSign smul_pow smul_smul
-lemma Data.negIndex_posRowIndex_spec {P} {D : Data P} (j : D.LiftIndex) :
+variable {P}
+lemma Data.negIndex_posRowIndex_spec {D : Data P} (j : D.LiftIndex) :
   ((negIndex j).Injective ∧ ∀ h, (posRowIndex j h).Injective) ∧
   (∀ a, padSigns j (negIndex j a) = -1) ∧ ∀ h a, padSigns j (posRowIndex j h a) = 1 := by
   refine ⟨⟨?_, fun _ ↦ ?_⟩, ?_, ?_⟩ <;> intro <;> intros <;>
     simp_all [negIndex, posRowIndex, basisVec] <;> split_ifs at * <;> simp_all [signsW] <;> grind
 open Norms.L2Operator
-lemma Data.exists_fNatural_approx {P} {D : Data P} (j : D.LiftIndex) :
+lemma Data.exists_fNatural_approx {D : Data P} (j : D.LiftIndex) :
   ∃ (K₀ : _ → ℂ) (C ε : ℝ), 4 * ε * (5 * D.b) ^ (7 * nStar D) + ε < ‖K₀ 1‖ ∧ (∀ y, ‖K₀ y‖ ≤ C) ∧
   ∀ g, (√(5 * D.b * D.b ^ 23))⁻¹ ≤ ((D.spaceW j).move g).firstMinimum → ∃ c : _ → ℂ, ∀ y, ‖∑ a,
   c a * fNatural j a (g * (y, 1)) - K₀ y‖ ≤ maxOpNorm y ^ (6 * nStar D) * ε := by

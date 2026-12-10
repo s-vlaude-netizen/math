@@ -68,10 +68,11 @@ lemma PolyRep.coord_mem_of_coeff_mem {x : _ → R} (H : ∑ j,
   let φ := TrivSqZeroExt.inrHom ℤᵐᵒᵖ _ ∘ TensorProduct.mk ℤ ℤᵐᵒᵖ (R ⧸ A) 1
   simpa [φ] using congr($(linearIndependent_iff.1 (linearIndependent_nablaBasis_mul_detPow e) (φ <|
     x ·) (by ext1; simpa [φ, coeff_sum, E R, E (TrivSqZeroExt ..)] using congr(φ $(h _))) i).snd)
-omit [Fintype Φ] in
+section
+omit [Fintype Φ]
 @[simp] lemma FitsRanks.refl : FitsRanks n n κ := by grind
-omit [Fintype Φ] in
 @[simp] lemma schurDetExp_self : schurDetExp n n κ = 0 := funext (by simp [schurDetExp])
+end
 lemma PolyRep.schur_eq_of_expansion {z} (h : ∀ i, ∑ j, M i j • (nablaBasis R n κ j * detPow R n
   (schurDetExp n n' κ)) = rowSubst z (nablaBasis R n' κ i)) : schur κ z = M := funext fun i ↦
   (linearIndependent_nablaBasis_mul_detPow _).fintypeLinearCombination_injective

@@ -39,12 +39,12 @@ lemma Data.remainder_eq : D.remainder = D.a * (#D.thick *
     rw [card_filter, tops, sum_filter, ← (Equiv.divRight (D.placeOfInt (-ν))).sum_comp]
     simp +contextual [← sum_filter, lambdaClass, filter_inter, Unique.eq_default,
       placeClass_of_thick, @eq_comm _ˣ (-1), apply_ite card, div_eq_one, Set.indicator]
-  simp [remainder, mainAsk, A, @sum_ite D.Φ, filter_not, cast_card_sdiff, sub_mul,
-    re_logDerivMean_one, ← mul_sum, primeSum, nominalWeight, D.tops.sum_comm,
+  simp [remainder, sum_sub_distrib, A, @sum_ite D.Φ, filter_not, cast_card_sdiff,
+    primeSum, nominalWeight, D.tops.sum_comm, re_logDerivMean_one, ← mul_sum, sub_mul,
     primeError_eq_sum D.a D.logX₁.exp_pos D.le_of_hasLogBound,
-    primeError_eq_sum D.a D.logX.exp_pos D.le_of_hasLogBound, div_ite, sub_ite, apply_ite posPart,
-    apply_ite log, log_div, (HasLogBound.pos D).ne', ← sum_div]
-  simp [card_infinitePlace_E, show #D.tops = _ by apply card_placeClass_eq]
+    primeError_eq_sum D.a D.logX.exp_pos D.le_of_hasLogBound,
+    ← sum_div, mainAsk, log_div, (HasLogBound.pos D).ne',
+    apply_ite, card_infinitePlace_E, show #D.tops = _ by apply card_placeClass_eq]
   field [(HasLogBound.pos D).ne']
 def Data.scaledInclusion := D.seesaw.choose.1 • D.ramifiedColumns.subtype
 abbrev Data.projectedPoincare (s : D.G) : D.ramifiedColumns →ₗ[ℂ] D.rows :=

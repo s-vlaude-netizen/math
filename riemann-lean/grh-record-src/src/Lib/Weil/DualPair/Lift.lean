@@ -18,12 +18,13 @@ lemma lift_mul_right h k : lift K φ y (h * k) = lift K (K.ω (1, k) φ) y h := 
 namespace ThetaKernel
 @[simps] abbrev swap : ThetaKernel X T S :=
   ⟨K.ω.comp MulEquiv.prodComm.toMonoidHom, K.θ, by simp; fun_prop, by simp_all [K.4]⟩
-omit [CompleteSpace X] in
+section
+omit [CompleteSpace X]
 lemma theta_rat_mul {h} : ∀ γ ∈ S.Γ, ∀ g, K.θ (K.ω (γ * g, h) φ) = K.θ (K.ω (g, h) φ) := by
   grind [K.4, one_mul h, one_mem]
-omit [CompleteSpace X] in
 lemma isAutomorphic (L : OpenSubgroup _) (a : ∀ k ∈ L, K.ω ((1, k), 1) φ = φ) h : S.IsAutomorphic
   (K.θ <| K.ω ⟨·, h⟩ φ) := ⟨by fun_prop, K.theta_rat_mul, L, (by nth_rw 2 [← a · ·]; simp)⟩
+end
 lemma moderate_growth : ∃ C A, ∀ g h φ, ‖K.θ (K.ω (g, h) φ)‖ ≤
   C * ‖φ‖ * (S.height g * T.height h) ^ A := by
   choose A a _ _ b using

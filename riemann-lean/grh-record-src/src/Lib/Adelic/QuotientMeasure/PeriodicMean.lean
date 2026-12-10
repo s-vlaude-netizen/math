@@ -16,12 +16,13 @@ variable {B₀ F} (h : IsContPeriodic B₀ F)
   integral_const_mul ..
 @[simp] lemma quotMean_const c : quotMean B₀ (fun _ ↦ c) = c := by simp [quotMean]
 include h
-omit [IsTopologicalAddGroup B] [CompactSpace (B ⧸ B₀)] in
+section
+omit [IsTopologicalAddGroup B] [CompactSpace (B ⧸ B₀)]
 lemma IsContPeriodic.apply_out_mk x : F (mk x : B ⧸ B₀).out =
   F x := by grind [mk_out_eq_add B₀ x, add_comm, IsContPeriodic]
-omit [IsTopologicalAddGroup B] [CompactSpace (B ⧸ B₀)] in
 lemma IsContPeriodic.continuous_out : Continuous (F ·.out : B ⧸ B₀ → ℂ) :=
   ⟨(funext h.apply_out_mk ▸ h.1).1⟩
+end
 lemma IsContPeriodic.integrable_out : Integrable (F ·.out : B ⧸ B₀ → ℂ) (.addHaarMeasure ⊤) :=
   h.continuous_out.integrable_of_hasCompactSupport (.of_compactSpace _)
 lemma quotMean_translate a : quotMean B₀ (F <| · + a) = quotMean B₀ F :=

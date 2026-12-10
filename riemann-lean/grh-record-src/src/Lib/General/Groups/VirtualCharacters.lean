@@ -38,9 +38,8 @@ lemma IsChar.exists_classInner_eq : ∃ m, classInner χ f =
                          simp [classInner, dotProduct, ← e, ← u, mul_sum, finMean_sum,
                            ← finMean_const_mul, Algebra.smul_def, mul_rotate']⟩
 omit h
-omit [Finite G] in
+omit [Finite G]
 lemma comp_mem_virtualChars [Finite H] (p : H →* G) : f ∘ p ∈ virtualChars S H :=
   mapsTo_span (f := funLeft ..) (fun _ ↦ (·.comp p)) v
-omit [Finite G] in
 lemma isClassFunction_of_mem_virtualChars : IsClassFunction f := by induction v using
   span_induction <;> simp_all [IsChar.isClassFunction]

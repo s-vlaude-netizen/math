@@ -71,9 +71,12 @@ instance (priority := 100) FrobGal.galAct : MulSemiringAction (Gp p) A :=
   compHom (M := FrobGal) _ (.inr ..)
 @[instance 100] lemma FrobGal.smulCommClass_gal [SMulCommClass FrobGal N A] :
   SMulCommClass (Gp p) N A := SMul.comp.smulCommClass _
-@[local simp] lemma FrobGal.smul_def (x : A) : (Multiplicative.ofAdd n, g) • x =
+section
+variable (x : A)
+@[local simp] lemma FrobGal.smul_def : (Multiplicative.ofAdd n, g) • x =
   frobEnd^[n] (g • x) := by erw [smul_iterate_apply, smul_smul]; congr <;> simp
-@[simp] lemma smul_frobEnd (x : A) : g • frobEnd x = frobEnd (g • x) := by erw [smul_smul]; simp
+@[simp] lemma smul_frobEnd : g • frobEnd x = frobEnd (g • x) := by erw [smul_smul]; simp
+end
 def OFlat.untiltRoot := untilt ((frobeniusEquiv _ p).symm^[n] x)
 lemma OFlat.mk_untiltRoot : ↑(untiltRoot n x) = x.coeff n := by simp [untiltRoot]
 open algebraMap

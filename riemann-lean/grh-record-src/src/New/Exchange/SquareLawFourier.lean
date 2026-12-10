@@ -49,12 +49,13 @@ def nextDatum (p : _ → ℂ) (y : Matrix (n ⊕ b) (a ⊕ b) R) := if y.toBlock
   y.toBlocks₂₁ = 0 then p (-y.toBlocks₁₁) / card (Matrix n b R) else 0
 def swapFirstTwo : a ⊕ n ⊕ b ≃ n ⊕ a ⊕ b := (sumAssoc ..).symm.trans
     (((sumComm ..).sumCongr (.refl _)).trans (sumAssoc ..))
-omit [CommRing R] in
+section
+omit [CommRing R]
 lemma sum_eq_sum_fromRows (f : Matrix (N ⊕ n) a R → ℂ) :
     ∑ w, f w = ∑ y, ∑ z, f (fromRows y z) := (sumPiEquivProdPi _).symm.sum_comp f ▸ sum_prod_type _
-omit [CommRing R] in
 lemma sum_eq_sum_fromCols (f : Matrix a (N ⊕ n) R → ℂ) : ∑ w, f w = ∑ z, ∑ y, f (fromCols y z) :=
   Bijective.sum_comp ⟨fromCols_inj.uncurry, (⟨(_, _), ·.fromCols_toCols⟩)⟩ f ▸ sum_prod_type_right _
+end
 omit [Fintype R] in
 lemma injective_gl_inv_mul_mul (f : GL a R) (g : GL b R) : Injective (f⁻¹.1 * · * g.1 : Matrix a b
   R → _) := (mul_left_injective_of_invertible _).comp (mul_right_injective_of_invertible _)

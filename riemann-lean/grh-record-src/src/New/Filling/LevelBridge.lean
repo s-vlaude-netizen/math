@@ -46,7 +46,8 @@ lemma termsOver.inv : γ ∈ S.termsOver c s c' → γ⁻¹ ∈ S.termsOver c' s
 @[simp] lemma norm_selfDualChar : ‖S.selfDualChar x‖ = 1 := norm_coe _
 lemma _root_.Membership.mem.ratToInf_mem_unitriangularOn {r h} (k : γ ∈ (agreeWithOneOn r _
   h).subgroupOf _) v : S.ratToInf γ v ∈ (agreeWithOneOn r _ h).subgroupOf _ := by aesop
-lemma besselFn_adelicToInf_mul [Side] (h : x ∈ besselU) y : S.besselFn (S.adelicToInf x * y) =
+variable [Side]
+lemma besselFn_adelicToInf_mul (h : x ∈ besselU) y : S.besselFn (S.adelicToInf x * y) =
     (stdAddChar E (↑(-(S.g * S.ϖ : E)⁻¹) * simpleRootSum x) / S.unipotentChar (S.adelicToFin x)) •
   S.besselFn y := by
   set z : 𝔸 E := _ * _; rw [show unipotentChar .. = ψf E z.2 by aesop]
@@ -55,16 +56,19 @@ lemma besselFn_adelicToInf_mul [Side] (h : x ∈ besselU) y : S.besselFn (S.adel
     (S.adelicToInf x v) = -π * 2 * .I * z.1 v), stdAddChar, wave, ↓sub_conj, ← Complex.exp_sum,
     mul_sum, sum_mul, ((besselSys ..).tail.isBesselFunction _).2 (S.adelicToInf x _)
     (conj_mem_unitriangular (blockTriangular_diagonal _) (h.map_mem_unitriangularOn _))]
-lemma besselFn_ratToInf_mul [Side] (h : γ ∈ besselU) y : S.besselFn (S.ratToInf γ * y) =
+lemma besselFn_ratToInf_mul (h : γ ∈ besselU) y : S.besselFn (S.ratToInf γ * y) =
   (S.unipotentChar (S.ratToFin γ))⁻¹ • S.besselFn y := (besselFn_adelicToInf_mul
   (h.map_mem_unitriangularOn _) y).trans (by simp [← map_mul, -map_neg, ratToFin])
 end
 variable {E} [Field E] [CMType E] {𝔰} (S : Filling E 𝔰) {F} [CommRing F]
 attribute [local instance 0] starRingOfComm
-lemma isUnimodular_latMiddle [StarRing F] {R} :
+section
+variable [StarRing F]
+lemma isUnimodular_latMiddle {R} :
   IsUnimodular R (S.latMiddle F) := by simp [isUnimodular_latMiddleGram]
-instance [StarRing F] : IsHermUnit (S.latMiddle F) :=
+instance : IsHermUnit (S.latMiddle F) :=
   S.isUnimodular_latMiddle (R := ⊤).rec (⟨·, ·.imp (by simp)⟩)
+end
 lemma transpose_splitGram : (S.latMiddle F).splitGramᵀ = (S.latMiddle F).splitGram :=
   .trans (by rfl) conjTranspose_eq
 def idOrInvAdjoint b :=

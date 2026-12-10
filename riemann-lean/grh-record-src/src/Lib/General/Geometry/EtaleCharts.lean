@@ -62,14 +62,15 @@ lemma IsOpenSub.exists_chart_le {U x} (o : IsOpenSub U) (l : IsField A) [IsChart
   (mem_locus_away ..).2 ((l.3 h).rec .of_mul_eq_one), H _ (CommAlg.toAway f) (algebraMap_isUnit f)⟩
 abbrev tensorInl : A ⟶ of k (A ⊗[k] B) := ofHom includeLeft
 abbrev tensorInr : B ⟶ of k (A ⊗[k] B) := ofHom includeRight
-omit [IsNoetherianRing k] in
+section
+omit [IsNoetherianRing k]
 lemma existsUnique_tensor_desc (φ : A ⟶ R) (ψ : B ⟶ R) : ∃! χ, tensorInl ≫ χ = φ ∧ tensorInr ≫ χ =
   ψ := ⟨ofHom (productMap φ.1 ψ.1), by aesop⟩
-omit [IsNoetherianRing k] in
 lemma range_pointMap_prod : .range (pointMap (X.map tensorInl a.point, Y.map tensorInr b.point)) =
   a.locus.preimage (fst ..) ⊓ b.locus.preimage (snd ..) :=
   le_antisymm (fun | _, _, ⟨_, rfl⟩ => ⟨a.locus.2 _ ⟨_, rfl⟩, b.locus.2 _ ⟨_, rfl⟩⟩)
   (by rintro _ ⟨⟩ ⟨⟨⟨⟩, ⟨⟩⟩, ⟨⟩, ⟨⟩⟩; exact (existsUnique_tensor_desc ‹_› ‹_›).imp' .up (by aesop))
+end
 def EtaleChart.prod := mk _ _
   (append (a.coordinate · ⊗ₜ 1) (1 ⊗ₜ b.coordinate ·)) (have := Smooth.comp k a.R (a.R ⊗[k] b.R)
   etale_polyEval_iff.2 fun _ _ π e ζ _ h ↦ by

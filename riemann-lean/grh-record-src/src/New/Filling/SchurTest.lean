@@ -80,11 +80,12 @@ omit [StablyUnram E] in
 lemma inCut_of_besselKernel_ne_zero {y} (h : S.besselKernel γ y ≠ 0) v : InCut (y v) S.b ∧
   InCut (((S.ratToInf γ)⁻¹ * y) v)
   S.b := by simp_all [← enorm_pos, enorm_besselKernel, (S.besselSys v).tail.inCut_of_ne_zero]
-@[fun_prop] lemma measurable_boxCutoff [S.IsAdmissible] :
+variable [S.IsAdmissible]
+@[fun_prop] lemma measurable_boxCutoff :
   Measurable (S.boxCutoff c) := by delta boxCutoff boxedPoints frameBox; measurability
-@[fun_prop] lemma measurable_schurWeight [S.IsAdmissible] :
+@[fun_prop] lemma measurable_schurWeight :
   Measurable (S.schurWeight c γ) := by fun_prop [schurWeight]
-lemma amplitudeAbs_sq_le [S.IsAdmissible] : S.amplitudeAbs c c' γ ^ 2 ≤
+lemma amplitudeAbs_sq_le : S.amplitudeAbs c c' γ ^ 2 ≤
   S.schurIntegral c c' γ * S.schurIntegral c' c γ⁻¹ := by
   rw [mul_comm, schurIntegral, ← lintegral_mul_left_eq_self _ (S.ratToInf γ⁻¹)]
   apply sq_lintegral_le <;> try fun_prop
@@ -94,7 +95,7 @@ lemma amplitudeAbs_sq_le [S.IsAdmissible] : S.amplitudeAbs c c' γ ^ 2 ≤
     sq]; ac_nf at n
   simp [← mul_assoc, ← prod_mul_distrib, ← ofReal_mul, ← mul_pow, field,
     frameVolume_pos, le_of_lt, ne_of_gt] at n
-lemma lintegral_boxCutoff_le_of_average [S.IsAdmissible] c (m : Measure X) [SFinite m] {s : X → _ →
+lemma lintegral_boxCutoff_le_of_average c (m : Measure X) [SFinite m] {s : X → _ →
   _} (ms : Measurable s) (hs : ∀ x v, s x v ∈ besselU0) {F} (mF : Measurable F) (hF :
   ∀ u ∈ S.classUnip₀ c, ∀ y, F (S.ratToInf u * y) = F y) B (hm : 1 ≤ m
   B) {C} (h : ∀ u, (∀ v, u v ∈ besselU0) → ∀ y ∈ S.boxedPoints, ∫⁻ x in B, F (u * s x * y) ∂m ≤

@@ -18,7 +18,8 @@ lemma constTermAt_eq_integral x f : constTermAt A x f = ∫ q,
     ← average_quotMeasure_eq_quotMean _ volume (isDualFamily_ratMatrices.1 _), ← integral_prod_mul]
   simp [↓gram_at_point_eq_map, ← mul_assoc, ← map_mul, -coe_units_inv]
   simp [trace, entrywise, mul_comm]
-lemma hasSum_constTermAt {f} : HasSum (fun x ↦ constTermAt A (replicateCol _ x) f)
+variable {f}
+lemma hasSum_constTermAt : HasSum (fun x ↦ constTermAt A (replicateCol _ x) f)
     (∫ q, pairTheta _ V a b f (lineRadical A q, 1) ∂radicalMeasure) := by
   simp_rw [constTermAt_eq_integral A a b, thetaTerm]
   exact (piCongrRight fun _ ↦ funUnique ..).hasSum_iff.1 (hasSum_integral_of_dominated_convergence _
@@ -37,7 +38,7 @@ lemma constTermAt_smul_k {ξ} (h : ξ ≠ 0) {f} : constTermAt A (ξ • X.k) f 
     ⟨_, by grind -ring -linarith [(isContPeriodic_along_k ..).2]⟩, constTermAt] <;>
   simp [X.k.map_smulₛₗ _ toAdele, φ, kAdelic, ↓homTarget_kAdelic, smul_smul, ← map_mul, h,
     kronecker_mulVec_eq_matToVec, dualFrame, -transpose_mul] <;> fun_prop [matToVec]
-lemma integral_thetaIntegral_lineRadical {f} (h : IsTargetBounded _ V f) g : ∫ q,
+lemma integral_thetaIntegral_lineRadical (h : IsTargetBounded _ V f) g : ∫ q,
   thetaIntegral _ V a b f (lineRadical A q * g) ∂radicalMeasure = ∫ h, ∑' x, constTermAt A
   (replicateCol _ x) (pairWeil _ V a b (g, h) f) ∂V.quotMeasure := h.elim fun _ ⟨_, h⟩ ↦ by
   choose _ k _ _ o e using exists_isCompact_rat_mul_radicalElt_mem A

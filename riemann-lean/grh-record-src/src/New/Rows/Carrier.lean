@@ -3,11 +3,13 @@ import New.Exchange.ExchangeTheorem
 seal Finset.univ Finset.sum Finset.prod
 open Subgroup Fintype IsLevel MatMul Matrix MeasureTheory Space WeilData Ideal.Quotient
 variable {E n b : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype b] {𝔪}
-lemma isRapid_modKernel {s t} (S : Space E n s) (V : Space E b t) a β (h𝔪 : Nonempty 𝔪.places) {Ψ}
+section
+variable {s t}
+lemma isRapid_modKernel (S : Space E n s) (V : Space E b t) a β (h𝔪 : Nonempty 𝔪.places) {Ψ}
     (hΨ : ∀ y, Ψ y ≠ 0 → HasLeftInv y) P h : S.IsRapid (modKernel S V a β 𝔪 Ψ P · h)
   | B => let ⟨_, _, _, c⟩ :=
       pairTheta_modDatum_decay S V a β h𝔪 hΨ B; ⟨_, (c _ h · (weightedNorm_polyVector_ne_top _ P))⟩
-lemma explicit_matching_of_sum {s t} (V : Space E b t) {𝔪} (U : Space E n s) {a β β' e χ} (hχ :
+lemma explicit_matching_of_sum (V : Space E b t) {𝔪} (U : Space E n s) {a β β' e χ} (hχ :
   IsTameFor 𝔪 (β * β') e χ) {Ξ F : _ → ℂ} {κ} (hF : ∀ x, κ * stdClassSum (Kf ..) (fun h ↦
   Ξ h * modKernelI V a β 𝔪 (χ ·.det) 1 x h) = F x) 𝔫 (φ : 𝔪.ideal ≤ 𝔫.ideal) f {P g} {K : _ → _ →
   _} {κ'} (hK : ∀ Φ Ψ, IsPartner ⊤ (.refl _) χ⁻¹ Φ Ψ → ∀ h, κ' * stdClassSum (Kf E n) (K Φ h) = ∫ x,
@@ -31,6 +33,7 @@ lemma explicit_matching_of_sum {s t} (V : Space E b t) {𝔪} (U : Space E n s) 
     modKernel_mul_Kf_left, ↓hχ.apply_det]
   simp_all [← modKernelBilin_apply, classSum, Rat.smul_def, Finset.mul_sum,
     Integrable.const_mul, ← mul_assoc, integral_finsetSum]; field
+end
 lemma stdClassSum_rowStabilizer_eq {r c S} [Fintype r] [CommRing S] {s α β γ χ P g} {W : Space E _
   s} (hα : IsTameFor 𝔪 α γ χ) (hP : ∀ u, realPairWeil (s := s) (s' := 1) γ 0 (1, u) (polyVector _
   P) = polyVector _ P) (φ : 𝔪.ResRing →+* S) (w : Matrix c b S) (e : r ↪ b) {F : Matrix b n _ → ℂ}

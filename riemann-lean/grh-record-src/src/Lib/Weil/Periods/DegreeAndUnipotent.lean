@@ -16,12 +16,13 @@ structure Grading N X s where
 namespace Grading
 variable {V} (Y : Grading V N X s)
 @[local simp] def gradeOf i := ((Y.indexEquiv.symm i).elim 0 (s - 1 - 2 * ·.1) : ℤ)
-omit [Fintype X] in
+section
+omit [Fintype X]
 @[simp] lemma gradeOf_inl a (Y : Grading V N X s) :
     Y.gradeOf (Y.indexEquiv (.inl a)) = 0 := by simp
-omit [Fintype X] in
 @[simp] lemma gradeOf_inr a (Y : Grading V N X s) :
     Y.gradeOf (Y.indexEquiv (.inr a)) = s - 1 - 2 * a := by simp
+end
 def unipotent := (unitriangular (-Y.gradeOf ·) _).comap V.ratCoordMatrix.toHomUnits
 def inclX := ((U.reindex Y.indexEquiv (by erw [Y.2, ← submatrix_map]; aesop)).trans
   V.toRatCoords.symm).toMonoidHom.comp ((U.sum rfl).comp (G.toUnitary (s := 1).toMonoidHom.prod 1))

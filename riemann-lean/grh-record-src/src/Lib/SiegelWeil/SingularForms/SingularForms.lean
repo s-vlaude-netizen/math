@@ -35,12 +35,13 @@ variable {E n n₂ p : Type _} [Field E] [CMType E] [WeilData E] [Fintype n] [Fi
   {s : n → ℤˣ} {s₂ : n₂ → ℤˣ} {W : Space E n s} {W₂ : Space E n₂ s₂}
   {W₀ : Space E _ (hypSigns p ⊕ᵥ s₂)} (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p)
   (T : Matrix p p E) (f : G E s → ℂ)
-omit [WeilData E] in
+section
+omit [WeilData E]
 @[simp] lemma symm_adelic (A : W.Splitting W₂ p) : A.symm.kAdelic = A.lAdelic ∧ A.symm.iAdelic =
   A.iAdelic ∧ A.symm.lCoord = A.kCoord ∧ A.symm.iCoord = A.iCoord ∧ A.symm.symm = A := by tauto
-omit [WeilData E] in
 @[simp] lemma comp_lCoord : (A.comp B).lCoord =
   fromRows A.lCoord (B.lCoord * A.iCoord) := by simp [lCoord, iCoord, comp_kAdelic]
+end
 abbrev borderedCentreCoeff σ := (A.comp B).centreCoeff (fromRows σ (fromCols 0 T)) f
 def RadicalInvariant (e : 𝔸 E) g := ∀ ⦃σ ν⦄ (c : Matrix Unit n (𝔸 E)) a, c * A.kAdelic = 0 →
   ν.mat = 1 + (star e •

@@ -44,7 +44,8 @@ lemma lerayHirsch_naturality {A' C'} [Category A'] [Category C'] {Φ'} [@IsExact
   mapThenComp Φ' (of _ (d i) (θ' i)) (r x) = r' (mapThenComp Φ (θ i).toTotalH x)) w :
   lerayHirsch θ' T (w.mapRange r r.map_zero) = r' (lerayHirsch θ S w) := by
   simp_all [lerayHirsch, sum_mapRange_index, map_finsuppSum]
-lemma lerayHirsch_mapRange_comp {ξ ζ} (k : TotalH.map Φ ξ = ζ) w :
+variable {ξ ζ}
+lemma lerayHirsch_mapRange_comp (k : TotalH.map Φ ξ = ζ) w :
   lerayHirsch θ S' (w.mapRange _ (TotalH.comp ξ).map_zero) =
   .comp ζ (lerayHirsch θ S w) := lerayHirsch_naturality _ _ (by simp [map_comp_assoc, k]) w
 @[aesop simp] def degreeTrunc (d : I → ℕ) n := (finsuppLequivDFinsupp (M := TotalH S G) ℤ).symm.conj
@@ -66,7 +67,7 @@ lemma bijective_lerayHirsch_iff : IsLerayHirschBasis θ S ↔ AllBijective (trun
   simpa [e] using congr($(degreeTrunc_comp_lerayHirsch θ ..) a))) i m),
   (·.induction_on ⟨0, by simp⟩ (fun n z ↦ ((h n.succ).2 (single ⟨⟩ z.toTotalH)).imp' _ fun _
   e ↦ by simpa [degreeTrunc] using congr($e ⟨⟩)) @(LinearMap.range _).add_mem)⟩⟩
-lemma truncMap.exact_of_exact {ξ ζ} (h : Exact (TotalH.comp (DirectSum.of _ _ ξ)) (@TotalH.comp C _
+lemma truncMap.exact_of_exact (h : Exact (TotalH.comp (DirectSum.of _ _ ξ)) (@TotalH.comp C _
   S M F (DirectSum.of _ n ζ))) m : Exact (truncMap (@degreeTrunc_comp_precomp C _ m e F N M I d ξ))
   (truncMap (degreeTrunc_comp_precomp ζ)) := by simpa [Exact, truncMap] using fun a ↦ ⟨fun k ↦
   ((range_mapRange ..).ge ((h _).1 congr($k ·))).imp fun _ _ ↦ congr($(degreeTrunc_comp_precomp ..)

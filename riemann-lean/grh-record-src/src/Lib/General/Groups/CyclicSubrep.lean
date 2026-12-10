@@ -9,8 +9,9 @@ lemma compactMean_mem_cyclicSpan {ρ : Representation ℂ G V} {y} {K : Subgroup
   G] [IsTopologicalGroup G] [IsSmoothRep ρ] [CompactSpace K] g {x} (h : x ∈ cyclicSpan ρ y) :
   compactMean ρ K (ρ g x) ∈ cyclicSpan ρ y :=
   (Submodule.ker_mkQ _).le (map_compactMean_of_const _ (by simp_all [apply_mem_cyclicSpan]))
-def smoothVectorRep [TopologicalSpace G] [IsTopologicalGroup G] := ρ.subrepresentation ⟨⟨⟨{x | ∀ᶠ
+variable [TopologicalSpace G] [IsTopologicalGroup G]
+def smoothVectorRep := ρ.subrepresentation ⟨⟨⟨{x | ∀ᶠ
   g in _, ρ g x = x}, (·.mp <| ·.mono (by grind))⟩, by simp⟩, fun _ _ ↦ (·.mono (by simp_all))⟩
   fun a _ _ ↦ .mono ((continuous_const_mul a⁻¹).mul_const a |>.tendsto 1 (by simpa)) (by simp)
-instance [TopologicalSpace G] [IsTopologicalGroup G] : IsSmoothRep (smoothVectorRep ρ) :=
+instance : IsSmoothRep (smoothVectorRep ρ) :=
   ⟨(·.2.mono (by aesop))⟩

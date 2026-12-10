@@ -30,12 +30,12 @@ lemma exists_isEigenQuotient [TopologicalSpace Γ] [IsTopologicalGroup Γ] (h : 
 variable {θ r F} (h : IsEigenQuotient ρ T θ r F) {s : Finset ℕ} {m : ℕ → ℤ} {d : ℕ → ℕ} (t : ℕ →
   σ) [OverGp Γ ℓ] (hρ : ∀ i, IsCrystalline (ρ i))
 include h hρ
-omit [Fintype ι] [∀ i, Module.Finite ℚ_[ℓ] (V i)] in
+section
+omit [Fintype ι] [∀ i, Module.Finite ℚ_[ℓ] (V i)]
 lemma IsEigenQuotient.isCrystalline : IsCrystalline (matrixRep r) :=
   isAdmissible_of_one_tmul_mem_span (eq_top_iff'.1 h.2.1 · |> closure_induction
   (by simp) (by simp +contextual [tmul_add, add_mem]) fun c _ ⟨⟨i, x⟩, e⟩ ↦ e ▸ (hρ
   i).baseChange_mem_span_fixedPeriods (ρ' := matrixRep r) (f := c • F i) (by simp [← h.1]) (1 ⊗ₜ x))
-omit [Fintype ι] [∀ i, Module.Finite ℚ_[ℓ] (V i)] in
 lemma IsEigenQuotient.isKilledBy {f g} (hg : IsWeilPair (toGp g) f) (hφ : ∀ i y, ∑ k ∈ s,
   m k • baseChange _ ((T i (t k)).restrictScalars _) (linearFrob (ρ i) (g ^ d k) (d k * f) y) = 0) :
   IsKilledBy (matrixRep r) g f (∑ k ∈ s, C (m k * θ (t k)) * X ^ d k) := have P :=
@@ -47,6 +47,7 @@ lemma IsEigenQuotient.isKilledBy {f g} (hg : IsWeilPair (toGp g) f) (hφ : ∀ i
     (hρ i).isPotCrys (hg.pow _) P φ (by simp [φ, ← h.1]), -baseChange_tmul]
   congr! 1; induction linearFrob (ρ i) _ _ _ <;> [simp [h.2.2, φ, smul_comm c];
     simp only [map_add, mul_add, *]]) congr(φ.baseChange _ $(hφ i _))⟩
+end
 lemma IsEigenQuotient.exists_word_kill_of_jump_eq_zero {γ : _ →ₐ[_] ℂ_[ℓ]} {u} {a : Gp ℓ} (ha : ∀ x,
   γ x = a x) (hc : ∀ i s g, Commute (T i s) (ρ i g)) (hc' : ∀ i s t, Commute (T i s) (T i t)) (e :
   jump (matrixRep r) γ u = 0) : ∃ c : List σ →₀ _, (c.sum fun L z ↦ z * (L.map (a ∘ θ)).prod) = 1 ∧

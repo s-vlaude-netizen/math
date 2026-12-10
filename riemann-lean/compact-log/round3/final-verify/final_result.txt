@@ -1,0 +1,68 @@
+BUILD FAILED (see /root/lsernau/grh-lean/final-verify-r3/build.log)
+error: src/New/TwistedHecke/Counting.lean:75:19: Invalid projection: Projections cannot be used on functions, and
+error: src/New/TwistedHecke/Counting.lean:25:80: unsolved goals
+error: src/New/Data/WeilDataOfE.lean:127:4: Function expected at
+error: src/New/Data/WeilDataOfE.lean:126:48: invalid `▸` notation, the equality
+error: src/New/Data/WeilDataOfE.lean:127:4: Function expected at
+error: src/New/Data/WeilDataOfE.lean:126:48: invalid `▸` notation, the equality
+error: src/New/Data/WeilDataOfE.lean:127:4: Function expected at
+error: src/New/Data/WeilDataOfE.lean:126:48: invalid `▸` notation, the equality
+error: src/New/Data/WeilDataOfE.lean:127:4: Function expected at
+error: src/New/Data/WeilDataOfE.lean:126:48: invalid `▸` notation, the equality
+error: src/New/Data/WeilDataOfE.lean:124:69: unsolved goals
+error: src/Lib/GaloisRep/BaseChange/WeilDataExtension.lean:105:9: Function expected at
+error: src/Lib/GaloisRep/BaseChange/WeilDataExtension.lean:114:2: No goals to be solved
+error: build failed
+BUILD FAILED (see /root/lsernau/grh-lean/final-verify-r3/build.log)
+error: src/New/TwistedHecke/Counting.lean:75:19: Invalid projection: Projections cannot be used on functions, and
+error: src/New/TwistedHecke/Counting.lean:25:80: unsolved goals
+error: src/New/Data/WeilDataOfE.lean:127:4: Function expected at
+error: src/New/Data/WeilDataOfE.lean:126:48: invalid `▸` notation, the equality
+error: src/New/Data/WeilDataOfE.lean:127:4: Function expected at
+error: src/New/Data/WeilDataOfE.lean:126:48: invalid `▸` notation, the equality
+error: src/New/Data/WeilDataOfE.lean:127:4: Function expected at
+error: src/New/Data/WeilDataOfE.lean:126:48: invalid `▸` notation, the equality
+error: src/New/Data/WeilDataOfE.lean:127:4: Function expected at
+error: src/New/Data/WeilDataOfE.lean:126:48: invalid `▸` notation, the equality
+error: src/New/Data/WeilDataOfE.lean:124:69: unsolved goals
+error: src/Lib/GaloisRep/BaseChange/WeilDataExtension.lean:105:9: Function expected at
+error: src/Lib/GaloisRep/BaseChange/WeilDataExtension.lean:114:2: No goals to be solved
+error: build failed
+error: src/New/Exchange/LValueRatio.lean:16:46: Application type mismatch: The argument
+error: src/New/Exchange/LValueRatio.lean:16:46: Application type mismatch: The argument
+error: build failed
+build: ok (1005 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+4ea535510ce328c5d52d983cb004dc6eac21c1e54499d965979c680da07887c5  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+1-nanoda-0.4.33-built-here kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 03:26:29
+con-ron: accepted 204704 declarations (--verified)
+con-leche: accepted 204704 declarations (--verified)
+checked 204701 declarations
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+build: ok (1005 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+4ea535510ce328c5d52d983cb004dc6eac21c1e54499d965979c680da07887c5  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+1-nanoda-0.4.33-built-here kernel accepts the solution
+2-nanoda_bin-0.4.19-bundled kernel accepts the solution
+con-ron: accepted 204704 declarations (--verified)
+3-con-ron kernel accepts the solution
+con-leche: accepted 204704 declarations (--verified)
+4-con-leche kernel accepts the solution
+checked 204701 declarations
+5-lean4lean kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 09:58:15
+COMPLETE COMPARATOR RUN ok: Your solution is okay! (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own kernel)

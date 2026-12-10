@@ -41,10 +41,11 @@ lemma unitaryLevel_one_le_normalizer {y} : y ∈ unitaryLevel R 1 J → x ∈ un
 lemma mem_besselU : x ∈ T.besselU ↔ ∀ i j, FI.level j ≤ FI.level i → x.1 i j =
   (1 : Matrix ..) i j := .rfl
 attribute [local simp] IsIntMatrix splitGram IsUnimodular unitaryLevel mem_intGL
-omit [StarRing A] in
+section
+omit [StarRing A]
 lemma IsIntMatrix.neg : IsIntMatrix R M → IsIntMatrix R (-M) := by simp
-omit [StarRing A] in
 lemma splitGram_mul {T'} : T * T' = 1 → T.splitGram * T'.splitGram = 1 := by aesop
+end
 lemma unitaryLevel_one : unitaryLevel R 1 J = (intGL n R).subgroupOf _ := by aesop
 lemma IsUnimodular.isIntMatrix : IsUnimodular R J → IsIntMatrix R J := by aesop
 lemma IsUnimodular.isUnit_det_and_isIntMatrix_inv : IsUnimodular R J → IsUnit J.det ∧
@@ -93,14 +94,15 @@ lemma IsBiInvariant.heckeFun_comm : letI T := heckeFun π (intGL n O.1); T f (T 
     ← mul_assoc] <;> simp_all [mul_assoc] <;> grind [=_ invTransposeGL_mem_intGL]
 end
 variable {A} [CommRing A] {R : Subring A} {m n} [Fintype n] {M : Matrix m n A}
-def liftIntegralFn {B} (π : R → B) [Fintype m] :=
+variable {B}
+def liftIntegralFn (π : R → B) [Fintype m] :=
   IsLinearMap.mk' (R := ℂ) (fun (f : _ → ℂ) (S
   : Matrix m n A) ↦ if h : ∀ i j, S i j ∈ R then f (of (π ⟨_, h · ·⟩)) else 0) ⟨by aesop, by aesop⟩
 lemma isOpen_intVectors [TopologicalSpace A] (h : @IsOpen A _ R := by tauto) :
   IsOpen (intVectors R n).carrier := isOpen_pi_iff'.2 (by tauto)
 lemma colLattice_le {L} (h : ∀ j, M.col j ∈ L) : colLattice R M ≤ L
   | _, ⟨_, y, rfl⟩ => by simpa [mulVec_eq_sum] using! L.sum_smul_mem (⟨_, y ·⟩) (by tauto)
-lemma liftIntegralFn_mul {B} [CommRing B] (π : R →+* B) [Fintype m] f (a : GL n R)
+lemma liftIntegralFn_mul [CommRing B] (π : R →+* B) [Fintype m] f (a : GL n R)
     (b : GL m R) : liftIntegralFn π f ((b.map R.subtype).1 * M * (a.map R.subtype).1) =
     liftIntegralFn π (f <| (b.map π).1 * · * (a.map π).1) M := by
   wlog h : IsIntMatrix R M

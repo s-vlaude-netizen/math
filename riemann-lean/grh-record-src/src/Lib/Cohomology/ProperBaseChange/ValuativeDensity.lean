@@ -263,10 +263,11 @@ lemma exists_perfection_quotient t : ∃ (c : PerfectAlg S) (e : B →ₐ[S] c.1
     (mkₐ_surjective S _).exists] using (isPRadical Q p).1
 lemma perfectRing_of_pow_surjective [IsReduced S] (s : Surjective (· ^ p : S → S)) :
     PerfectRing S p := ⟨pow_one p ▸ .of_ker (frobPow h 1) (by simp [NeZero.ne]), s⟩
-lemma perfectRing_tensor [PerfectRing S p] (B D : PerfectAlg S) : PerfectRing (B.1 ⊗[S] D.1) p :=
+variable [PerfectRing S p]
+lemma perfectRing_tensor (B D : PerfectAlg S) : PerfectRing (B.1 ⊗[S] D.1) p :=
   (PerfectAlg.closed_under_widePushoutShape h _).1 _ ⟨⟨_, _, (IsPushout.of_is_coproduct
   (B.1.binaryCofanIsColimit _) CommAlgCat.isInitialSelf).isColimit⟩, (·.rec ‹_› (·.rec B.2 D.2))⟩
-lemma exists_perfect_blowup_charts [PerfectRing S p] (B : PerfectAlg S) f g :
+lemma exists_perfect_blowup_charts (B : PerfectAlg S) f g :
   ∃ (B₁ B₂ B₀ : PerfectAlg S) (i₁ : B.1 →ₐ[S] B₁.1)
   (i₂ : _ →ₐ[S] B₂.1) (j : _ →ₗ[S] B₀.1), i₁ g ∣ i₁ f ∧ i₂ f ∣ i₂ g ∧ Surjective j ∧ Exact
   (i₁.prod i₂) j ∧ ∀ D : PerfectAlg S, Injective ((i₁.prod i₂).toLinearMap.rTensor D.1) := by

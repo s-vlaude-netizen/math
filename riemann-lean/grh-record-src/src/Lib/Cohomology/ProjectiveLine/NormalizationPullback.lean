@@ -162,14 +162,17 @@ lemma pull_etaOneClass {T c} (u : pointFunctor C ⟶ g ⋙ reprBy c) :
 variable (A) (k : Type) [Field k] [Algebra A k]
 def TestOver.resScalars : TestOver k ⥤ TestOver A :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ restrictAlg ..) (·.2)
-def TestOver.structurePt [IsAlgClosed k] :
+section
+variable [IsAlgClosed k]
+def TestOver.structurePt :
   pointFunctor _ ⟶ resScalars A k ⋙ reprBy ⟨of A k, isTest_of_preValuationRing⟩ := sectionMap
   ⟨fun B ↦ ⟨⟨CommAlg.homOfRingHom _ (by tauto)⟩⟩, (congr(⟨⟨$(by ext; apply ·.1.1.2)⟩⟩))⟩
-lemma hasUnivPoints_structurePt [IsAlgClosed k] : (restrict (resScalars A k)
+lemma hasUnivPoints_structurePt : (restrict (resScalars A k)
   locallyConstant.F).HasUnivPoints (structurePt A k) := fun B y ↦ ⟨⟨@of k _ _ _
   y.1.1.1.1.toAlgebra, B.2⟩, ⟨⟩, ⟨CommAlg.homOfRingHom _ (y.1.1.1.2 · |>.symm)⟩, rfl, fun _ _ f e ↦
   ⟨⟨CommAlg.homOfRingHom _ (congr($e.1.1.1 ·).symm)⟩, by bound⟩,
   ConcreteCategory.bijective_of_isIso ((locConstCoeff _).map (𝟙 _))⟩
+end
 abbrev TestOver.ofSelf (A) [CommRing A] [IsAICLocal A] [PreValuationRing A] : TestOver A :=
   ⟨of A A, isTest_of_preValuationRing⟩
 lemma pointMap_ofSelf_bijective {A} [CommRing A] [IsAICLocal A] [PreValuationRing A] :

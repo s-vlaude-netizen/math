@@ -61,13 +61,14 @@ def HasHolGap (ε : n → ℤˣ) (w : n → ℤ) (γ : ℕ) := ∀ i j, ε i = 1
 def blockDiagAlg (ε : n → ℤˣ) := Subalgebra.centralizer ℂ {signMatrix ε}
 open Norms.L2Operator
 variable {Φ : Type} (ε : n → ℤˣ) (o : n → ℤ) [Fintype Φ] (b : Matrix n n ℂ)
-def IsHolOfWeight (u : Φ → _) (F : _ → ℂ) (ε' : n → ℤˣ := 1) := ∃ F', ∀ h b : Φ → _,
+variable (u : Φ → _)
+def IsHolOfWeight (F : _ → ℂ) (ε' : n → ℤˣ := 1) := ∃ F', ∀ h b : Φ → _,
   (∀ τ, IsBorelMatrix o (b τ)) →
   (∀ τ, ↑(h τ : USign ε) ∈ blockDiagAlg ε' ∧ b τ ∈ blockDiagAlg ε') → letI z τ := h τ * b τ
   AnalyticAt ℂ F' z ∧ F' z = (∏ τ, diagChar (u τ) (b τ)) * F h
 def holMinors := letI c i := ite (ε i = 1) (2 * ∑ j, |o j|) 0
          weightMinors (fun i ↦ o i + c i) b / weightMinors c b
-def holMinorsPi (u : Φ → _) (h : Φ → USign ε) := ∏ τ, holMinors ε (u τ) (h τ)
+def holMinorsPi (h : Φ → USign ε) := ∏ τ, holMinors ε (u τ) (h τ)
 def diagTorus (t : n → Circle) : USign ε := ⟨IsUnit.unit (a := diagonal (t ·))
   (by simp [Pi.isUnit_iff]), by simp [U, signMatrix, field, ← Circle.coe_inv_eq_conj]⟩
 structure GlModule (n M) [Fintype n] [AddCommGroup M] [Module ℂ M] where

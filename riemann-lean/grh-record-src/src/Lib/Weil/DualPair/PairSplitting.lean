@@ -9,7 +9,9 @@ variable {E : Type*} [Field E] [CMType E] {n p : Type _} [Fintype n] {s : n → 
   [Fintype p] {n₁ n' : Type} [Fintype n₁] [Fintype n'] {s₁ : n₁ → ℤˣ} {s' : n' → ℤˣ}
   {V' : Space E n₁ s₁} (T : Space E n' s') {m m' R : Type*}
 seal dotProduct in
-lemma Space.theta_omega_ratEmbed_of_mul_k [WeilData E] (γ : U V.J) (D :
+section
+variable [WeilData E] (γ : U V.J)
+lemma Space.theta_omega_ratEmbed_of_mul_k (D :
   V.Splitting (stdSpace E Empty) p) (a : GL p E)
   (h : γ.1.1 * D.k = D.k * a.1) f : V.θ (V.ω (V.ratEmbed γ) f) = V.θ f := ((splittingOfGram _
   (D.gram_eq_hypSum ▸ U.gram_invariant γ ..) D.card_eq).hasSum_theta_mixedTerm _).unique (by
@@ -18,7 +20,7 @@ lemma Space.theta_omega_ratEmbed_of_mul_k [WeilData E] (γ : U V.J) (D :
     D.zeroTerm_omega 1 _ (.trans (ratMap_mul_toAdele ..) _)
     _ congr($(a.map_det toAdele))] <;> simp_all [chiAdelic, upsilon_toAdele, lAdelic, kAdelic,
     ideleAbs_toAdele, ← Matrix.mul_assoc, splittingOfGram] <;> ext _ ⟨⟩)
-lemma Space.theta_omega_ratEmbed [WeilData E] (γ : U V.J) f
+lemma Space.theta_omega_ratEmbed f
     : V.θ (V.ω (V.ratEmbed γ) f) = V.θ f := let W := V.sum V.neg; by
     by_contra; suffices boxProd signs_comp_refl V.vacElem
       V.neg.vacElem = 0 by simpa using congr(W.dataInner $this $this)
@@ -40,6 +42,7 @@ lemma Space.theta_omega_ratEmbed [WeilData E] (γ : U V.J) f
       simpa [← h] using! congr(W.rawTheta $(boxProd_rho signs_comp_refl ..)).trans
         (W.isThetaFunctional_rawTheta.1 _ ⟨x ⊕ᵥ 0, sum_vecAtPoint ..⟩ _)
     simp_all [θ, DFunLike.ext_iff, omega_boxProd signs_comp_refl (mat_sum _)]
+end
 lemma Space.hom_point_inv_mul_kronecker {m m'} (A : Matrix n' m' E) (B : Matrix m n₁ E) :
   (V'.hom T).x⁻¹.1 * (A ⊗ₖ Bᵀ).map toAdele =
   (T.x⁻¹.1 * A.map toAdele) ⊗ₖ (B.map toAdele * V'.x.1)ᵀ := by simp [hom, map_kronecker]

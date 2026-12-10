@@ -83,9 +83,8 @@ lemma modelInner_heisOp : modelInner (heisOp x v) (heisOp x w) = modelInner v w 
   simp [mul_mul_mul_comm, ← integral_sub_right_eq_self (_ * w ·) x]
 @[simp] lemma modelInner_heisOp_vacElem : modelInner (heisOp x vacElem) v = v x :=
   v.2.2 x ▸ by simp [he.4, ← he.3 (_ - x), mul_comm]
-omit [μ.IsAddHaarMeasure] in
+omit [μ.IsAddHaarMeasure]
 lemma modelInner_self : modelInner v v = ∫ x, ‖v x‖ ^ 2 ∂μ := by simp [RCLike.conj_mul]; norm_cast
-omit [μ.IsAddHaarMeasure] in
 lemma eq_zero_of_modelInner_self {v} (h : he.modelInner v v = 0) : v = 0 :=
   norm_eq_zero.1 (by simp_all [↓modelInner_self, norm_eq, integral_eq_zero_iff_of_nonneg, Pi.le_def,
   integrable_norm_sq, v.2.1, Filter.EventuallyEq])

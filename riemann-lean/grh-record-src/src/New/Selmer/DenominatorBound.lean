@@ -6,7 +6,8 @@ import New.Selmer.BaseLevelOfLabel
 open Polynomial Fintype Module Filter Isotypic Real LinearMap LevelPlaces.LevelForm Submodule IsApt
   NeZero PadicInt Units
 attribute [-simp] map_eq_zero nsmul_eq_mul Pi.smul_apply
-lemma exists_cycChar_pow_sub_one_dvd {P} (D : Data P) ℓ [ThePrime ℓ] : ∃ h ≤ padicValNat ℓ
+variable {P}
+lemma exists_cycChar_pow_sub_one_dvd (D : Data P) ℓ [ThePrime ℓ] : ∃ h ≤ padicValNat ℓ
   D.chosenGroupOrder, (ℓ ≤ D.h₂ ^ 2 ∨ h = 0) ∧ ∃ γ : AbsGal D, ∀ a ∈ Set.Ioo 0 D.t, (cycChar Ω ℓ γ ^
   a).1 - 1 ∣ ℓ ^ h := if l : D.h₂ ^ 2 < ℓ then IsCyclic.exists_ofOrder_eq_natCard.elim fun b hb ↦
   (exists_inertia_cycChar_eq (valuation_comap_intQpBar_lt_one
@@ -21,7 +22,7 @@ lemma exists_cycChar_pow_sub_one_dvd {P} (D : Data P) ℓ [ThePrime ℓ] : ∃ h
   fun φ hφ a ha ↦ by simpa [hφ.cycChar_eq ℓ (v.isPlaceOver_placeOver.valuation_natCast_eq_one_iff.2
   hw.2), hi, pos, valuation] using (g_pow_sub_one_dvd_chosenGroupOrder D ⟨ha.1,
   ha.2.le.trans D.nat_le_of_hasLogBound⟩).natCast.trans (unitCoeff_spec (p := ℓ) out).dvd⟩
-theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : PadicIso ℓ) (ϑ :
+theorem denominatorLe_rowBudget {D : Data P} {ℓ} [ThePrime ℓ] (ι : PadicIso ℓ) (ϑ :
   D.Twist) (hq : IsAuxTwist (badPlaces D ℓ) ϑ.Q ϑ.invAvatar (crudeUnit ℓ D)) {r n} [Fintype r]
   [Fintype n] {O : AuxPair _ r n} {E Z} (hw : Z ≤ span ℂ {y ∈ Z | (∃ c, y ∈ (tupleProj O c).range ∧
   IsApt O c ϑ ∧ (tupleProj O c).range ≤ range (O.groupAlgAction E)) ∧ ∃ z, O.Lifts y z ∧ ∃ R, ∃ V :

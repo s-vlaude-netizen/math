@@ -74,7 +74,8 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
       (H.tendstoUniformly_eval ((b u k j)⁻¹ • .X 0 * .X 1) (![d u Q j, ⟨_, hT ·⟩])))) ⟨c.trace_eq e,
     (h u fun g b ↦ by simpa [V, mem_supportedOn.1 b.2 x, C, funext_iff] using k ⟨g,
     b⟩).elim (by clear * - B; aesop)⟩⟩
-lemma sphericalCompat_of_odd {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E]
+variable {ℓ} [ThePrime ℓ]
+lemma sphericalCompat_of_odd [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E]
   [CMType E]
   [StablyUnram E] {a} (ha : Odd a) w : SphericalCompat E (Fin a) a w := fun P κ f hf he ↦ by
   choose S _ hS using exists_inf_trivialOn_le hf.1
@@ -121,7 +122,7 @@ lemma sphericalCompat_of_odd {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [
     (y ⟨s, inv_mem (D hw h.1)⟩).2 _
     (x _ P ((hs.2 w nofun _ (e ..)).2 ⟨by simp [(a.artinAt_trivial_iff_decompGroup_le _).2 fun _ h ↦
     (D hw h).2], a.split_completely U⟩ _ _ d).2 _ ((a.split_completely U _ (e ..)).1 ▸ h)))⟩
-lemma avatarCompatAt_of_stablyUnram {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E]
+lemma avatarCompatAt_of_stablyUnram [PadicIso ℓ] {E} [Field E]
   [EmbeddedNumberField E] {w : FinPlace E}
   [NumberField.IsCMField E] [StablyUnram E] θ : AvatarCompatAt w θ := fun A hA ↦ by
   wlog hw : w.IsSplit generalizing E

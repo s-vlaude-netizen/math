@@ -96,9 +96,12 @@ open Matrix in lemma star_mulVec_dotProduct {m n} [Fintype m] [Fintype n] [StarR
 attribute [simp ←, simp] Matrix.fromBlocks_one
 open Matrix Kronecker
 variable {m n R : Type*}
-@[simp] lemma diagonal_classical {i} [Zero R] d : @diagonal n R i _ d = diagonal d := by congr!
-@[simp] lemma one_classical {i} [Zero R] [One R] :
+section
+variable {i} [Zero R]
+@[simp] lemma diagonal_classical d : @diagonal n R i _ d = diagonal d := by congr!
+@[simp] lemma one_classical [One R] :
   @OfNat.ofNat _ 1 (@One.toOfNat1 _ (@one n R i _ _)) = 1 := by congr!
+end
 @[simp] lemma fromBlocks_one' [Zero R] [One R] :
   fromBlocks 1 0 0 1 = (1 : Matrix (m ⊕ n) (m ⊕ n) R) := by simp [← ext_iff, one_apply]
 variable [CommRing R] [Fintype m] [Fintype n] (A : Matrix m m R) (D : Matrix n n R)
@@ -107,10 +110,13 @@ variable [CommRing R] [Fintype m] [Fintype n] (A : Matrix m m R) (D : Matrix n n
   convert A.det_fromBlocks_zero₁₂ ..
 @[simp] lemma det_fromBlocks_zero₂₁' B : (fromBlocks A B 0 D).det = A.det * D.det := by
   convert A.det_fromBlocks_zero₂₁ ..
-@[simp] lemma det_fromBlocks_one₁₁' (B : Matrix m n R) C : (fromBlocks 1 B C D).det =
+section
+variable (B : Matrix m n R)
+@[simp] lemma det_fromBlocks_one₁₁' C : (fromBlocks 1 B C D).det =
   (D - C * B).det := by convert B.det_fromBlocks_one₁₁ ..
-@[simp] lemma det_fromBlocks_one₂₂' (B : Matrix m n R) C : (fromBlocks A B C 1).det =
+@[simp] lemma det_fromBlocks_one₂₂' C : (fromBlocks A B C 1).det =
   (A - B * C).det := by convert A.det_fromBlocks_one₂₂ ..
+end
 @[simp] lemma charpoly_fromBlocks_zero₂₁' B : (fromBlocks A B 0 D).charpoly =
   A.charpoly * D.charpoly := by convert A.charpoly_fromBlocks_zero₂₁ ..
 lemma inv_fromBlocks_zero₂₁_of_isUnit_iff' B (h : IsUnit A ↔ IsUnit D) : (fromBlocks A B 0 D)⁻¹ =

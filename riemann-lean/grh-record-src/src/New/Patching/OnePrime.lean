@@ -41,15 +41,13 @@ attribute [-simp] zsmul_eq_mul zsmul_one
 variable {Γ R} [Group Γ] [Fintype Γ] [Ring R] {m} [NeZero m] (ρ : Γ →* R) {H : Subgroup Γ}
   (c : Γ →* Multiplicative (ZMod m)) {S} [Ring S] (σ : R →+* S) (hm : (m : S) = 0)
 def weightedSum : (ZMod m → ℤ) →+ R := .mk' (∑ g, · (c g).toAdd • ρ g) (by simp [add_smul])
-omit [NeZero m] in
+omit [NeZero m]
 lemma mul_weightedSum f g : ρ g * weightedSum ρ c f = weightedSum ρ c (f <| · - (c g).toAdd) :=
   (mul_sum ..).trans (sum_equiv (.mulLeft g) (by simp) (by simp))
 include hm
-omit [NeZero m] in
 lemma map_eq_of_weights_modEq {ι} (B : _ →+ R) (f g : ι → ℤ) (h : ∀ x, (g x : ZMod m) = f x) :
     σ (B f) = σ (B g) := by simpa [hm, ↓map_nsmul] using congr(σ (B $((funext
     (h · |> (intCast_eq_intCast_iff ..).1 |>.dvd.choose_spec) : f - g = m • _))))
-omit [NeZero m] in
 lemma one_prime_first_order (a : H →* Multiplicative (ZMod m)) (B : _ →+ R) (hB : ∀ f (p : H),
   B f * ρ p = B (f <| · - (a p).toAdd)) (𝒜 : Subring R) (hρ : ∀ g, ρ g ∈ 𝒜) (h𝒜 : ∀ f, B f ∈ 𝒜) {A}
   {ac : A → R} (hc : ∀ {x}, x ∈ 𝒜 → ∀ t, Commute (ac t) x) {Ψ L γ} {n k : ℕ} (hΨ : ∑ p : H,

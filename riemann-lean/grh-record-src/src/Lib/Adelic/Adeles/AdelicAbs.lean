@@ -17,7 +17,8 @@ lemma ideleAbs_eq_prod_of_v_eq_one : (∀ w, Valued.v (x.1.2 w) = 1) → ideleAb
 lemma ideleAbs_toAdele [IsTotallyComplex E] [PlaceEmbedding E] (x : Eˣ) : @ideleAbs E _ _
   (x.map (toAdele (E := E))) = 1 := by simpa [← finprod_comp_equiv equivHeightOneSpectrum.symm,
   ideleAbs, ← InfinitePlace.apply] using! prod_abs_eq_one x.ne_zero
-@[simp] lemma ideleAbs_star [IsCMField E] : ideleAbs (star x) = ideleAbs x :=
+variable [IsCMField E]
+@[simp] lemma ideleAbs_star : ideleAbs (star x) = ideleAbs x :=
     congr($(by simp) * $(finprod_eq_of_bijective _ star_involutive.bijective (by simp [norm_def])))
-lemma ideleAbs_eq_one_of_mem_unitary [IsCMField E] (h : x.1 ∈ unitary _) : ideleAbs x = 1 := by
+lemma ideleAbs_eq_one_of_mem_unitary (h : x.1 ∈ unitary _) : ideleAbs x = 1 := by
   simpa using congr(√(ideleAbs $((Units.unitary_eq.ge h).1)))

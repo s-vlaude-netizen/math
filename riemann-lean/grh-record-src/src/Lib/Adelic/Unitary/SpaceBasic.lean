@@ -24,7 +24,8 @@ attribute [local simp] fromBlocks_mulVec sum vecAtPoint mat_ratEmbed mul_assoc R
   map_J
 @[ext] lemma ext {V V' : Space E n s} (h : V.x = V'.x) : V = V' := by
   simp_all [mk.injEq _, ← (map_injective (@toAdele E ..).injective).eq_iff]
-@[local simp] lemma mem_Γ_iff_range {g} : g ∈ V.Γ ↔ ∀ i j, (V.x * g.mat * V.x⁻¹) i j ∈
+variable {g}
+@[local simp] lemma mem_Γ_iff_range : g ∈ V.Γ ↔ ∀ i j, (V.x * g.mat * V.x⁻¹) i j ∈
   toAdele.range := ⟨.rec (by aesop), fun h ↦
   .imp (fun _ ↦ V.toRatCoords.symm_apply_eq.2 ∘ And.right)
   (U.mem_range_map _ (RingHom.injective _) (by simp) rfl (mem_ratMatrices.2 h).choose_spec)⟩
@@ -40,7 +41,7 @@ lemma sum_ratEmbed γ : (V.sum W).ratEmbed (U.sum rfl γ) = G.sum (V.ratEmbed γ
   G.ext_mat (by erw [mat_ratEmbed]; simp)
 lemma sum_vecAtPoint y z : (V.sum W).vecAtPoint (y ⊕ᵥ z) =
   V.vecAtPoint y ⊕ᵥ W.vecAtPoint z := by simp
-lemma sum_mem_Γ {g} : G.sum g ∈ (V.sum W).Γ ↔ g.1 ∈ V.Γ ∧ g.2 ∈ W.Γ := by simp
+lemma sum_mem_Γ : G.sum g ∈ (V.sum W).Γ ↔ g.1 ∈ V.Γ ∧ g.2 ∈ W.Γ := by simp
 lemma signedSpace_eq_reindex [StablyUnram E] {e h} (hV : V.x = (signedSpace E s).x) :
   signedSpace _ t = V.reindex e h := h ▸ by ext : 2; simp_all [signedSpace, reindex]
 lemma mem_move_Γ a {g} : g ∈ (V.move a).Γ ↔ a * g * a⁻¹ ∈ V.Γ := by simp [move, G.mat]

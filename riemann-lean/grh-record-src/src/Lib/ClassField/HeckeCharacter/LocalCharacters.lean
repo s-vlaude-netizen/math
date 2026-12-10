@@ -2,11 +2,14 @@ import Lib.ClassField.HeckeCharacter.CharOfDet
 open Matrix Fintype WeilData Gf Finset
 variable {E} [Field E] [CMType E] {n} [Fintype n] {s} {P : Finset _} {μ}
   (𝔠 : SplitTameChar E μ) {k : Gf E n}
-@[simp] lemma upsilonU1_det_of_mem_Kf [WeilData E] : k ∈ Kf .. → upsilonU1.1 (detFin s k) = 1 :=
+section
+variable [WeilData E]
+@[simp] lemma upsilonU1_det_of_mem_Kf : k ∈ Kf .. → upsilonU1.1 (detFin s k) = 1 :=
   upsilonU1_hasWeight.apply_det_eq_one
-lemma spaceChar_rankTwist [WeilData E]
+lemma spaceChar_rankTwist
     {ν : AutChar E} : 2 ∣ card n → (rankTwist ν n).spaceChar (card n) =
   ν.baseChange := by simp_all [dvd_def, AutChar.spaceChar, rankTwist, pow_mul]
+end
 lemma atPlaces_of_mem_trivialOn : k ∈ trivialOn n P → atPlaces P k = 1 := by
   simp [GeneralLinearGroup.ext_iff, atPlace, atPlaces]; aesop
 @[simp] lemma localChar_det ξ k (g : Gf E n) :

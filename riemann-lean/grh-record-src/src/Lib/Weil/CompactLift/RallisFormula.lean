@@ -146,7 +146,8 @@ lemma IsSharp.partialIntegral_eq γ y' u : c ≠ 0 ∧ partialIntegral S₀ᶜ (
   simp_all [hF.mem_finitePart, hF.coeffIntegrand_eq, petersson, Prod.mul_def, ← mul_assoc,
     realPairWeil, mem_Kf_iff]
   grind
-include ψ hF hJ hy hM h0 in
+section
+include ψ hF hJ hy hM h0
 lemma integral_eq_zero_of_lift_eq_zero γ {y'} (hy' : y' ∈ S.rapidFunctions) : ∫ x,
   realInner v (realPairWeil γ γ' (x, 1) v) * S.petersson y' (y <| · * (x, 1)) = 0 := have P :=
     (inner_product_formula hM a b (hF.clean v) hy hy' ·)
@@ -155,7 +156,6 @@ lemma integral_eq_zero_of_lift_eq_zero γ {y'} (hy' : y' ∈ S.rapidFunctions) :
     fun _ ↦ 0) (exists_dual_datum b hM (hF.vacuum_off _ v disjoint_sdiff_right)
     ·.finite_toSet.sdiff |>.elim fun f' _ ↦ by simpa [petersson, *, ↓← (integral_indicator
     (isOpen_localLevel _).measurableSet)] using (P f').2)
-include ψ hF hJ hy hM h0 in
 lemma realConv_eq_zero_of_lift_eq_zero γ (hk : Integrable (realInner v <|
   realPairWeil γ γ' ⟨·, 1⟩ v)) : realConv (realInner v <| realPairWeil γ γ'
   ⟨·, 1⟩ v) y = 0 := have m := IsBoundedMeasurable.of hy.2.bounded hy.1.1
@@ -164,6 +164,7 @@ lemma realConv_eq_zero_of_lift_eq_zero γ (hk : Integrable (realInner v <|
     (by simp [petersson_realConv_right m, ← conj_petersson (F' := realConv _ y),
     fun x ↦ m.comp (· * x), integral_eq_zero_of_lift_eq_zero hF v hJ hy hM h0 γ
     ⟨hy.1.comp_mul_right _, hy.2.comp_mul_right⟩, *])
+end
 lemma rallis_inner_product_euler {γ v e e'} (K : IsEdge (realPairWeil γ γ') e e' v) (hM : 2 * card
   n < card m) : ∃ A ≠ 0, ∀ (a b : AutChar E) {ψ ψ' S₀ J F c} [a.HasWeight γ ψ] [b.HasWeight γ' ψ'],
   IsSharp b S₀ F J c → ∀ y : S.Form e, HasLevel y

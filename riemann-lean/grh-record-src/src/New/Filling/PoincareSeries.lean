@@ -59,15 +59,16 @@ lemma cutBessel_ratEquiv_mul γ : X.cutBessel a
   finiteEquiv_eq_adelicToFin, ↓realHomeo_mul, adelicEquiv_ratEquiv, ratToFin, ratToInf]
 @[local simp] def poincare (Δ := V.Γ) g := ∑ a, φ a * ∑' γ : Δ, X.cutBessel a (γ * g)
 variable {X} [S.IsAdmissible]
-@[fun_prop] lemma measurable_cutBessel [StablyUnram E] : Measurable (X.cutBessel a) :=
+variable [StablyUnram E]
+@[fun_prop] lemma measurable_cutBessel : Measurable (X.cutBessel a) :=
   .indicator (by fun_prop) S.stdPrincipalLevel.2.preimage_of_continuous.measurableSet
-lemma tsum_cutBessel_classUnip [StablyUnram E] : ∑' u : S.classUnip a.1,
+lemma tsum_cutBessel_classUnip : ∑' u : S.classUnip a.1,
   X.cutBessel a (X.ratEquiv u * g) = if (S.h a.1)⁻¹ * (S.inclHFin η * X.finiteEquiv g.2)
   ∈ S.principalLevel then S.besselFn (X.realHomeo g.1) a.2 else 0 := by
   convert tsum_toReal_smul_of_tsum_eq_one (S.tsum_classCutoff_eq_one _ (X.realHomeo g.1)) _ with u
   simp [cutBessel_ratEquiv_mul, besselFn_mul_of_mem_classUnip,
     ← S.principalLevel.mul_mem_cancel_left u.2.2 (y := _ * (_ * X.finiteEquiv _))]
-lemma tsum_cutBessel_le [StablyUnram E] :
+lemma tsum_cutBessel_le :
     ∃ M : NNReal, ∀ g, ∑' γ : V.Γ, ‖X.cutBessel a (γ * g)‖ₑ ≤ M :=
   ((amplitudeAbs_lt_top_and_cut_le .univ a.1 1).1 _).1.imp fun _ h g ↦ by
   choose! δ d using
@@ -77,7 +78,7 @@ lemma tsum_cutBessel_le [StablyUnram E] :
     besselFn]
   split; grw [← real_smul, enorm_toReal_smul_le]; simp [enorm]; grw [nnnorm_apply_le]; simp
   use fun _ _ e _ _ ↦ (mul_mem (d ⟨_, e⟩) (inv_mem e)).imp (by simp)
-lemma integral_poincare [StablyUnram E]
+lemma integral_poincare
     {Δ q y} (h : Δ ≤ V.Γ) (k : V.IsForm q y) : let F := y * X.poincare φ Δ
   Integrable F Δ.qms ∧ integral Δ.qms F = ∑ a, φ a * ∫ g, y g * X.cutBessel a g :=
   have {a} := inf_eq_right.2 h ▸ integral_quotMeasure_tsum (Γ :=
@@ -87,7 +88,7 @@ lemma integral_poincare [StablyUnram E]
     simp_rw [lintegral_count]; apply tsum_cutBessel_le))⟩ id)
   by simp_all [Pi.mul_def, mul_comm (y _), sum_mul, integral_finsetSum, integrable_finsetSum,
     Integrable.const_mul, tsum_mul_right, k.rat_mul, @h _]
-def poincareMap [StablyUnram E] :
+def poincareMap :
     {Q : _ →ₗ[ℂ] levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel // ∀ φ,
   (Q φ).1.1 = X.poincare φ} := by
   choose _ h using X.tsum_cutBessel_le
@@ -103,7 +104,7 @@ def poincareMap [StablyUnram E] :
       split <;> simp [realHomeo]; rfl)))
   use (basisFun ..).constr ℂ y; intro; ext
   simp [e]; erw [Submodule.coe_sum]; simp; rfl
-lemma petersson_poincare [StablyUnram E] {k s} (hs : Kf.reduceFamily _ k = Sigma.uncurry s) :
+lemma petersson_poincare {k s} (hs : Kf.reduceFamily _ k = Sigma.uncurry s) :
   inner ℂ (V.formRep _ k (X.poincareMap.1 (.single a' 1)).1) (X.poincareMap.1 (.single a 1)) =
   volume.real S.stdPrincipalLevel.carrier * S.amplitudeSum .univ a.1 s a'.1 (a.2, a'.2) :=
   ((X.poincareMap.2 _).symm ▸

@@ -38,13 +38,14 @@ lemma _root_.mulVec_finVec {n₁} [Fintype n₁] (m : Matrix n n₁ (𝔸 E)) y 
     (m.map (·.2) *ᵥ y) := by ext <;> simp [mulVec_eq_sum, Finset.mul_sum, mul_assoc]
 @[simp] lemma omega_finHeisOp : V.ω g (V.finHeisOp x f) =
   V.finHeisOp (g.2 *ᵥ x) (V.ω g f) := by simp [semichar, mulVec_finVec]; rfl
-omit [WeilData E] in
+section
+omit [WeilData E]
 @[simp] lemma idem_univ : idem univ = (1 : 𝔸f E) := by aesop
-omit [WeilData E] in
 lemma _root_.Gf.mulVec_mem_integralBox (g : Gf E n) (h : ∀ w ∈ S, atPlace w g ∈ Kw ..) {x} :
   g.1.1 *ᵥ x ∈ integralBox n S ↔ x ∈ integralBox n S := by
   simpa [@forall_comm n, ← evalAt_apply, RingHom.map_mulVec] using!
     forall₂_congr (mulVec_mem_intVectors_iff <| h · ·)
+end
 lemma map_projOn {f} {F : _ → _} (h : ∀ y ∈ stdLattice E n, L (V.finHeisOp (idem S.conjClosure • y)
   f) = F y := by tauto) : L (V.projOn S f) = ∫ y in stdLattice E n, F y ∂latticeMeasure E n := by
   erw [← setIntegral_congr_fun (by simp) h, strongIntegral_apply _ _ fun _ ↦ ?_,

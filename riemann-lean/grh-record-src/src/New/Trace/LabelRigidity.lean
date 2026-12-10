@@ -1,7 +1,8 @@
 import New.GaloisRep.LabelUniqueness
 import New.Exchange.ChainNorms
 set_option backward.isDefEq.respectTransparency false
-lemma Data.hasParahoricType_chosenGLRep {P} (D : Data P) {n} [Fintype n] {r} [Fintype r] {O :
+variable {P}
+lemma Data.hasParahoricType_chosenGLRep (D : Data P) {n} [Fintype n] {r} [Fintype r] {O :
   AuxPair D.E r n} {S : Submodule ℂ (_ → WeylIndex n O.κ → ℂ)} {π : Representation ℂ _ S} {u i v f}
   (e : ∀ k, (π (atSplit v k) u.1).1 = rightRegular ℂ _ _ (atSplit v k) f) :
   HasParahoricType f v O.incl (if · ∈ Set.range O.incl then 0 else 1) (O.ψ _)⁻¹ (s := 1) 1 fun g ↦
@@ -12,14 +13,14 @@ lemma Data.hasParahoricType_chosenGLRep {P} (D : Data P) {n} [Fintype n] {r} [Fi
   obtain rfl | _ := eq_or_ne j i <;> simp [*]
   erw [← b, mul_inclMatrix, eq_inclMatrix_mul_iff]
   aesop
-abbrev Data.HasRigidLabels {P} (D : Data P) {s} (V : Space D.E D.RowIndex s) := ∀ p x,
+abbrev Data.HasRigidLabels (D : Data P) {s} (V : Space D.E D.RowIndex s) := ∀ p x,
   (D.occurringLabels V p x).Subsingleton
-lemma Data.hasRigidLabels_spaceW {P} (D : Data P) (j : D.LiftIndex) : D.HasRigidLabels (D.spaceW
+lemma Data.hasRigidLabels_spaceW (D : Data P) (j : D.LiftIndex) : D.HasRigidLabels (D.spaceW
   j) := fun p x ↦ D.occurringLabels_subsingleton _ (D.auxLift_injective .one) (fun _ h _ a ↦
   D.lifts_auxLift _ h _ a.1 (by simp_all [auxPair, levelPlaces, IsSplitOffLevel]; tauto)) x 1 _
   (fun _ ↦ by simpa [auxLift_principalRep] using! D.hasParahoricType_chosenGLRep fun _ ↦ rfl)
   (fun _ ↦ by lia) (by simpa using! D.omega_zpow_mul_pow_eq_one _ rfl) (by simp)
-lemma Data.hasRigidLabels_spaceY_zero {P} (D : Data P) : D.HasRigidLabels (D.spaceY 0) :=
+lemma Data.hasRigidLabels_spaceY_zero (D : Data P) : D.HasRigidLabels (D.spaceY 0) :=
   fun p x ↦ by
   refine D.occurringLabels_subsingleton _ (D.iotaAtLevel_injective 1) (D.exists_isSphericalWith_iota
     p).choose_spec x _ 1 (fun y ↦ ⟨blockNumber_eq_zero _, fun k g h e ↦ congr($(D.algFormRep_iota _

@@ -53,7 +53,9 @@ lemma exists_isIsogeny_of_mul_mem_lattice {M a} (ha : ∀ x ∈ L.lattice, a * x
   (ha _ L.ω₂_mem_lattice)).imp' Int.natAbs fun _ ↦ (⟨ha, mod_cast have := area_pos M
   by simp_all [← ·, mul_mul_mul_comm, conj_mul', mul_conj', sq, abs_div, area]⟩)
 instance : IsPosRiemann L.hermitianForm := ⟨by simp [← normSq_apply]⟩
-lemma IsAppellHumbert.finrank_thetaSpace_nsmul [h : IsAppellHumbert L.hermitianForm χ] [NeZero m] :
+section
+variable [h : IsAppellHumbert L.hermitianForm χ]
+lemma IsAppellHumbert.finrank_thetaSpace_nsmul [NeZero m] :
   finrank ℂ ((m • L.hermitianForm).thetaSpace (χ ^ m)) = m := by
   simpa [ZLattice.rank ℝ] using (h.nsmul m).finrank_sq_eq_relIndex.2.1.trans
     ((congrArg index (le_antisymm (fun ⟨a, _⟩ l ↦ by use ⟨a / m,
@@ -64,7 +66,7 @@ lemma IsAppellHumbert.finrank_thetaSpace_nsmul [h : IsAppellHumbert L.hermitianF
   use mem_lattice.2 ⟨k * b, -k * a, by
     simp_all [Complex.ext_iff]; casesm* _ ∧ _, _ ∨ _ <;> simp_all <;> grind⟩))).trans
     (index_range_nsmul (RealComplexForm.dualLattice _) m))
-lemma IsAppellHumbert.thetaSpace_two_eq_span [h : IsAppellHumbert L.hermitianForm χ] (hf :
+lemma IsAppellHumbert.thetaSpace_two_eq_span (hf :
   f ∈ L.hermitianForm.thetaSpace χ) (hf0 : f ≠ 0) (h0 : f 0 = 0)
   : let Q z := if z ∈ L.lattice then deriv f z ^ 2 else ℘[L] z * f z ^ 2
   (∀ z, f z = 0 ↔ z ∈ L.lattice) ∧ (∀ z ∈ L.lattice, deriv f z ≠ 0) ∧
@@ -84,6 +86,7 @@ lemma IsAppellHumbert.thetaSpace_two_eq_span [h : IsAppellHumbert L.hermitianFor
     (by simp [finrank_thetaSpace_nsmul])).map (thetaSpace ..).subtype)
   simp_all [Submodule.map_span, SetLike.ext_iff, Submodule.mem_span_pair, ← forall_and]
   intro; grind [h.exists_apply_ne_zero ‹_› 2 (by lia)]
+end
 lemma exists_sigma : ∃ f ∈ L.hermitianForm.thetaSpace (sigmaSign L), f.Odd ∧ deriv f 0 = 1 := by
   let ⟨f, hf, hf0⟩ := (@isAppellHumbert_hermitianForm L).exists_theta_ne_zero
   have hg := sub_mem hf (hf.imp (·.comp differentiable_neg) (by simp_all [neg_div, ↓neg_add]))

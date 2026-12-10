@@ -22,7 +22,8 @@ lemma mem_sphericalAt_iff : v ∈ sphericalAt π w ↔ v ∈ levelSpace (π.comp
 lemma map_heckeSplit (L : W →ₛₗ[σ] W') (hL : ∀ g ∈ supportedOn n {w}, L (π g v) =
   π' g (L v) := by tauto) : L (heckeSplit π hw j v) = heckeSplit (A :=
   A) π' hw j (L v) := by simp [heckeSplit, heckeGL, heckeFun_sum, map_indicator, *]
-@[local simp] lemma heckeSplit_comm_of_trivialOn {g} (hg : g ∈ trivialOn n {w}) :
+variable {g}
+@[local simp] lemma heckeSplit_comm_of_trivialOn (hg : g ∈ trivialOn n {w}) :
   π g (heckeSplit π hw j v) = heckeSplit π hw j (π g v)
   := map_heckeSplit _ _ _ fun _ h ↦ congr($((commute_supportedOn_trivialOn h hg).map π) v).symm
 include hv
@@ -36,7 +37,7 @@ lemma heckeSplit_star : heckeSplit π hw.star j v =
 lemma heckeSplit_dual {ϖ} : Valued.v ϖ.1 = .exp (-1) → Fintype.card n = i + j →
   π (atSplit hw (.scalar n ϖ)) (heckeSplit π hw.star i v) = heckeSplit π hw j v :=
   heckeSplit_star hw _ hv ▸ heckeGL_dual ((mem_sphericalAt_iff _).1 hv)
-lemma heckeSplit_comm_of_atPlace_mem {g} (hg : g.atPlace w ∈ Kw ..) : heckeSplit π hw j (π g v) =
+lemma heckeSplit_comm_of_atPlace_mem (hg : g.atPlace w ∈ Kw ..) : heckeSplit π hw j (π g v) =
   π g (heckeSplit π hw j v) := by
   rw [← div_mul_cancel g (atSplit hw (g.atPlace w)), map_mul, mem_sphericalAt_iff hw] at *
   have : heckeSplit π hw j v ∈ _ := (isBiInvariant_basicDoubleCoset j).heckeFun_mem hv; simp_all

@@ -18,12 +18,13 @@ attribute [local simp] frameTorsionClass frameCoords LinearMap.compLeft comp_def
 variable {E n : Type} [Field E] [CMType E] [Fintype n] {g g' : GL n (𝔸f E)} {V : Type}
   {S : AddSubgroup (AdelicTorsion E n)} {A : Matrix n n E} {y : n → E} [FinComplexSpace V]
   {Q : RealVectors E n ≃L[ℝ] V}
-omit [Fintype n] in
+section
+omit [Fintype n]
 lemma toRealVectors_injective : Injective (@toRealVectors E n _ _) :=
   (@cmEmbedding E ..).injective.comp_left
-omit [Fintype n] in
 @[simp] lemma toRealVectors_smul (c : 𝓞 E) : toRealVectors (c • y) =
   cmEmbedding c.val • toRealVectors y := funext (cmEmbedding.map_mul _ <| y ·)
+end
 lemma mem_classLattice {x} : x ∈ classLattice g S Q ↔ ∃ y, frameTorsionClass g y ∈ S ∧
   Q (toRealVectors y) = x := .rfl
 @[simp↓] lemma realVecAction_toRealVectors : realVecAction A (toRealVectors y) =

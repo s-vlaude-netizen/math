@@ -101,20 +101,21 @@ lemma LValueData.trivialLift_eq_stdClassSum_translate g : X.trivialLift = stdCla
   (X.kernelForm <| · * g) := by rw [stdClassSum, classSum_eq_relIndex_smul le_rfl g _
   fun _ ↦ X.kernelForm_invariant.elim apply_doubleCoset_out _] <;> simp [trivialLift,
   SetLike.ext_iff, mul_comm' g]
-omit [WeilData E] in
+section
+omit [WeilData E]
 lemma LValueData.toPoly_eq_rename_harmonicPoly η : toPoly _ _ η =
   rename (fun c ↦ (⟨c.1, c.2.1⟩, 0)) (X.auxPair.harmonicPoly η) :=
   congr($(ext_schur_weylEval (rowPos _) (L' := (rename _).toLinearMap ∘ₗ _) fun g ↦ by
   have := (mixedCartan n X.auxPair.colsPlus 0).intertwines g
   simp_all [harmonicPoly, -mulVec_mulVec, MixedCartanEmbedding.top, letterPoly,
     weylKernel, ↓rowSubst_highestPoly, rowSubst, fockLetters, X.one_lt_card]) η)
-omit [WeilData E] in
 lemma LValueData.harmonicPoly_eq_schurCoeffPoly η : X.auxPair.harmonicPoly η =
   schurCoeffPoly (η ᵥ* weylGramOver) 1 := funext fun z ↦ by
   simpa +contextual [eval_schurCoeffPoly X.isLiftWeight, eval_rename, show minor (h := 1) ℂ _ =
     _ from det_unique _, weylEval, entrywise, nablaBasis_eq_one, weylGram_isSymm.apply,
     ← mulVec_transpose] using! (schur_mulVec_weylEval X.isLiftWeight.1 (z ⟨·, ·, ·⟩) 1 ▸
     X.toPoly_eq_rename_harmonicPoly η ▸ eval_toPoly .. :).trans (dotProduct_comm ..)
+end
 lemma LValueData.theta_pairWeil_fockDatum η y g h :
   θ _ (X.auxPair.pairThetaKernel.ω ((x, g), y, h) (X.auxPair.fockDatum η)) = gramForm (star η)
   (conjWeylRep _ X.auxPair.detExp y⁻¹ (X.kernelForm g h)) := by

@@ -26,10 +26,13 @@ instance hasWeight_upsilonU1_zpow z :
   (upsilonU1 ^ z : AutChar E).HasWeight (fun _ ↦ z) 1 := by simpa using! upsilonU1_hasWeight.zpow z
 instance hasWeight_upsilonU1_pow (n : ℕ) : (upsilonU1 ^ n : AutChar E).HasWeight (fun _ ↦ n) 1 :=
   hasWeight_upsilonU1_zpow n
-instance _root_.AutChar.HasWeight.mul_upsilonU1_pow [h : μ.HasWeight e ψ] (n : ℕ) : (μ * upsilonU1 ^
+section
+variable [h : μ.HasWeight e ψ]
+instance _root_.AutChar.HasWeight.mul_upsilonU1_pow (n : ℕ) : (μ * upsilonU1 ^
   n).HasWeight (n + e ·) ψ := by simpa [add_comm] using! h.mul (hasWeight_upsilonU1_pow n)
-instance _root_.AutChar.HasWeight.hasWeight_rankTwist [h : μ.HasWeight e ψ] {n} [Fintype n] :
+instance _root_.AutChar.HasWeight.hasWeight_rankTwist {n} [Fintype n] :
     (_root_.rankTwist μ n).HasWeight ((Fintype.card n / 2 : ℕ) + e ·) ψ := h.mul_upsilonU1_pow _
+end
 @[simp] lemma baseChange_upsilonU1 : upsilonU1.baseChange = υ (E := E) ^ 2 := by
   ext x : 2; simpa [sq, υ_star] using! congrArg υ.1 (by bound : _ = x / star x)
 variable {p} [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (x : (𝔸f E)ˣ)

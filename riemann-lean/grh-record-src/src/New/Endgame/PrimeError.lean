@@ -4,10 +4,13 @@ open ArithmeticFunction DirichletCharacter Complex Finset Filter MeasureTheory N
 variable (d : ℕ) [Fact d.Prime] (M : ℕ)
 def lambdaClass ν := @residueClass M 1 ν * (1 - chiK d ν)
 def lambdaSum r y := (∑ k ∈ Icc 1 ⌊y⌋₊, lambdaClass d M k / k * k ^ r) / y ^ r
-def logDerivMean [NeZero M] s :=
+section
+variable [NeZero M]
+def logDerivMean s :=
   (∑ ξ, (logDeriv (entireL (quadTwist ξ d)) s - logDeriv (@entireL M _ ξ) s) - 1) / φ M
-def primeError [NeZero M]
+def primeError
     x := lambdaSum d M 0 x - lambdaSum d M 1 x - x.log / φ M - (logDerivMean d M 1).re
+end
 lemma lambdaClass_nonneg_and_abs_le ν : 0 ≤ lambdaClass d M ν ∧ |lambdaClass d M ν| ≤ 2 * ν := by
   simp [lambdaClass, chiK, Set.indicator, quadraticCharFun, sub_ite]
   grind [vonMangoldt_nonneg, vonMangoldt_le_log, Real.log_le_self]

@@ -18,10 +18,9 @@ lemma signs_comp_refl {m} {t : m → ℤˣ} : t ∘ Equiv.refl m = t := rfl
   (M.map (evalInf w))ᴴ * M.map (evalInf w) = 1) ∧ ∀ i k, (M i k).2 ∈ Ô E
 lemma isOrthoIntegral_hypSpace : IsOrthoIntegral (hypSpace E p).x.1 ∧ IsOrthoIntegral (hypSpace E
   p).x⁻¹.1 := by simp [hypSpace, ← map_inv, ite_mem, star_mem_Ô, traceOneAdele_mem]; grind
-omit [WeilData E] in
+omit [WeilData E]
 lemma IsOrthoIntegral.of_stdForm s :
   IsOrthoIntegral (n := n) (stdForm E s) := by simp [stdForm, apply_ite]
-omit [WeilData E] in
 lemma IsOrthoIntegral.one : IsOrthoIntegral (1 : Matrix n n (𝔸 E)) := by aesop
 variable {A : Matrix m n (𝔸 E)} (hA : IsOrthoIntegral A)
 include hA
@@ -29,10 +28,9 @@ section
 omit [WeilData E]
 lemma IsOrthoIntegral.mul {B : Matrix n q (𝔸 E)} : IsOrthoIntegral B → IsOrthoIntegral (A * B) := by
   simp_all [-ext_iff, ← (A.map _)ᴴ.mul_assoc, Prod.snd_sum, sum_mem]
-omit [Fintype n] in
+omit [Fintype n]
 lemma IsOrthoIntegral.block_diag {B : Matrix p q _} : IsOrthoIntegral B →
   IsOrthoIntegral (fromBlocks A 0 0 B) := by simp_all
-omit [Fintype n] in
 lemma IsOrthoIntegral.of_eq_submatrix_mul {C : Matrix p q (𝔸 E)} (e : p → n) (hC :
   IsOrthoIntegral C) {B} (h : B = A.submatrix id e * C)
   (he : e.Injective := by simp [Function.Injective]) : IsOrthoIntegral B := h ▸ mul (by aesop) hC

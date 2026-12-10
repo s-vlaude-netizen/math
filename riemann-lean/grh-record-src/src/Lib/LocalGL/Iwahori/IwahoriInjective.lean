@@ -5,13 +5,13 @@ attribute [local simp] Pi.mulSingle_apply transvectionGL_mem_proIwahori
 variable {F W} [Field F] [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] [AddCommGroup W] [Module ℂ W] {N} {ρ :
   Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {x c d} {g : GL (Fin N) F} {a b : Fin N} {φ : ρ →ₗ[ℂ] W}
   (h : a ⋖ b) {h' : a ≠ b} {ϖ : Fˣ} (hϖ : v ϖ.1 = exp (-1)) {y z ξ l t K} (hl : IsExponent ρ ξ l)
-omit [CompactSpace 𝒪[F]] in
-@[grind] lemma mem_blockParahoric {c : ℕ → ℕ} : g ∈ blockParahoric c ↔ g ∈ intGL _ 𝒪[F] ∧
+variable {c : ℕ → ℕ}
+section
+omit [CompactSpace 𝒪[F]]
+@[grind] lemma mem_blockParahoric : g ∈ blockParahoric c ↔ g ∈ intGL _ 𝒪[F] ∧
   ∀ i j, c j.1 < c i.1 → v (g i j) < 1 := .rfl
-omit [CompactSpace 𝒪[F]] in
 lemma mem_proIwahori_iff_blockParahoric : g ∈ proIwahori ↔ g ∈ blockParahoric id ∧ ∀ i,
   g i i ∈ {x | v (x - 1) < 1} := and_assoc.symm
-omit [CompactSpace 𝒪[F]] in
 lemma conj_monomial_mem_blockParahoric {c d : ℕ → ℕ} t (σ : Perm (Fin N)) (S : Set F) (hk :
   g ∈ blockParahoric d ∧ ∀ i, g i i ∈ S) (h : ∀ a b, g (σ a) (σ b) = 0 ∨
   log (v (t b).1) + ite (c b < c a) 1 0 ≤ log (v (t a).1) + ite (d (σ b) < d (σ a)) 1 0) : let k :=
@@ -19,12 +19,13 @@ lemma conj_monomial_mem_blockParahoric {c d : ℕ → ℕ} t (σ : Perm (Fin N))
   simp_all only [mem_blockParahoric, mem_intGL_iff_det]; erw [det_units_conj']
   simp [← map_inv, mul_apply, symm_apply_eq, diagonal, mul_assoc]; grind [ne_zero, one_pos,
     =_ log_le_log, =_ log_lt_log, map_eq_zero, log_mul, log_inv, mul_eq_zero]
+end
 omit [CompactSpace 𝒪[F]] [IsSmoothRep ρ.ρ] in
 lemma transvectionGL_apply_permGL_inv {σ} {x : ρ} (hx : x ∈ levelSpace ρ.ρ proIwahori) (e :
   σ a < σ b) c (hc : v c ≤ 1) : ρ (transvectionGL h' c) (ρ (permGL σ⁻¹) x) = ρ (permGL σ⁻¹) x :=
   cast (by simp_all) congr(ρ $(permGL_mul_transvectionGL σ⁻¹ e.ne c) x).symm
 omit [CompactSpace 𝒪[F]] in
-lemma proIwahori_le_blockParahoric {c : ℕ → ℕ} (h : ∀ i j, c j < c i → j < i := by grind) :
+lemma proIwahori_le_blockParahoric (h : ∀ i j, c j < c i → j < i := by grind) :
     proIwahori ≤ @blockParahoric F _ _ N c := fun _ ↦ by grind [mem_proIwahori_iff_blockParahoric]
 omit [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] in
 @[local simp] lemma swap_mul_transvectionGL (h : a ≠ b) (u : Fˣ) : permGL (swap a b) *

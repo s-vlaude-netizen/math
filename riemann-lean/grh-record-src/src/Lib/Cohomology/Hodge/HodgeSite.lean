@@ -123,15 +123,19 @@ lemma HodgeTest.existsUnique_lift_away g (h : (Submonoid.powers g).IsLocalizatio
       (algHom_ext (.powers g) (by congrm $e.1.1))) (s · ▸ congr($e.2 _))) ⟨⟨CommAlgCat.ofHom
       (Away.liftAlgHom _ u), semilinearOfBasis ..⟩,
       hom_ext (by ext; apply lift_eq) (s · ▸ semilinearOfBasis_single ..)⟩
-def HodgeTest.baseComparison [CommRing E] [Algebra E k] : Comparison (@hodgeCoeff E _)
+section
+variable [CommRing E] [Algebra E k]
+def HodgeTest.baseComparison : Comparison (@hodgeCoeff E _)
   (@hodgeCoeff k _) := ⟨.mk (⟨_, ·.Index⟩) fun f ↦ ⟨(restrictAlg ..).map f.1, f.2⟩, by apply 𝟙⟩
-def HodgeH.baseChange [CommRing E] [Algebra E k] {N : AbFunctor (CommAlg E)} :
+def HodgeH.baseChange {N : AbFunctor (CommAlg E)} :
   HodgeH N q →+ HodgeH (restrictAlg E k ⋙ N) q := HodgeTest.baseComparison.pull
   (Functor.whiskerRight (𝟙 (HodgeTest.sqZeroExt ⋙ restrictAlg E k)) N) q
+end
 @[simp] lemma HodgeH.baseChange_map [Algebra k' k] {N N' : AbFunctor (CommAlg k')} (α : N' ⟶ N) (x :
   HodgeH N q) : baseChange (k := k) (map α x) = map (Functor.whiskerLeft _ α) x.baseChange :=
   (Comparison.map_pull_eq_pull_map (by aesop) ..).symm
-lemma EtaleChart.exists_univPoint [Field E] {X : CommAlg E ⥤ Type 1} (a : EtaleChart q X) : ∃ u : _
+variable [Field E]
+lemma EtaleChart.exists_univPoint {X : CommAlg E ⥤ Type 1} (a : EtaleChart q X) : ∃ u : _
   ⟶ HodgeTest.sqZeroExt ⟨_, Fin q⟩, LeftInverse TrivSqZeroExt.fst u ∧ AllBijective (pointMap (Y := _
   ⋙ reprBy a.R) ⟨u⟩ ·) := have ⟨u, ⟨h, e⟩, _⟩ := etale_polyEval_iff.1 a.etale (HodgeTest.baseProj _)
                             fst_surjective_and_kerIdeal_sq (𝟙 _) (_, Pi.single · 1) (by tauto)
@@ -140,5 +144,5 @@ lemma EtaleChart.exists_univPoint [Field E] {X : CommAlg E ⥤ Type 1} (a : Etal
     fun _ ↦ congrArg ULift.up (lift_unique _ (π := c.baseProj) fst_surjective_and_kerIdeal_sq
     (h =≫ _ ≫ c.baseProj) (congr(HodgeTest.sqZeroExt.map _ $(e ·)).trans
     (TrivSqZeroExt.ext rfl (semilinearOfBasis_single ..))))⟩⟩
-instance [Field E] [CharZero E] (F) : HasFlatValues (@moduleCoeff E _ C _ F) :=
+instance [CharZero E] (F) : HasFlatValues (@moduleCoeff E _ C _ F) :=
   ⟨(.trans ℤ E <| ULift <| F ·)⟩

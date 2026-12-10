@@ -98,8 +98,8 @@ lemma besselHaar₀_spec : (Injective fun u : (𝔰.middleGram 1).besselU0 ↦
     (.congr ((HasGaussianIntegral.measurePreserving E fun q ↦ by
     convert t (‖uncurry (g q) ·‖ ^ 2) (q.2ᵀ · · ^ 2) _ <;> simp [E, g, mul_apply, uncurry,
       skewOfReal, div_pow, RCLike.norm_sq_eq_def]; grind).comp (.skew_product (.id _) ?_ (.of_forall
-    (map_add_right_eq_self _ <| c · |>.2)))) ?_ (.of_forall e)) ?_ ?_⟩ <;> first
-      | exact Continuous.measurable (by fun_prop) | fun_prop
+    (map_add_right_eq_self _ <| c · |>.2)))) ?_ (.of_forall e)) ?_ ?_⟩ <;>
+      exact Continuous.measurable (by fun_prop)
 instance isUnimodularHaar_besselHaar₀ : IsUnimodularHaar 𝔰.besselHaar₀ :=
   .of_freeEntries mem_besselU0_iff_apply (by simp; lia) besselS_le_normalizer_besselU0 inf_le_left
   besselHaar₀_spec.1 besselHaar₀_spec.2

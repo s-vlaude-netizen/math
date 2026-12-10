@@ -44,13 +44,14 @@ lemma cycCharMod_eq_iff_unitsRep : (cycCharMod Ω N g).1 = a ↔ ∀ ⦃u : Disc
   cycCharMod_eq_iff.trans ⟨(Units.ext ∘ · ·.1 ∘ val_inj.2), (val_inj.2 <| · <| mkOfPowEq · · |>.2)⟩
 lemma cycCharMod_eq_one_iff : cycCharMod Ω N g = 1 ↔ ∀ y : DiscreteUnits Ω, N • y = 0 →
   unitsRep g y = y := by simpa using cycCharMod_eq_iff_unitsRep (a := 1)
-include h hN in
+section
+include h hN
 lemma IsFrob.cycCharMod_eq :
   (_root_.cycCharMod Ω N σ).1 = q := cycCharMod_eq_iff.2 fun _ _ ↦ by apply eq_of_val_sub_lt_one hN
   <;> simp_all [h.2, ← smul_pow', pow_right_comm, ← map_pow, ← pow_le_one_iff (ne N)]
-include h hN in
 lemma IsFrob.mem_ker_cycCharMod_iff : σ ∈ (_root_.cycCharMod Ω N).ker ↔ q ≡ 1 [MOD N] := by
     simp_all [← h.cycCharMod_eq, ← natCast_eq_natCast_iff]
+end
 lemma cycCharMod_of_mem_inertiaGroup : σ ∈ inertiaGroup Γ A → A N = 1 → cycCharMod Ω N σ = 1 :=
   (·.mem_ker_cycCharMod_iff · |>.2 rfl)
 lemma zmod_eq_natCast_val {g : ZMod N} : g = g.val := by simp

@@ -9,12 +9,13 @@ abbrev PointFn X := ∀ A, (Spec.{0} A ⟶ X) → A
 @[simp] lemma landsIn_inf {V} : LandsIn t (U' ⊓ V) ↔ LandsIn t U' ∧ LandsIn t V := forall₂_and
 @[simp] lemma landsIn_top : LandsIn t ⊤ := le_rfl
 @[simp] lemma landsIn_preimage {s} : @LandsIn _ Z s (t ⁻¹ᵁ U') ↔ LandsIn (s ≫ t) U' := .rfl
-lemma LandsIn.comp {U : X.Opens} : LandsIn t U → ∀ a, @LandsIn _ Z (a ≫ t) U := by tauto
+variable {U : X.Opens}
+lemma LandsIn.comp : LandsIn t U → ∀ a, @LandsIn _ Z (a ≫ t) U := by tauto
 def PointFn.IsRegularOn (f : PointFn X) U := ∀ ⦃A B⦄ φ t, LandsIn t U → f B (map φ ≫ t) =
   φ (f A t)
 def PointFn.evalSection {A} t (h : LandsIn t U') :=
   t.appLE U' ⊤ h ≫ (Scheme.ΓSpecIso A).1
-def PointFn.ofSection {U : X.Opens} :
+def PointFn.ofSection :
     Γ(X, U) →ₙ+* PointFn X := by use! fun s _ t ↦ if h : _ then evalSection t h s else 0 <;> aesop
 @[ext] structure LineBundle (X : Scheme.{0}) (ι : Type) where
   opens : ι → X.Opens

@@ -90,8 +90,9 @@ lemma map_tangentCoords_eq_zero k : ψ (tangentCoords z y k) = 0 :=
 lemma eq_zero_of_tangentCoords : tangentCoords z y = 0 → y = 0 :=
   ((hz.existsUnique_tangentCoords_eq i h 0 (by simp)).unique ⟨hy, ·⟩ ⟨rfl, tangentCoords_zero⟩)
 end IsEtaleChart
+variable {g}
 omit hy in
-lemma exists_isLieChart {g} (hd : SmoothOfRelativeDimension g A.hom) [IsLocalRing B] s : ∃ V z,
+lemma exists_isLieChart (hd : SmoothOfRelativeDimension g A.hom) [IsLocalRing B] s : ∃ V z,
   ∃ m : O → Matrix (Fin g) _ B, ∀ {C t} {φ : B ⟶ C}, map φ ≫ s = t → IsLieChart A t V z (m · |>.map
   φ) := (exists_isEtaleChart ((0 : mk s ⟶ A).1 (closedPoint B)) hd).imp fun V ⟨z, i, hz⟩ ↦ by
   have i {C φ} : LandsIn (0 : mk (@map B C φ ≫ s) ⟶ A).1 V := (landsIn_iff_mem.2 i).comp _
@@ -117,7 +118,7 @@ lemma exists_isLieChart {g} (hd : SmoothOfRelativeDimension g A.hom) [IsLocalRin
   use z, toCols₁ ∘ b, (· ▸ ⟨hz, fun _ _ _ ↦ (· ▸ map_comp_assoc .. ▸ ⟨i,
     fun _ _ _ _ hy ↦ ⟨(by simpa using! H · 0 hy rfl), fun _ hx ↦ by
     simpa using congr($(H 1 _ hy hx) - ($(H 1 0 hy rfl) + $(H 1 _ (comp_zero _) hx)))⟩⟩)⟩)
-lemma IsInfinitesimal.nsmul_injective_and_eq_zero {g} (hd :
+lemma IsInfinitesimal.nsmul_injective_and_eq_zero (hd :
   SmoothOfRelativeDimension g A.hom) [IsLocalRing B] (a : mk t ⟶ mk s)
   (m : ℕ) : (IsUnit (m : C) → m • y = 0 → y = 0) ∧ ((m : C) = 0 → m • y = 0) := by
   have ⟨_, z, _, J⟩ := exists_isLieChart hd s

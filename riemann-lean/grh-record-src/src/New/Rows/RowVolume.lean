@@ -37,11 +37,12 @@ lemma Data.range_tupleIdem_le {f : _ →ₐ[ℂ] End ℂ U} {c} (h : c ∈ D.goo
     (f (tupleIdem _ c)).range ≤ (f D.e₀).range := by
   erw [← tupleIdem_orthogonal.mul_sum_of_mem h, D.isCentralProj_e₀.2.commute, map_mul]
   apply range_comp_le_range
-lemma Data.groupAlgAction_auxLift {ϑ} {j : D.LiftIndex} {x} y :
+variable {ϑ} {j : D.LiftIndex}
+lemma Data.groupAlgAction_auxLift {x} y :
   D.auxLift ϑ j ((D.principalRep _).asAlgebraHom x y) = (D.auxPair ϑ j).groupAlgAction x (D.auxLift
   ϑ j y) := by erw [AuxPair.groupAlgAction, asAlgebraHom_eq_sum,
   asAlgebraHom_eq_sum]; simp [auxLift_principalRep]; rfl
-lemma Data.range_goodLift_le {ϑ} {j : D.LiftIndex} {N} (h : ∀ p, ∀ y ∈ D.goodForms _ ⊓ D.eigenPart _
+lemma Data.range_goodLift_le {N} (h : ∀ p, ∀ y ∈ D.goodForms _ ⊓ D.eigenPart _
   p, ∀ c ∈ D.goodTupleFamilies, D.auxLift ϑ j y ∈ (AuxPair.groupAlgAction _ (tupleIdem _ c)).range →
   D.auxLift ϑ j y ∈ N) : (D.goodLift ϑ j).range ≤ N := by
   erw [range_domRestrict, ← range_comp, range_le_iff_comap, eq_top_iff, ← iSup_eigenPart,

@@ -60,16 +60,19 @@ lemma IsOpenSub.whisker_restrictAlg {E} [CommRing E] [Algebra k E] (h : IsOpenSu
   IsOpenSub (V.whisker (restrictAlg k E)) := fun _ x ↦ (h _ x).imp fun _ H _ _ ↦ H _ _
 @[simp] lemma map_map_structureMap z : X.map φ (X.map structureMap z) = X.map structureMap z :=
   X.map_comp_apply .. ▸ by rcongr
-lemma isOpenSub_offPoints [IsSepFunctor X] {s : Set _} [Finite s] :
+section
+variable [IsSepFunctor X]
+lemma isOpenSub_offPoints {s : Set _} [Finite s] :
   @IsOpenSub _ _ X (offPoints s) := isOpenSub_fieldLocus fun _ x ↦ by
   choose J _ using (IsSepFunctor.exists_ideal _ x <| X.map structureMap ·)
   use s.toFinite.toFinset.inf J, by simp_all [ComesFromPoints, IsField.isDomain,
     (ker_isPrime _).inf_le']
-lemma isOpenSub_offDiagonal [IsSepFunctor X] : IsOpenSub (offDiagonal X) :=
+lemma isOpenSub_offDiagonal : IsOpenSub (offDiagonal X) :=
   isOpenSub_fieldLocus fun _ ⟨x, y⟩ ↦ by peel IsSepFunctor.exists_ideal _ x y; tauto
-lemma mem_offDiagonal_of_ne [IsSepFunctor X] (k : IsField A) {x y} (e : x ≠ y) : (x,
+lemma mem_offDiagonal_of_ne (k : IsField A) {x y} (e : x ≠ y) : (x,
   y) ∈ offDiagonal X A := (IsSepFunctor.exists_ideal _ x y).elim fun _ H _ _ _ ↦ let := k.toField
   (H ..).1.mt (by simpa [LE.le, *] using H _ (𝟙 A))
+end
 lemma isLocallyEverything_of_open_cover {Θ : C ⥤ _} {T} (H : ∀ K, IsField K.1 → ∀ x, ∃ O,
   @IsOpenSub _ _ X O ∧ x ∈ O K ∧ O.whisker Θ ≤ T) : IsLocallyEverything (Θ ⋙ forget₂ ..) T :=
   fun _ y m _ ↦ have := (Quotient.field m).toIsField

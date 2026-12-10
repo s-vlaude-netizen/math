@@ -28,7 +28,8 @@ variable {S a v w}
 lemma idelesUnitOff_mono {T} : S ⊆ T → idelesUnitOff S ≤ idelesUnitOff T := biInf_mono ∘ by tauto
 lemma isCompact_idelesUnitOff_empty : IsCompact (SetLike.coe (@idelesUnitOff K _ _ ∅)) :=
   coe_idelesUnitOff_empty.substr ((Ô K).units_isCompact isCompact_Ô)
-lemma principalIdele_mem_idelesUnitOff {x} : principalIdele x ∈ idelesUnitOff S ↔
+variable {x}
+lemma principalIdele_mem_idelesUnitOff : principalIdele x ∈ idelesUnitOff S ↔
   x ∈ S.unit K := by aesop
 lemma exists_finset_cover_mulSupport_ideleAt {U} (h : IsOpen U) (e : 1 ∈ U) : ∃ T :
   Finset (FinPlace K), (idelesUnitOff ∅).carrier \ U ⊆ ⋃ v ∈ T, (ideleAt v).ker.carrierᶜ :=
@@ -41,7 +42,7 @@ lemma mem_of_locIdele_mem {H : Subgroup _} (h : IsClosed H.carrier) (ha : ∀ v,
   not_subset.2 ⟨a⁻¹ * ∏ v ∈ T ∪ (finite_idele_val_ne_one a).toFinset, locIdele v (ideleAt v a), by
   aesop (add simp [idelesUnitOff, prod_mem,
     (Finset.prod_eq_ite _ fun _ _ ↦ (ideleAt_locIdele_of_ne ·.symm _))])⟩
-lemma locIdele_mem_idelesUnitOff {x} (h : Valued.v x.1 = 1) {S} :
+lemma locIdele_mem_idelesUnitOff (h : Valued.v x.1 = 1) {S} :
   locIdele v x ∈ idelesUnitOff S := by simp_all [← and_forall_ne v]
 def IsTotallyPositive x := ∀ φ : K →+* ℝ, 0 < φ x
 lemma eventually_unramified {C} [CommGroup C] (ψ : (𝔸f K)ˣ →* C) (h : ψ.ker.IsOpen) :
@@ -80,7 +81,8 @@ lemma summable_absNorm_rpow (hs : 1 < s) : Summable (absNorm · ^ (-s) : Ideal (
     k ((right_ne_zero_of_mul h).imp_symm tsum_eq_zero_of_not_summable)).norm.congr fun _ ↦ by
     rw [tsum_congr (by rw [·.2])]; aesop⟩ : _)
 include ha
-lemma log_euler_factor_bounds {σ} (hσ : 1 ≤ σ) (hs : σ ≤
+variable {σ}
+lemma log_euler_factor_bounds (hσ : 1 ≤ σ) (hs : σ ≤
   s) v : let w := -(a v * v.q ^ (-s : ℂ)); ‖log (1 + w) - ite v.q.Prime w 0‖ ≤ 2 /
     v.q.minFac ^ 2 ∧ 1 + w ∈ slitPlane ∧ ‖log (1 + w)‖ ≤ 2 * v.q ^ (-σ) := by
   intro w
@@ -124,7 +126,7 @@ lemma hasPrimeDensity_of_tendsto {c} (hc : c ≠ 0) (h : Tendsto (fun s ↦ (s -
     (eulerProd_eq_exp ha _).2.1.hasSum, isCoveringMap_exp.constOn_of_comp isPreconnected_Ioc
     (C.fun_sub (.clog (by fun_prop) H)) (by simp [*, exp_sub, exp_log])]⟩
 open Real
-lemma abs_log_norm_eulerProd_le {σ} (hσ : 2 ≤ σ) (hs : σ ≤ s) :
+lemma abs_log_norm_eulerProd_le (hσ : 2 ≤ σ) (hs : σ ≤ s) :
     eulerProd a s ≠ 0 ∧ |‖eulerProd a s‖.log| ≤ 2 * finrank ℚ K * 2 ^ (2 - σ) := by
   simp (disch := grind) [-cpow_neg]
   grw [abs_re_le_norm, le_of_tendsto' (eulerProd_eq_exp ha (by bound)).2.1.hasSum.norm]; intro

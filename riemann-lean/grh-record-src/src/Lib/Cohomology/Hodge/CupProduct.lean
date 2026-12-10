@@ -46,8 +46,11 @@ def mapThenComp {K} (u : TotalH (Φ F) K) := (comp.flip u).comp (map (N := N) Φ
 variable {Φ Ψ} {x : TotalH M N} (r : R) (y : TotalH N F)
 lemma comp_assoc y (z : TotalH F G) : comp (comp x y) z = comp x (comp y z) := by
   repeat induction ‹TotalH ..› using DirectSum.induction_on <;> try simp_all [add_assoc]
-abbrev homClass (f : N ⟶ F) : TotalH N F := of _ 0 (mk₀ f)
-abbrev pullbackAlong (f : N ⟶ F) : TotalH F G →+ TotalH N G := comp (homClass f)
+section
+variable (f : N ⟶ F)
+abbrev homClass : TotalH N F := of _ 0 (mk₀ f)
+abbrev pullbackAlong : TotalH F G →+ TotalH N G := comp (homClass f)
+end
 @[simp] lemma map_of x : map Φ (of (H N F) a x) = .of _ a (x.mapExactFunctor Φ) := by simp
 lemma map_homClass : map Φ (homClass f) = homClass (Φ.map f) := by simp
 lemma map_comp : map Φ (comp x y) = comp (map Φ x) (map Φ y) := by

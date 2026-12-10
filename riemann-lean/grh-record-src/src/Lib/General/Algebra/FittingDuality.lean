@@ -43,10 +43,13 @@ lemma comp_mem_obeying_iff : (φ <| c · ·) ∈ obeying R B' ↔ ∀ f ∈ R, �
   φ (relEval B f c i) = 0 := by simp [obeying, linearCombination, sum, funext_iff]
 lemma comp_mem_obeying z : z ∈ Z → ((span {a}).mkQ <| z · ·) ∈ obeying (relationsOn Z) _ := by
   simp_all [relationsOn, ↓comp_mem_obeying_iff]
-def cocycleRels [Mul Γ] (ρ : Γ → Matrix n n O) :=
+section
+variable [Mul Γ]
+def cocycleRels (ρ : Γ → Matrix n n O) :=
   {f | ∃ g h, f = .single (g * h) 1 - .single g 1 - Finsupp.single h (ρ g)}
-lemma mem_obeying_cocycleRels [Mul Γ] {ρ : Γ → Matrix n n O} : c ∈ obeying (cocycleRels ρ) B ↔ ∀ g
+lemma mem_obeying_cocycleRels {ρ : Γ → Matrix n n O} : c ∈ obeying (cocycleRels ρ) B ↔ ∀ g
   h, c (g * h) = c g + ρ g • c h := by aesop (add simp [obeying, cocycleRels, sub_eq_iff_eq_add'])
+end
 lemma relLength_le_of_inj (h : ∀ x ∈ S, f x ∈ S') (h' : ∀ x ∈ S, f x ∈ T' → x ∈ T) : relLength S T ≤
     relLength S' T' := (length_le_of_surjective _ (factor_surjective (h' _ ·.2))).trans
     (length_le_of_injective (mapQ _ _ (f.restrict h) le_rfl) (by simp [← ker_eq_bot, ker_mapQ]))

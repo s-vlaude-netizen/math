@@ -23,14 +23,15 @@ lemma exists_factor_of_automorphy (h0 : ∀ z, f z ≠ 0) (D : ∀ l : L, let g 
     (is_const_of_fderiv_eq_zero (⟨_, k ·⟩) (k · |>.fderiv.trans (by module)) · 0))
 instance : CompactSpace (V ⧸ L.toAddSubgroup) :=
   ⟨range_mk.subst (isCompact_range_of_periodic L _ continuous_mk (by simp))⟩
-omit [IsFullRankLattice L] in
+section
+omit [IsFullRankLattice L]
 lemma IsPosRiemann.nondegenerate : B.riemannForm.Nondegenerate := .ofSeparatingLeft fun u ↦
   (by simpa [·] using hp.1 u)
-omit [IsFullRankLattice L] in
 lemma IsPosRiemann.eventually_add_neg : ∀ᶠ A in nhds 0, IsPosRiemann (B + -A) :=
   ((isCompact_sphere 0 1).eventually_forall_mem (fun A u ↦ (B - A).riemannForm u (I • u)) _
   (by aesop (add safe Ioi_mem_nhds)) (by simp [riemannForm]; fun_prop)).mono fun A H ↦ ⟨fun
   u ↦ (by simpa [smul_comm I, ·] using H (‖u‖⁻¹ • u))⟩
+end
 scoped instance IsAppellHumbert.isFullRankLattice_dualLattice :
   IsFullRankLattice B.dualLattice := by rw [RealComplexForm.dualLattice, copy_eq,
   ← (finBasis _ L).ofZLatticeBasis_span ℝ, dualSubmodule_span_of_basis _ hp.nondegenerate]; exact {}

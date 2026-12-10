@@ -11,7 +11,8 @@ variable {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) (μ : �
 def integralOff := ⨅ w ∉ S, (LocInt w).1.comap (evalAt w)
 abbrev ratToPlaces := (evalPlaces S).comp (algebraMap E _)
 abbrev Filling.ratIntegralOff := (integralOff S).comap (algebraMap E _)
-lemma mem_integralOff {x} : x ∈ integralOff S ↔ ∀ w ∉ S, v (x w) ≤ 1 := by simp [integralOff]; rfl
+variable {x}
+lemma mem_integralOff : x ∈ integralOff S ↔ ∀ w ∉ S, v (x w) ≤ 1 := by simp [integralOff]; rfl
 lemma isOpen_integralOff : @IsOpen (𝔸f E) _ (integralOff S) := AddSubgroup.isOpen_mono
     (Subring.toAddSubgroup_mono (iInf_le_iInf₂ ..)) isOpen_Ô
 lemma evalAt_adeleOfLocal_of_notMem {w} (h : w ∉ S) x : evalAt w (adeleOfLocal S x) = 0 :=
@@ -20,11 +21,11 @@ lemma evalAt_adeleOfLocal_of_notMem {w} (h : w ∉ S) x : evalAt w (adeleOfLocal
   adeleOfLocal S x ∈ integralOff S := by simp_all [integralOff, ↓evalAt_adeleOfLocal_of_notMem]
 lemma adeleOfLocal_evalPlaces_mul a b : adeleOfLocal S (evalPlaces S b * a) =
   b * adeleOfLocal S a := by grind [adeleOfLocal_evalPlaces, evalPlaces_adeleOfLocal]
-lemma mem_Ô_iff {x} : x ∈ Ô E ↔ evalPlaces S x ∈ O ∧
+lemma mem_Ô_iff : x ∈ Ô E ↔ evalPlaces S x ∈ O ∧
   x ∈ integralOff S := by simp [mem_O_locProd, mem_integralOff, mem_Ô]; grind
 lemma locProd_O_eq_map_evalPlaces : O = (Ô E).map (evalPlaces S) := by ext x; simp; grind
   [mem_Ô_iff, adeleOfLocal_mem_integralOff S x, evalPlaces_adeleOfLocal]
-lemma sub_adeleOfLocal_mem_iff {x} : x - adeleOfLocal S (evalPlaces S x) ∈ Ô E ↔ x ∈ integralOff
+lemma sub_adeleOfLocal_mem_iff : x - adeleOfLocal S (evalPlaces S x) ∈ Ô E ↔ x ∈ integralOff
   S := by simp_all [mem_Ô_iff S, integralOff, evalAt_adeleOfLocal_of_notMem, -evalAt_apply]
 instance : IsOpenUnits (LocProd S) := ⟨Units.isOpenEmbedding_val⟩
 lemma idealZeta_locProd_le : @idealZeta (LocProd S) _ O μ ≤

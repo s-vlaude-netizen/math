@@ -3,7 +3,8 @@ open ComplexConjugate Finset Ideal NeZero Polynomial ZMod
 variable {P : Parameters} {s} {p : ℕ} [Fact p.Prime] [ι : PadicPlace p]
 lemma Parameters.coe_trace_eq_sum z : Algebra.trace P.K (P.E s) z = ∑ τ, Φ τ z := P.phi_algebraMap
   s 1 _ ▸ by simp [← phi_mul, trace_eq_sum_automorphisms, reindex_equiv (P.galOfPlace s)]
-lemma Parameters.herm_mem_quadInt {y} x (h : finiteImage id x ∈ Ô (P.E s)) (k :
+variable {y}
+lemma Parameters.herm_mem_quadInt x (h : finiteImage id x ∈ Ô (P.E s)) (k :
   finiteImage id y ∈ Ô _) : ∑ τ, Φ τ x * conj (Φ τ y) ∈ quadInt P.d :=
   .imp (by simp_all [coe_trace_eq_sum, Algebra.smul_def]) ((differentialIdeal_le_iff
   (K := P.K) (by simpa using mod_cast P.relDifferentGen_ne_zero s)).1
@@ -24,7 +25,7 @@ lemma Parameters.norm_iota_periodFactor τ : ‖ιₚ (P.periodFactor s)‖ = �
     [periodFactor, div_pow, P.cmCurve.chowla_selberg.choose_spec, NNReal.eq_iff,
     WeilData.norm_map_chiFin, vacuumRoot, apply_ite, @starRingEnd_apply (P.E s), ← phi_mul,
     (show Φ · (P.c₀InE s).val = _ from phi_algebraMap ..)]
-lemma Parameters.norm_periodFactor_mul_conj_le_one {y} (h :
+lemma Parameters.norm_periodFactor_mul_conj_le_one (h :
   finiteImage id y ∈ Ô (P.E s)) τ : ‖ιₚ (P.periodFactor s * conj (Φ τ y))‖ ≤ 1 := by
   simpa [finiteImage, -adeleExtension_alpha, norm_iota_periodFactor τ, starRingEnd_apply y] using!
     norm_adeleExtension_le_one (weightEmbedding ιₚ _) h

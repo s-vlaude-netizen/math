@@ -60,11 +60,12 @@ lemma coprime_q_of_isAuxiliary {I} (c : IsAuxiliary (badPlaces D ℓ) I) :
     simpa [badPlaces] using w.1.mem_of_dvd ·.natCast w.1.absNorm_mem)))
 @[simp] def tameCharOfAuxiliary I (c : IsAuxiliary (badPlaces D ℓ) I) (χ :
   tameChars I) : D.TameChar := ⟨_, I, _, χ.2.1, χ.2.2, by grind, (coprime_q_of_isAuxiliary c).2⟩
-lemma invAvatar_eq_of_artinMap_eq [PadicIso ℓ] {τ : D.TameChar} {x} {g : AbsGal D} (H :
+variable [PadicIso ℓ]
+lemma invAvatar_eq_of_artinMap_eq {τ : D.TameChar} {x} {g : AbsGal D} (H :
   artinMap (AbsGal D) x = g) : τ.invAvatar g = ιℓ
   (τ.toAutChar.baseChange.finPart x)⁻¹ := ((exists_avatar.choose_spec _).2 x g H).trans
   (by simp [HasWeight.toAlgebraic, IsHeckeOfType.toAlgebraic])
-lemma exists_tameChar_invAvatar_eq [PadicIso ℓ] {I} (hI : IsAuxiliary (badPlaces D ℓ) I) {ψ} (h :
+lemma exists_tameChar_invAvatar_eq {I} (hI : IsAuxiliary (badPlaces D ℓ) I) {ψ} (h :
   IsFromU1 (placesDividing _ ℓ) I ψ) : ∃ τ :
   D.TameChar, τ.Q = I ∧ ψ = τ.invAvatar := have ⟨_, φ, a, b, c⟩ := h
   (exists_mem_tameChars (.comp ιℓ.symm (QuotientGroup.lift _ (φ.comp (.comp (Units.map
@@ -74,7 +75,7 @@ lemma exists_tameChar_invAvatar_eq [PadicIso ℓ] {I} (hI : IsAuxiliary (badPlac
     (residue_eq_iff_valuation_sub_lt_one.1 <| k · ·.1))))).elim fun μ e ↦ ⟨tameCharOfAuxiliary _ hI
     μ⁻¹, rfl, MonoidHom.ext ((artinMap_surjective ..).elim fun x k ↦ invAvatar_eq_of_artinMap_eq k ▸
     c x · k ▸ congr(φ $(by bound)).trans (ιℓ.symm_apply_eq.1 ((inv_inv _).trans (e _)).symm))⟩
-lemma exists_isFamily [PadicIso ℓ] {w} (hw : D.IsChosen w) (hℓ : w ∉ placesDividing _ ℓ) (p :
+lemma exists_isFamily {w} (hw : D.IsChosen w) (hℓ : w ∉ placesDividing _ ℓ) (p :
   D.Pair) s (hp : p.IsRamified) : ∃ ν val, IsFamily (T := Fin 2 × ℤˣ) (badPlaces D ℓ) ν val ∧
   (∀ i, ellVal ((ν i w.isPlaceOver_placeOver.tameGenerator).1 - 1) ≤ @ellVal ℓ _ (w.q - 1)) ∧ ∀ τ :
   D.Twist, IsAuxiliary (badPlaces D ℓ) τ.Q → ∀ c : NNReal, ellVal (val τ.Q τ.invAvatar) ≤

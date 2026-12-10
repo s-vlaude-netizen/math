@@ -88,11 +88,12 @@ lemma idem_smul_eq_iff_mem_trivialOn : idem S • g.1.1 = idem S • 1 ↔
 lemma trivialOn_le_localLevel {K} : trivialOn n S ≤ localLevel n S K := by aesop_cat
 lemma adeleMap_idem_placesAbove : adeleMap σ (idem (placesAbove E' S)) =
   idem (placesAbove E' S) := by aesop (add simp [adeleMap_apply, idem_apply, placesAbove])
-omit [CMType E'] in
+section
+omit [CMType E']
 lemma IsStep.isClopen_normKer (hμ : IsStep E' μ) : IsClopen (normKer E' μ).carrier :=
   OpenSubgroup.isClopen ⟨_, hμ.6.preimage_of_continuous⟩
-omit [CMType E'] in
 lemma IsStep.exists_gal_ne_one (hμ : IsStep E' μ) : ∃ σ : Gal(E'/E), σ ≠ 1 :=
   exists_ne_of_one_lt_card (by simpa [← card_aut_eq_finrank] using hμ.out.one_lt) 1
+end
 lemma adeleMap_pow_finrank_eq_one [IsGalois E E'] : adeleMap (σ : E' →+* E') ^ finrank E
   E' = 1 := by ext; simp [adeleMap_gal_pow, ← card_aut_eq_finrank]; erw [adeleMap_id]

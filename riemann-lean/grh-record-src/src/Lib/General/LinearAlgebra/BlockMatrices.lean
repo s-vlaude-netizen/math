@@ -8,10 +8,11 @@ variable {r n n' R ι : Type*} [CommRing R] {E} [Field E] [NumberField E] {T : M
   [Fintype r] [Fintype n] (u : r ↪ n) (g : GL r R) {x : GL n R} {f : ι → n'} {r' : Type*}
 lemma map_inclMatrix [CommRing ι] (f : R →+* ι) (u : r' → n') : (inclMatrix R u).map f =
   inclMatrix ι u := by aesop
-omit [Fintype r] in
+section
+omit [Fintype r]
 lemma inclMatrix_transpose_mul : (inclMatrix R u)ᵀ * T = T.submatrix u id := by aesop
-omit [Fintype r] in
 @[simp] lemma inclMatrix_transpose_mul_self : (inclMatrix R u)ᵀ * inclMatrix R u = 1 := by aesop
+end
 def residueDatum (w : ι → FinPlace E) (f : _ → ℂ) x := ite (∀ i p,
   x p (w i) ∈ LocInt _) (f fun i ↦ (@vecToMat n n' _ x).map (residueOrZero ∘ evalAt (w i))) 0
 @[local simp] def extendGL : GL r R →* GL n R := Units.map ⟨⟨fun g ↦ 1 + inclMatrix R

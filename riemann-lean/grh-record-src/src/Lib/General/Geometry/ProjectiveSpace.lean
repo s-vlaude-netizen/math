@@ -148,7 +148,8 @@ lemma LineBundle.IsProjEmbedding.eq_of_isHomogCoords {a} (h : L.IsProjEmbedding 
 protected lemma LineBundle.IsProjEmbedding.of_isPullback {T p t b} : L.IsProjEmbedding s →
   IsPullback p t s b → @IsProjEmbedding Y T _
   (L.pull p) t | ⟨l, o, h⟩, H => ⟨l.pull _, of_isPullback H o, by simp; grind [H.hom_ext, H.w]⟩
-lemma isProjEmbedding_projSpace [Finite κ] :
+variable [Finite κ]
+lemma isProjEmbedding_projSpace :
   @IsProjEmbedding _ S _ ((ProjSpace.hyperplaneBundle κ).pull fst) snd := .of_isPullback
   ⟨ProjSpace.isLinearSystem_hyperplaneBundle, (specZIsTerminal.hom_ext ..).subst
   (comp_mem _ _ _ (@instIsProperToSpecZeroOfFiniteTypeSubtypeMemOfNatNat _ _ _ _ _ _ _
@@ -163,7 +164,7 @@ lemma isProjEmbedding_projSpace [Finite κ] :
   use a; ext; rw [← HomogeneousLocalization.algebraMap_apply, map_eval₂Hom]
   simp [mk_eq_mk', eq_mk'_iff_mul_eq, mul_comm, ← eval₂_mul_of_isHomogeneous (by simpa using ha)]
   apply eval₂Hom_X⟩ (.of_is_product' (prodIsProd ..) specZIsTerminal)
-lemma LineBundle.exists_picClass_eq_pull_hyperplane [Finite κ] [o : Surjective p] {s : κ → _} (h :
+lemma LineBundle.exists_picClass_eq_pull_hyperplane [o : Surjective p] {s : κ → _} (h :
   ∀ j, L.IsSection (s j)) (k : ∀ i K [Field K] t, LandsIn (t ≫ p) (L.opens i) → ∃ j, s j i ⟨K⟩
   (t ≫ p) ≠ 0) : ∃ f, L.picClass = ((ProjSpace.hyperplaneBundle κ).pull f).picClass ∧ ∀ i A t,
   LandsIn t (L.opens i) → ((ProjSpace.hyperplaneBundle κ).pull f).IsHomogCoords t (s · i A t) := by
@@ -178,7 +179,7 @@ lemma LineBundle.exists_picClass_eq_pull_hyperplane [Finite κ] [o : Surjective 
   simpa [SetLike.ext_iff, o.1.forall] using fun x ↦ flip Exists.imp (L.exists_landsIn
     (Y.fromSpecResidueField x ≫ p)) fun i a ↦ (k i _ _ a).imp fun j ↦ (@N.2 ⟨a, ·.isUnit⟩ default)
   all_goals simp at *; grind
-lemma LineBundle.IsLinearSystem.exists_hom_projSpace [Finite κ] (h : N.IsLinearSystem) (s : X ⟶ S) :
+lemma LineBundle.IsLinearSystem.exists_hom_projSpace (h : N.IsLinearSystem) (s : X ⟶ S) :
   ∃ j, j ≫ snd = s ∧ ((ProjSpace.hyperplaneBundle κ).pull fst).pull j = N :=
   (exists_picClass_eq_pull_hyperplane (𝟙 _) h.isSection (by grind [transition_self])).imp'
   (prod.lift · s) (by grind [pull_comp, lift_fst, lift_snd, ext_of_transition_eq_mul, pull,

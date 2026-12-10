@@ -20,7 +20,8 @@ include h0 D
 attribute [local simp] sourceTerm lt_sqrt lCoord CharUnramifiedAt AutChar.frobValue
   kronecker_mulVec_eq_matToVec name_boxIndicator projOn_empty
   Splitting.zeroTerm_apply coordMatrix kAdelic
-lemma DescentsVanish.integral_sourceTerm_eq_zero [IsBaseAdapted D] {f} (hf : projOn _ S f =
+variable [IsBaseAdapted D]
+lemma DescentsVanish.integral_sourceTerm_eq_zero {f} (hf : projOn _ S f =
   f) g : ∫ h, θ _ (D.sourceTerm V 0 (pairWeil _ V (a * upsilonU1 ^ card p) 1 (g, h) f)) * Y
   h ∂V.quotMeasure = 0 := by
   choose κ hκ t _ _ c z u e using D.iwasawa g
@@ -30,7 +31,7 @@ lemma DescentsVanish.integral_sourceTerm_eq_zero [IsBaseAdapted D] {f} (hf : pro
   exact congr($(h0 _ (projOn_pairWeil hf (κ⁻¹, 1) (by simp [mem_Kf_iff.1 hκ.2]) ▸ by
     simpa [mixedTerm_zero] using
       ((isAdapted_homSource D V).omega_projOn_of_isMixedLaw isMixedLaw_mixedTerm 0 _).symm)) _)
-lemma descentsVanish_add_planes [IsBaseAdapted D] (hY : V.IsAutomorphic Y) {w} (hw :
+lemma descentsVanish_add_planes (hY : V.IsAutomorphic Y) {w} (hw :
   w.IsSplit) (ha : CharUnramifiedAt a.baseChange.finPart (star w))
   (hw' : star w ∈ S) (hK : Y ∈ sphericalAt (finRightRep ..) w) {X} (hX : ‖X‖ = (√w.q ^ card r *
   w.q ^ (card n - card r - 1))⁻¹) (hP : heckePolyOp (finRightRep ..) hw X Y = 0) (h : 2 * card

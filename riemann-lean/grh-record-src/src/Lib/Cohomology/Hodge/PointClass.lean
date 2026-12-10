@@ -44,14 +44,15 @@ def IsPointSum (s : Set _) (n : _ → k) (ξ : HodgeH (relFreeAb U) d) := ∀ z 
   EtaleChart d X) (g), z ∈ a.locus _ ∧ IsLocalSymbol ξ a.point (ComesFromPoints {z}) g (n z)
 noncomputable def pointClass d (z : X _) :=
   HodgeH.map (q := d) (π (offPoints {z})) (epsilon (IsPointSum {z} 1))
-lemma exists_isOpenSub_le_offPoints [IsSepFunctor X] (h : z ∈ U _) ⦃K⦄ (hK : IsField K.1) ⦃x⦄ (n :
+variable [IsSepFunctor X]
+lemma exists_isOpenSub_le_offPoints (h : z ∈ U _) ⦃K⦄ (hK : IsField K.1) ⦃x⦄ (n :
   x ∉ U K) :
   ∃ O, IsOpenSub O ∧ x ∈ O K ∧ O ≤ offPoints {z} := by have := U.map (V := K) structureMap h; aesop
-lemma EtaleChart.exists_isLocalSymbol [IsSepFunctor X] {g} (h : CutsOutLocus X (ComesFromPoints {z})
+lemma EtaleChart.exists_isLocalSymbol {g} (h : CutsOutLocus X (ComesFromPoints {z})
   a.point g) (w : z ∈ a.locus _) : ∃ ξ : HodgeH (relFreeAb (offPoints {z})) e, IsLocalSymbol ξ
   a.point (ComesFromPoints {z}) g 1 ∧ IsPointSum {z} 1 ξ := ((hodge_excision a.isOpenSub
   (exists_isOpenSub_le_offPoints w) rfl e).2 _).imp fun _ l ↦ (⟨·, by rintro _ ⟨⟩; tauto⟩) ⟨h, _, l⟩
-lemma IsPointSum.map_eq_smul_pointClass [IsSepFunctor X] {n ξ} (h : IsPointSum {z} n ξ) :
+lemma IsPointSum.map_eq_smul_pointClass {n ξ} (h : IsPointSum {z} n ξ) :
   .map (π (offPoints {z})) ξ = n z • pointClass d z := by
   have ⟨a, g, hz, h⟩ := h z rfl
   have ⟨b, g₀, e, h'⟩ := epsilon_spec ⟨_, (a.exists_isLocalSymbol h.1 hz).choose_spec.2⟩ _ rfl
@@ -60,7 +61,7 @@ lemma IsPointSum.map_eq_smul_pointClass [IsSepFunctor X] {n ξ} (h : IsPointSum 
   rw [c.symbolClass_eq_of_cutsOutLocus D F, ← u.trans (one_smul ..), ← map_smul] at h
   simp [(hodge_excision c.isOpenSub (exists_isOpenSub_le_offPoints (by aesop)) rfl _).1 h,
     pointClass]
-lemma IsPointSum.map_eq_sum_pointClass [IsSepFunctor X] {s : Finset _} {n} (h :
+lemma IsPointSum.map_eq_sum_pointClass {s : Finset _} {n} (h :
   IsPointSum s n ξ) (e : U = offPoints s) : .map (π _) ξ = ∑ z ∈ s, n z • pointClass d z := by
   induction' s using Finset.induction with z s hz ih generalizing U
   simp [(freeAb.hom_ext fun _ _ ↦ mk_eq_zero (e ▸ nofun) : π U = 0)]

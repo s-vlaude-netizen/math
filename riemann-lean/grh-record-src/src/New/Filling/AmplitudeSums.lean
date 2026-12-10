@@ -116,11 +116,10 @@ lemma hasSum_amplitudeSum_change_of_weight c s c' (φ : _ → _ → _) (h : ∀ 
     ⟨by simpa using
       ((h.integral_orbitMeasure k mK).trans (integral_prod _ i) ▸ hasSum_integral_measure
       i.integral_prod_left :), ae_count_iff.1 i.prod_right_ae, have d := (mK.sub (@mK .cut)).enorm
-      by simpa [ρ, ↓lintegral_prod _ (h.1.mul d).aemeasurable] using (w d).trans (.trans
-        (by exact ENNReal.le_tsum (f := fun d ↦ ∑' γ : ↑(T ∩ S.termsOver c s d), ∫⁻ y,
-        S.classCutoff c y * S.classCutoff d ((S.ratToInf γ)⁻¹ * y) *
-        ‖S.besselKernel γ y - S.besselKernel (σ := .cut) γ y‖ₑ) c')
-        (amplitudeAbs_lt_top_and_cut_le T c s).2)⟩
+      by
+        have cut := (amplitudeAbs_lt_top_and_cut_le T c s).2
+        grw [← ENNReal.le_tsum c'] at cut
+        simpa [ρ, ↓lintegral_prod _ (h.1.mul d).aemeasurable] using (w d).trans cut⟩
   exact ((q b).1.tsum_eq ▸ @q (Function.uncurry (φ ·)) ⟨measurable_from_prod_countable_right
     (hm ·), ((lintegral_count _).trans <| h _ ·.1.2 _)⟩ :)
 lemma amplitudeSum_move {c t c₁ σ c' t' c₁' σ'} (h : σ ∈ besselS) (o : σ ∈ S.termsOver c t c₁) (h' :

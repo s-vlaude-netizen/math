@@ -38,10 +38,13 @@ lemma measurableEmbedding_units_val : MeasurableEmbedding (@val A _) :=
   measurableEmbedding_units_val.measurable_extend continuous_coe_inv.measurable (by simp)
 lemma lintegral_eq_mul_lintegral_map {f c g} (h : ζ.map f = c⁻¹ • ζ) (n : c ≠ 0 ∧ c ≠ ∞) :
     lintegral ζ g = c * lintegral (ζ.map f) g := by simp [*, ENNReal.mul_inv_cancel_left]
-lemma lintegral_congr_of_ae_imp {p : Z → _} {f g} (h : ∀ᵐ x ∂ζ, p x) (k : ∀ x, p x → f x = g x) :
+section
+variable {p : Z → _} {f g}
+lemma lintegral_congr_of_ae_imp (h : ∀ᵐ x ∂ζ, p x) (k : ∀ x, p x → f x = g x) :
     lintegral ζ f = lintegral ζ g := lintegral_congr_ae (h.mono k)
-lemma lintegral_le_of_ae_imp {p : Z → _} {f g} (h : ∀ᵐ x ∂ζ, p x) (k : ∀ x, p x → f x ≤ g x) :
+lemma lintegral_le_of_ae_imp (h : ∀ᵐ x ∂ζ, p x) (k : ∀ x, p x → f x ≤ g x) :
     lintegral ζ f ≤ lintegral ζ g := lintegral_mono_ae (h.mono k)
+end
 omit [MeasureSpace A] [Place A] in
 lemma continuous_lintegral_and_lt_top [TopologicalSpace Z] [T2Space Z] [BorelSpace Z]
   [IsFiniteMeasureOnCompacts ζ] {k} {F : skewAdjoint A → Z → NNReal} (h : IsCompact k) (c :

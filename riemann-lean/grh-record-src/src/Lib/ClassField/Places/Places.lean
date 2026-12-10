@@ -40,8 +40,9 @@ section
 omit [NumberField K]
 lemma unique : IsPlaceOver A v' → v = v' :=
   (v.ext <| ·.centrePrime_liesOver.1 ▸ h.centrePrime_liesOver.1)
-lemma valuation_natCast_lt_one_iff {n : ℕ} : A n < 1 ↔ ↑n ∈ v.1 := mod_cast h n
-lemma valuation_natCast_eq_one_iff {n : ℕ} : A n = 1 ↔ ↑n ∉ v.1 := by simp [← h n, le_antisymm_iff]
+variable {n : ℕ}
+lemma valuation_natCast_lt_one_iff : A n < 1 ↔ ↑n ∈ v.1 := mod_cast h n
+lemma valuation_natCast_eq_one_iff : A n = 1 ↔ ↑n ∉ v.1 := by simp [← h n, le_antisymm_iff]
 end
 lemma valuation_q_lt_one : A v.q < 1 := h.valuation_natCast_lt_one_iff.2 (absNorm_mem _)
 lemma isUniformiser_iff {π} : IsUniformiser A π ↔ v.valuation K π = exp (-1) :=

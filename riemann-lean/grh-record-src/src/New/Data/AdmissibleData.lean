@@ -52,8 +52,11 @@ abbrev posRank := D.k + j - 1
 instance : Fact (D.g j).Prime := ⟨g_prime ..⟩
 def gProd := D.g 0 * D.g 1 deriving NeZero
 def tops : Finset D.Φ := {τ | P.placeClass (P.N₀.dvd_mul_right _) τ = 1}
-def w (σ : D.Φ) := ite (σ ∈ D.thick) D.b₁ D.b₂ + j * D.h + D.h₂
-def nominalWeight (σ : D.Φ) := D.a / ite (σ ∈ D.thick) D.x D.x₁
+section
+variable (σ : D.Φ)
+def w := ite (σ ∈ D.thick) D.b₁ D.b₂ + j * D.h + D.h₂
+def nominalWeight := D.a / ite (σ ∈ D.thick) D.x D.x₁
+end
 def primeSum σ := ∑ ν ∈ .Icc 1 D.a,
   lambdaClass P.d 1 ν * (y / ν - D.nominalWeight (D.placeOfInt (-ν) * σ))⁺
 abbrev budget := D.f * D.a * D.logB ^ 3

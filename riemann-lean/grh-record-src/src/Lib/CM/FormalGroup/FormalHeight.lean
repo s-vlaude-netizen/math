@@ -4,7 +4,8 @@ import Lib.CM.KroneckerLimit.LogTheta
 seal Finset.univ Finset.sum Finset.prod
 open Nat Complex Finset FractionalIdeal IsAlgClosed IsLocalRing QuadField NumberField PowerSeries
   Prod Real
-lemma CMLattice.complex_multiplication_theta {d} [PrimeSevenModEight d] (C :
+variable {d} [PrimeSevenModEight d]
+lemma CMLattice.complex_multiplication_theta (C :
   CMLattice d) σ {Ω₀} (h₀ : C.latticeModule = scaledIdeal d (Ω₀, 1)) : let D := C.galConjugate σ
   ∃ Ω : ℂˣ, D.area = ‖Ω.1‖ ^ 2 * √d / 2 ∧ ∃ e : ℕ+, Ω.1 * e ∈ D.latticeModule ∧ ∃ β a,
     MapClusterPt β .atTop (algebraMap (QuadField d) (𝔸f (QuadField d)) ∘ a) ∧ ∀ S :
@@ -39,7 +40,7 @@ lemma hasSum_ideal_classes {K ι} [Field K] [NumberField K] [Fintype ι] {𝔟 :
     coeIdeal_le_one)⟩)) fun y ↦ m.trans (g.congr_left.trans (spanSingleton_eq_spanSingleton.trans
     (exists_congr (by simp [Subtype.ext_iff])))), card_range_of_injective
     ((smul_left_injective _ (by aesop)).comp (@Units.ext _ _))]
-lemma CMLattice.chowla_selberg {d} [PrimeSevenModEight d] (C : CMLattice d) : ∃ u,
+lemma CMLattice.chowla_selberg (C : CMLattice d) : ∃ u,
   (∀ p [Fact p.Prime] [PadicPlace p], ‖ιₚ u‖ = 1) ∧
   ∀ σ, (C.galConjugate σ).area * ‖σ u‖ ^ 2 = π * rexp (chowlaSelbergConst d) * (2 * π / √d) := by
   choose 𝔞 _ using
@@ -116,7 +117,7 @@ lemma CMLattice.one_le_norm_coeff_translatedWp_nonsplit {d p} [PrimeSevenModEigh
 attribute [local simp ↓] CMLattice.two_t_mem CMLattice.translatedWp Finset.Nat.antidiagonal_succ
   HasSubst.of_constantCoeff_zero' coeff_X_pow_mul' isUnit_iff_constantCoeff subst_add
   subst_comp_subst_apply subst_mul subst_pow _root_.pow_dvd_pow_iff pow_mul' taylorAtZero_mul
-lemma CMLattice.exists_unit_coeff_degree_le {d} [PrimeSevenModEight d] (E :
+lemma CMLattice.exists_unit_coeff_degree_le (E :
   CMLattice d) {p} [Fact p.Prime] [PadicPlace p] {Z g : ℂ_[p]⟦X⟧} (Z0 : constantCoeff Z = 0) (Z1 :
   coeff 1 Z = 1) (hZ : ∀ {f}, f ∈ E.phiSeriesRing → f.subst Z ∈ seriesToCp.range)
   {a q} (m : E.IsIsogeny E.1 a q) (o : Odd q) (hg : g ∈ seriesToCp.range) (g0 : constantCoeff g = 0)

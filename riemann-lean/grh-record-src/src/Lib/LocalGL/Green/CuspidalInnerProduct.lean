@@ -4,25 +4,24 @@ open IntermediateField Complex ComplexConjugate Finset Hall IsGalois LinearEquiv
 variable {k K : Type*} [Field k] [Finite k] [Field K] [Algebra k K] (T) [IsFaithfulMulChar K T]
   {Q m} {x y z : K} (hQ : 2 ≤ Q) (hx : x ^ (Q - 1) = 1) (η : K → ℂ)
 include hQ hx
-omit [IsFaithfulMulChar K T] in
+section
+omit [IsFaithfulMulChar K T]
 lemma thetaChar_spec : ∃ e, thetaChar T Q x = T ^ e ∧ T x = exp (2 * Real.pi * I / (Q - 1 :)) ^ e :=
   have : NeZero (Q - 1) := ⟨by lia⟩; ⟨_, rfl, @Classical.epsilon_spec _ (_ = _ ^ ·) (by
     grind [(isPrimitiveRoot_exp _ this.1).eq_pow_of_pow_eq_one, congr(T $hx)])⟩
-omit [IsFaithfulMulChar K T] in
 lemma thetaChar_apply_pow {m a N} (hN : N ≠ 0) (hm : N = (Q - 1) * m)
     (h : T z = exp (2 * Real.pi * I / N) ^ a) : thetaChar T Q x (z ^ m) = (T ^ a) x := by
   obtain ⟨⟨x, rfl⟩, ⟨z, rfl⟩, _, _⟩ := IsUnit.of_pow_eq_one hx (by lia),
     T.apply_ne_zero_iff.1 (h.trans_ne (by simp)), thetaChar_spec T hQ hx
   simp_all [← exp_nsmul, pow_apply_coe]; grind [Nat.cast_eq_zero]
-omit [IsFaithfulMulChar K T] in
 lemma thetaChar_mul : y ^ (Q - 1) = 1 → z ^ (Q - 1) = 1 → thetaChar T Q (x * y) z =
   thetaChar T Q x z * thetaChar T Q y z := by grind [thetaChar_spec T,
   @thetaChar_apply_pow (m := 1), mul_pow, map_mul (thetaChar T Q z) x y]
-omit [IsFaithfulMulChar K T] in
 lemma thetaChar_eq_apply_norm_pow {m r a} (h : 2 ≤ m) (e : m = Q ^ r) (o : x ^ a = y) :
   z ^ (m - 1) = 1 → thetaChar T m y z = thetaChar T Q x (z ^ ∑ i ∈ .range r,
   Q ^ i) ^ a := by grind [thetaChar_spec T, thetaChar_apply_pow T, @thetaChar_apply_pow
   (m := 1), map_pow (thetaChar T m z) x a, pow_mul, one_pow, pow_right_comm, geom_sum_mul_of_one_le]
+end
 noncomputable def charName : MulChar k ℂ ≃* kˣ := .symm (.ofBijective (F := _ →* _)
     (.mk' (fun a ↦ ⟨(thetaChar T (.card k) (algebraMap k K a)).comp (algebraMap k K), by simp⟩) (by
     simp [MulChar.ext_iff, thetaChar_mul T Finite.one_lt_card])) (((injective_iff_map_eq_one

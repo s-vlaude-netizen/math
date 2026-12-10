@@ -5,16 +5,19 @@ open Finset Fintype Function Ideal
 attribute [local grind] Data.card_X Data.n
 variable {P} {D : Data P} (ϑ : D.TameChar) {p : ℕ} [Fact p.Prime] [PadicPlace p] (σ : D.Φ)
   (Λ : Finset (FinPlace D.E)) {s} {𝔪 : Modulus (Parameters.E P s)}
-lemma Data.isLiftWeight_kappa (j : ℕ) : IsLiftWeight (D.X j) (D.X (j + 1)) D.κ ((Fintype.card
+section
+variable (j : ℕ)
+lemma Data.isLiftWeight_kappa : IsLiftWeight (D.X j) (D.X (j + 1)) D.κ ((Fintype.card
   (D.X (j + 1)) / 2 : ℕ) - D.w (j + 1) ·) (D.lastEntry j) := ⟨fun _ ↦ ⟨by grind, fun h ↦ by
     have := @Nat.not_dvd_of_lt_of_lt_mul_succ (D.t + 1) j (h - D.k)
     grind [κ]⟩, by grind, by cases j <;> simp [funext_iff, ↓card_X, n, κ, lastEntry] <;> grind⟩
-abbrev Data.homX (j : ℕ) := (stdSpace D.E (D.X j)).hom (stdSpace _ (D.X (j + 1)))
-@[simps! -isSimp ω] def Data.liftKernel (j : ℕ) : Kernel _ (D.X (j + 1)) D.κ (D.lastEntry j)
+abbrev Data.homX := (stdSpace D.E (D.X j)).hom (stdSpace _ (D.X (j + 1)))
+@[simps! -isSimp ω] def Data.liftKernel : Kernel _ (D.X (j + 1)) D.κ (D.lastEntry j)
   (D.lastEntry (j + 1)) (D.columnLevel j) (D.homX j).finitePart := by
   obtain h : (D.chainChar ϑ j.succ).HasWeight .. := D.hasWeight_liftChar
   apply thetaKernel (D.isLiftWeight_kappa j) (star ↑D.piG * P.jetScale D.s)
     (by convert h.hasWeight_rankTwist (n := D.X j); grind [lastEntry]) h.hasWeight_rankTwist
+end
 abbrev Data.Translations := ∀ j, D.X (j + 1) × D.X j → 𝔸f D.E
 def Data.translateDatum (x : D.Translations) j :=
   (homX j).heisFinPart (x j) ⟨P.intVacuum _, SMulMemClass.smul_mem _ (by simp)⟩

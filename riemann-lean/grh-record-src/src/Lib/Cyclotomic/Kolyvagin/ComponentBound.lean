@@ -161,8 +161,9 @@ noncomputable def zeroSubgroup := OpenSubgroup.mk (cocycleKer χ hz.2.1) (hz.1 _
 lemma not_cycloGalGroup_le_zeroSubgroup γ (hγ : z γ = 0) (h : ((χ γ).1 - 1) • z ≠ 0) f [NeZero f] :
   ¬cycloGalGroup f ≤ zeroSubgroup hz :=
   fun H ↦ h (funext (by simpa [*] using sah hz.2.1 γ · (H (by simp [mul_right_comm]))))
+variable [Finite M]
 omit [PadicIntegerRing O l] in
-lemma finite_vanishingCocycles [Finite M] (h : ∀ g : cycloGalGroup (N * l ^ n), ∀ {y : M},
+lemma finite_vanishingCocycles (h : ∀ g : cycloGalGroup (N * l ^ n), ∀ {y : M},
   (χ g).1 • y = y) (hs : ↑(cycloGalGroup N) ∩ inertiaAbove (placesDividing ℚ l)ᶜ ⊆ s) :
   Finite (vanishingCocycles χ M s) := have := discreteTopology_bot
   let : TopologicalSpace M := ⊥; let := MulAction.compHom M χ; (selmerZ1.finite_unramified_cocycles
@@ -217,7 +218,7 @@ lemma artin_law_component (hq' : q ≡ 1 [MOD N * m]) (hM : ∀ g, m • x g = 0
     ((t.isPlaceOver_placeOver.artinAt_trivial_iff_decompGroup_le χ).2 · _) (⟨·,
     U t.isPlaceOver_placeOver.isPlaceOver_below⟩)
 include ha h1 hB hφ hx in
-lemma reciprocity_mod_ell [Finite M] (hN : IsUnit ((N * l).totient : O)) (hq' : q ≡ 1 [MOD N * l])
+lemma reciprocity_mod_ell (hN : IsUnit ((N * l).totient : O)) (hq' : q ≡ 1 [MOD N * l])
     (hM : l • x = 0) {κ T} (hκ :
   κ ∈ vanishingCocycles (cycPowDirichlet l (e + 1) ψ) M (inertiaOff N l T)) (hK : ∀ g, l • κ g = 0)
   (hτ : τ ∈ inertiaGroup _ B) (H : ∀ A, A.valuation (q : Ω) = 1 → (∀ r ∈ T, ¬A.valuation r < 1) ∨

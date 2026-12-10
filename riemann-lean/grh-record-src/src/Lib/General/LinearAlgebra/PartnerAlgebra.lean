@@ -14,24 +14,26 @@ variable {O}
 attribute [local simp ←] submatrix_mul ext_iff map_inv
 attribute [local simp] mem_intGL liftIntegralFn extend
 abbrev invFirstRows := k⁻¹.1.submatrix (e ∘ .inl) id
-omit [Fintype b] in
+section
+omit [Fintype b]
 lemma invFirstRows_mul_firstCols : invFirstRows e k * firstCols e k = 1 := by simp
-omit [Fintype b] in
 lemma hasLeftInv_invLastRows_transpose : HasLeftInv (invLastRows e k)ᵀ :=
   ⟨_, invFirstRows_mul_firstCols (.trans (.sumComm ..) e) (invTransposeGL k)⟩
+end
 lemma IsPrimitiveMatrix.mul_iff {x : Matrix b a R} : IsPrimitiveMatrix O y →
   (IsPrimitiveMatrix O (y * x) ↔ IsPrimitiveMatrix O x) := by
   use fun ⟨i, s, r, _⟩ ↦ .and ⟨(cast ?_ <| r.mul ·), i.mul⟩ ⟨.imp' (· * y) ?_, .imp' (· * s)
     ?_⟩ <;> simp +contextual [← s.mul_assoc, IsIntMatrix.mul, *]
 lemma isPrimitiveMatrix_iff_mem_intGL : IsPrimitiveMatrix O k.1 ↔
   k ∈ intGL n O := by simp [isPrimitiveMatrix_iff, Units.val_inj]
-omit [Fintype b] in
+section
+omit [Fintype b]
 lemma isPrimitiveMatrix_firstCols {k} (hk : k ∈ intGL n O) :
   IsPrimitiveMatrix O (firstCols e k) := by use ?_, invFirstRows e k <;> aesop_cat
-omit [Fintype b] in
 lemma exists_invLastRows_iff_transpose {x} : (∃ k ∈ intGL n O, x = invLastRows e k) ↔
   ∃ k ∈ intGL n O, xᵀ = firstCols (.trans (.sumComm ..) e) k :=
   invTransposeGL.exists_congr' (invTransposeGL_mem_intGL · |>.and transpose_inj)
+end
 lemma det_fromRows_invLastRows [Fintype a] s :
   ((fromRows s (invLastRows e k)).submatrix e.symm id).det * k.1.det = (s * firstCols e k).det := by
   rw [← det_mul, ← det_submatrix_equiv_self e]

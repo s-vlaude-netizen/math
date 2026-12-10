@@ -212,22 +212,23 @@ lemma phiThetaCube_sq_add : ∀ z, C.phiThetaCube z ^ 2 + C.a₁ * C.σ z ^ 2 * 
   (by grind [weierstrass_equation, phiThetaCube_spec]) (by fun_prop [phiThetaCube])
 @[simp] lemma θ_two_mul : ∀ z, C.θ (2 * z) = C.θ z ^ 4 - C.σ z ^ 4 := C.eq_of_eq_off_lattice C.t (by
   grind [phiThetaCube_spec, theta_add_mul_theta_sub, θ_zero, two_mul])
-lemma multiplier_quadGen_mul [PrimeSevenModEight d] {a} (h : a = quadGen d ∨ a = conj (quadGen d))
+variable [PrimeSevenModEight d]
+lemma multiplier_quadGen_mul {a} (h : a = quadGen d ∨ a = conj (quadGen d))
   (hl : z ∈ C.Λ) : C.multiplier (a * z) = 1 := @C.5 _ a (by grind [quadGen_mem_quadInt,
   conj_mem_quadInt]) |> fun e ↦ by grind [multiplier_eq_neg_sigmaSign, sigmaSign, conj_quadGen,
   mul_conj, → fun k ↦ sub_mem (sub_mem k (e k)) (nsmul_mem hl (d / 8).succ), show (quadGen d).normSq
   = (2 * (d / 8).succ : ℂ) by simp [quadGen, normSq]; norm_cast; grind [PrimeSevenModEight]]
-lemma mul_mem_or_mul_sub_t_mem [PrimeSevenModEight d] (hc : z = quadGen d ∨
+lemma mul_mem_or_mul_sub_t_mem (hc : z = quadGen d ∨
   z = conj (quadGen d)) x (hx : x + x ∈ C.Λ) : z * x ∈ C.Λ ∨ z * (x - C.t) ∈ C.Λ := by
   rcases C.multiplier_quadGen_mul hc hx, C.multiplier_quadGen_mul hc C.two_t_mem,
     C.multiplier_quadGen_mul hc (sub_mem hx C.two_t_mem)
   simp [multiplier, mul_sub] at *; grind
-lemma multiplier_eq_canonicalMultiplier [PrimeSevenModEight d] (hl : z ∈ C.Λ) : C.multiplier z =
+lemma multiplier_eq_canonicalMultiplier (hl : z ∈ C.Λ) : C.multiplier z =
   canonicalMultiplier C.hermitianForm (conj (quadGen d) • 1) z := by
   simpa [↓multiplier_quadGen_mul, *, conj_quadGen, sub_mul, ↓riemannForm_def] using
     C.isAppellHumbert_multiplier.3 _ (C.5 quadGen_mem_quadInt hl) _
     (C.5 (conj_mem_quadInt quadGen_mem_quadInt) hl)
-lemma comp_mul_mem_sections [PrimeSevenModEight d] {C' a N} (h :
+lemma comp_mul_mem_sections {C' a N} (h :
   C.IsIsogeny (@periodPair d C') a N) {k g} : g ∈ C'.sections k → (g <| a * ·) ∈
   C.sections (k * N) := .imp (by fun_prop) (by simp_all [mul_add, multiplier_eq_canonicalMultiplier,
   mul_left_comm _ a, ← exp_nsmul, -fieldEq, show ∀ u v, C'.hermitianForm (a * u) (a * v) =

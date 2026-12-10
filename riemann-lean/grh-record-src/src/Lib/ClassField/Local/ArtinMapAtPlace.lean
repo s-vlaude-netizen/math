@@ -87,11 +87,12 @@ lemma denseRange_localArtin :
   Quot.ind (mem_of_forall_abelianLift (MonoidHom.range _).isClosed_topologicalClosure _ fun χ H ↦
     char_eq_zero_of_cyclicClass_eq_zero
     (by simpa [H _ (subset_closure ⟨_, rfl⟩)] using (h.isLocalArtin_localArtin F).1 χ) ·)
-lemma exists_frob_inv_eq_localArtin {x} (hx : v x.1 = exp (-1)) : ∃ s : decompGroup Γ A, IsFrob A
+variable {x}
+lemma exists_frob_inv_eq_localArtin (hx : v x.1 = exp (-1)) : ∃ s : decompGroup Γ A, IsFrob A
   w.q s.1 ∧ localArtin Γ A w x = s⁻¹ := (h.exists_isCompletionEmb Γ).elim fun _ ⟨_, _, _, ⟨F⟩⟩ ↦
   ((h.isLocalArtin_localArtin F).1.exists_frob_of_isUniformiser (F.isUniformiser_iff.2 hx)).imp
   fun _ ↦ .imp_left (F.residueCard_eq ▸ F.comap_eq ▸ ·.map F.equivariant)
-lemma exists_inertia_eq_localArtin {x} (hx : v x.1 = 1) : ∃ s : decompGroup Γ A, ↑s ∈ inertiaGroup Γ
+lemma exists_inertia_eq_localArtin (hx : v x.1 = 1) : ∃ s : decompGroup Γ A, ↑s ∈ inertiaGroup Γ
   A ∧ localArtin Γ A w x = s := (h.exists_frob_inv_eq_localArtin (v_uniformizer w)).rec fun φ H ↦
   (h.exists_frob_inv_eq_localArtin (x := x * uniformizer w) (by simpa)).imp'
   (·⁻¹ * φ) (by simp_all [← eq_div_iff_mul_eq', IsFrob.inv_mul _ H.1])
@@ -109,7 +110,7 @@ lemma exists_localArtin_eq {q g} (hs : IsFrob A q g⁻¹) (n : ℕ) (e : q = w.q
       ⟨_, locIdele_mem_idelesUnitOff (by simp [exp_neg, -inv_exp]), ideleAt_locIdele ..⟩,
       rfl⟩).symm)) _ ▸
     hψ _ (hs.inv_mul (e ▸ hφ.pow n))).imp' (· * uniformizer w ^ n) (by aesop)
-lemma artinAt_eq_of_localArtin_eq {x} {g : decompGroup Γ A} (hg : localArtin Γ A w x = g) :
+lemma artinAt_eq_of_localArtin_eq {g : decompGroup Γ A} (hg : localArtin Γ A w x = g) :
   artinAt Γ w x = g := by
   choose t e using h.exists_smul Γ w.isPlaceOver_placeOver
   rw! [artinAt, ← e, smul_eq_comap]
