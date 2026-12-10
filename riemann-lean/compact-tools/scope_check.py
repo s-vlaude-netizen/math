@@ -8,6 +8,9 @@ REPO is a git repository, OLD the commit before the hoist stage, HOOK the commit
 D1 (omit stage, HOOK..NEW): the tool wrapped runs of identical `omit/include ... in` prefixes in `section ... end`. If the wrapped range holds a command that
    changes the scope (`variable`, `open`, `universe`, `attribute`, `set_option`, `namespace`, `local`, ...) that command now ends at the `end` instead of at the
    end of the file, so later declarations see other binders. Reported: files with such a range.
+D3 (hoist stage): the new `variable` line holds a binder group without a type, `variable {D}`, for a name that an earlier `variable` line binds; that changes the binder annotation of the existing
+   variable `D` for every later declaration of the file, not only for the declarations the tool took the binder from (found when the second build of round 3
+   failed in `New/Exchange/LValueRatio.lean`: `LiftIndex` had lost its explicit `D`). D2 also counts type-less groups as names now.
 D2 (hoist stage, OLD..HOOK): the tool moved binder lists into a new `variable` line. If another `variable` command of the file binds one of the same names, which
    one a declaration sees depends on the order of the two. Reported: files whose new `variable` line shares a binder name with another `variable` line.
 The certificate of the stage (`OleanDiff`: same constants, alpha-equivalent types) ignores binder annotations, so neither case was noticed there.
@@ -22,6 +25,7 @@ SCOPE = re.compile(r"^(variable|universe|open|export|attribute|set_option|namesp
                    r"notation|infix|infixl|infixr|prefix|postfix|macro|syntax|elab|initialize|omit|include)\b")
 PREFIX_IN = re.compile(r"\bin\s*$")
 BINDER = re.compile(r"[({\[⦃]\s*([^:(){}\[\]⦃⦄,]+?)\s*:")
+TYPELESS = re.compile(r"[({⦃]\s*([^:(){}\[\]⦃⦄,]+?)\s*[)}⦄]")
 
 
 def sh(repo, *a):
@@ -52,6 +56,8 @@ def names(line):
     out = set()
     for m in BINDER.finditer(line):
         out.update(m.group(1).split())
+    for m in TYPELESS.finditer(line):
+        out.update(m.group(1).split())
     return out
 
 
@@ -81,12 +87,26 @@ def main():
                 if x != j and line.startswith("variable") and not PREFIX_IN.search(line) and nm & names(line):
                     d2.append((f, j + 1, f"shares {sorted(nm & names(line))} with line {x + 1}: {line[:60]}"))
                     break
+    d3 = []
+    for f in files_between(repo, old, hook):
+        a, b = show(repo, old, f), show(repo, hook, f)
+        add = added_idx(a, b)
+        for j in sorted(add):
+            if b[j].startswith("variable") and not PREFIX_IN.search(b[j]):
+                tl = {n for m in TYPELESS.finditer(b[j]) for n in m.group(1).split()}
+                earlier = {n for x in range(j) if b[x].startswith("variable") and not PREFIX_IN.search(b[x]) for n in names(b[x])}
+                if tl & earlier:
+                    d3.append((f, j + 1, f"annotation update of the variable(s) {sorted(tl & earlier)} bound earlier: {b[j][:60]}"))
     print(f"D1 (omit stage, scope command inside a wrapped range): {len({f for f, _, _ in d1})} files, {len(d1)} places")
     for f, j, why in d1:
         print(f"  {f}:{j}  {why}")
     print(f"D2 (hoist stage, new variable line shares a binder name with another): {len({f for f, _, _ in d2})} files, {len(d2)} places")
     for f, j, why in d2:
         print(f"  {f}:{j}  {why}")
+    print(f"D3 (hoist stage, new variable line updates the annotation of an existing variable): {len({f for f, _, _ in d3})} files, {len(d3)} places")
+    for f, j, why in d3:
+        print(f"  {f}:{j}  {why}")
+    d2 = d2 + d3
     if revert:
         print("\n# revert commands")
         d2f = sorted({f for f, _, _ in d2})
