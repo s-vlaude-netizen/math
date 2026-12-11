@@ -152,12 +152,19 @@ for *all* r should be governed by the total phase shift of delta, i.e. by the wi
 
 ## 6. Conjectures
 
-**Conjecture 2 (universal pairs), E1 [snapshot: pairs with b <= 11, r <= 160; to be extended].**
+**Conjecture 2 (universal pairs), E1.**
 For 1 <= p <= q the following are equivalent:
 (i) S(p,q,r) is real-rooted for **every** r >= 1; (ii) q = p+1, or (p,q) in {(2,4), (2,7), (4,8)}.
-(ii) => (i) is Theorem 1 for q = p+1; for the three sporadic pairs it is open. Observed universal
-pairs so far: (1,2),(2,3),(2,4),(2,7),(3,4),(4,5),(4,8),(5,6),(6,7),(7,8),(8,9),(9,10) and no others
-with b <= 11 -- a *sporadic* universal pair with larger entries would refute the "only" part.
+(ii) => (i) is Theorem 1 for q = p+1; for the three sporadic pairs it is open (verified for r <= 250).
+Evidence: `probes/spiders/universal_search.py`, data `data/universal_q100_r250.jsonl` -- of the 4951
+non-consecutive pairs 1 <= p <= q <= 100 (p = q included), exactly (2,4), (2,7), (4,8) have S(p,q,r)
+real-rooted for all r <= 250 (certified). Every other pair fails already at some r <= 7
+(first failing r: r = 1 for 4702 pairs, r = 2 for 228, r = 3 for 11, r = 4: 1, r = 5: 5, r = 7: 1).
+In addition the full 3-leg table (`data/scan3_30_160.jsonl`, all (a,b) with b <= 18, c <= 160) has the
+same universal pairs and no violation of Theorem 1.
+Consequence worth noting: the "only if" half is a statement about *small* r (r <= 7), so it follows
+from the classification of the sets G(1,.), ..., G(7,.) (cf. Conjecture 3 for r = 1), which is a much
+more tractable target than the "for all r" half for the three sporadic pairs.
 
 **Conjecture 3 (spiders with a leg of length 1), E1.**
 For b >= 12 and c >= b, S(1,b,c) is real-rooted iff c in {b+1, b+4, 2b+8}.

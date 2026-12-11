@@ -16,7 +16,7 @@ Nothing here has been reviewed by a human mathematician.
 | ID | What | Status (labels in `METHOD.md`) |
 |----|------|-------------------------------|
 | **Thm 1** | The spider S(p, p+1, r) (path on 2p+2 vertices with a pendant path of any length at a middle vertex) has a real-rooted independence polynomial, for all p, r >= 1 | **E3**: proof written out in [`spiders/README.md`](spiders/README.md); ingredients checked numerically for p <= 14, r <= 40; needs an independent human check. Not found in the sources searched, but may follow from known stable-path-tree methods |
-| Conj 2 | S(p,q,r) is real-rooted for **every** r iff q = p+1 or {p,q} in {{2,4},{2,7},{4,8}} | E1: exact scan of all pairs with q <= 15 (growing), r <= 160 |
+| Conj 2 | S(p,q,r) is real-rooted for **every** r iff q = p+1 or {p,q} in {{2,4},{2,7},{4,8}} | E1: held-out exhaustive search over all non-consecutive pairs p <= q <= 100, r <= 250 (only the 3 sporadic pairs survive; all others fail at r <= 7); full 3-leg table to b <= 18, c <= 160 |
 | Conj 3 | For b >= 12: S(1,b,c), c >= b, is real-rooted iff c in {b+1, b+4, 2b+8} | E1 (c <= 60 for b <= 24, scan to c <= 160 in progress) |
 | Conj 6 | A real-rooted spider has no leg length occurring >= 3 times | E1: all spiders with n <= 40 (exhaustive) |
 | Conj 7 | S(k, k+1, ..., k+m-1) is real-rooted for all k when m = 3,4,5,6; for m = 7 only k = 3, 6 (k <= 40); never for m >= 8 | E1: k <= 40 (m <= 7), k <= 14 (m <= 12) |

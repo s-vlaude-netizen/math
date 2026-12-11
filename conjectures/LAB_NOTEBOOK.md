@@ -53,7 +53,12 @@ Status labels (E0-E4, K) are defined in `METHOD.md`.
 * Exhaustive n <= 40: no real-rooted spider has a leg length repeated 3 times (Conj 6); real-rooted
   spiders with 7 legs exist (n = 25, 28, 31, ...) and one with 8 legs at n = 37, S(3,3,4,4,5,5,6,6).
 * Doubled consecutive legs (Conj 8) behave like the single-consecutive family (Conj 7).
-* Consecutive-leg family S(k..k+m-1): real-rooted for m = 3..6 and all k <= 40 (Conj 7). The irregular sequence
+* Consecutive-leg family S(k..k+m-1): real-rooted for m = 3..6 and all k <= 40 (Conj 7).
+* Held-out search (universal_search.py): 4951 non-consecutive pairs p <= q <= 100, r <= 250: only (2,4), (2,7), (4,8)
+  survive; all other pairs fail at some r <= 7. A first version of this search wrote output only at the end and was
+  killed by the 30-minute limit (nothing lost but time); the rerun skips the consecutive pairs and appends per pair.
+* Inconclusive: `spiders/magic_points.py` (search for sampling grids behind the proof of Theorem 1 for the
+  sporadic pairs; it tested the unreduced function, so it cannot detect even the proven case). The irregular sequence
   (15 at n = 13 followed by 11, 13, 21, 17) is a hint of arithmetic structure.
 * 3-leg tables show infinite families and very sparse exceptional sets (details in `spiders/README.md`).
 * Literature: the question "which trees are real-rooted" is posed as open (Galvin-Hilyard, Problem
