@@ -5,7 +5,9 @@ Summarises a `lake build` log made with `-Dprofiler=true -Dprofiler.threshold=T`
   - total build time as the sum of the "Built <module> (Ns)" lines (the last one per module), and the time spent in `import`;
   - time in the profiler entries above the threshold, by kind (simp, typeclass inference, grind, omega, linarith, elaboration, type checking, ...);
   - the TOP declarations (file:line) and the TOP modules by profiled time.
-Only entries above the threshold are in the log, so the sums are lower bounds of what each kind costs."""
+Only entries above the threshold are in the log, so the sums are lower bounds of what each kind costs.
+Blocks that Lake marks `Replayed` (modules built in an earlier attempt of the same log) are skipped, so nothing is counted twice; before 2026-12-11 they were counted, which made
+the import share of the v0 profile 24.5 % instead of the 16.1 % (12.9 % without the two cold-cache modules) that it is."""
 import collections, re, sys
 
 
@@ -40,12 +42,18 @@ def main():
     decl = collections.Counter()
     modt = collections.Counter()
     pat = re.compile(r'^info: (\S+?):(\d+):\d+: (.*) took ([\d.]+\s?(?:ms|s|m|min)?)\s*$')
+    skip = False
     for line in open(sys.argv[1], encoding='utf-8', errors='replace'):
         line = line.rstrip('\n')
+        m = re.match(r'^\S+ \[\d+/\d+\] (Built|Replayed|Building)\b', line)
+        if m:
+            skip = m.group(1) != 'Built'   # a Replayed block repeats the log of a module built in an earlier attempt; a Building block is a cut-off one
         m = re.search(r'Built (\S+) \(([\d.]+)(ms|s|m)?\)', line)
         if m:
             v = float(m.group(2))
             built[m.group(1)] = v / 1000 if m.group(3) == 'ms' else v * 60 if m.group(3) == 'm' else v
+            continue
+        if skip:
             continue
         m = re.match(r'^import took ([\d.]+\s?(?:ms|s|m|min)?)', line)
         if m:
