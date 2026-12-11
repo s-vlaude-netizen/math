@@ -1,0 +1,8 @@
+tools/.oeis_cache/
+__pycache__/
+*.pyc
+*.o
+*.so
+*.bin
+oeisdata/
+*.tmp

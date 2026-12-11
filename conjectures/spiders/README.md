@@ -1,0 +1,173 @@
+# Which spiders have a real-rooted independence polynomial?
+
+Status of this file: written during the session; numbers marked **[snapshot]** refer to the data
+files in `data/` at the time of the last commit (a background scan was still running, see the end).
+Evidence labels E0-E4 / K are explained in `../METHOD.md`.
+
+## 1. Setting
+
+* A *spider* S(l_1,...,l_m) is a tree with one centre vertex c such that deleting c leaves paths on
+  l_1,...,l_m vertices (the legs). n = 1 + l_1 + ... + l_m.
+* I(G;x) = sum over independent sets S of x^|S|. F_k(x) := I(P_k;x), F_{-1} = F_0 = 1,
+  F_k = F_{k-1} + x F_{k-2}. For a spider (condition on the centre):
+
+      I(S(l_1..l_m);x) = prod_i F_{l_i}(x)  +  x * prod_i F_{l_i - 1}(x).
+
+* Question (open in general): which trees have all roots of I(T;x) real? (Galvin-Hilyard,
+  "The independent set sequence of some families of trees", Problem 6.1, as read from arXiv:1701.02204.)
+  Paths, centipedes, "double-pendant" caterpillars (Zhu; Wang-Zhu) and Fibonacci trees (Bencs,
+  arXiv:1703.05409) are known to be real-rooted. The claw K_{1,3} is not, so spiders with >= 3 legs are the
+  first non-claw-free family.
+* **What the literature check found** (web search + web-fetch readings of the three papers above and
+  of arXiv:2609.04694, Zhang-Tu, "Stability of independence polynomials of spiders"; these are
+  *secondary readings* and should be re-checked against the papers): no classification of
+  real-rooted spiders and no statement about 3-leg spiders. Zhang-Tu show only that every root of a
+  spider has negative real part ("stable"), which is much weaker.
+  Absence of evidence is not evidence of absence: Bencs' stable-path-tree method might already imply
+  Theorem 1 below. Nobody has been asked.
+
+## 2. Exact method
+
+For each spider the polynomial is built over Z (python-flint `fmpz_poly`), screened with Newton's
+inequalities (necessary for real-rootedness, exact integer arithmetic), and then certified with
+Arb root isolation (`complex_roots`; a polynomial is real-rooted iff every returned root, with
+multiplicity, has exactly-zero imaginary part). Code: `../probes/spiders/spiders.py` (all spiders of
+a given order), `scan3b.py` (3-leg scan, appends one JSON line per (a,b)), `analyze3.py` (summary).
+Independent cross-check (E2): `crosscheck_independent.py` enumerates *all trees* with nauty,
+keeps those with exactly one branch vertex, and decides real-rootedness with the independent sympy
+`real_roots` code; the counts equal the flint-on-partitions counts for every n = 5..13 (table below).
+The 3-leg scan beyond n = 13 has no second implementation yet (open to-do).
+
+## 3. Data
+
+All spiders with >= 3 legs, number with real-rooted I (n = 5..17; OEIS search: 0 results):
+
+    n    : 5 6 7 8 9 10 11 12 13 14 15 16 17
+    count: 1 1 2 3 5  5  7  7 15 11 13 21 17
+
+Real-rooted ones for n <= 13 are listed by `python3 ../probes/spiders/spiders.py 4 13 13`
+(e.g. n=7: S(1,2,3), S(1,1,2,2); n=13: 15 of them, among which S(1,1,5,5), S(1,1,2,2,3,3),
+S(1,2,2,3,4), S(2,2,4,4)...). Spiders with 4, 5, 6 legs occur: S(1,2,3,4) (n=11), S(2,3,4,5) (n=15),
+S(1,2,3,4,5) (n=16), S(1,1,2,2,3,3) (n=13), S(1,2,2,3,3,4) (n=16).
+
+For 3 legs, S(a,b,c) with a <= b <= c, the set G(a,b) = {c >= b : S(a,b,c) real-rooted}
+(from the exploratory run, c <= 60, printed tables for a <= 6; and the scan **[snapshot: all b <= 11,
+c <= 160]**, file `data/scan3_30_160.jsonl`):
+
+* G(1,2) = G(2,3) = G(2,4) = G(2,7) = G(3,4) = G(4,5) = G(4,8) = G(5,6) = G(6,7) = ... = everything >= b.
+* G(1,1) = {2,5,10}; G(1,3) = {4,7,9,14}; G(1,4) = {5,8,16}; G(1,6) = {7,10,15,20};
+  G(1,9) = {10,13,26}; G(1,10) = {11,14,28}.
+* G(2,5) = {6,7,10,13,17,20,30,40}; G(2,10) contains 105 (sporadic large elements exist).
+
+## 4. Theorem 1 (consecutive legs)  --  proof written out below, E3 (needs independent human check)
+
+> For all integers p, r >= 1, the spider S(p, p+1, r) has a real-rooted independence polynomial.
+
+Equivalently: a path on 2p+2 vertices with a pendant path of any length attached at one of its two
+middle vertices. Numerical support: every pair (a, a+1, c) and (a, b, b+1) in the scanned range
+**[snapshot: a, b <= 11, c <= 160]** is real-rooted (no violation), and the ingredients of the
+proof were verified by `check_consecutive_proof.py` for all p <= 14, r <= 40 (identity, degree,
+weak alternation, certified real-rootedness).
+
+**Proof.** I(S(p,p+1,r)) = F_p F_{p+1} F_r + x F_{p-1} F_p F_{r-1} = F_p * H, with
+H = F_{p+1} F_r + x F_{p-1} F_{r-1}. F_p is real-rooted (roots -1/(4cos^2(j pi/(p+2)))), so it
+suffices to show that H has deg H real roots.
+
+*(a) Trigonometric form.* For phi in (0, pi/2) put x = -1/(4cos^2 phi) (a bijection onto x < -1/4).
+Then F_m = sin((m+2)phi) / ( sin(2phi) (2cos phi)^m ) for m >= -1 (both sides satisfy
+F_m = F_{m-1} + x F_{m-2}; check m = 0, 1). Hence
+
+    H(x) = (2cos phi)^{-(p+r+1)} sin^{-2}(2phi) * h(phi),
+    h(phi) = sin((p+3)phi) sin((r+2)phi) - 2cos(phi) sin((p+1)phi) sin((r+1)phi).
+
+Using 2cos(phi) sin((p+1)phi) = sin((p+2)phi) + sin(p phi) and product-to-sum formulas (the terms
+cos((p-r+1)phi) cancel), with N := p + r + 3,
+
+    h(phi) = sin(N phi) sin(2 phi) + ( cos(N phi) - cos((r-p+1) phi) ) / 2.
+
+*(b) Weak alternation.* At phi_k = k pi / N (k = 1, ..., K with phi_k < pi/2, i.e. K = ceil(N/2) - 1),
+sin(N phi_k) = 0 and cos(N phi_k) = (-1)^k, so
+
+    (-1)^k h(phi_k) = ( 1 - (-1)^k cos((r-p+1) k pi / N) ) / 2  >= 0.
+
+Put x_k = -1/(4cos^2 phi_k); then x_1 > x_2 > ... > x_K, x_1 < -1/4, and (-1)^k H(x_k) >= 0.
+Also H(0) = 1 > 0.
+
+*(c) Lemma (weak alternation).* If f is a nonzero real polynomial and y_0 > y_1 > ... > y_m satisfy
+(-1)^j f(y_j) >= 0 for all j, then f has at least m real roots in [y_m, y_0] counted with
+multiplicity. Proof: let j_1 < ... < j_s be the indices with f(y_j) != 0 (if s = 0, f has m+1
+roots). The j_1 points before j_1 and the m - j_s points after j_s are roots. Between consecutive
+nonzero indices j_i < j_{i+1}, with gap g = j_{i+1} - j_i, there are g - 1 zero points, and the
+number of roots in the open interval has the parity of "signs differ", i.e. of g (the signs at the
+ends are (-1)^{j_i} and (-1)^{j_{i+1}}); a number >= g - 1 with the parity of g is >= g. Summing
+gives >= j_1 + (j_s - j_1) + (m - j_s) = m. []
+
+*(d) Counting.* Apply the lemma to the points 0 > x_1 > ... > x_K (this gives >= K roots) and, when
+needed, to one more point far to the left. The degree of H (using deg F_m = ceil(m/2) and the
+leading coefficients of F_m, which are positive) is
+
+    D = floor(N/2)        if (p,r) is not (odd, even),
+    D = floor(N/2) - 1    if p is odd and r is even.
+
+K = ceil(N/2) - 1, so for N odd (p + r even) D = K; for N even and p odd, r even D = K; for N even
+and p even, r odd D = K + 1: then the sign of H at -infinity is (-1)^D = (-1)^{K+1}, while
+(-1)^K H(x_K) >= 0, so adding a point y_{K+1} << 0 with (-1)^{K+1} H(y_{K+1}) > 0 the lemma gives
+>= K + 1 = D roots. In all cases H has >= D real roots counted with multiplicity, i.e. all of them. []
+
+(The identity in (a) and the predicted degrees are checked numerically in `check_consecutive_proof.py`.)
+
+## 5. A general formula that explains everything below
+
+The same computation for arbitrary legs (p, q, r) gives, with M = p + q + r + 6 and s_k = sin(k phi),
+
+    4 g(phi) = s_{M-2} + s_{M-4} - s_M - s_{p+q-r} - s_{p+r-q} - s_{q+r-p},
+
+where I(S(p,q,r)) = F_p F_q F_r * (1 + x R) is, up to the positive factor
+(2cos phi)^{-(p+q+r)} sin^{-3}(2 phi), equal to g(phi). Real-rootedness is a statement about the
+number of zeros of this sum of six sines on (0, pi/2) plus the region -1/4 < x < 0. For fixed (p,q)
+and growing r the function is rho(phi) sin(r phi + delta(phi)), so whether S(p,q,r) is real-rooted
+for *all* r should be governed by the total phase shift of delta, i.e. by the winding of the curve
+(alpha(phi), beta(phi)) -- that is the suggested route to a proof of Conjectures 2-3 and Question 4. (Not carried out.)
+
+## 6. Conjectures
+
+**Conjecture 2 (universal pairs), E1 [snapshot: pairs with b <= 11, r <= 160; to be extended].**
+For 1 <= p <= q the following are equivalent:
+(i) S(p,q,r) is real-rooted for **every** r >= 1; (ii) q = p+1, or (p,q) in {(2,4), (2,7), (4,8)}.
+(ii) => (i) is Theorem 1 for q = p+1; for the three sporadic pairs it is open. Observed universal
+pairs so far: (1,2),(2,3),(2,4),(2,7),(3,4),(4,5),(4,8),(5,6),(6,7),(7,8),(8,9),(9,10) and no others
+with b <= 11 -- a *sporadic* universal pair with larger entries would refute the "only" part.
+
+**Conjecture 3 (spiders with a leg of length 1), E1.**
+For b >= 12 and c >= b, S(1,b,c) is real-rooted iff c in {b+1, b+4, 2b+8}.
+Observed: exactly this set for 12 <= b <= 24, c <= 60 (exploratory run), and for b <= 11 the set
+{b+1, b+4, 2b+8} plus a few sporadic extra values (b=3: 9; b=5: 11,13,20,27,34; b=6: 15; b=7: 33;
+b=8: 14,19; b=11: 25). The threshold 12 is where the extras stop in the data; whether they really
+stop is exactly what the extended scan tests. (c = b+1 is Theorem 1.)
+
+**Question 4 (finiteness).** For pairs (p,q) outside Conjecture 2, is the set {r : S(p,q,r) real-rooted}
+finite? For p = 1 the data say yes (three-element rule above). For p = 2 the sets are long and
+sparse (largest elements seen: 105 for (2,10), 114 for (2,14), 80 for (2,11), 80 for (2,15)), so
+this is *not* settled by the data; the phase picture of section 5 suggests that sparse infinite
+families of r could exist when the winding is borderline.
+
+**Question 5.** The number of real-rooted spiders on n vertices (sequence above) is irregular; find the
+rule. How many legs can a real-rooted spider have? Seen: 6 (n <= 17). Which multisets of legs of size
+>= 4 work, e.g. all of {1,2,...,m} for m <= 5 (is S(1,2,...,m) real-rooted for all m?).
+
+## 7. How to reproduce
+
+    pip install python-flint sympy numpy
+    cd probes/spiders
+    python3 spiders.py 4 17 13                          # all spiders by order, list for n <= 13
+    python3 scan3b.py 30 160 /path/out.jsonl            # 3-leg scan (incremental; ~1 h on 4 cores)
+    python3 ../../spiders/analyze3.py /path/out.jsonl   # summary / checks of C1-C3
+    python3 ../../spiders/check_consecutive_proof.py 14 40
+
+## 8. Caveats
+
+* Nothing here is verified by a human mathematician.
+* The proof of Theorem 1 is complete as written, but the trigonometric identity was derived by hand
+  and checked numerically (not symbolically); the degree/leading-coefficient bookkeeping is easy to
+  get wrong -- hence "E3: needs independent check".
+* Novelty: only "not found" in the sources named above.
