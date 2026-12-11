@@ -46,7 +46,13 @@ Status labels (E0-E4, K) are defined in `METHOD.md`.
 ## P4. Spiders (generalised stars)  -- **main lead**, see `spiders/README.md`
 * Code: `probes/spiders/spiders.py`, `three_legs.py`, `scan3b.py`.
 * Number of spiders with >= 3 legs and n vertices having real-rooted independence polynomial,
-  n = 5..17: `1, 1, 2, 3, 5, 5, 7, 7, 15, 11, 13, 21, 17` (OEIS: 0 results). The irregular sequence
+  n = 5..28: `1, 1, 2, 3, 5, 5, 7, 7, 15, 11, 13, 21, 17, 15, 32, 22, 25, 33, 29, 33, 49, 34, 33, 61`
+  (OEIS: 0 results). n <= 13 re-computed independently (nauty trees + sympy exact): identical.
+* Theorem 1 (consecutive legs S(p,p+1,r)) found from the table, then *proved* via the trigonometric
+  parametrisation x = -1/(4cos^2 phi) of path polynomials and a weak-alternation lemma (E3).
+* Exhaustive n <= 28: no real-rooted spider has a leg length repeated 3 times (Conj 6); real-rooted
+  spiders with 7 legs exist (n = 25, 28, ...).
+* Consecutive-leg family S(k..k+m-1): real-rooted for m = 3..6 and all k <= 40 (Conj 7). The irregular sequence
   (15 at n = 13 followed by 11, 13, 21, 17) is a hint of arithmetic structure.
 * 3-leg tables show infinite families and very sparse exceptional sets (details in `spiders/README.md`).
 * Literature: the question "which trees are real-rooted" is posed as open (Galvin-Hilyard, Problem

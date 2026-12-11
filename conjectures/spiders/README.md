@@ -40,15 +40,21 @@ The 3-leg scan beyond n = 13 has no second implementation yet (open to-do).
 
 ## 3. Data
 
-All spiders with >= 3 legs, number with real-rooted I (n = 5..17; OEIS search: 0 results):
+All spiders with >= 3 legs (= partitions of n-1 into >= 3 parts), number with real-rooted I, by n
+(exact; n <= 13 also by the independent implementation; OEIS search with the 24 terms: 0 results):
 
-    n    : 5 6 7 8 9 10 11 12 13 14 15 16 17
-    count: 1 1 2 3 5  5  7  7 15 11 13 21 17
+    n          :  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+    count      :  1  1  2  3  5  5  7  7 15 11 13 21 17 15 32 22 25 33 29 33 49 34 33 61
+    max #legs  :  3  3  4  3  4  5  4  4  6  4  5  6  5  4  6  5  5  6  6  5  7  5  5  7
+    max multiplicity of one leg length: 2 for every n <= 28
+
+The list of all real-rooted spiders with >= 4 legs for n <= 28 is `data/spiders_ge4legs_n5_28.tsv`
+(222 lines, format `n<TAB>legs` with `l^m` meaning m legs of length l).
 
 Real-rooted ones for n <= 13 are listed by `python3 ../probes/spiders/spiders.py 4 13 13`
 (e.g. n=7: S(1,2,3), S(1,1,2,2); n=13: 15 of them, among which S(1,1,5,5), S(1,1,2,2,3,3),
-S(1,2,2,3,4), S(2,2,4,4)...). Spiders with 4, 5, 6 legs occur: S(1,2,3,4) (n=11), S(2,3,4,5) (n=15),
-S(1,2,3,4,5) (n=16), S(1,1,2,2,3,3) (n=13), S(1,2,2,3,3,4) (n=16).
+S(1,2,2,3,4), S(2,2,4,4)...). Spiders with 4-7 legs occur: S(1,2,3,4) (n=11), S(2,3,4,5) (n=15),
+S(1,2,3,4,5) (n=16), S(1,1,2,2,3,3) (n=13), S(1,2,3,4,5,6) (n=22), S(1,2,3,3,4,5,6) (n=25).
 
 For 3 legs, S(a,b,c) with a <= b <= c, the set G(a,b) = {c >= b : S(a,b,c) real-rooted}
 (from the exploratory run, c <= 60, printed tables for a <= 6; and the scan **[snapshot: all b <= 11,
@@ -123,7 +129,16 @@ The same computation for arbitrary legs (p, q, r) gives, with M = p + q + r + 6 
     4 g(phi) = s_{M-2} + s_{M-4} - s_M - s_{p+q-r} - s_{p+r-q} - s_{q+r-p},
 
 where I(S(p,q,r)) = F_p F_q F_r * (1 + x R) is, up to the positive factor
-(2cos phi)^{-(p+q+r)} sin^{-3}(2 phi), equal to g(phi). Real-rootedness is a statement about the
+(2cos phi)^{-(p+q+r)} sin^{-3}(2 phi), equal to g(phi). With s = p+q, d = q-p the six sines are the imaginary part of one complex function (verified
+numerically, relative error ~1e-10 over 300 random (p,q,r,phi)):
+
+    4 g(phi) = Im[ e^{i r phi} W(phi) ],
+    W(phi) = e^{i(s+4)phi} (1 - 2i sin 2phi) + e^{-i s phi} - 2 cos(d phi).
+
+Small facts: W(phi) = -4(pq-2) phi^2 + O(phi^3) as phi -> 0 (phase pi for pq > 2) and
+W(pi/2) = -4 sin(p pi/2) sin(q pi/2), which vanishes as soon as p or q is even.
+
+Real-rootedness is a statement about the
 number of zeros of this sum of six sines on (0, pi/2) plus the region -1/4 < x < 0. For fixed (p,q)
 and growing r the function is rho(phi) sin(r phi + delta(phi)), so whether S(p,q,r) is real-rooted
 for *all* r should be governed by the total phase shift of delta, i.e. by the winding of the curve
@@ -151,9 +166,18 @@ sparse (largest elements seen: 105 for (2,10), 114 for (2,14), 80 for (2,11), 80
 this is *not* settled by the data; the phase picture of section 5 suggests that sparse infinite
 families of r could exist when the winding is borderline.
 
-**Question 5.** The number of real-rooted spiders on n vertices (sequence above) is irregular; find the
-rule. How many legs can a real-rooted spider have? Seen: 6 (n <= 17). Which multisets of legs of size
->= 4 work, e.g. all of {1,2,...,m} for m <= 5 (is S(1,2,...,m) real-rooted for all m?).
+**Conjecture 6 (no triple legs), E1.** A real-rooted spider has no leg length occurring three or more
+times (in particular S(a,a,a) is never real-rooted; a = 1 is the claw). Exhaustive for all spiders with
+n <= 28 (max multiplicity observed: 2), see section 3.
+
+**Conjecture 7 (consecutive legs), E1.** Let S_{k,m} = S(k, k+1, ..., k+m-1) (m legs of consecutive
+lengths). Then S_{k,m} is real-rooted for every k >= 1 when m in {3,4,5,6} (m = 3 is Theorem 1);
+for m = 7 exactly for k in {3, 6} among k <= 40; for m >= 8 never (m = 8: k <= 30; 9 <= m <= 12: k <= 14).
+Data: `probes/spiders/consecutive_legs.py`; m = 3..6, k = 1..40 had no failure.
+
+**Question 5.** How many legs can a real-rooted spider have? Seen: 7 (n = 25, 28; S_{3,7}, n = 43, and
+S_{6,7}, n = 64 also work). Is the number of legs bounded? Is there a rule for the counting sequence
+(irregular: 15 at n = 13, then 11, 13, 21, 17, 15, 32, ...)?
 
 ## 7. How to reproduce
 

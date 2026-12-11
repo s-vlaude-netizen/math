@@ -18,10 +18,12 @@ Nothing here has been reviewed by a human mathematician.
 | **Thm 1** | The spider S(p, p+1, r) (path on 2p+2 vertices with a pendant path of any length at a middle vertex) has a real-rooted independence polynomial, for all p, r >= 1 | **E3**: proof written out in [`spiders/README.md`](spiders/README.md); ingredients checked numerically for p <= 14, r <= 40; needs an independent human check. Not found in the sources searched, but may follow from known stable-path-tree methods |
 | Conj 2 | S(p,q,r) is real-rooted for **every** r iff q = p+1 or {p,q} in {{2,4},{2,7},{4,8}} | E1: exact scan of all pairs with q <= 15 (growing), r <= 160 |
 | Conj 3 | For b >= 12: S(1,b,c), c >= b, is real-rooted iff c in {b+1, b+4, 2b+8} | E1 (c <= 60 for b <= 24, scan to c <= 160 in progress) |
+| Conj 6 | A real-rooted spider has no leg length occurring >= 3 times | E1: all spiders with n <= 28 (exhaustive) |
+| Conj 7 | S(k, k+1, ..., k+m-1) is real-rooted for all k when m = 3,4,5,6; for m = 7 only k = 3, 6 (k <= 40); never for m >= 8 | E1: k <= 40 (m <= 7), k <= 14 (m <= 12) |
 | Q 4-5 | Finiteness of the exceptional sets for p >= 2; number of legs; counting rule | open questions with data |
 | D1 | Number of trees on n vertices (n = 2..15) with real-rooted independence polynomial: 1,1,1,2,3,4,7,14,27,45,87,173,339,691 | data, exact; OEIS (terms only) 0 hits |
 | D2 | Real-rooted caterpillars, n = 3..15: 1,1,2,3,4,6,10,15,21,32,52,76,114 | data, exact; OEIS 0 hits |
-| D3 | Real-rooted spiders (>= 3 legs), n = 5..17: 1,1,2,3,5,5,7,7,15,11,13,21,17 | data, exact (n <= 13 cross-checked with an independent implementation); OEIS 0 hits |
+| D3 | Real-rooted spiders (>= 3 legs), n = 5..28: 1,1,2,3,5,5,7,7,15,11,13,21,17,15,32,22,25,33,29,33,49,34,33,61 | data, exact (n <= 13 cross-checked with an independent implementation); OEIS 0 hits |
 | K | Killed or already-known: greedy equation-free sets, subtraction-game periods, polygonal sum-graph Hamiltonicity, class-covering numbers of S_n, OEIS multiplicativity mining, Rowland-type recurrences, ULC / subtree-polynomial claims for trees | see notebook |
 
 Context for the main lead: *which trees have a real-rooted independence polynomial?* is posed as an
