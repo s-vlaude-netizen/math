@@ -3,3 +3,7 @@
 Lib/General/Measure/HaarModulus.lean	@[to_additive] lemma map_restrict_invariantMeasure_eq	@[to_additive map_restrict_addHaar_eq] lemma map_restrict_invariantMeasure_eq
 # a named argument is not a reference the .ilean file records, so the renamed structure field `haar` (now `invariantMeasure`) has to be changed here
 Lib/DiscreteSeries/Bruhat/ComplexPlace.lean	.mk (haar := AddEquiv	.mk (invariantMeasure := AddEquiv
+# names inside `aesop (add simp [..])` and `simp +contextual [..]` lists are not references the .ilean file records either (leftover_scan.py finds them)
+New/Filling/EichlerFlag.lean	aesop (add simp [latMiddleGram, mul_apply	aesop (add simp [latMiddlePairingMatrix, mul_apply
+New/Selmer/Corepresentable.lean	simp +contextual [tateTwist, cycInv]	simp +contextual [cyclotomicTwist, cycInv]
+Lib/GaloisRep/WeightCongruence/WeightCongruence.lean	aesop (add simp [weylRep, padicComponents_atSplit])	aesop (add simp [highestWeightRep, padicComponents_atSplit])

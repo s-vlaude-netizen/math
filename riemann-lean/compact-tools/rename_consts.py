@@ -68,12 +68,12 @@ def main():
     clash = [n for n in newnames if n in known and n not in ren]
     if dup or clash:
         sys.exit('new names not unique: %s; clash with existing names: %s' % (dup[:5], clash[:5]))
-    nsmap = {}
+    nsmap = {}      # every prefix of a renamed name that changes, from the first renamed component on: `namespace Lift.KummerChart.JumpLattice` needs the prefix of length 3, not only the one ending at `KummerChart`
     for old, new in ren.items():
         oc, nc = old.split('.'), new.split('.')
         for i in range(len(oc)):
-            if oc[i] != nc[i]:
-                a, b = tuple(oc[:i + 1]), tuple(nc[:i + 1])
+            a, b = tuple(oc[:i + 1]), tuple(nc[:i + 1])
+            if a != b:
                 if nsmap.setdefault(a, b) != b:
                     sys.exit('namespace %s renamed two ways: %s and %s' % ('.'.join(a), nsmap[a], b))
     edits = collections.defaultdict(list)       # path -> [(line, col0, col1, old, new)]
@@ -125,15 +125,22 @@ def main():
         lines = masked.split('\n')
         stack = []      # [(component tuple old full, rewritten text)]
         cur = ()
+        cont = False        # the line before was an `open` / `export` that goes on in this line
         for i, ln in enumerate(lines):
             m = re.match(r'^(\s*)(namespace|end|section|open|export)\b(.*)$', ln)
-            if not m:
+            if m:
+                kw, rest, pos = m.group(2), m.group(3), m.start(3)
+            elif cont and re.match(r'^\s+[^\W\d]', ln):
+                kw, rest, pos = 'open', ln, 0       # a continuation line of a multi-line `open` / `export` (only names, nothing else can start an indented line there)
+            else:
+                cont = False
                 continue
-            kw, rest = m.group(2), m.group(3)
             if kw == 'section':
+                cont = False
                 stack.append((cur, None, 'section'))
                 continue
             if kw == 'namespace':
+                cont = False
                 nm = rest.strip().split()[0] if rest.strip() else ''
                 if not nm:
                     continue
@@ -144,25 +151,26 @@ def main():
                 if new is not None:
                     newtext = '.'.join(new[len(cur):])
                     if newtext != nm:
-                        j = ln.index(nm, m.start(3))
+                        j = ln.index(nm, pos)
                         edits[p].append((i, j, j + len(nm), nm, newtext))
                         nsedits += 1
                 stack.append((cur, newtext, 'namespace'))
                 cur = full
                 continue
             if kw == 'end':
+                cont = False
                 nm = rest.strip().split()[0] if rest.strip() else ''
                 if stack:
                     prev, newtext, kind = stack.pop()
                     if kind == 'namespace' and nm and newtext is not None and newtext != nm:
-                        j = ln.index(nm, m.start(3))
+                        j = ln.index(nm, pos)
                         edits[p].append((i, j, j + len(nm), nm, newtext))
                         nsedits += 1
                     cur = prev
                 continue
-            # open / export: namespaces up to `in`, `hiding`, `renaming`, `(` or the end of the line
+            # open / export: namespaces up to `in`, `hiding`, `renaming`, `(` or the end of the line; the next line goes on with names if none of those ended it
             body = re.split(r'\s(?:in|hiding|renaming)\b|\(|--', rest)[0]
-            pos = m.start(3)
+            cont = re.search(r'\s(?:in|hiding|renaming)\b|\(', rest.split('--')[0]) is None
             for tok in re.finditer(r'[^\s]+', body):
                 nm = tok.group(0)
                 if nm in ('scoped',):

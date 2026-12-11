@@ -37,7 +37,9 @@ st_rename() {
   grep -q 'problems: 0' "$LOG/rename.log" || return 1
   python3 -I "$HERE/rename_docs.py" "$LOG/renamed_code" "$LOG/renamed_src" "$LOG/names.map.tsv" > "$LOG/rename_docs.log" 2>&1 || return 1
   python3 -I "$HERE/apply_fixups.py" "$LOG/renamed_src" "$HERE/../maps/rename_fixups.tsv" > "$LOG/fixups.log" 2>&1 || return 1
-  cat "$LOG/make_name_map.log" "$LOG/rename.log" "$LOG/rename_docs.log" "$LOG/fixups.log" | tail -n 7 | cut -c1-300 | tee -a "$LOG/pipeline.log"; }
+  # no old name may be left in the code (only `haar`, which Mathlib has too); a miss would be a compile error hours later
+  python3 -I "$HERE/leftover_scan.py" "$LOG/renamed_src" "$LOG/names.map.tsv" --allow=haar > "$LOG/leftover.log" 2>&1 || { head -n 20 "$LOG/leftover.log" | tee -a "$LOG/pipeline.log"; return 1; }
+  cat "$LOG/make_name_map.log" "$LOG/rename.log" "$LOG/rename_docs.log" "$LOG/fixups.log" "$LOG/leftover.log" | tail -n 8 | cut -c1-300 | tee -a "$LOG/pipeline.log"; }
 st_keep() {
   mkdir -p "$LOG/v0_ileans"
   (cd "$B" && find . -name '*.ilean' -print0 | xargs -0 cp --parents -t "$LOG/v0_ileans") || return 1
