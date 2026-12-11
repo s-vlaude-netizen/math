@@ -1,0 +1,562 @@
+old name	functional name	kind	file:line	first sentence of its doc comment
+IsPlaceOver.abelianLift_artinAt	IsPlaceOver.abelianLift_reciprocityAt	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:170	
+IsPlaceOver.abelianLift_artinAt_eq_one_iff	IsPlaceOver.abelianLift_reciprocityAt_eq_one_iff	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:180	
+abelianLift_artinAt_of_mem_closure	abelianLift_reciprocityAt_of_mem_closure	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:196	Let the continuous character χ :
+IsPlaceOver.abelianLift_artinAt_of_unramified	IsPlaceOver.abelianLift_reciprocityAt_of_unramified	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:128	Let A lie over v, χ be trivial on the inertia group of A and φ an arithmetic Frobenius at A.
+IsPlaceOver.abelianLift_artinAt_principal	IsPlaceOver.abelianLift_reciprocityAt_principal	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:174	
+abelianLift_artinMap_adeleNorm	abelianLift_reciprocityMap_adeleNorm	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:204	
+abelianLift_artinMap_eq_finprod	abelianLift_reciprocityMap_eq_finprod	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:147	For every character χ of Γ and finite idele a, χ(Art a) is the finitely supported product over the finite places v of χ(Art_v a_v).
+Lift.KummerChart.JumpLattice.ainfLattice	Lift.RootTowerChart.JumpLattice.ainfLattice	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:209	The A_inf-submodule of W(C^♭) ⊗ L spanned by the elements 1 ⊗ y, y in L.
+Lift.KummerChart.JumpLattice.ainfLattice_eq_span_basis	Lift.RootTowerChart.JumpLattice.ainfLattice_eq_span_basis	lemma	Lib/PadicHodge/WachGamma/Letters.lean:98	
+Lift.KummerChart.Coeffs.algebraZp	Lift.RootTowerChart.Coeffs.algebraZp	structure	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:173	A coefficient ring for the Kummer chart k:
+AlgHeckeChar	AlgIdeleClassChar	abbrev	Lib/General/Groups/ArtinDefs.lean:91	The type of algebraic Hecke characters of K:
+algHeckeChars	algIdeleClassChars	def	Lib/General/Groups/ArtinDefs.lean:84	The group of pairs (θ, n):
+Lift.KummerChart.JumpLattice.Ambient	Lift.RootTowerChart.JumpLattice.Ambient	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:201	The module W(C^♭)⊗L for the lattice underlying L.
+Lift.KummerChart.JumpLattice.apply_eq_of_mem_fracSpan	Lift.RootTowerChart.JumpLattice.apply_eq_of_mem_fracSpan	lemma	Lib/PadicHodge/WachGamma/Letters.lean:101	
+artin_law_component	reciprocity_law_component	lemma	Lib/Cyclotomic/Kolyvagin/ComponentBound.lean:233	Artin reciprocity over K = ℚ(ζ_{Nm}).
+artin_reciprocity	reciprocity_reciprocity	lemma	Lib/ClassField/Global/ArtinReciprocity.lean:66	Artin's reciprocity law:
+artin_reciprocity_cyclotomic	reciprocity_reciprocity_cyclotomic	lemma	Lib/ClassField/Global/ArtinReciprocity.lean:16	Artin reciprocity for K(μ_q), q an odd prime:
+Witt.artin_schreier_witt	Witt.reciprocity_schreier_witt	lemma	Lib/PadicHodge/PeriodRings/ThetaKernel.lean:40	Artin–Schreier–Witt equations:
+artinAt	reciprocityAt	def	Lib/General/Groups/ArtinDefs.lean:96	The local Artin map K_v^× → Γ^ab:
+IsPlaceOver.artinAt_eq_of_localArtin_eq	IsPlaceOver.reciprocityAt_eq_of_localReciprocity_eq	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:161	For A lying over w, if the local Artin symbol of x is the class of g in the abelianised decomposition group of A, then `artinAt` sends x to the class of g in th
+IsPlaceOver.artinAt_trivial_iff_decompGroup_le	IsPlaceOver.reciprocityAt_trivial_iff_decompGroup_le	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:116	
+IsPlaceOver.artinAt_units_trivial_iff_unramified	IsPlaceOver.reciprocityAt_units_trivial_iff_unramified	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:120	
+artinMap	reciprocityMap	def	Lib/General/Groups/ArtinDefs.lean:102	The global Artin map from finite ideles to Γ^ab, chosen so that χ(Art a) = ∑_v χ(Art_v a_v) for every continuous character χ of Γ.
+artinMap_adeleNorm	reciprocityMap_adeleNorm	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:169	Norm compatibility:
+artinMap_locIdele	reciprocityMap_locIdele	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:162	The global Artin map sends the idele with the single component x at v to the local Artin symbol Art_v x.
+artinMap_principalIdele	reciprocityMap_principalIdele	lemma	Lib/ClassField/Global/ArtinReciprocity.lean:127	The global Artin map kills the principal finite idele of every totally positive x ∈ K^×.
+artinMap_star	reciprocityMap_star	lemma	Lib/ClassField/Places/Conjugation.lean:32	For a CM field E:
+artinMap_surjective	reciprocityMap_surjective	lemma	Lib/ClassField/Global/NormTheorems.lean:17	The global Artin map from the finite ideles of the number field K to the abelianisation of its absolute Galois group Γ is surjective.
+ascConv_heisenbergMeasure_eq_besselHaar	ascConv_heisenbergMeasure_eq_besselInvariantMeasure	lemma	Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure.lean:39	The measure `Shape.besselHaar` on 𝖴, viewed on G₁, equals the convolution η₀∗⋯∗η_{ϱ−1} of the measures of the floors.
+HeckeChar.atUnif	IdeleClassChar.atUnif	def	Lib/ClassField/HeckeCharacter/CharacterDefs.lean:39	The value of the Hecke character χ at the local idele given by the chosen uniformiser at the finite place w.
+AlgHeckeChar.avatar	AlgIdeleClassChar.avatar	def	Lib/ClassField/Global/Avatars.lean:252	The p-adic avatar:
+AlgHeckeChar.avatar_frob	AlgIdeleClassChar.avatar_frob	lemma	Lib/PadicHodge/Characters/LocalCharacters.lean:51	If w ∤ ℓ and θ is unramified at w, the ℓ-adic avatar of θ at a geometric Frobenius at A over w equals ι of the value of θ at the local idele of the chosen unifo
+AlgHeckeChar.avatar_localArtin	AlgIdeleClassChar.avatar_localReciprocity	lemma	Lib/ClassField/Global/Avatars.lean:258	Let A lie over v, with v ∤ p or n_σ = 0 whenever ιℓ∘σ induces v.
+AlgHeckeChar.baseChange	AlgIdeleClassChar.baseChange	def	Lib/GaloisRep/Division/MultiplicityFreeSum.lean:130	Base change ω ∘ N to E of an algebraic Hecke character ω of K₀;
+Lift.KummerChart.JumpLattice.basisValues	Lift.RootTowerChart.JumpLattice.basisValues	def	Lib/PadicHodge/WachGamma/Letters.lean:95	The B_dR-linear map sending μ:
+Shape.besselHaar	Shape.besselInvariantMeasure	def	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:239	The measure on 𝖴 that is the image of dx du under (x, u) ↦ u·x̃, with x unitriangular, x̃ its lift, dx Lebesgue measure and du = `Shape.besselHaar₀`.
+Shape.besselHaar₀	Shape.besselInvariantMeasure₀	def	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:235	The measure on 𝖴⁰ that is the image of Lebesgue measure on the parameter space `Shape.UnipotentParams` under the parametrisation `unipotentOf`.
+besselHaar₀_spec	besselInvariantMeasure₀_spec	lemma	Lib/DiscreteSeries/Bessel/RealMeasures.lean:121	The free entries (`freeEntries` at `IsFreeEntry₀`) determine an element of 𝖴⁰, and they carry the measure `Shape.besselHaar₀` on 𝖴⁰ to Lebesgue measure.
+Lift.KummerChart.PairingSide.C	Lift.RootTowerChart.PairingSide.C		New/Lift/CupProductBound.lean:18	
+char_artinMap_eq_one_iff	char_reciprocityMap_eq_one_iff	lemma	Lib/ClassField/Global/NormTheorems.lean:62	Let L/K be the extension cut out by the character χ.
+char_artinMap_principalIdele_eq_one	char_reciprocityMap_principalIdele_eq_one	lemma	Lib/ClassField/Global/ArtinReciprocity.lean:122	Artin reciprocity:
+char_artinMap_principalIdele_eq_one_iff	char_reciprocityMap_principalIdele_eq_one_iff	lemma	Lib/ClassField/Global/ArtinReciprocity.lean:134	Sign law:
+BaseLevel.charpoly_mem_heckeAlgebra	BaseLevel.charpoly_mem_doubleCosetAlgebra	lemma	New/Patching/OnePrimeTie.lean:66	Let N_x(g) be a(g) times the Galois representation of x, for a character a with values in O.
+Lift.KummerChart.chart	Lift.RootTowerChart.chart	class	Lib/PadicHodge/WachKisin/KummerChartExists.lean:149	A Kummer chart:
+Lift.KummerChart.chart_isChartOf	Lift.RootTowerChart.chart_isChartOf	lemma	Lib/PadicHodge/WachKisin/KummerChartExists.lean:167	
+Filling.classCoord_conj_splitGram	Filling.classCoord_conj_splitPairingMatrix	lemma	New/Filling/NearTerms.lean:254	
+Filling.classCoord_gram	Filling.classCoord_pairingMatrix	lemma	New/Filling/BoxPartition.lean:102	
+PolyRep.cm_mulVec_weylEval	PolyRep.cm_mulVec_highestWeightRepEval	lemma	Lib/GLn/Branching/BranchingVector.lean:84	Over any commutative ring, the matrix of coordinates of the products of basis minor products for κ and κ' sends the evaluation vector ev_y for κ + κ' to the ten
+coe_gramSection	coe_pairingMatrixSection	lemma	New/RealPlace/GramSection.lean:55	For Z in the open set Ω (Z invertible, with last diagonal entry of Z⁻¹ of absolute value less than 1), the matrix underlying the section γ_Z ∈ G₁ equals the exp
+Filling.coe_weylElem_mul	Filling.coe_swapElem_mul	lemma	Lib/DiscreteSeries/Bruhat/BigCell.lean:536	
+PolyRep.coe_weylNormSq	PolyRep.coe_highestWeightRepNormSq	lemma	Lib/GLn/Branching/BranchingVector.lean:51	
+coe_weylRatio	coe_swapRatio	lemma	New/RealPlace/Size.lean:31	
+Lift.KummerChart.JumpLattice.coeff_mem_constantsModE	Lift.RootTowerChart.JumpLattice.coeff_mem_constantsModE	lemma	New/Lift/LongGap.lean:424	Let l > 0, s = w(s) + E·t(s) on S, w(s) ∈ Λ.
+Lift.KummerChart.Coeffs	Lift.RootTowerChart.Coeffs	structure	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:173	A coefficient ring for the Kummer chart k:
+Lift.KummerChart.Coeffs.commRing	Lift.RootTowerChart.Coeffs.commRing	structure	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:173	A coefficient ring for the Kummer chart k:
+Data.commute_heckeAlgebra_principalRep	Data.commute_doubleCosetAlgebra_principalRep	lemma	New/Selmer/FitTwists.lean:163	
+commute_weylElem	commute_swapElem	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:208	
+commute_weylOn	commute_swapOn	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:195	
+Lift.KummerChart.JumpLattice.comp_letterProj_mem_forms	Lift.RootTowerChart.JumpLattice.comp_letterProj_mem_forms	lemma	Lib/PadicHodge/WachGamma/Letters.lean:132	
+Lift.KummerChart.JumpLattice.Hom.comp_wittMap_mem_forms	Lift.RootTowerChart.JumpLattice.Hom.comp_wittMap_mem_forms	lemma	Lib/PadicHodge/WachGamma/Letters.lean:35	
+Data.compressedGramOp	Data.compressedPairingMatrixOp	def	New/Rows/LiftVolumeHeight.lean:26	The endomorphism z ↦ k·pr_L(gl(gl* z)) of the subspace L of V, where gl* is the adjoint of gl and pr_L the orthogonal projection to L.
+conj_gramForm	conj_pairingMatrixForm	lemma	Lib/GLn/SchurModule/SchurOrthogonality.lean:46	
+Lift.KummerChart.JumpLattice.conjForm	Lift.RootTowerChart.JumpLattice.conjForm	def	Lib/PadicHodge/WachGamma/Letters.lean:109	The conjugate of an A_inf-linear map μ:
+Lift.KummerChart.JumpLattice.conjForm_apply	Lift.RootTowerChart.JumpLattice.conjForm_apply	def	Lib/PadicHodge/WachGamma/Letters.lean:109	The conjugate of an A_inf-linear map μ:
+Lift.KummerChart.JumpLattice.conjForm_mem_forms	Lift.RootTowerChart.JumpLattice.conjForm_mem_forms	lemma	Lib/PadicHodge/WachGamma/GaloisOnFrames.lean:26	
+conjWeylMatrix	conjHighestWeightMatrix	abbrev	Lib/GLn/SchurModule/WeightRepBasic.lean:20	The matrix representation of the product over places of the unitary groups of the diagonal form of signs s:
+Lift.KummerChart.PairingSide.constantAt	Lift.RootTowerChart.PairingSide.constantAt	def	New/Lift/CokernelKillers.lean:54	For c in C and a letter i, the image of 1⊗c in W(C^♭)⊗C under the projector to the letter i.
+Lift.KummerChart.PairingSide.constantAt_mem_locLetterPart	Lift.RootTowerChart.PairingSide.constantAt_mem_locLetterPart	lemma	New/Lift/CokernelKillers.lean:97	
+Lift.KummerChart.JumpLattice.constantsModE	Lift.RootTowerChart.JumpLattice.constantsModE	def	New/Lift/LongGap.lean:415	The Z_p-module of x in `Lift.KummerChart.JumpLattice.locLetterPart` l i such that every gx − x, g in Γ', has at i the standard exponents of level l raised by A 
+continuous_artinMap	continuous_reciprocityMap	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:157	The global Artin map from the finite ideles of K to the abelianisation of Γ is continuous.
+AlgHeckeChar.continuous_avatar	AlgIdeleClassChar.continuous_avatar	lemma	Lib/ClassField/Global/Avatars.lean:253	
+continuous_gramDiscReal	continuous_pairingMatrixDiscReal	lemma	New/RealPlace/GramSectionBounds.lean:63	
+continuous_weylElem	continuous_swapElem	lemma	Lib/DiscreteSeries/Bruhat/BigCell.lean:327	
+Lift.KummerChart.JumpLattice.coordRetract	Lift.RootTowerChart.JumpLattice.coordRetract	def	New/Lift/ExponentLattices.lean:225	A chosen S-linear map A_inf·𝒩 → 𝒩 sending a·x to λ₀(a)·x for a in A_inf and x in 𝒩, where λ₀:
+Lift.KummerChart.JumpLattice.coordRetract_mem_withExponents	Lift.RootTowerChart.JumpLattice.coordRetract_mem_withExponents	lemma	New/Lift/HodgeExpansion.lean:127	
+Lift.KummerChart.JumpLattice.coordRetract_of_mem_kisinLoc	Lift.RootTowerChart.JumpLattice.coordRetract_of_mem_kisinLoc	lemma	New/Lift/ExponentLattices.lean:231	
+Lift.KummerChart.JumpLattice.coordRetract_sum	Lift.RootTowerChart.JumpLattice.coordRetract_sum	lemma	New/Lift/ExponentLattices.lean:227	
+Lift.KummerChart.coord₀_one	Lift.RootTowerChart.coord₀_one	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:73	
+Lift.KummerChart.cost	Lift.RootTowerChart.cost	def	New/Lift/ExponentLattices.lean:24	The cost of the step n at p_a = φ^a(E):
+Lift.KummerChart.JumpLattice.cost_le_of_isUnramified	Lift.RootTowerChart.JumpLattice.cost_le_of_isUnramified	lemma	New/Lift/HodgeExpansion.lean:30	
+Lift.KummerChart.JumpLattice.crysForms	Lift.RootTowerChart.JumpLattice.crysForms	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:233	The invariant functionals μ (`Lift.KummerChart.JumpLattice.forms`) whose restriction to 1 ⊗ L comes from a Z_p-linear map of L into the crystalline period ring 
+Lift.KummerChart.PairingSide.deepConstants	Lift.RootTowerChart.PairingSide.deepConstants	def	New/Lift/FewLowJumps.lean:20	The images in W(C^♭) ⊗ C of the x in `Lift.KummerChart.PairingSide.deepElements` i c that lie at the letter i with exponents t − u at E and −u at φ^a E, a ≥ 1.
+Lift.KummerChart.PairingSide.deepElements	Lift.RootTowerChart.PairingSide.deepElements	def	New/Lift/LongGap.lean:46	The Z_p-module of x in 𝒩 (`Lift.KummerChart.JumpLattice.kisinLoc`) of the extension that lie over a constant at i and are deep for o:
+IsPlaceOver.denseRange_localArtin	IsPlaceOver.denseRange_localReciprocity	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:124	For A lying over w, the local Artin map from K_w^× to the abelianised decomposition group of A has dense image.
+Data.det_compressedGramOp	Data.det_compressedPairingMatrixOp	lemma	New/Rows/LiftVolumeHeight.lean:35	`normDet(u)² · det(compressedGramOp k (range u) gl) = k^(dim range u) · normDet(gl* ∘ u)²`.
+Haar.det_eq_mul_of_block_triangular	InvariantMeasure.det_eq_mul_of_block_triangular	lemma	Lib/DiscreteSeries/Haar/LogDerivative.lean:46	Block triangular determinant:
+Filling.det_gram_linkMetric_ne_zero	Filling.det_pairingMatrix_linkMetric_ne_zero	lemma	New/Filling/BoxPartition.lean:115	
+Filling.det_submatrix_realFrameGram_ratToInf	Filling.det_submatrix_realFramePairingMatrix_ratToInf	lemma	New/Filling/Setup.lean:379	
+Lift.KummerChart.differentExp	Lift.RootTowerChart.differentExp	def	Lib/PadicHodge/WachKisin/KummerChartExists.lean:162	The number d = 0 if the index e of the chart is 1, and d = v_p(e) + 1 otherwise.
+Lift.KummerChart.JumpLattice.embJumps	Lift.RootTowerChart.JumpLattice.embJumps		Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:183	
+Lift.KummerChart.JumpLattice.embJumps_subset	Lift.RootTowerChart.JumpLattice.embJumps_subset		Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:187	
+Lift.KummerChart.JumpLattice.equivariant_iff_basisValues	Lift.RootTowerChart.JumpLattice.equivariant_iff_basisValues	lemma	Lib/PadicHodge/WachKisin/FrameTheorem.lean:31	
+PolyRep.eval_weylKernel_permArray	PolyRep.eval_highestWeightRepKernel_permArray	lemma	Lib/GLn/SchurModule/Hook.lean:59	
+QZChar.eventually_artinAt_eq_one	QZChar.eventually_reciprocityAt_eq_one	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:138	
+AlgHeckeChar.eventually_avatar_frob	AlgIdeleClassChar.eventually_avatar_frob	lemma	Lib/PadicHodge/Characters/LocalCharacters.lean:56	
+Lift.KummerChart.JumpLattice.exists_comb_of_jumpMultiplicity_le	Lift.RootTowerChart.JumpLattice.exists_comb_of_jumpMultiplicity_le	lemma	New/Lift/LongGap.lean:361	Unramified chart:
+exists_comp_artinMap	exists_comp_reciprocityMap	lemma	Lib/ClassField/Global/Avatars.lean:158	Existence theorem:
+exists_compact_gram_entry	exists_compact_pairingMatrix_entry	lemma	Lib/Adelic/Reduction/MahlerForms.lean:43	
+Lift.KummerChart.JumpLattice.exists_coordRetract	Lift.RootTowerChart.JumpLattice.exists_coordRetract	lemma	New/Lift/ExponentLattices.lean:216	
+Lift.KummerChart.exists_depth_step	Lift.RootTowerChart.exists_depth_step	lemma	New/Lift/ExponentLattices.lean:32	For n ≠ 0 there are g in Γ', a unit ω and υ, X in A_inf with g p_a = ω p_a, p_a ∣ gs − s for all s in S, zτX = ω^n − 1, and υX ≡ p^{cost(a,n)} modulo p_a = φ^a 
+Lift.KummerChart.exists_depth_step_zero	Lift.RootTowerChart.exists_depth_step_zero	lemma	New/Lift/ExponentLattices.lean:68	There are p^{d+3a} elements t_l of Γ', d = `Lift.KummerChart.differentExp`, such that φ^a(E) divides g(∑ t_l s) − ∑ t_l s in A_inf for all g in Γ' and s in S.
+Lift.KummerChart.exists_derivative_dvd_p_pow	Lift.RootTowerChart.exists_derivative_dvd_p_pow	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:129	For a Kummer chart there is a polynomial P over Λ with E dividing P(z) in S and θ(P'(z)) dividing p^d in the integers of C_p, where d = 0 if e = 1 and d = v_p(e
+exists_eq_mul_gramSection_mul	exists_eq_mul_pairingMatrixSection_mul	lemma	New/RealPlace/GramSection.lean:66	If γ ∈ G₁ has Z(γ) in Ω, then γ = u h γ_{Z(γ)} h' u' with u, u' in the frame-fixing unipotent group U⁰ and h, h' in the image of U(κ).
+exists_eq_smul_haar	exists_eq_smul_invariantMeasure	lemma	Lib/Adelic/QuotientMeasure/Unimodular.lean:205	On a second countable locally compact group with a Haar measure μ that is also right invariant, every s-finite right invariant measure ν is dμ for some d in [0,
+Lift.KummerChart.PairingSide.exists_extend_form	Lift.RootTowerChart.PairingSide.exists_extend_form	lemma	New/Lift/LongGap.lean:100	An invariant functional μ on Y with μ(1 ⊗ Y) in a B_dR^+-submodule W of B_dR extends to an invariant functional on the extension of C by Y that maps the A_inf-s
+exists_finite_gram	exists_finite_pairingMatrix	lemma	Lib/Adelic/Reduction/MahlerForms.lean:66	For compact K ⊂ GL_n(𝔸) there are finite F, compact C:
+exists_frame_gradedGram	exists_frame_gradedPairingMatrix	lemma	New/Seesaw/FramesForY.lean:29	Let N > 0 be an integer, φ:
+IsPlaceOver.exists_frob_inv_eq_localArtin	IsPlaceOver.exists_frob_inv_eq_localReciprocity	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:132	For A lying over w and a uniformiser x of K_w, the local Artin symbol of x is the class of s⁻¹ for some arithmetic Frobenius s in the decomposition group of A.
+IsLocalArtin.exists_frob_of_isUniformiser	IsLocalReciprocity.exists_frob_of_isUniformiser	lemma	Lib/ClassField/LocalDuality/RealPlaceSymbols.lean:155	
+Lift.KummerChart.JumpLattice.exists_functional_extend	Lift.RootTowerChart.JumpLattice.exists_functional_extend	lemma	Lib/PadicHodge/WachKisin/FrameTheorem.lean:18	
+Lift.KummerChart.PairingSide.exists_inclKer_eq_of_projTriv_eq_zero	Lift.RootTowerChart.PairingSide.exists_inclKer_eq_of_projTriv_eq_zero	lemma	New/Lift/LongGap.lean:127	Strictness:
+IsPlaceOver.exists_inertia_eq_localArtin	IsPlaceOver.exists_inertia_eq_localReciprocity	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:138	The local Artin map sends units into inertia:
+PolyRep.exists_int_branching_of_weylKernel	PolyRep.exists_int_branching_of_highestWeightRepKernel	lemma	Lib/GLn/Branching/Branching.lean:172	If c·K_{γ(·+1)}·K_{κ'} = `toPoly` η, η integral of type κ₀ (kernels `weylKernel` at the cyclic shift and at 1), some integer matrix B has BᵀG·ev₁ = coordinates 
+Lift.exists_kummer_chart	Lift.exists_rootTower_chart	lemma	Lib/PadicHodge/WachKisin/KummerChartExists.lean:173	If j(Γ) is open, there is a chart over Λ = W(F_{p^f}) with ef = [G_p :
+Lift.KummerChart.PairingSide.exists_lift_of_mem_liftIdeal	Lift.RootTowerChart.PairingSide.exists_lift_of_mem_liftIdeal	lemma	New/Lift/CokernelKillers.lean:116	If f in S lies in the ideal `Lift.KummerChart.PairingSide.liftIdeal` (modulus r, level l, letter i), there is t in S such that (f − rt)y lifts to φ^{l*}N of the
+IsPlaceOver.exists_localArtin_eq	IsPlaceOver.exists_localReciprocity_eq	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:145	For A lying over w, if s in the decomposition group acts on residues as the (N w)^n-th power, n ≥ 0, then its class is the local Artin symbol of some x ∈ K_w^× 
+IsPlaceOver.exists_localArtin_eq_tameGenerator	IsPlaceOver.exists_localReciprocity_eq_tameGenerator	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:263	For A above w, there is a unit u of K_w whose local Artin image is the class of the chosen tame generator of inertia and whose residue generates the multiplicat
+exists_localNorm_of_abelianLift_artinAt	exists_localNorm_of_abelianLift_reciprocityAt	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:210	Let L be the field cut out by the character χ, w a finite place of L above v.
+Lift.KummerChart.PairingSide.exists_reaches_deep	Lift.RootTowerChart.PairingSide.exists_reaches_deep	lemma	New/Lift/LongGap.lean:160	For a finite set I of steps (a, n) there is an additive map A on 𝒩, of cost the sum of v_p(n) + d + 3a (`cost`, d = `differentExp`) over I, raising depth c to d
+Lift.KummerChart.JumpLattice.exists_reaches_depth_succ	Lift.RootTowerChart.JumpLattice.exists_reaches_depth_succ	lemma	New/Lift/HodgeExpansion.lean:54	For all a, n there are t_1, …, t_m in Γ' and υ in A_inf such that, for x in 𝒩 and forms μ, if μ(φ^{−a}x) is in K' modulo t^n, then μφ^{−a} of p^c x + υΣ(t_l − 1
+Lift.KummerChart.PairingSide.exists_relLength_deepConstants_le	Lift.RootTowerChart.PairingSide.exists_relLength_deepConstants_le	lemma	New/Lift/FewLowJumps.lean:101	Unramified chart, p ≥ 5, jumps in the windows, p away from 0 and ±b_i:
+Lift.KummerChart.PairingSide.exists_scaledCupBounds_few_low_jumps	Lift.RootTowerChart.PairingSide.exists_scaledCupBounds_few_low_jumps	lemma	New/Lift/FewLowJumps.lean:148	Few low jumps (unramified chart, p ≥ 5, window and gap hypotheses;
+PolyRep.exists_smul_weylKernel_mul_eq_toPoly	PolyRep.exists_smul_highestWeightRepKernel_mul_eq_toPoly	lemma	Lib/GLn/Branching/BranchingVector.lean:162	Let κ₀(h) = κ'(h)+γ(h) for 0<h<|n_τ|, κ'(i) = 0 for i<q, and f number the rows with `rowPos` ≤ f+1.
+Lift.KummerChart.exists_smul_z	Lift.RootTowerChart.exists_smul_z		Lib/PadicHodge/WachKisin/KummerChartExists.lean:154	
+Lift.KummerChart.JumpLattice.exists_span_formsOfType_mod_pred	Lift.RootTowerChart.JumpLattice.exists_span_formsOfType_mod_pred	lemma	Lib/PadicHodge/WachGamma/Letters.lean:152	Let O be a domain and L potentially crystalline.
+exists_twist_algHeckeChar	exists_twist_algIdeleClassChar	lemma	Lib/GaloisRep/Division/MultiplicityFreeSum.lean:145	Twisting by an algebraic Hecke character ω of E of type n:
+Lift.KummerChart.PairingSide.exists_z_pow_mem_liftIdeal	Lift.RootTowerChart.PairingSide.exists_z_pow_mem_liftIdeal	lemma	New/Lift/CokernelKillers.lean:174	If all allowed jumps are ≤ n, then for each κ some power z^a with (p − 1)a ≤ e(n + κ) lies, at every letter, in the level-zero ideal `Lift.KummerChart.PairingSi
+PolyRep.ext_schur_weylEval	PolyRep.ext_schur_highestWeightRepEval	lemma	Lib/GLn/Branching/Branching.lean:30	Over a field K of characteristic zero, two linear maps on coordinate vectors of weight κ that agree on all S_κ(g)ev, g in ∏_τ GL(n_τ,K), with ev the evaluation 
+PolyRep.ext_weylEval	PolyRep.ext_highestWeightRepEval	lemma	Lib/GLn/SchurModule/Gram.lean:32	Over an infinite domain R, two linear maps L, L' from coordinate vectors of weight κ to a free module are equal if D(y)L(ev_y) = D(y)L'(ev_y) for all arrays y, 
+Lift.KummerChart.PairingSide.extLattice	Lift.RootTowerChart.PairingSide.extLattice	abbrev	New/Lift/CupProductBound.lean:24	For a side S, the lattice datum formed by the extension of the trivial lattice C by Y given by the cocycles of S, with ζ and the jump sets of S.
+Lift.KummerChart.few_low_jumps	Lift.RootTowerChart.few_low_jumps	lemma	New/Lift/ExponentTheorems.lean:66	Unramified chart, p ≥ 5, L crystalline, U and U' in opposite windows, size and gap conditions.
+HeckeChar.finPart	IdeleClassChar.finPart	def	Lib/ClassField/HeckeCharacter/CharacterDefs.lean:34	The homomorphism sending a unitary Hecke character of E to its restriction to the finite ideles, with values in ℂ^×.
+Lift.KummerChart.JumpLattice.finrank_wittFq	Lift.RootTowerChart.JumpLattice.finrank_wittFq	lemma	Lib/PadicHodge/WachGamma/Letters.lean:86	
+Lift.KummerChart.fixes	Lift.RootTowerChart.fixes		Lib/PadicHodge/WachKisin/KummerChartExists.lean:150	
+floorWeyl	floorSwap	def	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:58	The Weyl element w_l(c):
+floorWeyl_mem_floorGroup	floorSwap_mem_floorGroup	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:193	
+Lift.KummerChart.JumpLattice.form_gal_smul	Lift.RootTowerChart.JumpLattice.form_gal_smul	lemma	Lib/PadicHodge/WachGamma/Letters.lean:112	
+Lift.KummerChart.JumpLattice.forms	Lift.RootTowerChart.JumpLattice.forms	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:216	The set of A_inf-linear maps μ:
+Lift.KummerChart.JumpLattice.formsOfType	Lift.RootTowerChart.JumpLattice.formsOfType	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:282	The A_inf-linear μ:
+Lift.KummerChart.JumpLattice.formsOfType_subset_pred_of_notMem	Lift.RootTowerChart.JumpLattice.formsOfType_subset_pred_of_notMem	lemma	Lib/PadicHodge/WachGamma/Letters.lean:180	If n is not in the set U_i of allowed jumps, every invariant form with pole order at most n on the part of L at the letter i has pole order at most n − 1 there.
+Lift.KummerChart.JumpLattice.fracSpan	Lift.RootTowerChart.JumpLattice.fracSpan	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:290	The x in W(C^♭) ⊗ L that some non-zero element of A_inf multiplies into the A_inf-span of 1 ⊗ L.
+Lift.KummerChart.JumpLattice.frame_theorem	Lift.RootTowerChart.JumpLattice.frame_theorem	lemma	Lib/PadicHodge/WachKisin/FrameTheorem.lean:52	Frame theorem, h the least bound of |jumps|:
+frameCols_gram_sectionMatrix	frameCols_pairingMatrix_sectionMatrix	lemma	New/RealPlace/GramSection.lean:20	
+Filling.frameDisc_frameGram_besselU_mul	Filling.frameDisc_framePairingMatrix_besselU_mul	lemma	New/Filling/StableCells.lean:57	
+Filling.frameDisc_weylElem_mul	Filling.frameDisc_swapElem_mul	lemma	New/Filling/StableCells.lean:87	For σ in the unitary group of the middle space, t = h(z, σz) and d the product of the first ϱ units of p, `frameDisc` N of Z(w_p σ) is d d̄ (t t̄ − N²);
+Shape.Form.frameGram	Shape.Form.framePairingMatrix	def	Lib/General/LinearAlgebra/ExtendColumns.lean:150	For a square matrix γ on the whole space with Gram matrix J, the submatrix of Jγ on the frame indices:
+frameGram_diag_mul	framePairingMatrix_diag_mul	lemma	New/RealPlace/LocalTheorem.lean:92	For b ≤ ϱ, the diagonal entry h(f_{b+1}, x f_{b+1}) of Z(x) is unchanged when x is multiplied on the left or on the right by an element t of Q_{b+1} ∩ H_b.
+frameGram_eq_form_orbitPoint	framePairingMatrix_eq_form_orbitPoint	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:219	Let the form h with Gram matrix `T.splitGram` be hermitian and invertible.
+Filling.frameGram_eq_frameImage	Filling.framePairingMatrix_eq_frameImage	lemma	Lib/DiscreteSeries/Bruhat/EichlerMaps.lean:44	
+frameGram_floorWeyl	framePairingMatrix_floorSwap	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:223	
+Filling.frameGram_inv	Filling.framePairingMatrix_inv	lemma	Lib/DiscreteSeries/Bruhat/EichlerMaps.lean:47	
+frameGram_inv_mul_mul	framePairingMatrix_inv_mul_mul	lemma	Lib/Adelic/Witt/FrameAction.lean:184	
+Filling.frameGram_termPosition	Filling.framePairingMatrix_termPosition	lemma	New/Filling/NearTerms.lean:261	
+Filling.frameGram_weylElem_mul	Filling.framePairingMatrix_swapElem_mul	lemma	Lib/DiscreteSeries/Bruhat/BigCell.lean:540	
+Lift.KummerChart.frobE_dvd_phi_pow_tau	Lift.RootTowerChart.frobE_dvd_phi_pow_tau	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:153	
+Lift.KummerChart.frobE_eq	Lift.RootTowerChart.frobE_eq	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:107	
+Lift.KummerChart.frobE_ne_zero	Lift.RootTowerChart.frobE_ne_zero	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:125	
+Lift.KummerChart.JumpLattice.frobE_smul_mem_kisinLocAinf_iff	Lift.RootTowerChart.JumpLattice.frobE_smul_mem_kisinLocAinf_iff	lemma	New/Lift/ExponentLattices.lean:101	
+Lift.KummerChart.frobE_zpow_mem_hodgeFil	Lift.RootTowerChart.frobE_zpow_mem_hodgeFil	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:57	For every a ≥ 0 and every integer m, the m-th power of the image of φ^a(E) under φ^{−a} followed by A_inf → B_dR lies in t^m B_dR^+.
+Lift.KummerChart.frobEUnit	Lift.RootTowerChart.frobEUnit	def	Lib/PadicHodge/WachKisin/KummerChart.lean:114	The image in W(C^♭) of the element φ^a(E) of A_inf attached to the Kummer chart, as a unit;
+Lift.KummerChart.JumpLattice.frobEUnit_pow_smul	Lift.RootTowerChart.JumpLattice.frobEUnit_pow_smul	lemma	Lib/PadicHodge/WachGamma/Letters.lean:83	
+Lift.KummerChart.JumpLattice.frobEUnit_smul	Lift.RootTowerChart.JumpLattice.frobEUnit_smul	lemma	Lib/PadicHodge/WachGamma/Letters.lean:92	
+Lift.KummerChart.JumpLattice.frobEUnit_zpow_mem_withExponents	Lift.RootTowerChart.JumpLattice.frobEUnit_zpow_mem_withExponents	lemma	New/Lift/ExponentLattices.lean:155	If x has exponents c at the letter i (`Lift.KummerChart.JumpLattice.withExponents`), then (φ^b E)^m·x, m an integer, has any exponents c' with c'(a,u) ≤ c(a,u) 
+Lift.KummerChart.JumpLattice.frobEUnit_zpow_smul_mem_kisinLoc	Lift.RootTowerChart.JumpLattice.frobEUnit_zpow_smul_mem_kisinLoc	lemma	New/Lift/ExponentLattices.lean:104	
+Lift.KummerChart.JumpLattice.frobExponent	Lift.RootTowerChart.JumpLattice.frobExponent	abbrev	New/Lift/HodgeExpansion.lean:96	The family of exponents c shifted by l levels:
+Lift.KummerChart.JumpLattice.frobGroup_smul_smul	Lift.RootTowerChart.JumpLattice.frobGroup_smul_smul	lemma	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:218	
+Lift.KummerChart.JumpLattice.frobKisinAinf	Lift.RootTowerChart.JumpLattice.frobKisinAinf	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:247	The A_inf-submodule φ^l(M) of W(C^♭) ⊗ L:
+Lift.KummerChart.JumpLattice.frobKisinAinf_zero	Lift.RootTowerChart.JumpLattice.frobKisinAinf_zero	lemma	Lib/PadicHodge/WachGamma/Letters.lean:82	
+Lift.KummerChart.JumpLattice.Functional	Lift.RootTowerChart.JumpLattice.Functional	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:212	The type of A_inf-linear maps from W(C^♭) ⊗ L to B_dR.
+Lift.KummerChart.JumpLattice.gal_smul_letterProj	Lift.RootTowerChart.JumpLattice.gal_smul_letterProj	lemma	Lib/PadicHodge/WachGamma/Letters.lean:61	
+Lift.KummerChart.JumpLattice.gal_smul_mem_kisinLocAinf	Lift.RootTowerChart.JumpLattice.gal_smul_mem_kisinLocAinf	lemma	New/Lift/ExponentLattices.lean:116	
+Lift.KummerChart.JumpLattice.gal_smul_mem_letterPart	Lift.RootTowerChart.JumpLattice.gal_smul_mem_letterPart	lemma	Lib/PadicHodge/WachGamma/Letters.lean:75	
+Lift.KummerChart.galMonoid	Lift.RootTowerChart.galMonoid	def	Lib/PadicHodge/WachKisin/KummerChart.lean:102	The submonoid of ℤ × Γ consisting of the elements (0, g) with g in the subgroup Γ' of the Kummer chart.
+Lift.KummerChart.JumpLattice.galMonoid_smul_localFieldOf	Lift.RootTowerChart.JumpLattice.galMonoid_smul_localFieldOf	lemma	New/Lift/HodgeExpansion.lean:48	
+Lift.KummerChart.galMonoid_smul_mem_hodgeFil	Lift.RootTowerChart.galMonoid_smul_mem_hodgeFil	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:41	
+gradedGram	gradedPairingMatrix	def	Lib/Weil/Periods/DegreeAndUnipotent.lean:22	The Gram matrix of X plus a string of length s:
+Space.gram_at_point_eq_map	Space.pairingMatrix_at_point_eq_map	lemma	Lib/Weil/MixedModel/ZeroTerm.lean:48	
+Filling.gram_basisScaleGL	Filling.pairingMatrix_basisScaleGL	lemma	New/Filling/Setup.lean:187	
+gram_besselLatticeBasis	pairingMatrix_besselLatticeBasis	lemma	New/Filling/EichlerFlag.lean:45	
+Filling.gram_classCoordX₀	Filling.pairingMatrix_classCoordX₀	lemma	New/Filling/BoxPartition.lean:98	
+Grading.gram_eq	Grading.pairingMatrix_eq		Lib/Weil/Periods/DegreeAndUnipotent.lean:34	
+HyperbolicBasis.gram_eq	HyperbolicBasis.pairingMatrix_eq		Lib/DiscreteSeries/Bruhat/BigCell.lean:238	
+PolyRep.MixedCartanEmbedding.gram_eq	PolyRep.MixedCartanEmbedding.pairingMatrix_eq		Lib/GLn/Dual/MixedCartan.lean:23	
+SignFrame.gram_eq	SignFrame.pairingMatrix_eq	class	Lib/General/LinearAlgebra/FramedCoefficient.lean:117	A frame for the complex matrix J with signs ε:
+Space.Splitting.gram_eq_hypSum	Space.Splitting.pairingMatrix_eq_hypSum	lemma	Lib/Weil/MixedModel/ZeroTerm.lean:198	
+HyperbolicBasis.gram_floorBasis	HyperbolicBasis.pairingMatrix_floorBasis	lemma	Lib/DiscreteSeries/Bruhat/BigCell.lean:274	
+Space.Splitting.gram_frameAt	Space.Splitting.pairingMatrix_frameAt	lemma	Lib/Weil/MixedModel/ZeroTerm.lean:262	
+Space.Splitting.gram_ii	Space.Splitting.pairingMatrix_ii		Lib/Weil/MixedModel/ZeroTerm.lean:63	
+Space.Splitting.gram_ik	Space.Splitting.pairingMatrix_ik		Lib/Weil/MixedModel/ZeroTerm.lean:64	
+Space.Splitting.gram_il	Space.Splitting.pairingMatrix_il		Lib/Weil/MixedModel/ZeroTerm.lean:65	
+GradeZeroPart.gram_incl	GradeZeroPart.pairingMatrix_incl		New/Seesaw/EdgePair.lean:95	
+gram_inclMatrix	pairingMatrix_inclMatrix	lemma	Lib/DiscreteSeries/Bruhat/BigCell.lean:255	
+gram_inv_of_gram_eq	pairingMatrix_inv_of_pairingMatrix_eq	lemma	Lib/General/Groups/ValuationPair.lean:183	
+U.gram_invariant	U.pairingMatrix_invariant	lemma	Lib/General/Groups/ValuationPair.lean:211	
+Space.Splitting.gram_ki	Space.Splitting.pairingMatrix_ki	lemma	Lib/Weil/MixedModel/ZeroTerm.lean:101	
+Space.Splitting.gram_kk	Space.Splitting.pairingMatrix_kk		Lib/Weil/MixedModel/ZeroTerm.lean:60	
+Space.Splitting.gram_kl	Space.Splitting.pairingMatrix_kl	lemma	Lib/Weil/MixedModel/ZeroTerm.lean:99	
+Space.Splitting.gram_li	Space.Splitting.pairingMatrix_li	lemma	Lib/Weil/MixedModel/ZeroTerm.lean:107	
+Filling.gram_linkForm_eq_zero_of_le_link	Filling.pairingMatrix_linkForm_eq_zero_of_le_link	lemma	New/Filling/BoxPartition.lean:110	
+Filling.gram_linkMatrix_mul	Filling.pairingMatrix_linkMatrix_mul	lemma	New/Filling/BoxPartition.lean:125	
+Space.Splitting.gram_lk	Space.Splitting.pairingMatrix_lk		Lib/Weil/MixedModel/ZeroTerm.lean:62	
+Space.Splitting.gram_ll	Space.Splitting.pairingMatrix_ll		Lib/Weil/MixedModel/ZeroTerm.lean:61	
+gram_map_real	pairingMatrix_map_real	lemma	Lib/ClassField/HeckeCharacter/LineParabolic.lean:171	
+Size.gram_mem_ofSize	Size.pairingMatrix_mem_ofSize		New/RealPlace/Size.lean:22	
+gram_mkAdelicGL	pairingMatrix_mkAdelicGL	lemma	Lib/Adelic/Witt/SpaceOperations.lean:165	
+gram_mul	pairingMatrix_mul	lemma	Lib/General/Groups/ValuationPair.lean:177	
+gram_mul_of_gram_eq	pairingMatrix_mul_of_pairingMatrix_eq	lemma	Lib/General/Groups/ValuationPair.lean:180	
+Space.gram_point	Space.pairingMatrix_point		Lib/Adelic/Unitary/SpaceDefs.lean:271	
+Grading.IsAdaptedAt.gram_string_entry	Grading.IsAdaptedAt.pairingMatrix_string_entry	lemma	New/Seesaw/EqualLinesOrbit.lean:54	
+Space.gram_xFin	Space.pairingMatrix_xFin	lemma	Lib/Weil/Periods/FiniteBesselGroup.lean:136	For a hermitian space (J, x), the finite part x_f of x satisfies x_fᴴ J x_f = 1 over the finite adeles.
+gramDiscReal	pairingMatrixDiscReal	def	New/Filling/BesselSystem.lean:40	For a (ϱ+1)×(ϱ+1) complex matrix Z, the real number 𝗀(Z) = |det Z|² − |D_ϱ|², D_ϱ the leading principal minor of order ϱ.
+gramDiscReal_eq	pairingMatrixDiscReal_eq	lemma	New/RealPlace/GramSectionBounds.lean:57	
+Filling.gramDiscReal_realFrameGram_ratToInf	Filling.pairingMatrixDiscReal_realFramePairingMatrix_ratToInf	lemma	New/Filling/NearTerms.lean:232	
+AuxPair.gramFactor	AuxPair.pairingMatrixFactor	def	New/Exchange/CharacterLiftNorm.lean:78	The number [K₀ :
+gramForm	pairingMatrixForm	def	Lib/GLn/SchurModule/WeightRepBasic.lean:47	The sesquilinear form (ξ,η) ↦ ξ* G η on complex coordinate vectors of weight κ, conjugate linear in ξ, with G the integer Gram matrix.
+gramForm_apply	pairingMatrixForm_apply	lemma	Lib/GLn/SchurModule/WeightRepBasic.lean:50	
+gramForm_conjWeylRep	pairingMatrixForm_conjWeylRep	lemma	Lib/GLn/SchurModule/WeightRepBasic.lean:110	The Gram pairing on coordinate vectors of weight κ is invariant under the product of the compact groups U(n), acting in weight (κ, e).
+IsHCParam.gramForm_conjWeylRep_eq_dsCoeff	IsHCParam.pairingMatrixForm_conjWeylRep_eq_dsCoeff	lemma	Lib/Adelic/CuspForms/WeightParameter.lean:61	If l is twice the Harish-Chandra parameter of (κ, e), the matrix coefficient ⟨v⁺, ρ(x)v⁺⟩ of ρ = `conjWeylRep` on the product of compact groups U(n), at v⁺ = `h
+gramForm_highestVector_self	pairingMatrixForm_highestVector_self	lemma	Lib/GLn/SchurModule/SchurOrthogonality.lean:103	If each l_w is injective, the vector v⁺ = `highestVector` κ l is a unit vector for the Gram form of weight κ:
+gramForm_map_weightRep	pairingMatrixForm_map_weightRep	lemma	Lib/GLn/SchurModule/WeightRepBasic.lean:119	
+gramForm_mem_embValRing	pairingMatrixForm_mem_embValRing	lemma	Lib/Adelic/CuspForms/LevelForms.lean:175	If u has gauge at most 1 for Weyl's lattice at g under j∘conj, and v has gauge at most 1 under j, then the Gram pairing u*Gv is integral with respect to j:
+gramSection	pairingMatrixSection	def	New/RealPlace/GramSection.lean:25	The section γ_Z:
+gramSection_eventuallyEq	pairingMatrixSection_eventuallyEq	lemma	New/RealPlace/GramSection.lean:57	
+Place.haar	Place.invariantMeasure		Lib/General/Measure/Place.lean:22	
+haarK	invariantMeasureK	def	Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean:59	The Haar measure of total mass one on the compact group K=U(diag ε)∩U(n).
+RealPlaceSizes.haarRatio	RealPlaceSizes.invariantMeasureRatio	def	New/RealPlace/ComplexGauge.lean:43	A chosen constant λ in [0, ∞] such that the measure 𝖬 of the level at ℂ is λ times the Haar measure of G₁.
+RealPlaceSizes.haarRatio_spec	RealPlaceSizes.invariantMeasureRatio_spec	lemma	New/RealPlace/ComplexGauge.lean:48	For the level at ℂ, λ = `RealPlaceSizes.haarRatio` has 0 < λ < ∞, 𝖬 = λ·dy, ∫ f d(θ_n ∗ ⋯ ∗ θ₀) = λ∫_{𝖴\G₁} f for measurable left 𝖴-invariant f ≥ 0, and λ·vol U
+haarU	invariantMeasureU	def	Lib/DiscreteSeries/Haar/CompactDualMeasure.lean:47	The image under Cayley's chart of Lebesgue measure with density `cayleyDensity` divided by vol U(n), on the y with det(`cayleyDenom` J y) ≠ 0;
+Lift.KummerChart.PairingSide.HasDeepPoint	Lift.RootTowerChart.PairingSide.HasDeepPoint	def	New/Lift/LongGap.lean:70	Condition on S at letter i:
+hasTriangleCost_tateTwist	hasTriangleCost_cyclotomicTwist	lemma	New/Selmer/TateTwistSteps.lean:28	Assume `IsPrimeTriangle`.
+BaseLevel.heckeAlgebra	BaseLevel.doubleCosetAlgebra	def	Lib/LocalGL/TaylorWiles/HeckeAlgebra.lean:67	The Hecke algebra:
+Data.heckeAlgebra	Data.doubleCosetAlgebra	def	New/Selmer/FitTwists.lean:119	The Hecke algebra away from g:
+heckeAlgebra	doubleCosetAlgebra	def	Lib/Shimura/IntegralModel/NeatLevel.lean:147	The Hecke algebra:
+HeckeChar	IdeleClassChar	abbrev	Lib/ClassField/HeckeCharacter/CharacterDefs.lean:23	The group of unitary Hecke characters of E:
+heckeAlgebra.heckeCosetFn_conj	doubleCosetAlgebra.heckeCosetFn_conj	lemma	Lib/Shimura/Transfer/MarkedPairs.lean:47	
+Lift.KummerChart.JumpLattice.Hom	Lift.RootTowerChart.JumpLattice.Hom	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:258	A Γ-equivariant O-linear map L → L' between lattices with the same element ζ.
+hyperbolicGram	hyperbolicPairingMatrix	abbrev	Lib/General/LinearAlgebra/ExtendColumns.lean:82	The Gram matrix of hyperbolic planes indexed by σ plus the form T:
+Lift.KummerChart.JumpLattice.improvedExponent	Lift.RootTowerChart.JumpLattice.improvedExponent	abbrev	New/Lift/HodgeExpansion.lean:35	The exponents hi(a, u) where lo(a, u) > 0 and min(hi(a, u), 0) elsewhere;
+Lift.KummerChart.JumpLattice.inClass	Lift.RootTowerChart.JumpLattice.inClass		Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:185	
+Lift.KummerChart.PairingSide.inclKer	Lift.RootTowerChart.PairingSide.inclKer	abbrev	New/Lift/LongGap.lean:38	The inclusion of Y into the extension of C by Y, as an equivariant map of lattice data.
+inclMatrix_gram_eq_one	inclMatrix_pairingMatrix_eq_one	lemma	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:155	
+inclMatrix_gram_eq_zero	inclMatrix_pairingMatrix_eq_zero	lemma	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:152	
+inclMatrix_gram_mul_eq_self	inclMatrix_pairingMatrix_mul_eq_self	lemma	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:165	
+inclMatrix_gram_mul_eq_zero	inclMatrix_pairingMatrix_mul_eq_zero	lemma	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:162	
+Lift.KummerChart.index_coprime	Lift.RootTowerChart.index_coprime		Lib/PadicHodge/WachKisin/KummerChartExists.lean:150	
+index_ker_char_artinMap	index_ker_char_reciprocityMap	lemma	Lib/ClassField/Global/NormTheorems.lean:56	
+Lift.KummerChart.JumpLattice.inr_smul	Lift.RootTowerChart.JumpLattice.inr_smul	lemma	Lib/PadicHodge/WachGamma/Letters.lean:106	
+Lift.KummerChart.instCoeSortCoeffsType	Lift.RootTowerChart.instCoeSortCoeffsType	instance	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:178	
+Lift.KummerChart.instFintypeLetter	Lift.RootTowerChart.instFintypeLetter	instance	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:156	
+Lift.KummerChart.instInvertiblePadicIntCastCardLetter	Lift.RootTowerChart.instInvertiblePadicIntCastCardLetter	instance	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:158	
+instIsHermUnitBesselIndexSplitGramOfMiddleIndex	instIsHermUnitBesselIndexSplitPairingMatrixOfMiddleIndex	instance	Lib/Adelic/Poincare/BesselSubgroup.lean:23	
+Grading.instIsMulRightInvariantSubtypeGMemSubgroupBesselGroupHaar	Grading.instIsMulRightInvariantSubtypeGMemSubgroupBesselGroupInvariantMeasure	instance	Lib/Weil/Periods/BesselIntegral.lean:98	
+instIsProbabilityMeasureSubtypeGeneralLinearGroupComplexMemSubgroupUSignMatrixMaxCompactUHaarK	instIsProbabilityMeasureSubtypeGeneralLinearGroupComplexMemSubgroupUSignMatrixMaxCompactUInvariantMeasureK	instance	Lib/General/LinearAlgebra/ExpSurjective.lean:172	
+instIsProbabilityMeasureSubtypeUnitsMatrixSumFinϱMiddleIndexComplexMemSubgroupGeneralLinearGroupBesselIndexGMiddleGramOfNatMapκUEmbedHVolume	instIsProbabilityMeasureSubtypeUnitsMatrixSumFinϱMiddleIndexComplexMemSubgroupGeneralLinearGroupBesselIndexGMiddlePairingMatrixOfNatMapκUEmbedHVolume	instance	Lib/DiscreteSeries/Bruhat/ComplexPlace.lean:157	
+Lift.KummerChart.JumpLattice.instIsTorsionFreeAinfAmbient	Lift.RootTowerChart.JumpLattice.instIsTorsionFreeAinfAmbient	instance	Lib/PadicHodge/WachKisin/FrameTheorem.lean:44	
+Lift.KummerChart.JumpLattice.instModulePadicIntSubmoduleElemSubtypeAinfMemSubalgebraWittFqFSAmbientKisinLoc_new	Lift.RootTowerChart.JumpLattice.instModulePadicIntSubmoduleElemSubtypeAinfMemSubalgebraWittFqFSAmbientKisinLoc_new	instance	New/Lift/HodgeExpansion.lean:19	
+Lift.KummerChart.instMulSemiringActionSubtypeFrobGroupMemSubmonoidGalMonoidBdR	Lift.RootTowerChart.instMulSemiringActionSubtypeFrobGroupMemSubmonoidGalMonoidBdR	instance	Lib/PadicHodge/WachKisin/DeRhamValues.lean:33	
+Lift.KummerChart.instOverGpSubtypeGMemSubgroupΓ'	Lift.RootTowerChart.instOverGpSubtypeGMemSubgroupΓ'	instance	Lib/PadicHodge/WachKisin/KummerChart.lean:146	`Γ'` is a group over `G_p`.
+instSFiniteSubtypeGeneralLinearGroupBesselIndexMemSubgroupUSplitGramHeisenbergMeasure	instSFiniteSubtypeGeneralLinearGroupBesselIndexMemSubgroupUSplitPairingMatrixHeisenbergMeasure	instance	Lib/DiscreteSeries/Bruhat/BigCell.lean:316	
+Lift.KummerChart.instSMulDistribClassSubtypeFrobGroupMemSubmonoidGalMonoidAinfBdR	Lift.RootTowerChart.instSMulDistribClassSubtypeFrobGroupMemSubmonoidGalMonoidAinfBdR	instance	Lib/PadicHodge/WachKisin/DeRhamValues.lean:36	
+integral_haar_eq_integral_openOrbit	integral_invariantMeasure_eq_integral_openOrbit	lemma	Lib/DiscreteSeries/Character/SectorBound.lean:93	Let o be injective, F continuous on GL_n(ℂ) with F(yb) = |∏ b_ii^{r_i}|²F(y) for o-triangular b, r_i = #{j :
+Lift.KummerChart.JumpLattice.invariantsMod	Lift.RootTowerChart.JumpLattice.invariantsMod	def	New/Lift/HodgeExpansion.lean:27	The Z_p-module of the x in W(C^♭) ⊗ L that are invariant modulo Q:
+invAvatar_eq_of_artinMap_eq	invAvatar_eq_of_reciprocityMap_eq	lemma	New/Selmer/ValueFamilies.lean:91	
+Lift.KummerChart.isChartOf	Lift.RootTowerChart.isChartOf		Lib/PadicHodge/WachKisin/KummerChartExists.lean:152	
+BaseLevel.isClosed_heckeAlgebra	BaseLevel.isClosed_doubleCosetAlgebra	lemma	Lib/LocalGL/TaylorWiles/HeckeAlgebra.lean:74	The Hecke algebra is closed in the space of Q̄_ℓ-valued functions on systems.
+HeckeChar.isHeckeOfType_finPart	IdeleClassChar.isHeckeOfType_finPart	lemma	Lib/ClassField/HeckeL/AutCharLFunction.lean:40	If the unitary Hecke character χ is z ↦ ∏_w (z_w/|z_w|)^{n_w} at infinity, its finite part has type n:
+IsLocalArtin	IsLocalReciprocity	def	Lib/ClassField/Places/LocalDefs.lean:82	The homomorphism f :
+IsPlaceOver.isLocalArtin_localArtin	IsPlaceOver.isLocalReciprocity_localReciprocity	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:50	For A over w and an embedding of Ω in ℚ̄_p inducing A, f = `localArtin` satisfies χ(f x) = −inv(χ, x):
+isProbabilityMeasure_haarU	isProbabilityMeasure_invariantMeasureU	instance	Lib/DiscreteSeries/Haar/HaarMass.lean:18	U(n) has mass 1 (the Cayley density has integral `volU n`):
+Lift.KummerChart.PairingSide.SidePairing.isSafe_of_exponents	Lift.RootTowerChart.PairingSide.SidePairing.isSafe_of_exponents	lemma	New/Lift/LongGap.lean:239	For paired sides let w, y lie over 0 with exponents o, o' at i, and let the third side have at σ^{−l}i a point over p^κ with antitone exponents o₂.
+Lift.KummerChart.PairingSide.SidePairing.isSafe_smul_sub	Lift.RootTowerChart.PairingSide.SidePairing.isSafe_smul_sub	lemma	New/Lift/LongGap.lean:260	Under the hypotheses of `Lift.KummerChart.PairingSide.SidePairing.isSafe_of_exponents` on the point of the third side, on y and on o, o':
+Lift.KummerChart.PairingSide.isSafe_sum	Lift.RootTowerChart.PairingSide.isSafe_sum	lemma	New/Lift/LongGap.lean:86	
+Lift.KummerChart.IsUnramified	Lift.RootTowerChart.IsUnramified	def	Lib/PadicHodge/WachKisin/KummerChartExists.lean:165	The Kummer chart is unramified:
+Filling.Fits.J_eq_ratGram	Filling.Fits.J_eq_ratPairingMatrix	lemma	New/Filling/PoincareSeries.lean:45	
+Grading.J_inv_eq_gradedGram	Grading.J_inv_eq_gradedPairingMatrix	lemma	Lib/Weil/Periods/FiniteBesselGroup.lean:85	
+Lift.KummerChart.JumpLattice.jumpBound	Lift.RootTowerChart.JumpLattice.jumpBound	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:294	The least natural number a such that all Hodge–Tate jumps of L, as a Z_p-representation of Γ', lie in [−a, a];
+Lift.KummerChart.JumpLattice	Lift.RootTowerChart.JumpLattice	structure	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:182	A lattice Y, crystalline over Γ', with finite sets U_i of integers containing its jumps at every embedding γ of O with γ(ζ) = θ(ω(i)), for each letter i.
+Lift.KummerChart.JumpLattice.jumpMultiplicity	Lift.RootTowerChart.JumpLattice.jumpMultiplicity	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:286	The total multiplicity of the Hodge–Tate jump u of L over all embeddings γ of O in ℂ_p above the letter i, that is, with γ(ζ) = θ(ω(i)).
+Lift.KummerChart.PairingSide.kerLattice	Lift.RootTowerChart.PairingSide.kerLattice	structure	New/Lift/CupProductBound.lean:17	One side of a pairing:
+Lift.KummerChart.PairingSide.kerWithExponents	Lift.RootTowerChart.PairingSide.kerWithExponents	def	New/Lift/LongGap.lean:50	The A_inf-submodule of elements of W(C^♭) ⊗ Ỹ, Ỹ the extension of S, with exponents o at the letter i (`Lift.KummerChart.JumpLattice.withExponents`) that map to
+Lift.KummerChart.PairingSide.kerWithExponents_le_deepElements	Lift.RootTowerChart.PairingSide.kerWithExponents_le_deepElements	lemma	New/Lift/LongGap.lean:121	
+Lift.KummerChart.PairingSide.KillsCokernel	Lift.RootTowerChart.PairingSide.KillsCokernel	def	New/Lift/CokernelKillers.lean:64	p^κE^s kills the cokernel at the letter i:
+Lift.KummerChart.PairingSide.killsCokernel_at_cut	Lift.RootTowerChart.PairingSide.killsCokernel_at_cut	lemma	New/Lift/SparseThickLetters.lean:178	Let the jump sets of S be bounded by β_i + W ≤ 2b − s_i.
+Lift.KummerChart.PairingSide.killsCokernel_of_isUnramified	Lift.RootTowerChart.PairingSide.killsCokernel_of_isUnramified	lemma	New/Lift/CokernelKillers.lean:188	Unramified chart, p ≥ 5:
+Lift.KummerChart.JumpLattice.kisinAinf	Lift.RootTowerChart.JumpLattice.kisinAinf	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:228	The A_inf-module of the x in A_inf[1/τ] ⊗ L with μ(φ^n x) in B_dR^+ for all n ≥ 1 and all μ in `Lift.KummerChart.JumpLattice.forms`.
+Lift.KummerChart.JumpLattice.kisinAinf_le_fracSpan	Lift.RootTowerChart.JumpLattice.kisinAinf_le_fracSpan	lemma	Lib/PadicHodge/WachKisin/FrameTheorem.lean:41	
+Lift.KummerChart.JumpLattice.kisinLoc	Lift.RootTowerChart.JumpLattice.kisinLoc	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:255	The Kisin module N with all φ^a E inverted:
+Lift.KummerChart.JumpLattice.kisinLocAinf	Lift.RootTowerChart.JumpLattice.kisinLocAinf	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:251	The module M = `Lift.KummerChart.JumpLattice.kisinAinf` with all φ^a E inverted:
+Lift.KummerChart.JumpLattice.kisinLocAinf_le_fracSpan	Lift.RootTowerChart.JumpLattice.kisinLocAinf_le_fracSpan	lemma	New/Lift/ExponentLattices.lean:163	
+Lift.KummerChart.JumpLattice.kisinModule	Lift.RootTowerChart.JumpLattice.kisinModule	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:243	The Kisin module of L:
+Lift.KummerChart	Lift.RootTowerChart	class	Lib/PadicHodge/WachKisin/KummerChartExists.lean:149	A Kummer chart:
+kummerSeq	nthPowerSeq	abbrev	Lib/Cohomology/ProjectiveLine/LineChernClass.lean:22	The Kummer short complex T → Hom(ℚ, G_m) → G_m of functors along g, formed by evaluation at 1 and its kernel T, the Tate module.
+latMiddleGram	latMiddlePairingMatrix	def	New/Filling/EichlerFlag.lean:17	The Gram matrix of X₀ ⊕ Ez in the basis x_i (i ≠ k₀), v, z, where v = x_{k₀}/π̄ + z/N is isotropic (N = ππ̄), h(v, z) = −1 and h(z, z) = −N.
+le_lintegral_of_gramSection	le_lintegral_of_pairingMatrixSection	lemma	New/RealPlace/SobolevCell.lean:19	Let f ≥ 0 be measurable on G₁ and g = `gramDiscReal`, Ω = `Shape.openCell`, c_G = `Shape.openCellConst`.
+Filling.leadingMinor_frameGram_besselU_mul	Filling.leadingMinor_framePairingMatrix_besselU_mul	lemma	Lib/DiscreteSeries/Bruhat/EichlerMaps.lean:34	
+Lift.KummerChart.Letter	Lift.RootTowerChart.Letter	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:154	The letters of a Kummer chart:
+Lift.KummerChart.letterFrob	Lift.RootTowerChart.letterFrob	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:162	The permutation i ↦ i^p of the letters, the units of the field with p^f elements.
+Lift.KummerChart.letterJumps	Lift.RootTowerChart.letterJumps	def	New/Lift/ExponentTheorems.lean:42	For a letter i, the union of {0} and the finite sets U(g) over the Z_p-algebra maps g:
+Lift.KummerChart.JumpLattice.letterOp	Lift.RootTowerChart.JumpLattice.letterOp	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:270	The endomorphism ω(i)⁻¹ζ of W(C^♭) ⊗ L, with ζ acting through L and ω(i), the Teichmüller lift of the letter i, as a scalar.
+Lift.KummerChart.JumpLattice.letterOp_pow_mk	Lift.RootTowerChart.JumpLattice.letterOp_pow_mk	lemma	Lib/PadicHodge/WachGamma/Letters.lean:45	
+Lift.KummerChart.JumpLattice.letterPart	Lift.RootTowerChart.JumpLattice.letterPart	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:274	The part of W(C^♭) ⊗ L at the letter i:
+Lift.KummerChart.JumpLattice.letterProj	Lift.RootTowerChart.JumpLattice.letterProj	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:278	The endomorphism q⁻¹ Σ_{n<q} (ω(i)⁻¹ζ)^n of W(C^♭) ⊗ L, q = p^f − 1;
+Lift.KummerChart.JumpLattice.letterProj_mem_constantsModE	Lift.RootTowerChart.JumpLattice.letterProj_mem_constantsModE	lemma	New/Lift/LongGap.lean:447	For l > 0, let x in φ^l M have form values in the field 𝒦₀ that are Γ'-invariant modulo t^A.
+Lift.KummerChart.JumpLattice.letterProj_mem_letterPart	Lift.RootTowerChart.JumpLattice.letterProj_mem_letterPart	lemma	Lib/PadicHodge/WachGamma/Letters.lean:68	
+Lift.KummerChart.JumpLattice.letterProj_mem_of_valueFieldPoints	Lift.RootTowerChart.JumpLattice.letterProj_mem_of_valueFieldPoints	lemma	New/Lift/HodgeExpansion.lean:181	
+Lift.KummerChart.JumpLattice.letterProj_mem_withExponents	Lift.RootTowerChart.JumpLattice.letterProj_mem_withExponents	lemma	New/Lift/HodgeExpansion.lean:176	
+Lift.KummerChart.JumpLattice.letterProj_mk_mem_ainfLattice	Lift.RootTowerChart.JumpLattice.letterProj_mk_mem_ainfLattice	lemma	Lib/PadicHodge/WachGamma/Letters.lean:129	
+Lift.KummerChart.LetterRoot	Lift.RootTowerChart.LetterRoot	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:169	The elements ζ of O with ζ^q = 1, where q = p^f − 1 is the number of letters of the chart.
+Lift.KummerChart.letterTeich	Lift.RootTowerChart.letterTeich	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:166	The multiplicative map sending a letter to its Teichmüller lift in the Witt vectors of the field with p^f elements, viewed in the ring S of the chart.
+Lift.KummerChart.PairingSide.liftIdeal	Lift.RootTowerChart.PairingSide.liftIdeal	def	New/Lift/CokernelKillers.lean:58	The ideal of A_inf generated by r and the a that multiply the letter-i part of A_inf ⊗ C into the image of the extension's module of standard exponents of level
+Lift.KummerChart.PairingSide.liftIdeal_le_of_p_pow_mem	Lift.RootTowerChart.PairingSide.liftIdeal_le_of_p_pow_mem	lemma	New/Lift/CokernelKillers.lean:91	Nakayama step:
+Haar.lintegral_chart_rotate_le	InvariantMeasure.lintegral_chart_rotate_le	lemma	Lib/DiscreteSeries/Haar/CompactDualMeasure.lean:135	Let J be a hermitian involution, Φ:
+lintegral_comp_le_haarU	lintegral_comp_le_invariantMeasureU	lemma	Lib/DiscreteSeries/Haar/CompactDualMeasure.lean:163	
+lintegral_gramSection_integral_le	lintegral_pairingMatrixSection_integral_le	lemma	New/RealPlace/SobolevCell.lean:62	Let F satisfy `HasSchurBound` with constants P ≥ 8r, D;
+Level.lintegral_weylRatio_mul	Level.lintegral_swapRatio_mul	lemma	New/RealPlace/LevelGauge.lean:144	For j ≤ ϱ and measurable Φ ≥ 0, ∫ Φ(w_q⁻¹w_p x) dθ(x) = ∏_{a=1}^{j} md(p_a/q_a)^{|κ|+2(ϱ−a+1)} ∫ Φ dθ, where θ = θ_{ϱ+1} ∗ ⋯ ∗ θ₀ and w_p, w_q have length j.
+Filling.liouville_gram	Filling.liouville_pairingMatrix	lemma	New/Filling/BoxPartition.lean:45	Liouville inequality for Gram determinants:
+localArtin	localReciprocity	def	Lib/ClassField/Places/LocalDefs.lean:92	The local Artin map at v:
+IsPlaceOver.localArtin_adeleNorm	IsPlaceOver.localReciprocity_adeleNorm	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:76	Let A lie over w in K, j:
+IsPlaceOver.localArtin_tame_symbol	IsPlaceOver.localReciprocity_tame_symbol	lemma	Lib/ClassField/Local/ArtinMapAtPlace.lean:190	Tame symbol:
+Lift.KummerChart.JumpLattice.locKisinPart	Lift.RootTowerChart.JumpLattice.locKisinPart	abbrev	New/Lift/HodgeExpansion.lean:23	For an A_inf-submodule Q of W(C^♭)⊗L, the Z_p-submodule of B = `Lift.KummerChart.JumpLattice.kisinLoc` of the elements that lie in Q.
+Lift.KummerChart.JumpLattice.locLetterPart	Lift.RootTowerChart.JumpLattice.locLetterPart	abbrev	New/Lift/ExponentLattices.lean:94	The S-module of x in `Lift.KummerChart.JumpLattice.kisinLoc` at the letter i with the standard exponents of level l:
+Lift.KummerChart.JumpLattice.Hom.map_coordRetract	Lift.RootTowerChart.JumpLattice.Hom.map_coordRetract	lemma	New/Lift/ExponentLattices.lean:234	
+Grading.map_gradedGram_mul_apply	Grading.map_gradedPairingMatrix_mul_apply	lemma	Lib/Weil/Periods/FiniteBesselGroup.lean:76	
+map_haar_eq_smul_of_semiconj	map_invariantMeasure_eq_smul_of_semiconj	lemma	Lib/General/Measure/HaarModulus.lean:57	Let e :
+Lift.KummerChart.JumpLattice.Hom.map_mem_kisinAinf	Lift.RootTowerChart.JumpLattice.Hom.map_mem_kisinAinf	lemma	Lib/PadicHodge/WachGamma/Letters.lean:38	
+Lift.KummerChart.JumpLattice.Hom.map_mem_withExponents	Lift.RootTowerChart.JumpLattice.Hom.map_mem_withExponents	lemma	New/Lift/ExponentLattices.lean:139	Let F:
+map_mulVec_haar	map_mulVec_invariantMeasure	lemma	Lib/General/LinearAlgebra/HaarUnique.lean:32	
+map_mulVec_haar_finAdele	map_mulVec_invariantMeasure_finAdele	lemma	Lib/Adelic/Adeles/AdelicModulus.lean:64	
+map_nablaBasis_eq_mul_weylEval	map_nablaBasis_eq_mul_highestWeightRepEval	lemma	Lib/GLn/SchurModule/Hook.lean:65	Let w be the permutation matrix of the row numbering e, φ a linear form, b_i a basis product.
+map_restrict_haar_eq	map_restrict_invariantMeasure_eq	lemma	Lib/General/Measure/HaarModulus.lean:27	For μ bi-invariant on Z, η left invariant on G, π:
+Filling.map_splitGram_latMiddle	Filling.map_splitPairingMatrix_latMiddle	lemma	New/Filling/LevelBridge.lean:29	
+Filling.map_splitGram_ratMiddle	Filling.map_splitPairingMatrix_ratMiddle	lemma	New/Filling/Setup.lean:138	
+PolyRep.map_weylKernel	PolyRep.map_highestWeightRepKernel	lemma	Lib/GLn/SchurModule/Gram.lean:40	
+measurable_floorWeyl	measurable_floorSwap	lemma	Lib/DiscreteSeries/Bruhat/BigCell.lean:334	For a place A and any l, the map from A to the unitary group sending c to the Weyl element w_l(c) (`floorWeyl`) is measurable.
+measurable_gramSection	measurable_pairingMatrixSection	lemma	New/RealPlace/GramSection.lean:42	
+measurePreserving_freeEntries_besselHaar	measurePreserving_freeEntries_besselInvariantMeasure	lemma	Lib/DiscreteSeries/Bessel/RealMeasures.lean:196	The free entries (`freeEntries` at `IsFreeEntry`) carry the measure `Shape.besselHaar` on 𝖴 to Lebesgue measure.
+measurePreserving_haarU	measurePreserving_invariantMeasureU	lemma	Lib/DiscreteSeries/Haar/CompactDualMeasure.lean:173	Let J, J' be hermitian involutions, a, b invertible, ε real nonzero, bᴴ(εJ)b = J'.
+Lift.KummerChart.mem_cupOrthogonal_of_scaledCupBounds	Lift.RootTowerChart.mem_cupOrthogonal_of_scaledCupBounds	lemma	New/Lift/ExponentTheorems.lean:53	
+heckeAlgebra.mem_GUPlus_of_ne_zero	doubleCosetAlgebra.mem_GUPlus_of_ne_zero	lemma	Lib/Shimura/Transfer/MarkedPairs.lean:50	
+mem_heckeAlgebra	mem_doubleCosetAlgebra	lemma	Lib/Shimura/HeckeTower/WildType.lean:83	
+Lift.KummerChart.JumpLattice.mem_hodgeFil_of_hodge_basis	Lift.RootTowerChart.JumpLattice.mem_hodgeFil_of_hodge_basis	lemma	New/Lift/HodgeExpansion.lean:102	For x in Frac(A_inf) ⊗ L:
+Lift.KummerChart.JumpLattice.mem_letterPart_iff_letterProj	Lift.RootTowerChart.JumpLattice.mem_letterPart_iff_letterProj	lemma	Lib/PadicHodge/WachGamma/Letters.lean:72	
+Lift.KummerChart.JumpLattice.mem_letterPart_iff_mulZeta	Lift.RootTowerChart.JumpLattice.mem_letterPart_iff_mulZeta	lemma	Lib/PadicHodge/WachGamma/Letters.lean:49	
+Lift.KummerChart.PairingSide.mem_liftIdeal_iff	Lift.RootTowerChart.PairingSide.mem_liftIdeal_iff	lemma	New/Lift/CokernelKillers.lean:69	s lies in `Lift.KummerChart.PairingSide.liftIdeal` iff for some t in A_inf and every c in C, (s − rt) times the letter-i part of 1⊗c lifts to an element of the 
+Lift.KummerChart.PairingSide.mem_liftIdeal_of_derivation	Lift.RootTowerChart.PairingSide.mem_liftIdeal_of_derivation	lemma	New/Lift/CokernelKillers.lean:128	If f in S lies in the level-one ideal `Lift.KummerChart.PairingSide.liftIdeal` at the letter i and zτE(s + βf) = α(gf − f) with g in Γ' and s, α, β in A_inf, th
+Lift.KummerChart.PairingSide.mem_liftIdeal_of_mul_E_pow	Lift.RootTowerChart.PairingSide.mem_liftIdeal_of_mul_E_pow	lemma	New/Lift/CokernelKillers.lean:158	If p^c z^a E^n lies in the level-one ideal `Lift.KummerChart.PairingSide.liftIdeal` at the letter i, then so does p^b z^κ whenever b ≥ c + dn + v_p(n!) and κ ≥ 
+Lift.KummerChart.PairingSide.mem_liftIdeal_zero_of_mem_one	Lift.RootTowerChart.PairingSide.mem_liftIdeal_zero_of_mem_one	lemma	New/Lift/CokernelKillers.lean:145	For the ideals J_l = `Lift.KummerChart.PairingSide.liftIdeal` with one modulus r:
+Lift.KummerChart.PairingSide.Reaches.mem_of_stable	Lift.RootTowerChart.PairingSide.Reaches.mem_of_stable	lemma	New/Lift/LongGap.lean:117	
+Space.mem_U_one_iff_gram_eq	Space.mem_U_one_iff_pairingMatrix_eq	lemma	Lib/LocalGL/TraceFormula/TraceComparison.lean:69	
+mem_uniformClosure_weylRep_coeff	mem_uniformClosure_highestWeightRep_coeff	lemma	Lib/GaloisRep/WeightCongruence/WeightCongruence.lean:80	Let k ⊃ ℚ_l be algebraically closed and ultrametric, X compact, z:
+Lift.KummerChart.mem_valueField_of_fixed	Lift.RootTowerChart.mem_valueField_of_fixed	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:69	An element x of B_dR fixed by all of Γ' lies in B_dR^+ and in the field 𝒦₀ (`Lift.KummerChart.valueField`).
+Lift.KummerChart.JumpLattice.mem_withExponents_of_deep	Lift.RootTowerChart.JumpLattice.mem_withExponents_of_deep	lemma	New/Lift/HodgeExpansion.lean:41	If x has exponents lo at the letter i (`Lift.KummerChart.JumpLattice.withExponents`) and gx − x has exponents hi for all g in Γ', then x has exponents hi(a, u) 
+Lift.KummerChart.JumpLattice.mem_withExponents_of_le	Lift.RootTowerChart.JumpLattice.mem_withExponents_of_le	lemma	New/Lift/ExponentLattices.lean:127	
+Lift.KummerChart.JumpLattice.mem_withExponents_of_mem_hodgeFil	Lift.RootTowerChart.JumpLattice.mem_withExponents_of_mem_hodgeFil	lemma	New/Lift/ExponentLattices.lean:122	
+Lift.KummerChart.JumpLattice.mem_withExponents_of_smul	Lift.RootTowerChart.JumpLattice.mem_withExponents_of_smul	lemma	New/Lift/ExponentLattices.lean:147	Saturation:
+Lift.KummerChart.JumpLattice.mem_withExponents_stdExponent_iff	Lift.RootTowerChart.JumpLattice.mem_withExponents_stdExponent_iff	lemma	New/Lift/HodgeExpansion.lean:148	An element x of W(C^♭) ⊗ L lies in `kisinLocAinf` at the letter i with the standard exponents (0 at φ^a E for a < l, −u for a ≥ l) if and only if x lies in `fro
+Shape.middleGram	Shape.middlePairingMatrix	def	Lib/General/LinearAlgebra/ExtendColumns.lean:91	For N in R, the block diagonal Gram matrix on V_ϱ that is the identity on X₀ and −N at z.
+Lift.KummerChart.JumpLattice.mk_one_mem_ainfLattice	Lift.RootTowerChart.JumpLattice.mk_one_mem_ainfLattice	lemma	Lib/PadicHodge/WachGamma/Letters.lean:127	
+Lift.KummerChart.PairingSide.mul_E_pow_mem_liftIdeal_one	Lift.RootTowerChart.PairingSide.mul_E_pow_mem_liftIdeal_one	lemma	New/Lift/CokernelKillers.lean:83	
+Lift.KummerChart.mul_mem_hodgeFil_iff_of_not_frobE_dvd	Lift.RootTowerChart.mul_mem_hodgeFil_iff_of_not_frobE_dvd	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:50	If r in A_inf is not divisible by φ^a(E), then for integers m, n and x in B_dR, φ^{−a}(r)^m·x lies in tⁿB_dR^+ if and only if x does.
+Lift.KummerChart.JumpLattice.mulZeta	Lift.RootTowerChart.JumpLattice.mulZeta	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:266	Scalar multiplication on L by the root of unity ζ of the coefficient ring O, as an equivariant map from L to itself.
+PolyRep.nablaCombination_weylGramOver_mulVec	PolyRep.nablaCombination_highestWeightRepPairingMatrixOver_mulVec	lemma	Lib/GLn/SchurModule/Gram.lean:62	
+Lift.KummerChart.nearOne_le	Lift.RootTowerChart.nearOne_le		Lib/PadicHodge/WachKisin/KummerChartExists.lean:153	
+HeckeChar.norm_atUnif	IdeleClassChar.norm_atUnif	lemma	Lib/Weil/Unramified/HeckeTransfer.lean:39	
+Data.norm_det_compressedGramOp_arch_le	Data.norm_det_compressedPairingMatrixOp_arch_le	lemma	New/Rows/LiftVolumeHeight.lean:74	Let gl* be injective on L and gl gl*L tested (`AuxPair.IsTested`).
+Data.norm_det_compressedGramOp_padic_le	Data.norm_det_compressedPairingMatrixOp_padic_le	lemma	New/Rows/LiftVolumeHeight.lean:47	Let gl* be injective on L, gl gl*L tested (`AuxPair.IsTested`), gl ζ integral at φ:
+norm_gram_det_le_of_operators	norm_pairingMatrix_det_le_of_operators	lemma	New/Selmer/DeterminantBound.lean:111	Let A span Z, of finite dimension, x_b ∈ Z.
+LevelPlaces.LevelForm.norm_map_det_gram_le	LevelPlaces.LevelForm.norm_map_det_pairingMatrix_le	lemma	Lib/Adelic/CuspForms/LevelForms.lean:216	If the squared covolume of y is at most e^V at every automorphism of ℂ, then |σ(det G)| ≤ e^V for the Gram matrix G of y.
+norm_realFrameGram_le_mul	norm_realFramePairingMatrix_le_mul	lemma	New/RealPlace/FrameNorm.lean:92	
+DividedSplitting.norm_schur_inv_cols_le_weylGauge	DividedSplitting.norm_schur_inv_cols_le_highestWeightRepGauge	lemma	New/Rows/CartanIntegrality.lean:29	Let 0 ≠ M ∈ 𝔐, the modulus at the places `O.chosenPlace`, `HasColumnsBelow` n l κ, g⁻¹·inc f = inc f·h⁻¹, and ϖ·(f-columns of `L.reducedInverse`)·K vanish off c
+Lift.KummerChart.not_frobE_dvd_frobE_of_ne	Lift.RootTowerChart.not_frobE_dvd_frobE_of_ne	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:159	For a Kummer chart and a ≠ b, the element φ^b(E) of A_inf is prime to φ^a(E), that is, not divisible by it.
+Lift.KummerChart.not_frobE_dvd_p	Lift.RootTowerChart.not_frobE_dvd_p	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:151	For a Kummer chart and a ≥ 0, the element p of A_inf is prime to φ^a(E), that is, not divisible by it.
+Lift.KummerChart.not_frobE_dvd_zTau	Lift.RootTowerChart.not_frobE_dvd_zTau	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:173	For a Kummer chart and a ≥ 0, the element δ = zτ of A_inf is prime to φ^a(E), that is, not divisible by it.
+Lift.KummerChart.Coeffs.O	Lift.RootTowerChart.Coeffs.O	structure	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:173	A coefficient ring for the Kummer chart k:
+HasLeftInv.of_isUnit_gram	HasLeftInv.of_isUnit_pairingMatrix	lemma	Lib/Adelic/Witt/FrameAction.lean:107	
+Lift.KummerChart.p_not_dvd_frobE	Lift.RootTowerChart.p_not_dvd_frobE	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:109	
+Lift.KummerChart.PairingSide.p_pow_mem_liftIdeal_self	Lift.RootTowerChart.PairingSide.p_pow_mem_liftIdeal_self	lemma	New/Lift/CokernelKillers.lean:74	
+Lift.KummerChart.PairingSide.p_pow_mul_z_pow_mem_liftIdeal_iff	Lift.RootTowerChart.PairingSide.p_pow_mul_z_pow_mem_liftIdeal_iff	lemma	New/Lift/CokernelKillers.lean:109	
+Lift.KummerChart.PairingSide	Lift.RootTowerChart.PairingSide	structure	New/Lift/CupProductBound.lean:17	One side of a pairing:
+Lift.KummerChart.JumpLattice.phi_pow_mem_kisinLoc	Lift.RootTowerChart.JumpLattice.phi_pow_mem_kisinLoc	lemma	New/Lift/ExponentLattices.lean:190	
+Lift.KummerChart.PairingSide.phi_pow_mem_liftIdeal_iff	Lift.RootTowerChart.PairingSide.phi_pow_mem_liftIdeal_iff	lemma	New/Lift/CokernelKillers.lean:102	
+Lift.KummerChart.JumpLattice.phi_pow_mem_withExponents	Lift.RootTowerChart.JumpLattice.phi_pow_mem_withExponents	lemma	New/Lift/HodgeExpansion.lean:134	
+Lift.KummerChart.PairingSide.phi_pow_smul_constantAt	Lift.RootTowerChart.PairingSide.phi_pow_smul_constantAt	lemma	New/Lift/CokernelKillers.lean:80	
+Lift.KummerChart.JumpLattice.phi_pow_smul_letterTeich	Lift.RootTowerChart.JumpLattice.phi_pow_smul_letterTeich	lemma	Lib/PadicHodge/WachGamma/Letters.lean:64	
+Lift.KummerChart.JumpLattice.phi_pow_smul_mem_letterPart_iff	Lift.RootTowerChart.JumpLattice.phi_pow_smul_mem_letterPart_iff	lemma	Lib/PadicHodge/WachGamma/Letters.lean:79	
+Lift.KummerChart.PairingSide.phi_pow_smul_mem_pointsOver	Lift.RootTowerChart.PairingSide.phi_pow_smul_mem_pointsOver	lemma	New/Lift/LongGap.lean:213	
+Lift.KummerChart.phi_pow_smul_z	Lift.RootTowerChart.phi_pow_smul_z	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:166	
+Lift.KummerChart.phiInvToBdR_mem_hodgeFil_one_iff	Lift.RootTowerChart.phiInvToBdR_mem_hodgeFil_one_iff	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:45	For r in A_inf, the image of φ^{−a}(r) in B_dR lies in tB_dR^+ if and only if φ^a(E) divides r in A_inf.
+Lift.KummerChart.phiInvToBdR_mem_valueField	Lift.RootTowerChart.phiInvToBdR_mem_valueField	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:61	
+planeSumGram	planeSumPairingMatrix	abbrev	Lib/General/Measure/Place.lean:96	The Gram matrix of a hyperbolic plane plus the form T:
+Lift.KummerChart.PairingSide.pointsOver	Lift.RootTowerChart.PairingSide.pointsOver	def	New/Lift/LongGap.lean:64	x lies in `Lift.KummerChart.JumpLattice.kisinLoc` of the extension, maps to p^e times the letter-i part of 1⊗c, has exponents o, and all gx − x (g ∈ Γ') have ex
+Lift.KummerChart.PairingSide.pointsOver_nonempty_of_costs	Lift.RootTowerChart.PairingSide.pointsOver_nonempty_of_costs	lemma	New/Lift/LongGap.lean:192	A point over p^e c with exponents o₁ and depth o gives a point over p^{e'} c of depth o' with exponents `Lift.KummerChart.JumpLattice.improvedExponent`, if I co
+Lift.KummerChart.PairingSide.pointsOver_nonempty_of_killsCokernel	Lift.RootTowerChart.PairingSide.pointsOver_nonempty_of_killsCokernel	lemma	New/Lift/LongGap.lean:148	If p^κ E^s kills the cokernel at the letter i (`Lift.KummerChart.PairingSide.KillsCokernel`), then for each c in C there is a point over p^κ c whose exponents a
+Lift.KummerChart.PairingSide.pointsOver_nonempty_of_long_gap	Lift.RootTowerChart.PairingSide.pointsOver_nonempty_of_long_gap	lemma	New/Lift/LongGap.lean:456	Long gap, unramified chart, l > 0:
+Lift.KummerChart.PairingSide.pointsOver_nonempty_of_noMultipleNear	Lift.RootTowerChart.PairingSide.pointsOver_nonempty_of_noMultipleNear	lemma	New/Lift/LongGap.lean:312	If p divides no nonzero integer within n of 0, ±b, and all steps from depth o to hi occur at E in this range, a point over p^κ c with exponents lo gives one ove
+Lift.KummerChart.JumpLattice.pow_smul_gal_sub_mem_span_of_dvd	Lift.RootTowerChart.JumpLattice.pow_smul_gal_sub_mem_span_of_dvd	lemma	Lib/PadicHodge/WachGamma/GaloisOnFrames.lean:14	
+Lift.KummerChart.PairingSide.projTriv	Lift.RootTowerChart.PairingSide.projTriv	abbrev	New/Lift/CupProductBound.lean:36	The projection from the extension of C by Y onto the trivial lattice C, as an equivariant map of lattice data.
+Lift.KummerChart.PairingSide.projTrivLoc	Lift.RootTowerChart.PairingSide.projTrivLoc	abbrev	New/Lift/LongGap.lean:41	The Z_p-linear map from `Lift.KummerChart.JumpLattice.kisinLoc` of the extension of C by Y to W(C^♭) ⊗ C induced by the projection onto C.
+Lift.KummerChart.JumpLattice.raiseExponent	Lift.RootTowerChart.JumpLattice.raiseExponent	def	New/Lift/LongGap.lean:354	The system of exponents obtained from o by raising the single value o(a, u) by 1.
+IsPlaceOver.range_abelianLift_artinAt	IsPlaceOver.range_abelianLift_reciprocityAt	lemma	Lib/ClassField/Global/AlbertBrauerHasseNoether.lean:110	For A lying over v and a character χ of Γ, the image of K_v^× under χ∘Art_v equals the image under χ of the decomposition group of A.
+Filling.ratGram	Filling.ratPairingMatrix	abbrev	New/Filling/CrudeBoundDefs.lean:68	The Gram matrix over E of the form h on V:
+Filling.ratToInf_weylElem_mul	Filling.ratToInf_swapElem_mul	lemma	New/Filling/GlobalToLocal.lean:68	
+Lift.KummerChart.PairingSide.Reaches	Lift.RootTowerChart.PairingSide.Reaches	def	New/Lift/LongGap.lean:56	The additive endomorphism A of 𝒩 has cost e:
+realFrameGram	realFramePairingMatrix	abbrev	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:64	For y∈G₁, the (ϱ+1)×(ϱ+1) complex matrix Z(y) of products h(f_j, y f_l) of the frame with its translate.
+realFrameGram_cellChart	realFramePairingMatrix_cellChart	lemma	Lib/DiscreteSeries/Bruhat/ComplexPlace.lean:112	
+realFrameGram_eq_frameMatrix_mul	realFramePairingMatrix_eq_frameMatrix_mul	lemma	New/RealPlace/FrameNorm.lean:88	
+realFrameGram_eq_inner	realFramePairingMatrix_eq_inner	lemma	New/RealPlace/FrameNorm.lean:80	
+realFrameGram_gramSection	realFramePairingMatrix_pairingMatrixSection	lemma	New/RealPlace/GramSection.lean:61	For Z in Ω, the element γ_Z of G₁ has frame matrix Z(γ_Z) = Z.
+realFrameGram_mul_invariant	realFramePairingMatrix_mul_invariant	lemma	New/RealPlace/FrameNorm.lean:84	
+Filling.realFrameGram_ratToInf	Filling.realFramePairingMatrix_ratToInf	lemma	New/Filling/Setup.lean:375	
+Lift.KummerChart.PairingSide.relLength_deepConstants_le	Lift.RootTowerChart.PairingSide.relLength_deepConstants_le	lemma	New/Lift/FewLowJumps.lean:35	Unramified chart:
+PolyRep.rowSubst_weylKernel_permArray	PolyRep.rowSubst_highestWeightRepKernel_permArray	lemma	Lib/GLn/SchurModule/Gram.lean:73	
+Lift.KummerChart.JumpLattice.S_smul	Lift.RootTowerChart.JumpLattice.S_smul	lemma	Lib/PadicHodge/WachGamma/Letters.lean:52	
+Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_of_cut_windows	Lift.RootTowerChart.PairingSide.SidePairing.scaledCupBounds_of_cut_windows	lemma	New/Lift/SparseThickLetters.lean:199	
+Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_of_killsCokernel	Lift.RootTowerChart.PairingSide.SidePairing.scaledCupBounds_of_killsCokernel	lemma	New/Lift/LongGap.lean:326	Paired sides, jump sets in opposite windows, p^κE^a kills for the three extensions, no non-zero multiple of p within 6(a+η+W) of 0, ±b_i.
+Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_of_points_at_cuts	Lift.RootTowerChart.PairingSide.SidePairing.scaledCupBounds_of_points_at_cuts	lemma	New/Lift/LongGap.lean:268	The walk.
+Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_sparse_thick	Lift.RootTowerChart.PairingSide.SidePairing.scaledCupBounds_sparse_thick	lemma	New/Lift/SparseThickLetters.lean:253	Sparse thick letters.
+Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_two_sizes	Lift.RootTowerChart.PairingSide.SidePairing.scaledCupBounds_two_sizes	lemma	New/Lift/SparseThickLetters.lean:273	
+PolyRep.schur_conjTranspose_weylGram_schur	PolyRep.schur_conjTranspose_highestWeightRepPairingMatrix_schur	lemma	Lib/Adelic/CuspForms/DeltaForms.lean:35	If the sizes fit κ (`FitsRanks`), then for complex n'_τ×n_τ matrices w_τ, z_τ:
+schur_mulVec_weylEval	schur_mulVec_highestWeightRepEval	lemma	Lib/GLn/SchurModule/Hook.lean:47	If the sizes fit κ (`FitsRanks`), then ∏_τ det(y_τ)^{d_τ} · S_κ(z) ev_y = ev_{zy}, where ev is the evaluation vector, y_τ the first |n_τ| columns of block τ, an
+schur_mulVec_weylEval_of_detExp_zero	schur_mulVec_highestWeightRepEval_of_detExp_zero	lemma	Lib/GLn/SchurModule/Hook.lean:52	
+Lift.KummerChart.JumpLattice.semilinearAct	Lift.RootTowerChart.JumpLattice.semilinearAct	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:223	The action of an element m of ℤ × Γ on W(C^♭) ⊗ L, as a map semilinear for the action of m on A_inf.
+Lift.KummerChart.JumpLattice.semilinearAct_apply	Lift.RootTowerChart.JumpLattice.semilinearAct_apply	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:223	The action of an element m of ℤ × Γ on W(C^♭) ⊗ L, as a map semilinear for the action of m on A_inf.
+Lift.KummerChart.JumpLattice.shiftedStd	Lift.RootTowerChart.JumpLattice.shiftedStd	abbrev	New/Lift/LongGap.lean:412	The system of exponents obtained from the standard one of level l (0 for a < l, −u for a ≥ l) by adding o(u) at the point a = 0.
+shortExact_kummerSeq	shortExact_nthPowerSeq	lemma	Lib/Cohomology/ProjectiveLine/LineChernClass.lean:40	For a functor g from C to tests over A, the Kummer sequence 0 → T → Hom(ℚ, G_m) → G_m → 0 of functors along g is short exact;
+Lift.KummerChart.PairingSide.SidePairing	Lift.RootTowerChart.PairingSide.SidePairing	abbrev	New/Lift/LongGap.lean:60	The type of pairings (`Lift.Pairing`) between the lattices Y and Y' of the sides S and S'.
+Lift.TateTwist.smallPart_spec	Lift.CyclotomicTwist.smallPart_spec	lemma	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:98	Let S be the image of W(𝔪^♭) in M=W(C^♭)⊗ℤ/p^m(1).
+Lift.KummerChart.JumpLattice.smul_letterProj	Lift.RootTowerChart.JumpLattice.smul_letterProj	lemma	Lib/PadicHodge/WachGamma/Letters.lean:57	
+Lift.KummerChart.JumpLattice.smul_mem_ainfLattice	Lift.RootTowerChart.JumpLattice.smul_mem_ainfLattice	lemma	Lib/PadicHodge/WachGamma/Letters.lean:117	
+Lift.KummerChart.JumpLattice.smul_mem_fracSpan	Lift.RootTowerChart.JumpLattice.smul_mem_fracSpan	lemma	Lib/PadicHodge/WachGamma/Letters.lean:120	
+Lift.KummerChart.JumpLattice.smul_mem_kisinAinf	Lift.RootTowerChart.JumpLattice.smul_mem_kisinAinf	lemma	Lib/PadicHodge/WachGamma/GaloisOnFrames.lean:31	If g in Γ satisfies gΓ'g⁻¹ ⊂ Γ', then g maps the module `Lift.KummerChart.JumpLattice.kisinAinf` of L into itself.
+Lift.KummerChart.smul_phi_pow_comm	Lift.RootTowerChart.smul_phi_pow_comm	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:163	
+Lift.KummerChart.smul_phiInvToBdR	Lift.RootTowerChart.smul_phiInvToBdR	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:38	
+Lift.KummerChart.smul_sub_mem_hodgeFil_of_valueField	Lift.RootTowerChart.smul_sub_mem_hodgeFil_of_valueField	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:97	Let x in B_dR^+ lie in the field 𝒦_a (`Lift.KummerChart.valueField`) and g, t_1, …, t_m in Γ'.
+Lift.KummerChart.PairingSide.smul_sub_mem_kerWithExponents	Lift.RootTowerChart.PairingSide.smul_sub_mem_kerWithExponents	lemma	New/Lift/LongGap.lean:203	
+Lift.KummerChart.JumpLattice.smul_sub_mem_withExponents	Lift.RootTowerChart.JumpLattice.smul_sub_mem_withExponents	lemma	New/Lift/ExponentLattices.lean:170	
+Lift.KummerChart.JumpLattice.smul_sub_mem_zTau_kisinLocAinf	Lift.RootTowerChart.JumpLattice.smul_sub_mem_zTau_kisinLocAinf	lemma	New/Lift/ExponentLattices.lean:176	For x in 𝒩 and g in Γ', gx − x is divisible by zτ in A_inf·𝒩, i.e.
+Lift.KummerChart.JumpLattice.smul_sub_mem_zTauUnit_smul_of_deep	Lift.RootTowerChart.JumpLattice.smul_sub_mem_zTauUnit_smul_of_deep	lemma	New/Lift/ExponentLattices.lean:256	If x lies in 𝒩, g in Γ', and gx − x has exponents c at the letter i, then (gx − x)/(zτ) also has exponents c at i.
+Lift.KummerChart.JumpLattice.span_kisinLoc	Lift.RootTowerChart.JumpLattice.span_kisinLoc	lemma	New/Lift/ExponentLattices.lean:197	
+IsUnimodular.splitGram	IsUnimodular.splitPairingMatrix	lemma	Lib/General/LinearAlgebra/ColumnLattices.lean:96	If the Gram matrix T on V_ϱ is hermitian and invertible over the subring R, then so is the Gram matrix of the whole space obtained by adding ϱ hyperbolic planes
+Shape.Form.splitGram	Shape.Form.splitPairingMatrix	def	Lib/General/LinearAlgebra/ExtendColumns.lean:95	The Gram matrix of the whole space:
+splitGram_col	splitPairingMatrix_col	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:168	
+splitGram_eq_ite_oppositeIndex	splitPairingMatrix_eq_ite_oppositeIndex	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:40	
+splitGram_mul	splitPairingMatrix_mul	lemma	Lib/General/LinearAlgebra/ColumnLattices.lean:76	
+splitGram_mulVec	splitPairingMatrix_mulVec	lemma	New/Filling/StableCells.lean:15	
+splitGram_mulVec_pair	splitPairingMatrix_mulVec_pair	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:171	
+splittingOfGram	splittingOfPairingMatrix	def	Lib/Weil/MixedModel/ZeroTerm.lean:77	The splitting of V whose l, k, i are the three column blocks of a matrix M, when M*JM is the Gram matrix of hyperbolic space plus V₀ and ranks agree.
+sqrt_weylNormSq_classSum_le	sqrt_highestWeightRepNormSq_classSum_le	lemma	Lib/Adelic/Hecke/ClassSumBounds.lean:18	
+sqrt_weylNormSq_le_of_dual	sqrt_highestWeightRepNormSq_le_of_dual	lemma	Lib/Adelic/CuspForms/ClassReps.lean:74	Duality for the Gram norm, σ an automorphism of ℂ:
+sqrt_weylNormSq_sum_le	sqrt_highestWeightRepNormSq_sum_le	lemma	Lib/Adelic/CuspForms/ClassReps.lean:81	
+PolyRep.star_weylEval	PolyRep.star_highestWeightRepEval	lemma	Lib/GLn/Branching/BranchingVector.lean:53	
+Lift.KummerChart.stdExponent	Lift.RootTowerChart.stdExponent	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:196	The exponent at φ^a E on the line of the jump u that is 0 for a < l and −u for a ≥ l.
+Lift.KummerChart.Letter.stepBack	Lift.RootTowerChart.Letter.stepBack	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:193	The letter a steps before i:
+Lift.KummerChart.PairingSide.stepBack_zero	Lift.RootTowerChart.PairingSide.stepBack_zero	lemma	New/Lift/LongGap.lean:35	
+Lift.KummerChart.PairingSide.sub_mem_kerWithExponents_of_pointsOver	Lift.RootTowerChart.PairingSide.sub_mem_kerWithExponents_of_pointsOver	lemma	New/Lift/LongGap.lean:208	
+Lift.KummerChart.JumpLattice.sum_letterProj	Lift.RootTowerChart.JumpLattice.sum_letterProj	lemma	Lib/PadicHodge/WachGamma/Letters.lean:139	
+Lift.KummerChart.sum_map_mem_of_valueField	Lift.RootTowerChart.sum_map_mem_of_valueField	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:78	Let f:
+QZChar.sup_le_ker_abelianLift_artinMap	QZChar.sup_le_ker_abelianLift_reciprocityMap	lemma	Lib/ClassField/Global/Avatars.lean:55	Let χ kill all complex conjugations, the inertia groups off S, and let nχ kill the decomposition groups at S.
+Lift.KummerChart.tateLattice	Lift.RootTowerChart.cyclotomicLattice	abbrev	New/Lift/LongGap.lean:23	The lattice datum O(1), on which Γ acts through the cyclotomic character, with jump set {−1} at every letter (`Lift.KummerChart.Letter`, a unit of the field wit
+tateTwist	cyclotomicTwist	def	Lib/ClassField/Places/SelmerDefs.lean:86	The rank-one representation Λ(−e):
+tateTwist_smul	cyclotomicTwist_smul	lemma	New/Selmer/DeterminantBound.lean:87	
+Lift.KummerChart.JumpLattice.tau_pow_smul_mem_ainfLattice_of_chi	Lift.RootTowerChart.JumpLattice.tau_pow_smul_mem_ainfLattice_of_chi	lemma	New/Lift/CokernelKillers.lean:43	
+Lift.KummerChart.PairingSide.tensorLattice	Lift.RootTowerChart.PairingSide.tensorLattice	abbrev	New/Lift/CupProductBound.lean:44	For two sides S, S', the lattice datum Y ⊗_O Y' with the element ζ and, at each letter i, the sumset U(i) + U'(i) of their integer sets.
+Lift.KummerChart.thetaPhiInv_phi_pow	Lift.RootTowerChart.thetaPhiInv_phi_pow	lemma	Lib/PadicHodge/WachKisin/KummerChartExists.lean:156	
+Lift.KummerChart.JumpLattice.toGalLattice	Lift.RootTowerChart.JumpLattice.toGalLattice	structure	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:182	A lattice Y, crystalline over Γ', with finite sets U_i of integers containing its jumps at every embedding γ of O with γ(ζ) = θ(ω(i)), for each letter i.
+Lift.KummerChart.toGp_def	Lift.RootTowerChart.toGp_def	instance	Lib/PadicHodge/WachKisin/KummerChart.lean:146	`Γ'` is a group over `G_p`.
+toPoly_weylEval	toPoly_highestWeightRepEval	lemma	Lib/GLn/SchurModule/Gram.lean:91	The polynomial attached by the Gram matrix to the evaluation vector ev_y is the kernel x ↦ f(yᵀx), f the highest weight product of leading minors.
+trace_weylRep	trace_highestWeightRep	lemma	Lib/DiscreteSeries/Character/WeylTrace.lean:23	Weyl's character formula:
+Filling.transpose_splitGram	Filling.transpose_splitPairingMatrix	lemma	New/Filling/LevelBridge.lean:113	
+Lift.KummerChart.PairingSide.trivLattice	Lift.RootTowerChart.PairingSide.trivLattice	abbrev	New/Lift/CupProductBound.lean:31	For a side S, the lattice datum formed by C with trivial action of Γ, with ζ and jump set {0} at every letter.
+Lift.KummerChart.JumpLattice.U	Lift.RootTowerChart.JumpLattice.U		Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:183	
+Lift.KummerChart.universalSide	Lift.RootTowerChart.universalSide	abbrev	New/Lift/ExponentTheorems.lean:47	For L satisfying `Lift.InClass` F ⊥ U, with F containing only supersets of Γ':
+Haar.val_ne_and_ne_val	InvariantMeasure.val_ne_and_ne_val	lemma	Lib/DiscreteSeries/Haar/HaarColumnChart.lean:14	
+Lift.KummerChart.JumpLattice.valueAt	Lift.RootTowerChart.JumpLattice.valueAt	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:299	For an A_inf-linear μ:
+Lift.KummerChart.JumpLattice.valueAt_comp_wittMap	Lift.RootTowerChart.JumpLattice.valueAt_comp_wittMap	lemma	Lib/PadicHodge/WachGamma/Letters.lean:136	
+Lift.KummerChart.JumpLattice.valueAt_coordRetract_sub_mem_hodgeFil	Lift.RootTowerChart.JumpLattice.valueAt_coordRetract_sub_mem_hodgeFil	lemma	New/Lift/HodgeExpansion.lean:120	
+Lift.KummerChart.JumpLattice.valueAt_frobEUnit_zpow_smul	Lift.RootTowerChart.JumpLattice.valueAt_frobEUnit_zpow_smul	lemma	Lib/PadicHodge/WachGamma/Letters.lean:123	
+Lift.KummerChart.JumpLattice.valueAt_mem_hodgeFil_of_mem_ainfLattice	Lift.RootTowerChart.JumpLattice.valueAt_mem_hodgeFil_of_mem_ainfLattice	lemma	New/Lift/ExponentLattices.lean:130	
+Lift.KummerChart.JumpLattice.valueAt_mem_of_hodgeFil_le	Lift.RootTowerChart.JumpLattice.valueAt_mem_of_hodgeFil_le	lemma	New/Lift/ExponentLattices.lean:243	If x has exponents c at i and μ is a form of type u at the letter a steps before i, then μ(φ^{−a}x) lies in every B_dR^+-submodule W containing t^{c_a(v)}B_dR^+
+Lift.KummerChart.JumpLattice.valueAt_mem_valueField	Lift.RootTowerChart.JumpLattice.valueAt_mem_valueField	lemma	New/Lift/ExponentLattices.lean:203	
+Lift.KummerChart.JumpLattice.valueAt_smul_sub	Lift.RootTowerChart.JumpLattice.valueAt_smul_sub	lemma	New/Lift/ExponentLattices.lean:166	
+Lift.KummerChart.JumpLattice.valueAt_zero	Lift.RootTowerChart.JumpLattice.valueAt_zero	lemma	New/Lift/ExponentLattices.lean:99	
+Lift.KummerChart.valueField	Lift.RootTowerChart.valueField	def	Lib/PadicHodge/WachKisin/DeRhamValues.lean:19	The subfield 𝒦_a of B_dR generated over the fixed field K' of Γ' by the images of S_B and φ^{−a}S.
+Lift.KummerChart.valueField_zero_le	Lift.RootTowerChart.valueField_zero_le	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:64	
+Lift.KummerChart.JumpLattice.valueFieldPoints	Lift.RootTowerChart.JumpLattice.valueFieldPoints	def	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:237	For an A_inf-submodule Q of W(C^♭) ⊗ L, the S-submodule of x in Q with μ(x) in the field 𝒦₀ (`Lift.KummerChart.valueField` 0) for every Γ'-equivariant form μ.
+weylDimensionPoly	highestWeightRepDimensionPoly	def	Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs.lean:48	For l = 2λ, the product of λ_i − λ_j over all pairs of indices with λ_j < λ_i, divided by ∏_{i<n} i!.
+weylElem	swapElem	def	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:54	The Weyl element w_p of length l:
+weylElem_mul_left_comm	swapElem_mul_left_comm	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:212	
+weylElem_star	swapElem_star	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:210	
+weylElem_succ	swapElem_succ	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:202	
+weylElem_update	swapElem_update	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:205	
+weylElem_zero	swapElem_zero	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:200	
+weylEval	highestWeightRepEval	def	Lib/General/Algebra/ZerosCostDegree.lean:203	For an array y over R, the vector whose i-th entry is the value b_i(y) of the basis minor product at y.
+weylGauge	highestWeightRepGauge	def	Lib/GLn/SchurModule/WeightRepBasic.lean:81	The gauge of ξ at g:
+DividedSplitting.weylGauge_cartanProduct_le	DividedSplitting.highestWeightRepGauge_cartanProduct_le	lemma	New/Rows/CartanIntegrality.lean:56	Let L be glued for s and M ≠ 0 an integer in the ideal of the chosen places.
+weylGauge_classSum_le_one	highestWeightRepGauge_classSum_le_one	lemma	Lib/Adelic/Hecke/ClassSumBounds.lean:12	
+weylGauge_deltaForm_le	highestWeightRepGauge_deltaForm_le	lemma	Lib/Adelic/CuspForms/ClassReps.lean:102	For K inside the stabiliser of the standard lattice and χ with values of finite order, the delta form attached to χ, x, v has, at every point g, gauge at ι at m
+weylGauge_embFin	highestWeightRepGauge_embFin	lemma	Lib/Adelic/CuspForms/ClassReps.lean:28	
+weylGauge_le_one_iff	highestWeightRepGauge_le_one_iff	lemma	Lib/Adelic/CuspForms/ClassReps.lean:43	
+weylGauge_le_one_of_integralAbove	highestWeightRepGauge_le_one_of_integralAbove	lemma	Lib/Adelic/CuspForms/ClassReps.lean:65	
+weylGauge_mul	highestWeightRepGauge_mul	lemma	Lib/Adelic/CuspForms/ClassReps.lean:34	The gauge of ξ at g is unchanged when g is multiplied on the right by an element k integral above p.
+Data.Pair.weylGauge_pointKernel_le_one	Data.Pair.highestWeightRepGauge_pointKernel_le_one	lemma	New/Exchange/TriangleLevelExponent.lean:77	If the prime l is coprime to the norm of every place in Q(ϑ), then `Data.Pair.denomBound` times the jet `Data.Pair.pointKernel` at (g, h) is integral at h:
+weylGauge_smul	highestWeightRepGauge_smul	lemma	Lib/Adelic/CuspForms/ClassReps.lean:40	
+weylGauge_sum_le	highestWeightRepGauge_sum_le	lemma	Lib/Adelic/CuspForms/ClassReps.lean:47	
+weylGram	highestWeightRepPairingMatrix	def	Lib/General/Algebra/ZerosCostDegree.lean:194	The Gram matrix:
+PolyRep.weylGram_eq_submatrix	PolyRep.highestWeightRepPairingMatrix_eq_submatrix	lemma	Lib/GLn/SchurModule/Gram.lean:101	The Gram matrix `weylGram` does not depend on the labelling of the places:
+weylGram_isSymm	highestWeightRepPairingMatrix_isSymm	lemma	Lib/GLn/SchurModule/Gram.lean:154	The integer Gram matrix of the kernel f(yᵀx) in the basis of minor products is symmetric.
+weylGram_mul_fockPairing	highestWeightRepPairingMatrix_mul_fockPairing	lemma	Lib/GLn/SchurModule/Gram.lean:162	The integer Gram matrix times the matrix of Fock pairings ⟨b_i,b_j⟩ of the basis minor products equals the hook number times the identity matrix.
+weylGram_mul_schur	highestWeightRepPairingMatrix_mul_schur	lemma	Lib/GLn/SchurModule/Gram.lean:169	Over a domain of characteristic zero, for square matrices g_τ, G·S_κ(g) = S_κ(gᵀ)ᵀ·G with G the Gram matrix:
+weylGram_posDef	highestWeightRepPairingMatrix_posDef	lemma	Lib/GLn/SchurModule/Gram.lean:177	The integer Gram matrix, viewed as a complex matrix, is positive definite.
+weylGramOver	highestWeightRepPairingMatrixOver	abbrev	Lib/General/Algebra/ZerosCostDegree.lean:218	The integer Gram matrix `weylGram` of Weyl's lattice for the ranks n and column counts κ, with its entries mapped to the ring R.
+weylKernel	highestWeightRepKernel	def	Lib/General/Algebra/ZerosCostDegree.lean:190	For an array y over R, the polynomial x ↦ f(yᵀx), taken blockwise with the first |n_τ| columns of y, f the product of leading minors `highestPoly`.
+PolyRep.weylKernel_borelMul	PolyRep.highestWeightRepKernel_borelMul	lemma	Lib/GLn/SchurModule/Gram.lean:52	
+weylKernel_mem_nablaFam	highestWeightRepKernel_mem_nablaFam	lemma	Lib/GLn/SchurModule/Hook.lean:56	
+PolyRep.weylKernel_symm	PolyRep.highestWeightRepKernel_symm	lemma	Lib/GLn/SchurModule/Gram.lean:49	The kernel K(x, y) = f(yᵀx) of `weylKernel` is symmetric:
+Place.weylLaw	Place.swapLaw	abbrev	Lib/DiscreteSeries/Bruhat/BigCell.lean:248	The law of w_l(c)⁻¹, w_l(c) the Weyl element of floor l, when c in A has the measure md(c)^{d_l} dc, d_l = |κ| + 1 + 2(ϱ − l − 1).
+weylNormSq	highestWeightRepNormSq	def	Lib/GLn/Branching/BranchingVector.lean:21	For a complex coordinate vector ξ, the real part of ξ* G ξ, where G is the integer Gram matrix.
+Data.weylNormSq_Bmu_le	Data.highestWeightRepNormSq_Bmu_le	lemma	New/Columns/LocalStatement.lean:201	Size bound.
+weylNormSq_cartanProduct	highestWeightRepNormSq_cartanProduct	lemma	Lib/GLn/Dual/ClassSum.lean:77	
+weylNormSq_comp_smul	highestWeightRepNormSq_comp_smul	lemma	Lib/GLn/Branching/BranchingVector.lean:28	
+weylNormSq_deltaForm_le	highestWeightRepNormSq_deltaForm_le	lemma	Lib/Adelic/CuspForms/ClassReps.lean:114	For a level K with a character χ whose values have finite order and σ ∈ Aut ℂ, the value at any g of the delta form δ_x(v) on U(I_n) satisfies ‖σ δ_x(v)(g)‖² ≤ 
+weylNormSq_le_mul_of_toPoly_eq	highestWeightRepNormSq_le_mul_of_toPoly_eq	lemma	Lib/GLn/Branching/BranchingVector.lean:123	If the polynomial attached by the Gram matrix to the complex vector ζ of weight κ+κ' is the product of those attached to ξ (weight κ) and η (weight κ'), then ‖ζ
+Data.weylNormSq_linePolyCoords_le	Data.highestWeightRepNormSq_linePolyCoords_le	lemma	New/Rows/LineCoordinates.lean:199	For 1 ≤ j ≤ m, specialising the coordinates `Data.linePolyCoords` by z and φ:
+weylNormSq_nonneg	highestWeightRepNormSq_nonneg	lemma	Lib/GLn/Branching/BranchingVector.lean:22	
+Data.weylNormSq_restrictToY_le	Data.highestWeightRepNormSq_restrictToY_le	lemma	New/Seesaw/LiftCharacters.lean:41	
+weylNormSq_schur_le	highestWeightRepNormSq_schur_le	lemma	Lib/Adelic/CuspForms/DeltaForms.lean:45	If the sizes fit κ (`FitsRanks`), there are reals ρ_{τ,i} ≥ 0 with ∑_{i<|n_τ|} ρ_{τ,i} ≤ ∑_{a,b}|z_τ(a,b)|² and ‖S_κ(z)ξ‖² ≤ ∏_τ∏_{i<|n_τ|} ρ_{τ,i}^{λ(τ,i)}·‖ξ‖
+weylNormSq_smul	highestWeightRepNormSq_smul	lemma	Lib/GLn/Branching/BranchingVector.lean:25	
+PolyRep.weylNormSq_weylEval_permArray	PolyRep.highestWeightRepNormSq_highestWeightRepEval_permArray	lemma	Lib/GLn/Branching/BranchingVector.lean:58	For bijections e_τ from the rows n_τ onto {0, …, |n_τ| − 1}, the evaluation vector at the permutation array `permArray` of e has squared norm 1 for the Gram for
+weylOn	swapOn	def	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:45	The isometry e ↦ ce*, e* ↦ e/c̄, c = p(a), on the hyperbolic pair of each floor a < ϱ satisfying P with p(a) a unit;
+weylRatio	swapRatio	def	New/RealPlace/Size.lean:29	The element w_q⁻¹w_p of the unitary group of V over A, for the Weyl elements w_p, w_q of length j.
+weylRatio_inv	swapRatio_inv	lemma	New/RealPlace/Size.lean:36	
+weylRep	highestWeightRep	def	Lib/GLn/SchurModule/RationalRep.lean:11	The monoid homomorphism from ∏_τ GL(n_τ,R) to square matrices sending g to ∏_τ det(g_τ)^{e_τ} times the Schur matrix of g, for integers e_τ.
+weylRep_cartanProduct	highestWeightRep_cartanProduct	lemma	Lib/GLn/Dual/ClassSum.lean:72	
+weylRep_coeff_eq_prod_weightMinors	highestWeightRep_coeff_eq_prod_weightMinors	lemma	Lib/GLn/SchurModule/SchurOrthogonality.lean:75	Let v be the evaluation vector of weight κ at the permutation matrices of orderings p_τ.
+weylRep_entry_mem	highestWeightRep_entry_mem	lemma	Lib/GLn/SchurModule/WeightRepBasic.lean:98	
+weylRep_map	highestWeightRep_map	lemma	Lib/GLn/SchurModule/WeightRepBasic.lean:95	
+Lift.KummerChart.JumpLattice.withExponents	Lift.RootTowerChart.JumpLattice.withExponents	def	New/Lift/ExponentLattices.lean:88	The x in `kisinLocAinf` (A_inf·𝒩, 𝒩 = `kisinLoc`) at the letter i with exponents c:
+Lift.KummerChart.PairingSide.wittFst	Lift.RootTowerChart.PairingSide.wittFst	abbrev	New/Lift/CupProductBound.lean:40	For a side S with extension Ỹ = Y ⊕ C, the W(C^♭)-linear map W(C^♭) ⊗ Ỹ → W(C^♭) ⊗ Y induced by the projection to the first summand.
+Lift.KummerChart.PairingSide.wittFst_inclKer	Lift.RootTowerChart.PairingSide.wittFst_inclKer	lemma	New/Lift/LongGap.lean:83	
+Lift.KummerChart.JumpLattice.Hom.wittMap	Lift.RootTowerChart.JumpLattice.Hom.wittMap	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:262	For an equivariant map F :
+Lift.KummerChart.JumpLattice.wittMap	Lift.RootTowerChart.JumpLattice.wittMap	abbrev	Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:205	For an O-linear map F between the lattices underlying L and L', the W(C^♭)-linear map 1 ⊗ F from W(C^♭) ⊗ L to W(C^♭) ⊗ L'.
+Lift.KummerChart.JumpLattice.Hom.wittMap_letterProj	Lift.RootTowerChart.JumpLattice.Hom.wittMap_letterProj	lemma	Lib/PadicHodge/WachGamma/Letters.lean:54	
+Lift.KummerChart.JumpLattice.wittMap_mem_ainfLattice	Lift.RootTowerChart.JumpLattice.wittMap_mem_ainfLattice	lemma	Lib/PadicHodge/WachGamma/Letters.lean:32	
+Lift.KummerChart.JumpLattice.Hom.wittMap_mem_frobKisinAinf	Lift.RootTowerChart.JumpLattice.Hom.wittMap_mem_frobKisinAinf	lemma	Lib/PadicHodge/WachGamma/Letters.lean:42	
+Lift.KummerChart.JumpLattice.Hom.wittMap_mem_kisinLoc	Lift.RootTowerChart.JumpLattice.Hom.wittMap_mem_kisinLoc	lemma	New/Lift/ExponentLattices.lean:113	
+Lift.KummerChart.JumpLattice.Hom.wittMap_mem_kisinLocAinf	Lift.RootTowerChart.JumpLattice.Hom.wittMap_mem_kisinLocAinf	lemma	New/Lift/ExponentLattices.lean:110	
+Lift.KummerChart.JumpLattice.Hom.wittMap_smul	Lift.RootTowerChart.JumpLattice.Hom.wittMap_smul	lemma	Lib/PadicHodge/WachGamma/Letters.lean:29	
+Lift.KummerChart.JumpLattice.wittPairing	Lift.RootTowerChart.JumpLattice.wittPairing	abbrev	New/Lift/HodgeExpansion.lean:82	For an O-bilinear map b:
+Lift.KummerChart.PairingSide.wittPairing_constantAt_and_thirdPairing	Lift.RootTowerChart.PairingSide.wittPairing_constantAt_and_thirdPairing	lemma	New/Lift/LongGap.lean:224	
+Lift.KummerChart.JumpLattice.wittPairing_letterProj_left	Lift.RootTowerChart.JumpLattice.wittPairing_letterProj_left	lemma	New/Lift/HodgeExpansion.lean:87	
+Lift.KummerChart.JumpLattice.wittPairing_mem_saturateBy	Lift.RootTowerChart.JumpLattice.wittPairing_mem_saturateBy	lemma	New/Lift/HodgeExpansion.lean:90	
+Lift.KummerChart.JumpLattice.wittPairing_mem_withExponents	Lift.RootTowerChart.JumpLattice.wittPairing_mem_withExponents	lemma	New/Lift/HodgeExpansion.lean:188	Exponents add:
+Lift.KummerChart.PairingSide.zero_mem	Lift.RootTowerChart.PairingSide.zero_mem		New/Lift/CupProductBound.lean:18	
+Lift.KummerChart.zTau	Lift.RootTowerChart.zTau	def	Lib/PadicHodge/WachKisin/KummerChart.lean:105	The element δ = zτ of A_inf, where z is the coordinate of the Kummer chart.
+Lift.KummerChart.zTau_dvd_phi_pow_smul	Lift.RootTowerChart.zTau_dvd_phi_pow_smul	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:168	
+Lift.KummerChart.zTau_mul_E_dvd_smul_sub	Lift.RootTowerChart.zTau_mul_E_dvd_smul_sub	lemma	Lib/PadicHodge/WachKisin/KummerChart.lean:177	For a Kummer chart, g in its group Γ' and s ∈ S, the element zτE divides gs − s in A_inf.
+Lift.KummerChart.zTauUnit	Lift.RootTowerChart.zTauUnit	def	Lib/PadicHodge/WachKisin/KummerChart.lean:118	The image in W(C^♭) of δ = zτ, as a unit;
+Lift.KummerChart.JumpLattice.zTauUnit_smul	Lift.RootTowerChart.JumpLattice.zTauUnit_smul	lemma	Lib/PadicHodge/WachGamma/Letters.lean:90	
+Lift.KummerChart.PairingSide.α	Lift.RootTowerChart.PairingSide.α		New/Lift/CupProductBound.lean:18	
+Lift.KummerChart.Γ'	Lift.RootTowerChart.Γ'		Lib/PadicHodge/WachKisin/KummerChartExists.lean:150	
+Lift.KummerChart.Coeffs.ζ	Lift.RootTowerChart.Coeffs.ζ		Lib/PadicHodge/WachGamma/KisinModuleDefs.lean:174	

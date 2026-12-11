@@ -1,0 +1,8 @@
+== con-ron start 04:04:57  export /root/lsernau/kernel/readable-v1/comparator_solution_export.ndjson  args: --verified
+con-ron: accepted 204704 declarations (--verified)
+[exit 0, peak RSS 6088 MB, 185 s]
+
+real	3m4.849s
+user	9m3.714s
+sys	0m11.579s
+== con-ron end 04:08:02

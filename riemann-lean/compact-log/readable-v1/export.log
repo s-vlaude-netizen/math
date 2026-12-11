@@ -1,0 +1,12 @@
+== leanexport Challenge start 03:04:50
+[exit 0, peak RSS 815 MB, 23 s]
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+== leanexport Challenge end 03:05:13
+== leanexport Main start 03:05:13
+[exit 0, peak RSS 815 MB, 292 s]
+fb864424369a1c2cfffc3b00f995442252c993d56be0f495fea87e4979ce81fd  comparator_solution_export.ndjson
+== leanexport Main end 03:10:05
+== reference hashes (/root/lsernau/kernel/compacter/comparator_exports.sha256):
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference

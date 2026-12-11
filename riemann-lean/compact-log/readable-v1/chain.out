@@ -1,0 +1,125 @@
+== stage v0: start (2026-12-10 23:52:50)
+== stage v0: ok (2026-12-11 00:55:21)
+== stage rename: start (2026-12-11 00:55:21)
+12348 project names seen, 566 renamed (561 of them declared); map /root/lsernau/grh-lean/final-verify-readable-v1/names.map.tsv, table /root/lsernau/grh-lean/final-verify-readable-v1/names.table.tsv
+renamed 566 constants; 2700 range edits and 20 namespace edits in 274 files; left alone: {'range renamed': 2700, 'text is not a tail of the name': 46}; problems: 0
+comment identifiers rewritten: 108 in 53 of 794 files (index of 964 name tails)
+== stage rename: ok (2026-12-11 00:55:25)
+== stage keep: start (2026-12-11 00:55:25)
+== stage keep: ok (2026-12-11 00:55:25)
+== stage project: start (2026-12-11 00:55:25)
+== stage project: ok (2026-12-11 00:55:25)
+== stage free: start (2026-12-11 00:55:25)
+/dev/vda        252G   56G   14G  81% /
+== stage free: ok (2026-12-11 00:55:30)
+== stage commit: done before, skipped (2026-12-11 00:55:35)
+== stage build: start (2026-12-11 00:55:35)
+== build end 01:34:04 lake exit code 1  (cgroup peak usage 10737418240 bytes, failcnt 446789)
+== stage build: FAILED (2026-12-11 01:34:04)
+BUILD FAILED (see /root/lsernau/grh-lean/final-verify-readable-v1/build.log)
+error: src/Lib/General/Measure/HaarModulus.lean:27:2: to_additive: the generated translated name equals the original name `map_restrict_invariantMeasure_eq`.
+error: src/Lib/GLn/Branching/Branching.lean:258:7: Unknown identifier `highestWeightRepNormSq_le_mul_of_toPoly_eq`
+error: src/Lib/GLn/Branching/Branching.lean:237:92: unsolved goals
+error: src/New/Rows/SemiInvariantNorm.lean:20:19: Unknown identifier `highestWeightRepNormSq_le_mul_of_toPoly_eq`
+error: src/New/Rows/SemiInvariantNorm.lean:20:11: `grind` failed
+error: build failed
+== v1 chain finished (exit 2) (2026-12-11 01:34:04)
+== stage v0: done before, skipped (2026-12-11 01:41:30)
+== stage rename: start (2026-12-11 01:41:30)
+12348 project names seen, 566 renamed (561 of them declared); map /root/lsernau/grh-lean/final-verify-readable-v1/names.map.tsv, table /root/lsernau/grh-lean/final-verify-readable-v1/names.table.tsv
+renamed 566 constants; 2702 range edits and 20 namespace edits in 274 files; left alone: {'range renamed': 2702, 'text is not a tail of the name': 44}; problems: 0
+comment identifiers rewritten: 108 in 53 of 794 files (index of 964 name tails)
+fixups applied: 1
+== stage rename: ok (2026-12-11 01:41:33)
+== stage keep: done before, skipped (2026-12-11 01:41:33)
+== stage project: done before, skipped (2026-12-11 01:41:33)
+== stage sync: start (2026-12-11 01:41:33)
+== stage sync: ok (2026-12-11 01:41:33)
+== stage free: done before, skipped (2026-12-11 01:41:33)
+== stage commit: done before, skipped (2026-12-11 01:41:38)
+== stage build: start (2026-12-11 01:41:38)
+== stage v0: done before, skipped (2026-12-11 01:51:46)
+== stage rename: start (2026-12-11 01:51:46)
+12348 project names seen, 566 renamed (561 of them declared); map /root/lsernau/grh-lean/final-verify-readable-v1/names.map.tsv, table /root/lsernau/grh-lean/final-verify-readable-v1/names.table.tsv
+renamed 566 constants; 2702 range edits and 20 namespace edits in 274 files; 158 lines cut after `by` to keep the block column; left alone: {'range renamed': 2702, 'text is not a tail of the name': 44}; problems: 0
+comment identifiers rewritten: 108 in 53 of 794 files (index of 964 name tails)
+fixups applied: 2
+== stage rename: ok (2026-12-11 01:51:50)
+== stage keep: done before, skipped (2026-12-11 01:51:50)
+== stage project: done before, skipped (2026-12-11 01:51:50)
+== stage sync: start (2026-12-11 01:51:50)
+== stage sync: ok (2026-12-11 01:51:50)
+== stage free: done before, skipped (2026-12-11 01:51:50)
+== stage commit: done before, skipped (2026-12-11 01:51:54)
+== stage build: start (2026-12-11 01:51:54)
+== stage v0: done before, skipped (2026-12-11 02:09:31)
+== stage rename: start (2026-12-11 02:09:31)
+12348 project names seen, 566 renamed (561 of them declared); map /root/lsernau/grh-lean/final-verify-readable-v1/names.map.tsv, table /root/lsernau/grh-lean/final-verify-readable-v1/names.table.tsv
+renamed 566 constants; 2702 range edits and 34 namespace edits in 274 files; 158 lines cut after `by` to keep the block column; left alone: {'range renamed': 2702, 'text is not a tail of the name': 44}; problems: 0
+comment identifiers rewritten: 108 in 53 of 794 files (index of 964 name tails)
+fixups applied: 5
+794 files, 280 old components looked for (allowed: haar): 0 hits for 0 components
+== stage rename: ok (2026-12-11 02:09:37)
+== stage keep: done before, skipped (2026-12-11 02:09:37)
+== stage project: done before, skipped (2026-12-11 02:09:37)
+== stage sync: start (2026-12-11 02:09:37)
+== stage sync: ok (2026-12-11 02:09:37)
+== stage free: done before, skipped (2026-12-11 02:09:37)
+== stage commit: done before, skipped (2026-12-11 02:09:42)
+== stage build: start (2026-12-11 02:09:42)
+== build end 03:04:38 lake exit code 0  (cgroup peak usage 10737418240 bytes, failcnt 446789)
+== stage build: ok (2026-12-11 03:04:38)
+build: ok (555 warning lines in the log)
+== stage challenge: start (2026-12-11 03:04:38)
+== stage challenge: ok (2026-12-11 03:04:46)
+== stage axioms: start (2026-12-11 03:04:46)
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+== stage axioms: ok (2026-12-11 03:04:50)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+== stage export: start (2026-12-11 03:04:50)
+free disk before the export: 5881 MB
+== stage export: ok (2026-12-11 03:10:05)
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+fb864424369a1c2cfffc3b00f995442252c993d56be0f495fea87e4979ce81fd  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+== stage k1: start (2026-12-11 03:10:05)
+1-nanoda-0.4.33-built-here kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 04:04:57
+== stage k1: ok (2026-12-11 04:04:57)
+== stage d3: start (2026-12-11 04:04:57)
+con-ron: accepted 204704 declarations (--verified)
+== stage d3: ok (2026-12-11 04:08:02)
+== stage d4: start (2026-12-11 04:08:02)
+con-leche: accepted 204704 declarations (--verified)
+== stage d4: ok (2026-12-11 04:14:25)
+== stage d5: start (2026-12-11 04:14:25)
+== stage v0: done before, skipped (2026-12-11 04:22:51)
+== stage rename: done before, skipped (2026-12-11 04:22:54)
+== stage keep: done before, skipped (2026-12-11 04:22:54)
+== stage project: done before, skipped (2026-12-11 04:22:54)
+== stage sync: done before, skipped (2026-12-11 04:22:54)
+== stage free: done before, skipped (2026-12-11 04:22:54)
+== stage commit: done before, skipped (2026-12-11 04:27:08)
+== stage build: done before, skipped (2026-12-11 04:27:08)
+build: ok (555 warning lines in the log)
+== stage challenge: done before, skipped (2026-12-11 04:27:09)
+== stage axioms: done before, skipped (2026-12-11 04:27:09)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+== stage export: done before, skipped (2026-12-11 04:27:09)
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+fb864424369a1c2cfffc3b00f995442252c993d56be0f495fea87e4979ce81fd  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+== stage k1: done before, skipped (2026-12-11 04:27:09)
+== stage d3: done before, skipped (2026-12-11 04:27:09)
+== stage d4: done before, skipped (2026-12-11 04:27:09)
+== stage d5: start (2026-12-11 04:27:09)

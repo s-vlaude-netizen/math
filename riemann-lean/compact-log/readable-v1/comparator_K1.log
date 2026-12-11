@@ -1,0 +1,11 @@
+== integrated comparator start 03:10:05: challenge /root/lsernau/kernel/readable-v1/comparator_challenge_export.ndjson solution /root/lsernau/kernel/readable-v1/comparator_solution_export.ndjson
+{"challenge_module":"Challenge","solution_module":"Main",
+ "theorem_names":["riemannHypothesis","riemannZeta_eq_zero_re","LFunction_ne_zero_of_half_lt_re","LFunction_eq_zero_re","LFunction_eq_zero_re_of_isPrimitive"],
+ "definition_names":[],"permitted_axioms":["propext","Quot.sound","Classical.choice"],
+ "external_kernels":{"1-nanoda-0.4.33-built-here":["/home/user/ammkrn/nanoda_lib/target/release/nanoda_bin"]}}
+Running 1-nanoda-0.4.33-built-here kernel on solution
+1-nanoda-0.4.33-built-here kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 04:04:57
