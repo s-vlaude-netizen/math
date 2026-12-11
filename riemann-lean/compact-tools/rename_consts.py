@@ -102,7 +102,9 @@ def main():
                 t = ln[i0:i1]
                 lead = ''
                 tt = t
-                if tt.startswith('.'):
+                if tt.startswith('_root_.'):          # `lemma _root_.foo` declares the root name foo from inside a namespace
+                    lead, tt = '_root_.', tt[len('_root_.'):]
+                elif tt.startswith('.'):
                     lead, tt = '.', tt[1:]
                 parts = tt.split('.')
                 kk = len(parts)

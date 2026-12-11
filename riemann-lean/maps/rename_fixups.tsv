@@ -1,0 +1,3 @@
+# file<TAB>old text<TAB>new text; applied by apply_fixups.py after rename_consts.py and rename_docs.py
+# to_additive derives the twin name by translating the name; once `haar` is renamed nothing is left to translate, so the twin keeps its old (Mathlib-style) name explicitly
+Lib/General/Measure/HaarModulus.lean	@[to_additive] lemma map_restrict_invariantMeasure_eq	@[to_additive map_restrict_addHaar_eq] lemma map_restrict_invariantMeasure_eq

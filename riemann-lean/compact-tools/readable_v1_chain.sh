@@ -17,6 +17,7 @@ V0LOG=${V0LOG:-$L/grh-lean/final-verify-readable}
 KREC=${KREC:-$L/kernel/readable-v1}
 GLOSSARY=${GLOSSARY:-$HERE/../maps/functional_glossary.tsv}
 B=$SRCPROJ/.lake/build/lib/lean
+[ -d "$B" ] || B=$LOG/v0_ileans   # the free stage deletes the v0 build; the copy kept by the keep stage has the same .ilean files
 mkdir -p "$LOG" "$KREC"
 say() { echo "== $* ($(date -u +%F\ %T))" | tee -a "$LOG/pipeline.log"; }
 res() { echo "$*" | tee -a "$LOG/chain_result.txt"; }
@@ -35,7 +36,8 @@ st_rename() {
   python3 -I "$HERE/rename_consts.py" "$SRCPROJ/src" "$B" "$LOG/names.map.tsv" "$LOG/renamed_code" > "$LOG/rename.log" 2>&1 || return 1
   grep -q 'problems: 0' "$LOG/rename.log" || return 1
   python3 -I "$HERE/rename_docs.py" "$LOG/renamed_code" "$LOG/renamed_src" "$LOG/names.map.tsv" > "$LOG/rename_docs.log" 2>&1 || return 1
-  cat "$LOG/make_name_map.log" "$LOG/rename.log" "$LOG/rename_docs.log" | tail -n 6 | cut -c1-300 | tee -a "$LOG/pipeline.log"; }
+  python3 -I "$HERE/apply_fixups.py" "$LOG/renamed_src" "$HERE/../maps/rename_fixups.tsv" > "$LOG/fixups.log" 2>&1 || return 1
+  cat "$LOG/make_name_map.log" "$LOG/rename.log" "$LOG/rename_docs.log" "$LOG/fixups.log" | tail -n 7 | cut -c1-300 | tee -a "$LOG/pipeline.log"; }
 st_keep() {
   mkdir -p "$LOG/v0_ileans"
   (cd "$B" && find . -name '*.ilean' -print0 | xargs -0 cp --parents -t "$LOG/v0_ileans") || return 1
@@ -47,12 +49,15 @@ st_project() {
   ln -s "$(readlink -f "$SRCPROJ/.lake/packages")" "$DST/.lake/packages"
   cp -a "$LOG/renamed_src" "$DST/src"
   [ "$(find "$DST/src" -name '*.lean' | wc -l)" = "$(find "$SRCPROJ/src" -name '*.lean' | wc -l)" ]; }
+st_sync() {   # after a re-run of the rename stage: bring the existing, partly built $DST up to date (Lake rebuilds only the files whose text changed)
+  cp -a "$LOG/renamed_src/." "$DST/src/" && diff -rq "$LOG/renamed_src" "$DST/src" > /dev/null; }
 st_free() { rm -rf "$SRCPROJ/.lake/build"; df -h "$L" | tail -1 | tee -a "$LOG/pipeline.log"; }
 
 stage v0      st_v0      || { res "the v0 chain did not finish: no v1"; exit 2; }
 stage rename  st_rename  || { res "RENAME FAILED (see $LOG/rename.log)"; exit 2; }
 stage keep    st_keep    || { res "keeping the v0 ileans FAILED"; exit 2; }
 stage project st_project || { res "setting up the v1 project FAILED"; exit 2; }
+stage sync    st_sync || { res "SYNC FAILED"; exit 2; }
 stage free    st_free
 touch "$LOG/final_result.txt" "$LOG/stage_commit.done"           # the working copy is no git repository: skip the commit stage of final_pipeline.sh
 "$HERE/warm_cache.sh" > /dev/null 2>&1
