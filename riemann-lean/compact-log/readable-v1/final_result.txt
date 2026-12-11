@@ -1,0 +1,48 @@
+BUILD FAILED (see /root/lsernau/grh-lean/final-verify-readable-v1/build.log)
+error: src/Lib/General/Measure/HaarModulus.lean:27:2: to_additive: the generated translated name equals the original name `map_restrict_invariantMeasure_eq`.
+error: src/Lib/GLn/Branching/Branching.lean:258:7: Unknown identifier `highestWeightRepNormSq_le_mul_of_toPoly_eq`
+error: src/Lib/GLn/Branching/Branching.lean:237:92: unsolved goals
+error: src/New/Rows/SemiInvariantNorm.lean:20:19: Unknown identifier `highestWeightRepNormSq_le_mul_of_toPoly_eq`
+error: src/New/Rows/SemiInvariantNorm.lean:20:11: `grind` failed
+error: build failed
+build: ok (555 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+fb864424369a1c2cfffc3b00f995442252c993d56be0f495fea87e4979ce81fd  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+1-nanoda-0.4.33-built-here kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 04:04:57
+con-ron: accepted 204704 declarations (--verified)
+con-leche: accepted 204704 declarations (--verified)
+build: ok (555 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+fb864424369a1c2cfffc3b00f995442252c993d56be0f495fea87e4979ce81fd  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+build: ok (555 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+fb864424369a1c2cfffc3b00f995442252c993d56be0f495fea87e4979ce81fd  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+checked 204701 declarations
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+1-nanoda-0.4.33-built-here kernel accepts the solution
+2-nanoda_bin-0.4.19-bundled kernel accepts the solution
+con-ron: accepted 204704 declarations (--verified)
+3-con-ron kernel accepts the solution
+con-leche: accepted 204704 declarations (--verified)
+4-con-leche kernel accepts the solution
+checked 204701 declarations
+5-lean4lean kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 08:05:04
+COMPLETE COMPARATOR RUN ok: Your solution is okay! (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own kernel)

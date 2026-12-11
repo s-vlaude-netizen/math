@@ -123,3 +123,44 @@ RESULT: the exports DIFFER from the reference
 == stage d3: done before, skipped (2026-12-11 04:27:09)
 == stage d4: done before, skipped (2026-12-11 04:27:09)
 == stage d5: start (2026-12-11 04:27:09)
+== stage v0: done before, skipped (2026-12-11 04:59:50)
+== stage rename: done before, skipped (2026-12-11 04:59:51)
+== stage keep: done before, skipped (2026-12-11 04:59:51)
+== stage project: done before, skipped (2026-12-11 04:59:51)
+== stage sync: done before, skipped (2026-12-11 04:59:51)
+== stage free: done before, skipped (2026-12-11 04:59:51)
+== stage commit: done before, skipped (2026-12-11 05:07:33)
+== stage build: done before, skipped (2026-12-11 05:07:33)
+build: ok (555 warning lines in the log)
+== stage challenge: done before, skipped (2026-12-11 05:07:34)
+== stage axioms: done before, skipped (2026-12-11 05:07:34)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+== stage export: done before, skipped (2026-12-11 05:07:34)
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+fb864424369a1c2cfffc3b00f995442252c993d56be0f495fea87e4979ce81fd  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+== stage k1: done before, skipped (2026-12-11 05:07:34)
+== stage d3: done before, skipped (2026-12-11 05:07:34)
+== stage d4: done before, skipped (2026-12-11 05:07:34)
+== stage d5: start (2026-12-11 05:07:34)
+checked 204701 declarations
+== stage d5: ok (2026-12-11 05:54:22)
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+== stage full: start (2026-12-11 05:54:22)
+1-nanoda-0.4.33-built-here kernel accepts the solution
+2-nanoda_bin-0.4.19-bundled kernel accepts the solution
+con-ron: accepted 204704 declarations (--verified)
+3-con-ron kernel accepts the solution
+con-leche: accepted 204704 declarations (--verified)
+4-con-leche kernel accepts the solution
+checked 204701 declarations
+5-lean4lean kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 08:05:04
+== stage full: ok (2026-12-11 08:05:04)
+COMPLETE COMPARATOR RUN ok: Your solution is okay! (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own kernel)
+== pipeline finished (2026-12-11 08:05:04)
+== v1 chain finished (exit 0) (2026-12-11 08:05:04)
