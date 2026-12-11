@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Held-out search for universal pairs: for every 1<=p<=q<=QMAX test S(p,q,r), r=1..RMAX, stopping at the first
-non-real-rooted one.  Survivors are the candidates for 'S(p,q,r) real-rooted for all r' (Conjecture 2).
-usage: universal_search.py QMAX RMAX"""
+"""Held-out search for universal pairs (Conjecture 2): for every 1<=p<=q<=QMAX with q != p+1 test S(p,q,r),
+r = 1..RMAX, stopping at the first non-real-rooted one.  (q = p+1 is Theorem 1 and is skipped: those are the
+expensive cases.)  One JSON line per pair is appended to OUT as soon as it is finished, so a killed run keeps its data.
+usage: universal_search.py QMAX RMAX OUT.jsonl"""
 import sys, json
 from multiprocessing import Pool
 from scan3b import good
@@ -13,13 +14,8 @@ def work(pq):
     return p, q, None
 
 if __name__ == '__main__':
-    QMAX, RMAX = int(sys.argv[1]), int(sys.argv[2])
-    pairs = [(p, q) for p in range(1, QMAX + 1) for q in range(p, QMAX + 1)]
-    firstfail = {}
-    with Pool(4) as pool:
-        for p, q, r in pool.imap_unordered(work, pairs, chunksize=8):
-            firstfail[(p, q)] = r
-    surv = sorted(k for k, v in firstfail.items() if v is None)
-    print(f"pairs tested: {len(pairs)} (q<={QMAX}, r<={RMAX}); survivors (real-rooted for all r<=RMAX): {surv}")
-    late = sorted((v, k) for k, v in firstfail.items() if v is not None)[-12:]
-    print("largest first-failure r among non-survivors:", [(k, v) for v, k in late])
+    QMAX, RMAX, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+    pairs = [(p, q) for p in range(1, QMAX + 1) for q in range(p, QMAX + 1) if q != p + 1]
+    with Pool(4) as pool, open(out, 'a') as f:
+        for p, q, r in pool.imap_unordered(work, pairs, chunksize=4):
+            f.write(json.dumps({"p": p, "q": q, "rmax": RMAX, "first_fail": r}) + "\n"); f.flush()

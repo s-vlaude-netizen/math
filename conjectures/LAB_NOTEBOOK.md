@@ -50,8 +50,9 @@ Status labels (E0-E4, K) are defined in `METHOD.md`.
   (OEIS: 0 results). n <= 13 re-computed independently (nauty trees + sympy exact): identical.
 * Theorem 1 (consecutive legs S(p,p+1,r)) found from the table, then *proved* via the trigonometric
   parametrisation x = -1/(4cos^2 phi) of path polynomials and a weak-alternation lemma (E3).
-* Exhaustive n <= 28: no real-rooted spider has a leg length repeated 3 times (Conj 6); real-rooted
-  spiders with 7 legs exist (n = 25, 28, ...).
+* Exhaustive n <= 40: no real-rooted spider has a leg length repeated 3 times (Conj 6); real-rooted
+  spiders with 7 legs exist (n = 25, 28, 31, ...) and one with 8 legs at n = 37, S(3,3,4,4,5,5,6,6).
+* Doubled consecutive legs (Conj 8) behave like the single-consecutive family (Conj 7).
 * Consecutive-leg family S(k..k+m-1): real-rooted for m = 3..6 and all k <= 40 (Conj 7). The irregular sequence
   (15 at n = 13 followed by 11, 13, 21, 17) is a hint of arithmetic structure.
 * 3-leg tables show infinite families and very sparse exceptional sets (details in `spiders/README.md`).

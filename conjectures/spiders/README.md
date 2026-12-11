@@ -48,8 +48,14 @@ All spiders with >= 3 legs (= partitions of n-1 into >= 3 parts), number with re
     max #legs  :  3  3  4  3  4  5  4  4  6  4  5  6  5  4  6  5  5  6  6  5  7  5  5  7
     max multiplicity of one leg length: 2 for every n <= 28
 
+    n          : 29 30 31 32 33 34 35 36 37 38 39 40      (computed afterwards, same method)
+    count      : 48 41 72 38 45 75 54 50 78 53 65 88
+    max #legs  :  5  5  7  6  5  7  6  5  8  5  5  7      (8 legs first at n = 37: S(3,3,4,4,5,5,6,6))
+    max multiplicity of one leg length: still 2 for every n <= 40
+
 The list of all real-rooted spiders with >= 4 legs for n <= 28 is `data/spiders_ge4legs_n5_28.tsv`
-(222 lines, format `n<TAB>legs` with `l^m` meaning m legs of length l).
+(222 lines, format `n<TAB>legs` with `l^m` meaning m legs of length l); n = 29..40 in
+`data/spiders_ge4legs_n29_40.tsv`.
 
 Real-rooted ones for n <= 13 are listed by `python3 ../probes/spiders/spiders.py 4 13 13`
 (e.g. n=7: S(1,2,3), S(1,1,2,2); n=13: 15 of them, among which S(1,1,5,5), S(1,1,2,2,3,3),
@@ -166,18 +172,23 @@ sparse (largest elements seen: 105 for (2,10), 114 for (2,14), 80 for (2,11), 80
 this is *not* settled by the data; the phase picture of section 5 suggests that sparse infinite
 families of r could exist when the winding is borderline.
 
-**Conjecture 6 (no triple legs), E1.** A real-rooted spider has no leg length occurring three or more
+**Conjecture 6 (no triple legs), E1 (exhaustive n <= 40).** A real-rooted spider has no leg length occurring three or more
 times (in particular S(a,a,a) is never real-rooted; a = 1 is the claw). Exhaustive for all spiders with
-n <= 28 (max multiplicity observed: 2), see section 3.
+n <= 40 (max multiplicity observed: 2), see section 3.
 
 **Conjecture 7 (consecutive legs), E1.** Let S_{k,m} = S(k, k+1, ..., k+m-1) (m legs of consecutive
 lengths). Then S_{k,m} is real-rooted for every k >= 1 when m in {3,4,5,6} (m = 3 is Theorem 1);
 for m = 7 exactly for k in {3, 6} among k <= 40; for m >= 8 never (m = 8: k <= 30; 9 <= m <= 12: k <= 14).
 Data: `probes/spiders/consecutive_legs.py`; m = 3..6, k = 1..40 had no failure.
 
-**Question 5.** How many legs can a real-rooted spider have? Seen: 7 (n = 25, 28; S_{3,7}, n = 43, and
-S_{6,7}, n = 64 also work). Is the number of legs bounded? Is there a rule for the counting sequence
-(irregular: 15 at n = 13, then 11, 13, 21, 17, 15, 32, ...)?
+**Conjecture 8 (doubled consecutive legs), E1.** Let D_{k,j} = S(k,k,k+1,k+1,...,k+j-1,k+j-1) (2j legs).
+D_{k,2} and D_{k,3} are real-rooted for every k <= 24; D_{k,4} only for k = 3 (n = 37) among k <= 24;
+D_{k,j} never for 5 <= j <= 7 (k <= 24). Same shape as Conjecture 7: a bounded number of legs, with
+sporadic exceptions at k = 3. Data: `probes/spiders/doubled_legs.py`.
+
+**Question 5.** How many legs can a real-rooted spider have? Seen: 8 (n = 37, S(3,3,4,4,5,5,6,6)); 7 in several
+places (n = 25, 28, 31, ...; S_{3,7} at n = 43 and S_{6,7} at n = 64 also work). Is the number of legs bounded? Is there a rule for the counting sequence
+(irregular: 15 at n = 13, then 11, 13, 21, 17, 15, 32, ... up to 88 at n = 40)?
 
 ## 7. How to reproduce
 
