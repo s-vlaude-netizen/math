@@ -90,7 +90,8 @@ boundary/parity effects that make delta oscillate between beta - 1 and beta for 
 | max over c of delta vs beta | a <= 12, b <= 24, c <= 60 (222 pairs) | identical in all 222 pairs (`defect_spiders.py` vs `beta.py`) |
 | held-out (i), strong form, (ii) | a <= 10, b <= 30, c <= 3b+20: 14,325 polynomials | 0 violations of (i), 0 of the strong form, max = beta in all 255 pairs (`verify_beta.py`) |
 | held-out run 2 | a <= 20, 11 <= b <= 40, b <= c <= 2b+20: 555 pairs, 26,340 polynomials | 0 violations of (i) or the strong form; max = beta in 553 pairs. The other two, (20,34) and (20,38), first reach beta at c = 91 and c = 99, just past the tested range (`sharp_check.py`, c <= 200, still 0 violations) |
-| held-out run 3 | a <= 5, 31 <= b <= 60, b <= c <= 2b+30 | was still running when this was written; the partial output is in `data/` (see the end of section 7) |
+| held-out run 3 | a <= 5, 31 <= b <= 60, b <= c <= 2b+30: 150 pairs, 11,475 polynomials | 0 violations of (i) or the strong form; max = beta in all 150 pairs |
+| total | the three held-out runs plus the range extension | 52,356 polynomials, no violation of the upper bound |
 | zero set of beta (consequence 1) | a < b <= 400 | only b = a+1 and (2,4), (2,7), (4,8); the brute-force search (b <= 100, c <= 250) found exactly the same pairs |
 | identities 2 and 3 | <= 3000 | hold |
 | leaf law, all c | b <= 30, c <= 120 | delta <= beta(1,b) always; attained (`leaf_law.py`) |
@@ -132,7 +133,3 @@ Reproduce: `python3 beta.py`, `python3 defect_spiders.py 12 24 60`, `python3 ver
 (requires python-flint, and nauty for the last one). `defect_infinity.py` checks the leaf-law identity and the large-c
 behaviour; its floating-ball cross-check of the zero at x = -1 can print False, and the exact integer count it also
 prints is the authoritative one. Data: `data/verify_*.jsonl` (one line per pair (a,b)), `data/defect_trees_n3_16.jsonl`.
-
-**Held-out run 3 (a <= 5, 31 <= b <= 60, b <= c <= 2b+30), status at the time of this commit:** 80 of 150 pairs done,
-6,020 polynomials, 0 violations of (i) or the strong form, max = beta in all 80 pairs
-(`data/verify_a5_b31-60_c2b+30.partial.jsonl`).

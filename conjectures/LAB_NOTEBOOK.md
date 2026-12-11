@@ -107,7 +107,7 @@ Status labels (E0-E4, K) are defined in `METHOD.md`.
   beta(a,b) suggested by a winding argument for the trigonometric form of I (`opus55/beta.py`).
 * Held-out: a <= 10, b <= 30, c <= 3b+20 (14,325 polynomials) and a <= 20, 11 <= b <= 40, c <= 2b+20 (26,340): no
   delta > beta. Two pairs did not reach beta in range, (20,34) and (20,38); extending c to 200 they reach it at c = 91
-  and 99 (a range artefact, not a counterexample). A third run (a <= 5, 31 <= b <= 60) is recorded in `opus55/README.md`.
+  and 99 (a range artefact, not a counterexample). A third run (a <= 5, 31 <= b <= 60, c <= 2b+30; 11,475 polynomials): no violation, beta attained for all 150 pairs.
 * beta = 0 exactly for b = a+1 and (2,4), (2,7), (4,8) (a < b <= 400), matching the independent brute-force search of P4.
 
 ## Dead-end lessons

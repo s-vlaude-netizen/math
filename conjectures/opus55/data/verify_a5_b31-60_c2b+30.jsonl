@@ -80,3 +80,71 @@
 {"a": 3, "b": 50, "beta": 7, "cmax": 130, "max_delta": 7, "viol_U": [], "viol_M": [], "argmax_c": [50, 54, 102, 106, 110]}
 {"a": 3, "b": 51, "beta": 9, "cmax": 132, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [51, 108]}
 {"a": 3, "b": 52, "beta": 8, "cmax": 134, "max_delta": 8, "viol_U": [], "viol_M": [], "argmax_c": [52, 110, 114]}
+{"a": 3, "b": 53, "beta": 9, "cmax": 136, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [53, 112]}
+{"a": 3, "b": 54, "beta": 7, "cmax": 138, "max_delta": 7, "viol_U": [], "viol_M": [], "argmax_c": [54, 58, 110, 114, 118]}
+{"a": 3, "b": 55, "beta": 9, "cmax": 140, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [55, 112, 116, 120]}
+{"a": 3, "b": 56, "beta": 9, "cmax": 142, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [56, 118]}
+{"a": 3, "b": 57, "beta": 9, "cmax": 144, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [57, 120, 124]}
+{"a": 4, "b": 31, "beta": 4, "cmax": 92, "max_delta": 4, "viol_U": [], "viol_M": [], "argmax_c": [31, 36, 69, 74, 84]}
+{"a": 4, "b": 32, "beta": 3, "cmax": 94, "max_delta": 3, "viol_U": [], "viol_M": [], "argmax_c": [32, 37, 38, 43, 48]}
+{"a": 3, "b": 58, "beta": 9, "cmax": 146, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [58, 122]}
+{"a": 4, "b": 33, "beta": 3, "cmax": 96, "max_delta": 3, "viol_U": [], "viol_M": [], "argmax_c": [33, 38, 39, 44, 50]}
+{"a": 4, "b": 34, "beta": 5, "cmax": 98, "max_delta": 5, "viol_U": [], "viol_M": [], "argmax_c": [34, 75, 80, 81, 86]}
+{"a": 4, "b": 35, "beta": 3, "cmax": 100, "max_delta": 3, "viol_U": [], "viol_M": [], "argmax_c": [35, 40, 41, 46, 50]}
+{"a": 4, "b": 36, "beta": 4, "cmax": 102, "max_delta": 4, "viol_U": [], "viol_M": [], "argmax_c": [36, 41, 64, 74, 79]}
+{"a": 3, "b": 59, "beta": 9, "cmax": 148, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [59, 63, 120, 124, 128]}
+{"a": 4, "b": 37, "beta": 4, "cmax": 104, "max_delta": 4, "viol_U": [], "viol_M": [], "argmax_c": [37, 48, 58, 60, 69]}
+{"a": 4, "b": 38, "beta": 3, "cmax": 106, "max_delta": 3, "viol_U": [], "viol_M": [], "argmax_c": [38, 43, 44, 49, 54]}
+{"a": 4, "b": 39, "beta": 5, "cmax": 108, "max_delta": 5, "viol_U": [], "viol_M": [], "argmax_c": [39, 44, 80, 85, 90]}
+{"a": 4, "b": 40, "beta": 5, "cmax": 110, "max_delta": 5, "viol_U": [], "viol_M": [], "argmax_c": [40, 46, 81, 87, 92]}
+{"a": 3, "b": 60, "beta": 9, "cmax": 150, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [60, 126, 130]}
+{"a": 4, "b": 41, "beta": 4, "cmax": 112, "max_delta": 4, "viol_U": [], "viol_M": [], "argmax_c": [41, 46, 74, 84, 89]}
+{"a": 4, "b": 42, "beta": 4, "cmax": 114, "max_delta": 4, "viol_U": [], "viol_M": [], "argmax_c": [42, 47, 53, 63, 70]}
+{"a": 4, "b": 43, "beta": 4, "cmax": 116, "max_delta": 4, "viol_U": [], "viol_M": [], "argmax_c": [43, 49, 54, 66, 70]}
+{"a": 4, "b": 44, "beta": 5, "cmax": 118, "max_delta": 5, "viol_U": [], "viol_M": [], "argmax_c": [44, 49, 90, 95, 100]}
+{"a": 4, "b": 45, "beta": 5, "cmax": 120, "max_delta": 5, "viol_U": [], "viol_M": [], "argmax_c": [45, 50, 56, 86, 92]}
+{"a": 4, "b": 46, "beta": 6, "cmax": 122, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [46, 99]}
+{"a": 4, "b": 47, "beta": 4, "cmax": 124, "max_delta": 4, "viol_U": [], "viol_M": [], "argmax_c": [47, 52, 63, 73, 75]}
+{"a": 4, "b": 48, "beta": 4, "cmax": 126, "max_delta": 4, "viol_U": [], "viol_M": [], "argmax_c": [48, 53, 54, 59, 69]}
+{"a": 4, "b": 49, "beta": 6, "cmax": 128, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [49, 105, 110]}
+{"a": 4, "b": 50, "beta": 5, "cmax": 130, "max_delta": 5, "viol_U": [], "viol_M": [], "argmax_c": [50, 55, 61, 96, 102]}
+{"a": 4, "b": 51, "beta": 6, "cmax": 132, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [51, 109, 114]}
+{"a": 4, "b": 52, "beta": 6, "cmax": 134, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [52, 111, 117, 122]}
+{"a": 4, "b": 53, "beta": 4, "cmax": 136, "max_delta": 4, "viol_U": [], "viol_M": [], "argmax_c": [53, 58, 59, 64, 81]}
+{"a": 4, "b": 54, "beta": 6, "cmax": 138, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [54, 59, 110, 115, 120]}
+{"a": 4, "b": 55, "beta": 6, "cmax": 140, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [55, 117, 122, 123, 128]}
+{"a": 4, "b": 56, "beta": 6, "cmax": 142, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [56, 61, 114, 119, 124]}
+{"a": 4, "b": 57, "beta": 6, "cmax": 144, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [57, 121, 126, 132]}
+{"a": 5, "b": 31, "beta": 5, "cmax": 92, "max_delta": 5, "viol_U": [], "viol_M": [], "argmax_c": [31, 37, 56, 58, 70]}
+{"a": 4, "b": 58, "beta": 6, "cmax": 146, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [58, 123, 129]}
+{"a": 5, "b": 32, "beta": 5, "cmax": 94, "max_delta": 5, "viol_U": [], "viol_M": [], "argmax_c": [32, 38, 45, 51, 66]}
+{"a": 5, "b": 33, "beta": 6, "cmax": 96, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [33, 74, 95]}
+{"a": 5, "b": 34, "beta": 3, "cmax": 98, "max_delta": 3, "viol_U": [], "viol_M": [], "argmax_c": [34, 38, 40, 47, 51]}
+{"a": 5, "b": 35, "beta": 6, "cmax": 100, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [35, 41, 72, 78]}
+{"a": 5, "b": 36, "beta": 6, "cmax": 102, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [36, 80, 87, 93, 99]}
+{"a": 5, "b": 37, "beta": 6, "cmax": 104, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [37, 68, 82]}
+{"a": 4, "b": 59, "beta": 6, "cmax": 148, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [59, 64, 120, 125, 130]}
+{"a": 5, "b": 38, "beta": 6, "cmax": 106, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [38, 44, 51, 65, 84]}
+{"a": 5, "b": 39, "beta": 6, "cmax": 108, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [39, 45, 80, 86]}
+{"a": 4, "b": 60, "beta": 6, "cmax": 150, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [60, 65, 122, 127, 132]}
+{"a": 5, "b": 40, "beta": 6, "cmax": 110, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [40, 53, 74, 88, 95]}
+{"a": 5, "b": 41, "beta": 6, "cmax": 112, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [41, 47, 78, 84, 90]}
+{"a": 5, "b": 42, "beta": 6, "cmax": 114, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [42, 48, 61, 86, 92]}
+{"a": 5, "b": 43, "beta": 7, "cmax": 116, "max_delta": 7, "viol_U": [], "viol_M": [], "argmax_c": [43, 94]}
+{"a": 5, "b": 44, "beta": 7, "cmax": 118, "max_delta": 7, "viol_U": [], "viol_M": [], "argmax_c": [44, 96, 103]}
+{"a": 5, "b": 45, "beta": 7, "cmax": 120, "max_delta": 7, "viol_U": [], "viol_M": [], "argmax_c": [45, 98]}
+{"a": 5, "b": 46, "beta": 6, "cmax": 122, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [46, 52, 94, 100, 113]}
+{"a": 5, "b": 47, "beta": 9, "cmax": 124, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [47, 102]}
+{"a": 5, "b": 48, "beta": 6, "cmax": 126, "max_delta": 6, "viol_U": [], "viol_M": [], "argmax_c": [48, 54, 67, 98, 104]}
+{"a": 5, "b": 49, "beta": 7, "cmax": 128, "max_delta": 7, "viol_U": [], "viol_M": [], "argmax_c": [49, 55, 100, 106]}
+{"a": 5, "b": 50, "beta": 8, "cmax": 130, "max_delta": 8, "viol_U": [], "viol_M": [], "argmax_c": [50, 108]}
+{"a": 5, "b": 51, "beta": 8, "cmax": 132, "max_delta": 8, "viol_U": [], "viol_M": [], "argmax_c": [51, 110]}
+{"a": 5, "b": 52, "beta": 7, "cmax": 134, "max_delta": 7, "viol_U": [], "viol_M": [], "argmax_c": [52, 112, 125]}
+{"a": 5, "b": 53, "beta": 9, "cmax": 136, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [53, 59, 108, 114]}
+{"a": 5, "b": 54, "beta": 9, "cmax": 138, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [54, 116, 129]}
+{"a": 5, "b": 55, "beta": 7, "cmax": 140, "max_delta": 7, "viol_U": [], "viol_M": [], "argmax_c": [55, 61, 112, 118]}
+{"a": 5, "b": 56, "beta": 8, "cmax": 142, "max_delta": 8, "viol_U": [], "viol_M": [], "argmax_c": [56, 62, 114, 120, 133]}
+{"a": 5, "b": 57, "beta": 9, "cmax": 144, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [57, 122]}
+{"a": 5, "b": 58, "beta": 8, "cmax": 146, "max_delta": 8, "viol_U": [], "viol_M": [], "argmax_c": [58, 124]}
+{"a": 5, "b": 59, "beta": 10, "cmax": 148, "max_delta": 10, "viol_U": [], "viol_M": [], "argmax_c": [59, 126]}
+{"a": 5, "b": 60, "beta": 9, "cmax": 150, "max_delta": 9, "viol_U": [], "viol_M": [], "argmax_c": [60, 128]}
