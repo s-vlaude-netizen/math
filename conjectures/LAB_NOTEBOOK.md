@@ -99,6 +99,17 @@ Status labels (E0-E4, K) are defined in `METHOD.md`.
 
 ---
 
+## P10. RH-defect of trees and spiders  -- the Opus 5.5 Hypothesis, see `opus55/README.md`
+* Question: when a tree is not real-rooted, *how many* zero pairs leave the real line? delta(T) = (#non-real zeros)/2.
+* Killed first: "delta is bounded by a function of the number of leaves" (3-leaf trees reach delta = 3 at n = 16,
+  `opus55/defect_trees.py`, all trees n <= 16). Stars: delta(K_{1,m}) = floor((m-1)/2).
+* 3-leg spiders: the table max_c delta(S(a,b,c)) (a <= 12, b <= 24, c <= 60) equals, in all 222 entries, a crossing number
+  beta(a,b) suggested by a winding argument for the trigonometric form of I (`opus55/beta.py`).
+* Held-out: a <= 10, b <= 30, c <= 3b+20 (14,325 polynomials) and a <= 20, 11 <= b <= 40, c <= 2b+20 (26,340): no
+  delta > beta. Two pairs did not reach beta in range, (20,34) and (20,38); extending c to 200 they reach it at c = 91
+  and 99 (a range artefact, not a counterexample). A third run (a <= 5, 31 <= b <= 60) is recorded in `opus55/README.md`.
+* beta = 0 exactly for b = a+1 and (2,4), (2,7), (4,8) (a < b <= 400), matching the independent brute-force search of P4.
+
 ## Dead-end lessons
 1. Check OEIS/literature *before* spending compute (P6, P7).
 2. A pattern for n <= 13 is not evidence (P7).
