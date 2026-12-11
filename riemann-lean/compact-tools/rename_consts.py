@@ -186,6 +186,7 @@ def main():
         return
     # write the tree
     bad = 0
+    repaired = [0]
     for dp, dn, fn in os.walk(src):
         for f in fn:
             sp = os.path.join(dp, f)
@@ -196,8 +197,10 @@ def main():
                 open(q, 'wb').write(open(sp, 'rb').read())
                 continue
             ls = t.split('\n')
+            orig_ls = list(ls)
             es = sorted(set(edits.get(sp, [])), key=lambda e: (e[0], e[1]), reverse=True)
             last = None
+            applied = {}
             for (l, a, b, old, new) in es:
                 if ls[l][a:b] != old:
                     bad += 1
@@ -206,15 +209,61 @@ def main():
                 if last == (l, a):
                     continue
                 ls[l] = ls[l][:a] + new + ls[l][b:]
+                applied.setdefault(l, []).append((a, b, old, new))
                 last = (l, a)
+            for l, ap in applied.items():
+                fixed = repair_blocks(orig_ls[l], ls[l], ap)
+                if fixed != ls[l]:
+                    ls[l] = fixed
+                    repaired[0] += 1
             nt = '\n'.join(ls)
             if es and not tokens_ok(t, nt, ren):
                 bad += 1
                 print('TOKEN CHECK FAILED', sp)
             open(q, 'w', encoding='utf-8').write(nt)
-    print('renamed %d constants; %d range edits and %d namespace edits in %d files; left alone: %s; problems: %d'
-          % (len(ren), sum(len(v) for v in edits.values()) - nsedits, nsedits, len(edits), dict(report), bad))
+    print('renamed %d constants; %d range edits and %d namespace edits in %d files; %d lines cut after `by` to keep the block column; left alone: %s; problems: %d'
+          % (len(ren), sum(len(v) for v in edits.values()) - nsedits, nsedits, len(edits), repaired[0], dict(report), bad))
     sys.exit(1 if bad else 0)
+
+
+def repair_blocks(orig, new, applied):
+    """A tactic block whose first tactic follows `by` on the same line is laid out by the column of that tactic (later tactics and continuation lines are compared with it), so a
+    rename earlier on the line that changes its length moves the column and can break the lines below. Cut such a line after `by` and put the first tactic on a new line at its
+    old column, so that everything below keeps its meaning. `orig` is the line before, `new` after the edits, `applied` = [(a, b, old, new)] the edits made on it."""
+    eds = sorted(applied)
+
+    def shift(c):                       # how far the text at original column c moved
+        return sum(len(n) - len(o) for (a, b, o, n) in eds if b <= c)
+    cuts, i, in_str = [], 0, False
+    while i < len(orig):                # `by` followed by text on the same line, outside strings and comments
+        ch = orig[i]
+        if in_str:
+            if ch == '\\':
+                i += 1
+            elif ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif orig.startswith('--', i) or orig.startswith('/-', i):
+            break
+        elif orig.startswith('by', i) and (i == 0 or not (orig[i - 1].isalnum() or orig[i - 1] in "_'.!?")) and i + 2 < len(orig) and orig[i + 2] in ' \t':
+            j = i + 2
+            while j < len(orig) and orig[j] in ' \t':
+                j += 1
+            if j < len(orig) and not orig.startswith('--', j) and not orig.startswith('/-', j):
+                cuts.append((i + 2, j))
+                i = j - 1
+        i += 1
+    pieces, start_new, base, last_t = [], 0, 0, 0
+    for (e, t) in cuts:
+        if shift(t) - base != 0:
+            newcol = lambda c: c + shift(c)
+            pieces.append((' ' * last_t if pieces else '') + new[start_new:newcol(e)].rstrip())
+            start_new, base, last_t = newcol(t), shift(t), t
+    if not pieces:
+        return new
+    pieces.append(' ' * last_t + new[start_new:])
+    return '\n'.join(pieces)
 
 
 def ts_mask(text):
