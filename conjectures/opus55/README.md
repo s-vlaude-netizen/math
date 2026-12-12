@@ -128,6 +128,43 @@ turned up there, which is weak evidence of novelty, not proof of it.
   rational angles); (3) the natural extension to spiders with m legs and to general trees: is the defect bounded
   by a sum of pairwise crossing numbers at each branch vertex?
 
+## 8. Spiders with more than three legs (experiment, added afterwards)
+
+**Generalised statement (Opus 5.5 Hypothesis for m legs).** Take a spider with m >= 3 legs, single out one leg (the "free"
+leg d) and let L be the other m-1 legs. For each distinct zero angle t of the product of the path polynomials F_l, l in L
+(x = -1/(4 cos^2(pi t))), let k = number of legs in L with F_l(z) = 0 and q = number of legs in L with F_{l-1}(z) = 0.
+These are the local orders of the two trigonometric products A = prod sin((l+2)phi) and B ~ prod sin((l+1)phi) whose
+combination s_{d+2} A - s_{d+1} B is the independence polynomial (section 4). The zero costs
+
+* nothing if q >= k;
+* otherwise, with k' = k - q: floor(k'/2), plus 1 more if k' is odd and alpha*beta > 0, where alpha, beta are the leading
+  coefficients of A and B at phi = pi t (their signs are exact: a leg whose multiple (l+2)t, resp. (l+1)t, is the integer j
+  contributes (-1)^j, any other leg the sign of sin of that multiple of pi).
+
+beta(L) is the total cost. **Claim:** (i) delta(S(L + [d])) <= beta(L) for every d, hence for every choice of the free leg;
+(ii) max over d of delta(S(L + [d])) = beta(L). Code: `multileg.py` (`beta_gen`).
+
+* m = 3: this is exactly beta(a,b) of section 2 (checked a, b <= 80), because q = 0 there (F_l and F_{l-1} have no common zero).
+* Stars: beta(1,...,1) with m-1 ones = floor((m-1)/2) = delta(K_{1,m}), the exact defect of the star.
+
+**History, stated plainly.** The first version of the rule had no q: cost floor(k/2) + [k odd and the product of R_l over
+the other legs < 0] (`beta_gen_v1`). Its upper bound held in every test, and its sharpness held for all 4-leg spiders
+(364 fixed triples), but it failed for 5 to 8 legs in 137 of 456 fixed tuples (beta too large by 1 or 2). It was not a short
+range of d: the gap stays for d up to 160. The failures occur where another leg's F_{l-1} vanishes at the same zero as some
+F_l, so that A and B share a factor and the real zero of I there does not depend on d. The refined rule above comes from
+dividing out that common factor locally. **It was designed after seeing those failures, so the data below, which includes the
+failing tuples, is fitting data and not a test.**
+
+| set | range | result |
+|---|---|---|
+| fitting data (`data/multileg_fit_k*.jsonl`) | 4 to 8 legs: 820 fixed tuples, 32,990 spiders (free leg d <= 3*max+20 or 4*max+30) | refined rule: 0 violations, max = beta in all 820 tuples (v1 rule: 0 violations, 137 non-sharp) |
+| held-out | 4 to 9 legs, larger legs than the fitting data (K = 3..8 fixed legs, entries up to 16, 9, 7, 5, 4, 3) | run in progress when this version was committed; results are added below when it finishes |
+
+**Caveats.** The refinement is a local heuristic (a common factor of A and B is divided out, then the earlier crossing
+analysis is applied to what remains); nothing here is proved. All claims are for free leg d <= 3*max+20 (fitting data: up to
+4*max+30), so, as in section 7, sharpness can only be confirmed, not refuted, by a finite range. Spiders with more than 9
+legs and all non-spider trees are untested.
+
 Reproduce: `python3 beta.py`, `python3 defect_spiders.py 12 24 60`, `python3 verify_beta.py 10 1 30 3 20 out.jsonl`,
 `python3 leaf_law.py 30 120`, `python3 sharp_check.py 20 34 89 200`, `python3 defect_trees.py 3 16 out.jsonl`
 (requires python-flint, and nauty for the last one). `defect_infinity.py` checks the leaf-law identity and the large-c
