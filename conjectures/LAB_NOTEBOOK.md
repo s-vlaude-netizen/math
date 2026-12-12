@@ -109,6 +109,10 @@ Status labels (E0-E4, K) are defined in `METHOD.md`.
   delta > beta. Two pairs did not reach beta in range, (20,34) and (20,38); extending c to 200 they reach it at c = 91
   and 99 (a range artefact, not a counterexample). A third run (a <= 5, 31 <= b <= 60, c <= 2b+30; 11,475 polynomials): no violation, beta attained for all 150 pairs.
 * beta = 0 exactly for b = a+1 and (2,4), (2,7), (4,8) (a < b <= 400), matching the independent brute-force search of P4.
+* Extension to 4..9 legs (`opus55/multileg.py`, README section 8). First rule (cost floor(k/2) + a sign term): the upper bound held
+  everywhere but it was not sharp for 5..8 legs (137 of 456 tuples, gap stays for d up to 160, so not a range effect). Diagnosis: the
+  zeros where F_l and F_{l'-1} of two legs vanish together share a factor. Fix: divide it out locally. That fix was built on the
+  failing data, so it was then tested on 1,328 new tuples (63,733 spiders): 0 violations; 14 tuples needed free legs up to ~100 to reach beta.
 
 ## Dead-end lessons
 1. Check OEIS/literature *before* spending compute (P6, P7).

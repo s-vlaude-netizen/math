@@ -52,6 +52,9 @@ winding of a single explicit complex function.
 Strong form suggested by the data: delta(S(a,b,c)) <= min{ beta(a,b), beta(a,c), beta(b,c) } (every pair of
 legs gives a bound).
 
+**More than three legs:** the same statement, with a corrected crossing number, was tested for spiders with 4 to 9 legs
+(section 8): the upper bound had no violation in 99,594 distinct spiders.
+
 ### Consequences (each of them was found separately before the hypothesis unified them)
 
 1. **RH for every third leg.** S(a,b,c) is real-rooted for every c **iff beta(a,b) = 0**. The zero set of beta
@@ -91,7 +94,7 @@ boundary/parity effects that make delta oscillate between beta - 1 and beta for 
 | held-out (i), strong form, (ii) | a <= 10, b <= 30, c <= 3b+20: 14,325 polynomials | 0 violations of (i), 0 of the strong form, max = beta in all 255 pairs (`verify_beta.py`) |
 | held-out run 2 | a <= 20, 11 <= b <= 40, b <= c <= 2b+20: 555 pairs, 26,340 polynomials | 0 violations of (i) or the strong form; max = beta in 553 pairs. The other two, (20,34) and (20,38), first reach beta at c = 91 and c = 99, just past the tested range (`sharp_check.py`, c <= 200, still 0 violations) |
 | held-out run 3 | a <= 5, 31 <= b <= 60, b <= c <= 2b+30: 150 pairs, 11,475 polynomials | 0 violations of (i) or the strong form; max = beta in all 150 pairs |
-| total | the three held-out runs plus the range extension | 52,356 polynomials, no violation of the upper bound |
+| total (3 legs) | the three runs plus the range extension; the runs overlap, so this counts distinct spiders | 41,231 distinct spiders, no violation of the upper bound (the per-run counts above add up to 52,356 because of the overlap) |
 | zero set of beta (consequence 1) | a < b <= 400 | only b = a+1 and (2,4), (2,7), (4,8); the brute-force search (b <= 100, c <= 250) found exactly the same pairs |
 | identities 2 and 3 | <= 3000 | hold |
 | leaf law, all c | b <= 30, c <= 120 | delta <= beta(1,b) always; attained (`leaf_law.py`) |
@@ -157,16 +160,18 @@ failing tuples, is fitting data and not a test.**
 
 | set | range | result |
 |---|---|---|
-| fitting data (`data/multileg_fit_k*.jsonl`) | 4 to 8 legs: 820 fixed tuples, 32,990 spiders (free leg d <= 3*max+20 or 4*max+30) | refined rule: 0 violations, max = beta in all 820 tuples (v1 rule: 0 violations, 137 non-sharp) |
-| held-out | 4 to 9 legs, larger legs than the fitting data (K = 3..8 fixed legs, entries up to 16, 9, 7, 5, 4, 3) | run in progress when this version was committed; results are added below when it finishes |
+| fitting data (`data/multileg_fit_k*.jsonl`) | 4 to 8 legs: 820 fixed tuples (entries up to 12, 7, 5, 4, 3 for 3, 4, 5, 6, 7 fixed legs), 32,990 spiders, free leg d <= 3*max+20 | refined rule: 0 violations, max = beta in all 820 tuples (first rule: 0 violations, 137 non-sharp) |
+| held-out (`data/multileg_heldout_k*.jsonl`, new tuples only) | 4 to 9 legs: 1,328 fixed tuples not in the fitting data (3 to 8 fixed legs, entries up to 16, 9, 7, 5, 4, 3), 63,733 spiders, d <= 3*max+20 | 0 violations of (i) or of the min-over-free-legs form. 14 tuples (7 with 4 legs, 4 with 5, 3 with 6) stayed below beta in that range (13 by 1, one by 2). With d extended to 260 (`extend_range.py`, 2,871 more spiders) all 14 reach beta exactly, first at d = 43 to 101, still 0 violations |
 
 **Caveats.** The refinement is a local heuristic (a common factor of A and B is divided out, then the earlier crossing
-analysis is applied to what remains); nothing here is proved. All claims are for free leg d <= 3*max+20 (fitting data: up to
-4*max+30), so, as in section 7, sharpness can only be confirmed, not refuted, by a finite range. Spiders with more than 9
+analysis is applied to what remains); nothing here is proved. All claims are for free leg d <= 3*max+20 (260 for the 14 tuples above), so, as in section 7, sharpness can only
+be confirmed, not refuted, by a finite range; the 14 late cases show that the first d reaching beta can be well above 3*max+20.
+The held-out tuples exercise every local case of the rule: 853 zeros with coincident A, B zeros (q > 0), 2,573 with q >= k. Spiders with more than 9
 legs and all non-spider trees are untested.
 
 Reproduce: `python3 beta.py`, `python3 defect_spiders.py 12 24 60`, `python3 verify_beta.py 10 1 30 3 20 out.jsonl`,
-`python3 leaf_law.py 30 120`, `python3 sharp_check.py 20 34 89 200`, `python3 defect_trees.py 3 16 out.jsonl`
+`python3 leaf_law.py 30 120`, `python3 sharp_check.py 20 34 89 200`, `python3 multileg.py 3 12 3 20 out.jsonl` (m-leg test),
+`python3 summarize_multileg.py out.jsonl`, `python3 extend_range.py 260`, `python3 defect_trees.py 3 16 out.jsonl`
 (requires python-flint, and nauty for the last one). `defect_infinity.py` checks the leaf-law identity and the large-c
 behaviour; its floating-ball cross-check of the zero at x = -1 can print False, and the exact integer count it also
 prints is the authoritative one. Data: `data/verify_*.jsonl` (one line per pair (a,b)), `data/defect_trees_n3_16.jsonl`.
