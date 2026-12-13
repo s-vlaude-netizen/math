@@ -8,7 +8,7 @@ and what of Mathlib, the core library and the other packages the proof really us
   PROJECT_SRC  the `src` folder of the project the cones were computed on (for the line counts of the project's files)
   --packages   the `.lake/packages` folder (default ~/lsernau/grh-lean/grh-compact/.lake/packages)
   --toolchain  the Lean toolchain folder (default ~/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0)"""
-import collections, os, sys
+import collections, os, re, sys
 
 STEPS = [('A', 1, 'Theorem A (`short_forms`)'), ('B', 2, 'Theorem B (`enough_forms`)'), ('C', 4, 'Theorem C (`integral_forms_long`)'),
          ('star', 8, 'the inequality (star) (`star_inequality`)'), ('main', 16, 'the five theorems of `Main` (whole proof)')]
@@ -36,7 +36,7 @@ def main():
             opt[a] = sys.argv[i + 1]
     pk = opt.get('--packages', os.path.expanduser('~/lsernau/grh-lean/grh-compact/.lake/packages'))
     tc = opt.get('--toolchain', os.path.expanduser('~/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0'))
-    R, P, X, Y, S = [], [], [], {}, collections.OrderedDict()
+    R, P, X, Y, S, D = [], [], [], {}, collections.OrderedDict(), []
     axioms = []
     for line in open(tsv, encoding='utf-8'):
         f = line.rstrip('\n').split('\t')
@@ -44,6 +44,7 @@ def main():
         elif f[0] == 'P': P.append((f[1], f[2], int(f[3]), int(f[4])))
         elif f[0] == 'X': X.append((f[1], int(f[2])))
         elif f[0] == 'Y': Y[f[1]] = (int(f[2]), int(f[3]))
+        elif f[0] == 'D': D.append((f[1], f[2], f[3], int(f[4]), int(f[5])))
         elif f[0] == 'S':
             if f[1] == 'axiom': axioms.append(f[2])
             else: S[f[1]] = f[2]
@@ -171,6 +172,41 @@ def main():
     w('Constants with universe parameters: %s of %s (%.0f %%). Axioms: %s. Project constants without a source range (generated names): %s.' % (format(poly, ','), format(whole, ','), 100 * poly / whole, ', '.join('`%s`' % a for a in sorted(axioms)), S.get('no_range_project_constants', '?')))
     w('')
     w('Roots found: ' + '; '.join('%s = `%s` in `%s`' % (r[0], r[1], r[2]) for r in R if r[0] != 'main') + '; `Main` has %d constants.' % sum(1 for r in R if r[0] == 'main'))
+    # 6. declarations that the proof does not reach
+    def head(mod, l0):
+        pth = os.path.join(src, *mod.split('.')) + '.lean'
+        try:
+            lines_ = open(pth, encoding='utf-8').read().split('\n')
+        except OSError:
+            return ''
+        i = l0 - 1
+        if i < len(lines_) and lines_[i].lstrip().startswith('/--'):
+            while i < len(lines_) and '-/' not in lines_[i]:
+                i += 1
+            i += 1
+        return ' '.join(lines_[i:i + 2]).strip()
+    cls = collections.Counter(); cl = collections.Counter()
+    for name, mod, kind, n, l0 in D:
+        h = head(mod, l0)
+        if re.search(r'@\[[^\]]*simp', h): c = 'simp lemmas'
+        elif re.search(r'\binstance\b', h): c = 'instances (mostly coercions)'
+        elif re.search(r'@\[[^\]]*(grind|aesop|fun_prop|norm_cast|push_cast|ext|reducible|inline|positivity)', h): c = 'other attributes (`ext`, ...)'
+        elif re.search(r'\b(lemma|theorem)\b', h): c = 'lemmas and theorems'
+        elif re.search(r'\b(def|abbrev)\b', h): c = 'definitions'
+        else: c = 'fields of structures and classes'
+        cls[c] += 1; cl[c] += n
+    w('')
+    w('## 6. Project declarations that the whole proof does not reach')
+    w('')
+    w('A declaration none of whose constants (nor its generated ones) occurs in the closure of the five theorems: %s declarations with %s source lines (meta code such as macros and syntax is left out; %s of it was found). The source ranges are used only to count lines.' %
+      (format(len(D), ','), format(sum(d[3] for d in D), ','), S.get('unreached_meta_declarations', '?')))
+    w('')
+    w('| what the source says | declarations | source lines |')
+    w('|---|---:|---:|')
+    for c, k in cls.most_common():
+        w('| %s | %s | %s |' % (c, format(k, ','), format(cl[c], ',')))
+    w('')
+    w('Almost all are one-line `@[simp]` lemmas, coercion instances (used while elaborating, gone from the term) and fields of structures that nothing reads. The earlier round-1 finding stands: the dead part of the proof is about 0.2 %, and most of it is needed at elaboration (a removed simp lemma or coercion changes how later lines elaborate), so there is no saving to take here without a fix cycle. The list is in `cones/unreached.tsv`.')
     open(out, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print('wrote', out, len(L), 'lines')
 

@@ -14,6 +14,7 @@ Output, tab separated, one record per line:
   `X module count`                  non-project constants of the whole proof's closure, per module
   `Y group declarations lines`      the same constants grouped by source declaration (the nearest prefix with a source range) and by origin (`Mathlib.Algebra`, `Init`, ...): how many
                                     declarations of the libraries the proof uses, and their source lines
+  `D declaration module kind lines firstLine` a project declaration none of whose constants the whole proof reaches (not counting meta code such as macros and syntax)
   `S key value`                     totals: closure sizes, constants by kind, axioms, constants with universe parameters, constants without a source range. -/
 
 def usedConsts : ConstantInfo → Array Name
@@ -61,13 +62,17 @@ def isProject (m : Name) : Bool :=
   | .str _ s => s == "Lib" || s == "New" || s == "Main" || s == "Statements"
   | _ => false
 
-/-- the nearest prefix of `n` (itself included) that has a source range: its name, first and last line -/
+/-- the nearest prefix of `n` (itself included) that has a source range and lies in the same module as `n`: its name, first and last line.
+    (A name such as `RingHom.foo.bar` declared in a project file must not be taken for the Mathlib declaration `RingHom.foo`.) -/
 def principal (env : Environment) (n : Name) : Option (Name × Nat × Nat) := Id.run do
   let mut m := n
+  let mi := env.getModuleIdxFor? n
   for _ in [0:8] do
+    if m.isAnonymous then return none
     match declRangeExt.find? env m with
-    | some r => return some (m, r.range.pos.line, r.range.endPos.line)
-    | none => if m.isAnonymous then return none else m := m.getPrefix
+    | some r => if env.getModuleIdxFor? m == mi then return some (m, r.range.pos.line, r.range.endPos.line)
+    | none => pure ()
+    m := m.getPrefix
   return none
 
 /-- `Mathlib.Algebra`, `Init`, `Std`, `Batteries`, ... : the origin of a module of the libraries -/
@@ -133,6 +138,25 @@ def main (args : List String) : IO UInt32 := do
   for (g, (d, l)) in extGroup.toList do h.putStrLn s!"Y\t{g}\t{d}\t{l}"
   h.putStrLn s!"S\tno_range_library_constants\t{extNoRange}"
   h.putStrLn s!"S\tno_range_project_constants\t{noRange}"
+  -- project declarations that the whole proof does not reach: every constant of the declaration lies outside the closure (macros, syntax and other meta code, whose types mention `Lean.*`, are counted apart)
+  let mainSet := sets[sets.size - 1]!
+  let mut reached : Std.HashSet Name := {}
+  for (p, _) in agg.toList do reached := reached.insert p
+  let unreached := env.constants.fold (fun acc n ci => if isProject (modName env n) && !mainSet.contains n then acc.push (n, ci) else acc) #[]
+  let mut dead : Std.HashMap Name (Name × String × Nat × Nat) := {}
+  let mut deadMeta : Std.HashSet Name := {}
+  let mut deadNoRange := 0
+  for (n, ci) in unreached do
+    match principal env n with
+    | some (p, l0, l1) =>
+      if !reached.contains p then
+        if ci.type.getUsedConstants.any (fun c => c.getRoot == `Lean) then deadMeta := deadMeta.insert p
+        else if !dead.contains p then dead := dead.insert p (modName env n, kindOf ci, l1 - l0 + 1, l0)
+    | none => deadNoRange := deadNoRange + 1
+  for (p, (m, k, l, l0)) in dead.toList do h.putStrLn s!"D\t{p}\t{m}\t{k}\t{l}\t{l0}"
+  h.putStrLn s!"S\tunreached_declarations\t{dead.size}"
+  h.putStrLn s!"S\tunreached_meta_declarations\t{deadMeta.size}"
+  h.putStrLn s!"S\tunreached_constants_without_range\t{deadNoRange}"
   -- what the whole proof's closure consists of (for the question of translating it into another system)
   let mut kinds : Std.HashMap String Nat := {}
   let mut axioms : Array Name := #[]
