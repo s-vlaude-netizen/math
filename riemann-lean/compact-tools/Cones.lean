@@ -33,7 +33,7 @@ def kindOf : ConstantInfo → String
   | .defnInfo _ => "def" | .thmInfo _ => "theorem" | .opaqueInfo _ => "opaque" | .inductInfo _ => "inductive"
   | .ctorInfo _ => "constructor" | .recInfo _ => "recursor" | .axiomInfo _ => "axiom" | .quotInfo _ => "quot"
 
-def closures (env : Environment) (rootSets : Array (Array Name)) : Array (Std.HashSet Name) := Id.run do
+def closures (env : Environment) (rootSets : Array (Array Name)) : Array (Std.HashSet Name) × Std.HashMap Name (Array Name) := Id.run do
   let mut cache : Std.HashMap Name (Array Name) := {}
   let mut out : Array (Std.HashSet Name) := #[]
   for roots in rootSets do
@@ -52,7 +52,7 @@ def closures (env : Environment) (rootSets : Array (Array Name)) : Array (Std.Ha
       for m in adj do
         if !seen.contains m then stack := stack.push m
     out := out.push seen
-  return out
+  return (out, cache)
 
 def modName (env : Environment) (n : Name) : Name :=
   match env.getModuleIdxFor? n with
@@ -108,7 +108,8 @@ def main (args : List String) : IO UInt32 := do
     rootSets := rootSets.push rs
   for r in mainRoots do h.putStrLn s!"R\tmain\t{r}\t{modName env r}"
   rootSets := rootSets.push mainRoots
-  let sets := closures env rootSets
+  let (sets, adjCache) := closures env rootSets
+  IO.eprintln s!"closures done at {← IO.monoMsNow} ms"
   for i in [0:sets.size] do h.putStrLn s!"S\tclosure.{i}\t{sets[i]!.size}"
   let mut agg : Std.HashMap Name (Name × Nat × Nat) := {}
   let mut ext : Std.HashMap Name Nat := {}
@@ -168,12 +169,16 @@ def main (args : List String) : IO UInt32 := do
   let mut edges : Array (Std.HashSet Nat) := #[]
   for _ in [0:order.size] do edges := edges.push {}
   let mut pcache : Std.HashMap Name (Option (Name × Nat × Nat)) := {}
+  let mut done := 0
+  IO.eprintln s!"graph phase starts at {← IO.monoMsNow} ms"
   for n in mainSet do
     if !isProject (modName env n) then continue
     let some (p, _, _) := principal env n | continue
     let some i := idx[p]? | continue
-    let some ci := env.find? n | continue
-    for c in usedConsts ci do
+    let adj := adjCache.getD n #[]
+    done := done + 1
+    if done % 5000 == 0 then IO.eprintln s!"graph: {done} project constants at {← IO.monoMsNow} ms"
+    for c in adj do
       if !isProject (modName env c) then continue
       let mut pc : Option (Name × Nat × Nat) := none
       match pcache[c]? with
