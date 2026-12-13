@@ -206,7 +206,7 @@ def main():
     for c, k in cls.most_common():
         w('| %s | %s | %s |' % (c, format(k, ','), format(cl[c], ',')))
     w('')
-    w('Almost all are one-line `@[simp]` lemmas, coercion instances (used while elaborating, gone from the term) and fields of structures that nothing reads. The earlier round-1 finding stands: the dead part of the proof is about 0.2 %, and most of it is needed at elaboration (a removed simp lemma or coercion changes how later lines elaborate), so there is no saving to take here without a fix cycle. The list is in `cones/unreached.tsv`.')
+    w('These are the same kind of declarations that round 1 tried to delete (`KERNEL_CHECK.md` section 5): `@[simp]` lemmas proved by `rfl` (`dsimp` applies them definitionally, so no proof term mentions them), coercion instances (unfolded while elaborating) and fields of structures that nothing reads. None occurs in the final term, but the *source* needs most of them to elaborate: that deletion build failed in 4 of its first 21 modules. So %.2f %% of the declaration lines is dead for the kernel and only a small part of it could go from the source; the list is in `cones/unreached.tsv`.' % (100.0 * sum(d[3] for d in D) / max(1, tot_l)))
     open(out, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print('wrote', out, len(L), 'lines')
 
