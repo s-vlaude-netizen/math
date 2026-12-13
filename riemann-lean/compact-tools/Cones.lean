@@ -1,0 +1,125 @@
+import Lean
+open Lean
+
+/-! `lean --run Cones.lean OUT.tsv` (with `LEAN_PATH` pointing at the built project, see `cones.sh`).
+
+Follows the constants that each constant refers to, the way `#print axioms` does (type and value; an inductive type also reaches its constructors), starting from
+* the constants of module `Main` (the five theorems): the whole proof, and
+* the four main steps `Data.short_forms` (A), `Data.enough_forms` (B), `Data.integral_forms_long` (C) and `star_inequality` (⋆), found by the last component of their name.
+
+Output, tab separated, one record per line:
+  `R label name module`             a root that was found
+  `P declaration module mask lines` a declaration of the project (`Lib`, `New`, `Main`, `Statements`) that some of the closures reach; mask: A=1, B=2, C=4, ⋆=8, whole proof=16;
+                                    lines = the declaration's source range (from `declRangeExt`); auxiliary constants count for the declaration they belong to
+  `X module count`                  non-project constants of the whole proof's closure, per module
+  `S key value`                     totals: closure sizes, constants by kind, axioms, constants with universe parameters, constants without a source range. -/
+
+def usedConsts : ConstantInfo → Array Name
+  | .defnInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+  | .thmInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+  | .opaqueInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+  | .inductInfo v => v.type.getUsedConstants ++ v.ctors.toArray
+  | .ctorInfo v => v.type.getUsedConstants
+  | .recInfo v => v.type.getUsedConstants
+  | .axiomInfo v => v.type.getUsedConstants
+  | .quotInfo v => v.type.getUsedConstants
+
+def kindOf : ConstantInfo → String
+  | .defnInfo _ => "def" | .thmInfo _ => "theorem" | .opaqueInfo _ => "opaque" | .inductInfo _ => "inductive"
+  | .ctorInfo _ => "constructor" | .recInfo _ => "recursor" | .axiomInfo _ => "axiom" | .quotInfo _ => "quot"
+
+def closures (env : Environment) (rootSets : Array (Array Name)) : Array (Std.HashSet Name) := Id.run do
+  let mut cache : Std.HashMap Name (Array Name) := {}
+  let mut out : Array (Std.HashSet Name) := #[]
+  for roots in rootSets do
+    let mut seen : Std.HashSet Name := {}
+    let mut stack := roots
+    while !stack.isEmpty do
+      let n := stack.back!
+      stack := stack.pop
+      if seen.contains n then continue
+      seen := seen.insert n
+      let adj : Array Name :=
+        match cache[n]? with
+        | some a => a
+        | none => match env.find? n with | some ci => usedConsts ci | none => #[]
+      if !cache.contains n then cache := cache.insert n adj
+      for m in adj do
+        if !seen.contains m then stack := stack.push m
+    out := out.push seen
+  return out
+
+def modName (env : Environment) (n : Name) : Name :=
+  match env.getModuleIdxFor? n with
+  | some i => env.header.moduleNames[i.toNat]!
+  | none => .anonymous
+
+def isProject (m : Name) : Bool :=
+  match m.getRoot with
+  | .str _ s => s == "Lib" || s == "New" || s == "Main" || s == "Statements"
+  | _ => false
+
+/-- the nearest prefix of `n` (itself included) that has a source range: its name, first and last line -/
+def principal (env : Environment) (n : Name) : Option (Name × Nat × Nat) := Id.run do
+  let mut m := n
+  for _ in [0:8] do
+    match declRangeExt.find? env m with
+    | some r => return some (m, r.range.pos.line, r.range.endPos.line)
+    | none => if m.isAnonymous then return none else m := m.getPrefix
+  return none
+
+def findByLast (env : Environment) (last : String) : Array Name :=
+  env.constants.fold (fun acc n _ =>
+    match n with
+    | .str _ s => if s == last && isProject (modName env n) then acc.push n else acc
+    | _ => acc) #[]
+
+def main (args : List String) : IO UInt32 := do
+  initSearchPath (← findSysroot)
+  let out := args.head!
+  let env ← importModules #[{ module := `Main }] {} (trustLevel := 0) (loadExts := false)
+  let mainRoots := env.constants.fold (fun acc n _ => if modName env n == `Main then acc.push n else acc) #[]
+  let steps := #[("A", "short_forms"), ("B", "enough_forms"), ("C", "integral_forms_long"), ("star", "star_inequality")]
+  let h ← IO.FS.Handle.mk out .write
+  let mut rootSets : Array (Array Name) := #[]
+  for (lab, last) in steps do
+    let rs := findByLast env last
+    for r in rs do h.putStrLn s!"R\t{lab}\t{r}\t{modName env r}"
+    rootSets := rootSets.push rs
+  for r in mainRoots do h.putStrLn s!"R\tmain\t{r}\t{modName env r}"
+  rootSets := rootSets.push mainRoots
+  let sets := closures env rootSets
+  for i in [0:sets.size] do h.putStrLn s!"S\tclosure.{i}\t{sets[i]!.size}"
+  let mut agg : Std.HashMap Name (Name × Nat × Nat) := {}
+  let mut ext : Std.HashMap Name Nat := {}
+  let mut noRange := 0
+  for i in [0:sets.size] do
+    let bit := 1 <<< i
+    for n in sets[i]! do
+      let m := modName env n
+      if isProject m then
+        match principal env n with
+        | some (p, l0, l1) =>
+          let cur := agg.getD p (m, 0, l1 - l0 + 1)
+          agg := agg.insert p (cur.1, cur.2.1 ||| bit, cur.2.2)
+        | none => noRange := noRange + 1
+      else if i == sets.size - 1 then
+        ext := ext.insert m (ext.getD m 0 + 1)
+  for (p, (m, mask, lines)) in agg.toList do h.putStrLn s!"P\t{p}\t{m}\t{mask}\t{lines}"
+  for (m, c) in ext.toList do h.putStrLn s!"X\t{m}\t{c}"
+  h.putStrLn s!"S\tno_range_project_constants\t{noRange}"
+  -- what the whole proof's closure consists of (for the question of translating it into another system)
+  let mut kinds : Std.HashMap String Nat := {}
+  let mut axioms : Array Name := #[]
+  let mut poly := 0
+  for n in sets[sets.size - 1]! do
+    if let some ci := env.find? n then
+      kinds := kinds.insert (kindOf ci) (kinds.getD (kindOf ci) 0 + 1)
+      if ci.levelParams != [] then poly := poly + 1
+      if let .axiomInfo _ := ci then axioms := axioms.push n
+  for (k, c) in kinds.toList do h.putStrLn s!"S\tkind.{k}\t{c}"
+  h.putStrLn s!"S\twith_universe_parameters\t{poly}"
+  for a in axioms do h.putStrLn s!"S\taxiom\t{a}"
+  h.flush
+  IO.println s!"closure sizes: {sets.map (·.size)}; project declarations: {agg.size}; modules outside the project: {ext.size}; wrote {out}"
+  return 0
