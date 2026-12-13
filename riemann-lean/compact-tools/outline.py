@@ -145,6 +145,17 @@ def main(argv):
         dom[v] = own[v] + sum(dom[c] for c in kids[v])
         cnt[v] = 1 + sum(cnt[c] for c in kids[v])
     total = sum(own[v] for v in reach)
+    fold = lambda m: '.'.join(m.split('.')[:2])
+    fcnt = {}
+    for v in post:
+        if v == n:
+            continue
+        c = collections.Counter({fold(mods[v]): own[v]})
+        for ch in kids[v]:
+            c.update(fcnt[ch])
+        fcnt[v] = c
+    kfmt = lambda x: ('%.1fK' % (x / 1000.0)) if x >= 1000 else str(x)
+    comp = lambda v, k=4: ', '.join('%s %s' % (f, kfmt(l)) for f, l in fcnt[v].most_common(k))
     base = [v for v in kids[n]]      # the five theorems
     edges = sum(len(x) for x in succ.values())
     L = []
@@ -181,7 +192,7 @@ def main(argv):
     # children of the roots: how much hangs directly below
     w('')
     top = sorted(((dom[v], v) for v in base), reverse=True)
-    w('The five theorems dominate: ' + '; '.join('`%s` %s lines' % (names[v], format(dom[v], ',')) for _, v in top) + '.')
+    w('Directly under the root (the five theorems of `Main` and what they share): ' + '; '.join('`%s` %s lines' % (names[v], format(dom[v], ',')) for _, v in top[:6]) + ('; and %d smaller ones.' % (len(top) - 6) if len(top) > 6 else '.'))
     # biggest children of the base theorems
     direct = collections.Counter()
     for r in base:
@@ -195,7 +206,8 @@ def main(argv):
     w('')
     def entry(v):
         d = doc_of(src, mods[v], l0s[v])
-        return '`%s` (%s) own %s, tower %s lines in %s declarations, %s. %s' % (names[v], mods[v], format(own[v], ','), format(dom[v], ','), format(cnt[v], ','), abc(masks[v]), d)
+        extra = ' Made of: %s.' % comp(v) if dom[v] >= 1000 else ''
+        return '`%s` (%s) own %s, tower %s lines in %s declarations, %s. %s%s' % (names[v], mods[v], format(own[v], ','), format(dom[v], ','), format(cnt[v], ','), abc(masks[v]), d, extra)
     def walk(v, dpt):
         w('%s- %s' % ('  ' * dpt, entry(v)))
         if dpt + 1 >= depth:
@@ -220,21 +232,17 @@ def main(argv):
     for v in cand:
         w('| `%s` | %s | %s | %s | %s | %s |' % (names[v], mods[v], own[v], format(dom[v], ','), format(cnt[v], ','), abc(masks[v])))
     w('')
-    # 4 by folder
-    w('## 4. Where the towers lie, by folder')
+    # 4 what the big towers are made of
+    w('## 4. What the big towers are made of')
     w('')
-    w('For each folder (two path components): its lines, and how many of them are in the shared base (dominated by nothing but a theorem of `Main` or the root, so used on several independent paths) and how many sit in the tower of some declaration of the folder (a declaration whose immediate dominator is another declaration).')
+    w('Towers of at least 2,000 lines, with the folders that hold their lines (two path components). A tower inside another tower is counted in both.')
     w('')
-    fold = lambda m: '.'.join(m.split('.')[:2])
-    tot = collections.Counter(); basel = collections.Counter(); towerl = collections.Counter()
-    for v in reach:
-        f = fold(mods[v]); tot[f] += own[v]
-        if idom[v] == n or idom[v] in base: basel[f] += own[v]
-        else: towerl[f] += own[v]
-    w('| folder | lines | at the top (directly under a theorem of `Main`) | in towers |')
-    w('|---|---:|---:|---:|')
-    for f, t in tot.most_common(30):
-        w('| `%s` | %s | %s | %s |' % (f, format(t, ','), format(basel[f], ','), format(towerl[f], ',')))
+    w('| declaration | tower | declarations | made of |')
+    w('|---|---:|---:|---|')
+    for v in sorted((v for v in reach if dom[v] >= 2000), key=lambda v: -dom[v]):
+        w('| `%s` | %s | %s | %s |' % (names[v], format(dom[v], ','), format(cnt[v], ','), comp(v, 6)))
+    w('')
+    # 5 the shared part below the inequality
     open(out, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print('wrote', out, len(L), 'lines;', len(reach), 'declarations; towers of the five theorems:', [(names[v], dom[v]) for _, v in top])
 
