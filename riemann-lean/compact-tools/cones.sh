@@ -11,4 +11,4 @@ find "$PROJ/.lake/build/lib/lean" -type f -name '*.olean' -print0 | xargs -0 -P 
 cd "$PROJ" || exit 1
 LP=$(lake env printenv LEAN_PATH) || exit 1
 ulimit -s unlimited 2>/dev/null
-LEAN_PATH=$LP lean --run --tstack=1000000 "$HERE/Cones.lean" "$OUT"
+LEAN_PATH=$LP lean --tstack=1000000 --run "$HERE/Cones.lean" "$OUT"
