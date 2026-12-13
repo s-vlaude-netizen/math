@@ -15,6 +15,8 @@ Output, tab separated, one record per line:
   `Y group declarations lines`      the same constants grouped by source declaration (the nearest prefix with a source range) and by origin (`Mathlib.Algebra`, `Init`, ...): how many
                                     declarations of the libraries the proof uses, and their source lines
   `D declaration module kind lines firstLine` a project declaration none of whose constants the whole proof reaches (not counting meta code such as macros and syntax)
+  `N index declaration module lines firstLine mask`   a node of the dependency graph between the reached project declarations (same declarations as the `P` records)
+  `E index j1 j2 ...`               the edges out of node `index`: its constants refer to constants of the declarations j1, j2, ...
   `S key value`                     totals: closure sizes, constants by kind, axioms, constants with universe parameters, constants without a source range. -/
 
 def usedConsts : ConstantInfo → Array Name
@@ -157,6 +159,39 @@ def main (args : List String) : IO UInt32 := do
   h.putStrLn s!"S\tunreached_declarations\t{dead.size}"
   h.putStrLn s!"S\tunreached_meta_declarations\t{deadMeta.size}"
   h.putStrLn s!"S\tunreached_constants_without_range\t{deadNoRange}"
+  -- the graph between the project declarations that the whole proof reaches: i → j when a constant of declaration i refers to a constant of declaration j
+  let mut idx : Std.HashMap Name Nat := {}
+  let mut order : Array Name := #[]
+  for (p, _) in agg.toList do
+    idx := idx.insert p order.size
+    order := order.push p
+  let mut edges : Array (Std.HashSet Nat) := #[]
+  for _ in [0:order.size] do edges := edges.push {}
+  let mut pcache : Std.HashMap Name (Option (Name × Nat × Nat)) := {}
+  for n in mainSet do
+    if !isProject (modName env n) then continue
+    let some (p, _, _) := principal env n | continue
+    let some i := idx[p]? | continue
+    let some ci := env.find? n | continue
+    for c in usedConsts ci do
+      if !isProject (modName env c) then continue
+      let mut pc : Option (Name × Nat × Nat) := none
+      match pcache[c]? with
+      | some r => pc := r
+      | none =>
+        let r := principal env c
+        pcache := pcache.insert c r
+        pc := r
+      let some (q, _, _) := pc | continue
+      if q == p then continue
+      if let some j := idx[q]? then edges := edges.modify i (·.insert j)
+  for i in [0:order.size] do
+    let p := order[i]!
+    let (m, mask, lines) := agg.getD p (.anonymous, 0, 0)
+    let l0 := match principal env p with | some (_, a, _) => a | none => 0
+    h.putStrLn s!"N\t{i}\t{p}\t{m}\t{lines}\t{l0}\t{mask}"
+    let es := edges[i]!.toList
+    if !es.isEmpty then h.putStrLn (s!"E\t{i}\t" ++ "\t".intercalate (es.map toString))
   -- what the whole proof's closure consists of (for the question of translating it into another system)
   let mut kinds : Std.HashMap String Nat := {}
   let mut axioms : Array Name := #[]
