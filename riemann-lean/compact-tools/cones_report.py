@@ -36,13 +36,14 @@ def main():
             opt[a] = sys.argv[i + 1]
     pk = opt.get('--packages', os.path.expanduser('~/lsernau/grh-lean/grh-compact/.lake/packages'))
     tc = opt.get('--toolchain', os.path.expanduser('~/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0'))
-    R, P, X, S = [], [], [], collections.OrderedDict()
+    R, P, X, Y, S = [], [], [], {}, collections.OrderedDict()
     axioms = []
     for line in open(tsv, encoding='utf-8'):
         f = line.rstrip('\n').split('\t')
         if f[0] == 'R': R.append(f[1:])
         elif f[0] == 'P': P.append((f[1], f[2], int(f[3]), int(f[4])))
         elif f[0] == 'X': X.append((f[1], int(f[2])))
+        elif f[0] == 'Y': Y[f[1]] = (int(f[2]), int(f[3]))
         elif f[0] == 'S':
             if f[1] == 'axiom': axioms.append(f[2])
             else: S[f[1]] = f[2]
@@ -139,17 +140,24 @@ def main():
     other = [(k, v) for k, v in grp.items() if not k.startswith('Mathlib') and k not in ('Init', 'Std', 'Lean')]
     w('## 4. What of the libraries the whole proof uses')
     w('')
-    w('Constants of the whole proof\'s closure that lie outside the project, by origin, with the number of modules that hold at least one of them and the source lines of those modules (so the lines are an upper bound of what a port would have to reproduce: a module may be used by one constant).')
+    w('Constants of the whole proof\'s closure that lie outside the project, by origin. A source declaration (a `theorem`, `def`, `instance`, ...) makes several constants (its generated lemmas, proof terms, projections), so the number of declarations is the better size of what a port would have to reproduce; '
+      'its source lines are the declarations\' ranges (with doc comments). The last two columns count whole modules that hold at least one used constant, an upper bound.')
     w('')
-    w('| origin | constants | modules touched | lines of those modules |')
-    w('|---|---:|---:|---:|')
+    w('| origin | constants | declarations used | their source lines | modules touched | lines of those modules |')
+    w('|---|---:|---:|---:|---:|---:|')
     for k, v in sorted(grp.items(), key=lambda kv: -kv[1][0])[:16]:
-        w('| `%s` | %s | %s | %s |' % (k, format(v[0], ','), format(v[1], ','), format(v[2], ',')))
+        yd = Y.get(k, (0, 0))
+        w('| `%s` | %s | %s | %s | %s | %s |' % (k, format(v[0], ','), format(yd[0], ','), format(yd[1], ','), format(v[1], ','), format(v[2], ',')))
     w('')
-    w('Totals: Mathlib %s constants in %s modules (of %s modules, %s lines in this checkout; the touched modules have %s lines, %.0f %%); core `Init`/`Std`/`Lean`: %s constants in %s modules, %s lines; other packages: %s constants in %s modules.' %
-      (format(mc, ','), format(mm, ','), format(mathlib_all, ','), format(mathlib_lines, ','), format(mln, ','), 100 * mln / mathlib_lines if mathlib_lines else 0,
-       format(sum(v[0] for k, v in core), ','), format(sum(v[1] for k, v in core), ','), format(sum(v[2] for k, v in core), ','),
-       format(sum(v[0] for k, v in other), ','), format(sum(v[1] for k, v in other), ',')))
+    myd = sum(v[0] for k, v in Y.items() if k.startswith('Mathlib')); myl = sum(v[1] for k, v in Y.items() if k.startswith('Mathlib'))
+    cyd = sum(v[0] for k, v in Y.items() if k in ('Init', 'Std', 'Lean')); cyl = sum(v[1] for k, v in Y.items() if k in ('Init', 'Std', 'Lean'))
+    oyd = sum(v[0] for k, v in Y.items() if not k.startswith('Mathlib') and k not in ('Init', 'Std', 'Lean')); oyl = sum(v[1] for k, v in Y.items() if not k.startswith('Mathlib') and k not in ('Init', 'Std', 'Lean'))
+    w('Totals: Mathlib %s constants = %s declarations with %s source lines, in %s modules (of %s modules, %s lines in this checkout; the touched modules have %s lines, %.0f %%); core `Init`/`Std`/`Lean`: %s constants = %s declarations, %s source lines, in %s modules; other packages: %s constants = %s declarations, %s lines. '
+      'Together the libraries contribute %s declarations and about %s source lines that the proof uses, next to the project\'s %s declarations and %s lines.' %
+      (format(mc, ','), format(myd, ','), format(myl, ','), format(mm, ','), format(mathlib_all, ','), format(mathlib_lines, ','), format(mln, ','), 100 * mln / mathlib_lines if mathlib_lines else 0,
+       format(sum(v[0] for k, v in core), ','), format(cyd, ','), format(cyl, ','), format(sum(v[1] for k, v in core), ','),
+       format(sum(v[0] for k, v in other), ','), format(oyd, ','), format(oyl, ','),
+       format(myd + cyd + oyd, ','), format(myl + cyl + oyl, ','), format(tot_d, ','), format(tot_l, ',')))
     w('')
     w('## 5. What the closure consists of (for translating it into another system)')
     w('')

@@ -12,6 +12,8 @@ Output, tab separated, one record per line:
   `P declaration module mask lines` a declaration of the project (`Lib`, `New`, `Main`, `Statements`) that some of the closures reach; mask: A=1, B=2, C=4, ⋆=8, whole proof=16;
                                     lines = the declaration's source range (from `declRangeExt`); auxiliary constants count for the declaration they belong to
   `X module count`                  non-project constants of the whole proof's closure, per module
+  `Y group declarations lines`      the same constants grouped by source declaration (the nearest prefix with a source range) and by origin (`Mathlib.Algebra`, `Init`, ...): how many
+                                    declarations of the libraries the proof uses, and their source lines
   `S key value`                     totals: closure sizes, constants by kind, axioms, constants with universe parameters, constants without a source range. -/
 
 def usedConsts : ConstantInfo → Array Name
@@ -68,6 +70,17 @@ def principal (env : Environment) (n : Name) : Option (Name × Nat × Nat) := Id
     | none => if m.isAnonymous then return none else m := m.getPrefix
   return none
 
+/-- `Mathlib.Algebra`, `Init`, `Std`, `Batteries`, ... : the origin of a module of the libraries -/
+def groupOf (m : Name) : String :=
+  match m.components with
+  | [] => "?"
+  | c :: rest =>
+    if c.toString == "Mathlib" then
+      match rest with
+      | d :: _ => s!"Mathlib.{d}"
+      | [] => "Mathlib"
+    else c.toString
+
 def findByLast (env : Environment) (last : String) : Array Name :=
   env.constants.fold (fun acc n _ =>
     match n with
@@ -93,6 +106,9 @@ def main (args : List String) : IO UInt32 := do
   let mut agg : Std.HashMap Name (Name × Nat × Nat) := {}
   let mut ext : Std.HashMap Name Nat := {}
   let mut noRange := 0
+  let mut extDecl : Std.HashSet Name := {}
+  let mut extGroup : Std.HashMap String (Nat × Nat) := {}
+  let mut extNoRange := 0
   for i in [0:sets.size] do
     let bit := 1 <<< i
     for n in sets[i]! do
@@ -105,8 +121,17 @@ def main (args : List String) : IO UInt32 := do
         | none => noRange := noRange + 1
       else if i == sets.size - 1 then
         ext := ext.insert m (ext.getD m 0 + 1)
+        match principal env n with
+        | some (p, l0, l1) =>
+          if !extDecl.contains p then
+            extDecl := extDecl.insert p
+            let cur := extGroup.getD (groupOf m) (0, 0)
+            extGroup := extGroup.insert (groupOf m) (cur.1 + 1, cur.2 + (l1 - l0 + 1))
+        | none => extNoRange := extNoRange + 1
   for (p, (m, mask, lines)) in agg.toList do h.putStrLn s!"P\t{p}\t{m}\t{mask}\t{lines}"
   for (m, c) in ext.toList do h.putStrLn s!"X\t{m}\t{c}"
+  for (g, (d, l)) in extGroup.toList do h.putStrLn s!"Y\t{g}\t{d}\t{l}"
+  h.putStrLn s!"S\tno_range_library_constants\t{extNoRange}"
   h.putStrLn s!"S\tno_range_project_constants\t{noRange}"
   -- what the whole proof's closure consists of (for the question of translating it into another system)
   let mut kinds : Std.HashMap String Nat := {}
