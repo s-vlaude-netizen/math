@@ -2,13 +2,22 @@
 """alpoge_shorten.py - what do the numbered identifiers (and a few other mechanical things) cost in the
 Alpoge-Anonymous-Claude Lean sources, and how much would a frequency-ordered, collision-aware renaming save?
 Text level only. Read-only on the sources; nothing is compiled or executed.
-usage: python3 -I alpoge_shorten.py OUT_DIR ROOT [ROOT ...]      (ROOT contains Arithmetic/project-*/src)
+usage: python3 -I alpoge_shorten.py [--exclude TOKENS.txt] [--map-out MAP.tsv] OUT_DIR ROOT [ROOT ...]      (ROOT contains Arithmetic/project-*/src)
+  --exclude: one token per line (Lean/Mathlib token table); no new name may equal one.  --map-out: atom, new name, count for every atom.
 writes OUT_DIR/shorten_summary.txt, clones_exact_top.tsv, clones_shape_top.tsv
 """
 import collections, hashlib, itertools, os, re, string, sys
 
-out_dir, roots = sys.argv[1], sys.argv[2:]
+args = sys.argv[1:]; excl_file = map_out = None
+while args and args[0].startswith('--'):
+    if args[0] == '--exclude': excl_file = args[1]
+    elif args[0] == '--map-out': map_out = args[1]
+    else: sys.exit('unknown option ' + args[0])
+    args = args[2:]
+out_dir, roots = args[0], args[1:]
 os.makedirs(out_dir, exist_ok=True)
+EXCL = set(l.strip() for l in open(excl_file, encoding='utf-8')) - {''} if excl_file else set()
+to_atoms = set()
 ATOM = re.compile(r'[wv]\d{6}')
 TOK = re.compile(r"[^\W\d][\w'!?]*")
 IDC = set(string.ascii_letters + string.digits + "_'!?")
@@ -60,6 +69,7 @@ for root in roots:
                 a = s > 0 and text[s - 1] in IDC
                 b = e < n and text[e] in IDC
                 shapes[(a, b)] += 1; atoms[m.group()] += 1
+                if a and text[s - 2:s] == 'to': to_atoms.add(m.group())
                 if a:
                     k = s
                     while k > 0 and k > s - 8 and text[k - 1] in IDC:
@@ -70,7 +80,7 @@ for root in roots:
                     while k < n and k < e + 8 and text[k] in IDC:
                         k += 1
                     suffixes[text[e:k]] += 1
-            short_tokens.update(t for t in TOK.findall(text) if len(t) <= 5)
+            short_tokens.update(t for t in TOK.findall(text) if len(t) <= 6)
             cur = None; blocks = []
             for ln in text.split('\n'):
                 if ln and ln[0] not in ' \t':
@@ -118,24 +128,28 @@ P('\nnumbered atoms: %d distinct, %d occurrences = %d chars (%.1f %% of all char
 P('  boundary shape (embedded-before, embedded-after): ' + ', '.join('%s=%d' % (k, v) for k, v in shapes.most_common()))
 P('  embedded prefixes: ' + ', '.join('%s x%d' % kv for kv in prefixes.most_common(8)))
 P('  embedded suffixes: ' + ', '.join('%s x%d' % kv for kv in suffixes.most_common(8)))
-taken = short_tokens | RESERVED
+taken = short_tokens | RESERVED | EXCL
 ranked = [a for a, _ in atoms.most_common()]; cnt = [atoms[a] for a in ranked]
-P('  distinct tokens of length <= 5 in the corpus (names a renaming must avoid): %d' % len(short_tokens))
+P('  distinct tokens of length <= 6 in the corpus (names a renaming must avoid): %d; extra excluded tokens: %d; atoms used as to<id>: %d' % (len(short_tokens), len(EXCL), len(to_atoms)))
 
-def alnum_lengths(first, rest, minlen):
+def alnum_names(first, rest, minlen):
     gen = (''.join(c) for Ln in itertools.count(minlen) for c in itertools.product(first, *([rest] * (Ln - 1))))
     out = []
-    for _ in ranked:
+    for a in ranked:
         while True:
             nm = next(gen)
-            if nm not in taken:
-                break
-        out.append(len(nm))
+            if nm in taken or nm.startswith('to') or (a in to_atoms and ('to' + nm) in taken):
+                continue
+            break
+        out.append(nm)
     return out
 
+NAMES2 = alnum_names(string.ascii_letters, string.ascii_letters + string.digits, 2)
+NAMES1 = alnum_names(string.ascii_letters, string.ascii_letters + string.digits, 1)
+assert len(set(NAMES2)) == len(NAMES2) and not (set(NAMES2) & taken), 'name clash'
 schemes = [('decimal rank, prefix letter kept (w0, w1, ... w9, w10, ...)', [1 + len(str(i)) for i in range(len(ranked))]),
-           ('ASCII letters/digits, >= 2 chars, avoiding corpus tokens', alnum_lengths(string.ascii_letters, string.ascii_letters + string.digits, 2)),
-           ('ASCII letters/digits, >= 1 char, avoiding corpus tokens', alnum_lengths(string.ascii_letters, string.ascii_letters + string.digits, 1))]
+           ('ASCII letters/digits, >= 2 chars, avoiding corpus tokens', [len(n) for n in NAMES2]),
+           ('ASCII letters/digits, >= 1 char, avoiding corpus tokens', [len(n) for n in NAMES1])]
 P('\nrenaming schemes, frequency ordered (7 chars per id today); saving counts every occurrence:')
 for name, lens in schemes:
     sav = sum(c * (7 - l) for c, l in zip(cnt, lens))
@@ -144,6 +158,10 @@ for name, lens in schemes:
         hist[l] += c
     P('  %s\n    saves %d chars = %.1f %% of all chars, %.1f %% of non-whitespace; occurrences by new length: %s' %
       (name, sav, 100 * sav / C, 100 * sav / NW, ', '.join('%d:%.0f%%' % (k, 100 * v / occ) for k, v in sorted(hist.items()))))
+if map_out:
+    with open(map_out, 'w', encoding='utf-8') as fh:
+        for a, nm, c in zip(ranked, NAMES2, cnt):
+            fh.write('%s\t%s\t%d\n' % (a, nm, c))
 P('  hard cap (every id one char): %d chars = %.1f %% of all chars' % (6 * occ, 100 * 6 * occ / C))
 
 def dups(d, fname, label):
