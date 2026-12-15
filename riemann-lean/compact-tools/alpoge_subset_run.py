@@ -2,13 +2,18 @@
 """alpoge_subset_run.py - compile an import closure of an Alpöge project with plain `lean` (no Lake), as is or with ids renamed.
 
 usage: python3 -I alpoge_subset_run.py --runner RUN.sh --lean LEAN_BIN --leanpath-file FILE --proj project-NN
-           --roots ROOT[,ROOT...] --out OUT_DIR [--map FILE ...] [--jobs N] [--timeout SEC] [--prepare-only] MODULE [MODULE ...]
+           --roots ROOT[,ROOT...] --out OUT_DIR [--map FILE ...] [--patches FILE ...] [--lean-opt -Dname=value ...] [--jobs N] [--timeout SEC] [--prepare-only] MODULE [MODULE ...]
 
 MODULE is a module name such as P.M01690 or Statements.AbcInequalityRationalsProved.  The tool takes the project-internal import
 closure of the given modules, writes the sources to OUT_DIR/src (rewriting every numbered id [wv]DDDDDD with the --map files,
 later files win; no --map = the original text), then compiles the modules in dependency order through RUN.sh (a clean-environment
 runner), --jobs of them at a time.  Outputs: OUT_DIR/lib (oleans), OUT_DIR/logs (one .log and one .status per module),
 OUT_DIR/summary.tsv (module, status ok / FAIL / TIMEOUT / blocked, seconds, errors, warnings, sorry warnings, first error line).
+--patches FILE: exact text replacements applied to the ORIGINAL text before the ids are renamed (so one patch file serves every view).
+Columns (tab separated): module, old text, new text; in the text columns the two characters \n stand for a newline and \t for a tab;
+the old text must occur exactly once in the module.  Used to adapt the sources to a different Mathlib version than the authors' pin.
+--lean-opt: extra flags for every `lean` call, e.g. -DmaxHeartbeats=1600000 -DsynthInstance.maxHeartbeats=200000 (resource limits only; they cannot
+make a wrong proof pass, and a module that passed under the default limits passes under larger ones).
 Resumable: a module whose .status says ok and whose .olean exists is not compiled again, so the run survives a restart of the machine.
 Create the file OUT_DIR/STOP to make the run stop starting new modules.
 LEAN_PATH comes from --leanpath-file (the Mathlib and package libs of a built project) plus OUT_DIR/lib.
@@ -18,7 +23,7 @@ import argparse, concurrent.futures as cf, os, re, subprocess, sys, threading, t
 ap = argparse.ArgumentParser()
 ap.add_argument('--runner', required=True); ap.add_argument('--lean', required=True); ap.add_argument('--leanpath-file', required=True)
 ap.add_argument('--proj', required=True); ap.add_argument('--roots', required=True); ap.add_argument('--out', required=True)
-ap.add_argument('--map', action='append', default=[]); ap.add_argument('--timeout', type=int, default=3600)
+ap.add_argument('--map', action='append', default=[]); ap.add_argument('--patches', action='append', default=[]); ap.add_argument('--lean-opt', action='append', default=[]); ap.add_argument('--timeout', type=int, default=3600)
 ap.add_argument('--jobs', type=int, default=1); ap.add_argument('--prepare-only', action='store_true')
 ap.add_argument('modules', nargs='+')
 a = ap.parse_args()
@@ -47,6 +52,18 @@ for fn in a.map:
         c = line.rstrip('\n').split('\t')
         if len(c) >= 2 and re.fullmatch(r'[wv]\d{6}', c[0]): mp[c[0]] = c[1]
 text = {m: open(p, encoding='utf-8', errors='surrogateescape').read() for m, p in files.items()}
+unesc = lambda x: x.replace('\\n', '\n').replace('\\t', '\t')
+npatch = 0; patched_mods = set()
+for fn in a.patches:
+    for line in open(fn, encoding='utf-8'):
+        if not line.strip() or line.startswith('#'): continue
+        c = line.rstrip('\n').split('\t')
+        if len(c) < 3: sys.exit('bad patch line: ' + line[:80])
+        m, old, new = c[0], unesc(c[1]), unesc(c[2])
+        if m not in text: sys.exit('patch for unknown module ' + m)
+        if text[m].count(old) != 1: sys.exit('patch does not match exactly once in %s (%d times): %r' % (m, text[m].count(old), old[:70]))
+        text[m] = text[m].replace(old, new); npatch += 1; patched_mods.add(m)
+if npatch: print('patches applied: %d in %d modules' % (npatch, len(patched_mods)))
 deps = {}; order = []; seen = set()
 def visit(m):
     stack = [(m, iter(IMP.findall(text[m])))]; seen.add(m); deps[m] = []
@@ -84,7 +101,7 @@ def read_status(m):
 def compile_one(m):
     rel = m.replace('.', '/'); o = os.path.join(lib, rel + '.olean'); os.makedirs(os.path.dirname(o), exist_ok=True)
     cmd = [a.runner, 'env', 'LEAN_PATH=' + leanpath, a.lean, '-R', src, '-o', o, '-i', os.path.join(lib, rel + '.ilean')] \
-          + libopts.get(m.split('.')[0], []) + [os.path.join(src, rel + '.lean')]
+          + libopts.get(m.split('.')[0], []) + a.lean_opt + [os.path.join(src, rel + '.lean')]
     t0 = time.time()
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, errors='replace', timeout=a.timeout); out = r.stdout + r.stderr; st = 'ok' if r.returncode == 0 else 'FAIL'
@@ -118,10 +135,18 @@ def block(x):
     global done; done += 1
     for y in dependents[x]: block(y)
 def dump():
+    """summary.tsv = every module that has a .status file in OUT_DIR/logs (so partial re-runs never shrink it)"""
+    allrows = {}
+    for f in os.listdir(logs):
+        if f.endswith('.status'):
+            try:
+                r = open(os.path.join(logs, f), encoding='utf-8').read().split('\t')
+                if len(r) >= 6: allrows[f[:-7]] = r
+            except OSError: pass
+    for m, r in rows.items(): allrows[m] = r
     with open(os.path.join(a.out, 'summary.tsv'), 'w', encoding='utf-8') as fh:
         fh.write('module\tstatus\tseconds\terrors\twarnings\tsorry\tfirst_error\n')
-        for m in order:
-            if m in rows: fh.write('\t'.join(rows[m]) + '\n')
+        for m in sorted(allrows): fh.write('\t'.join(allrows[m]) + '\n')
 with cf.ThreadPoolExecutor(max_workers=a.jobs) as ex:
     futs = {}
     while done < total or futs:
