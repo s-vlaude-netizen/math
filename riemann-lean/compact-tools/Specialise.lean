@@ -106,7 +106,7 @@ set_option maxHeartbeats 0 in
   for (i, j) in cands do
     k := k + 1
     if k % 2000 == 0 then IO.eprintln s!"  {k} / {cands.size} pairs, {lines.size} hits, {(← IO.monoMsNow) - t0} ms"
-    match ← testPair names[i]! names[j]! with
+    match ← (try testPair names[i]! names[j]! catch _ => pure none) with
     | none => pure ()
     | some (a, o, f) =>
       let (sa, ea) := rangeOf env names[i]!
@@ -137,11 +137,12 @@ set_option maxHeartbeats 0 in
       let ps := d.levelParams.mapIdx fun i _ => Level.param (Name.mkNum `u i)
       let mut placed := false
       for c in [0:classes.size] do
-        let .defnInfo d0 := classes[c]![0]!.2 | continue
+        let cl := classes[c]!
+        let .defnInfo d0 := cl[0]!.2 | continue
         let ps0 := d0.levelParams.mapIdx fun i _ => Level.param (Name.mkNum `u i)
         if (d0.type.instantiateLevelParams d0.levelParams ps0).eqv (d.type.instantiateLevelParams d.levelParams ps) &&
            (d0.value.instantiateLevelParams d0.levelParams ps0).eqv (d.value.instantiateLevelParams d.levelParams ps) then
-          classes := classes.set! c (classes[c]!.push (n, ci)); placed := true; break
+          classes := classes.set! c (cl.push (n, ci)); placed := true; break
       unless placed do classes := classes.push #[(n, ci)]
     for cls in classes do
       if cls.size < 2 then continue
