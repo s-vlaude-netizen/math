@@ -66,20 +66,21 @@ if os.path.exists(p):
         rows.append(dict(B=B, mB=mB, sB=int(sB), eB=int(eB), A=A, mA=mA, sA=int(sA), eA=int(eA), assigned=a, open=o, free=fr, same=same))
 print(f'specialisation pairs: {len(rows)}; with open = free = 0: {sum(1 for r in rows if r["open"] == 0 and r["free"] == 0)}; same statement: {sum(r["same"] for r in rows)}')
 emit = sys.argv[sys.argv.index('--emit') + 1] if '--emit' in sys.argv else None
+max_open = int(sys.argv[sys.argv.index('--max-open') + 1]) if '--max-open' in sys.argv else 2; max_free = int(sys.argv[sys.argv.index('--max-free') + 1]) if '--max-free' in sys.argv else 1; min_proof = int(sys.argv[sys.argv.index('--min-proof') + 1]) if '--min-proof' in sys.argv else 25; keep_mention = '--keep-mention' in sys.argv
 stats = collections.Counter()
 cand = []
 for r in rows:
-    if r['free'] > 1 or r['open'] > 2 or r['sB'] == 0 or r['sA'] == 0:
+    if r['free'] > max_free or r['open'] > max_open or r['sB'] == 0 or r['sA'] == 0:
         stats['too many open hypotheses / free arguments, or no source range'] += 1; continue
     if not ((r['mA'] == r['mB'] and r['sA'] < r['sB']) or (r['mA'] in reach(r['mB']))):
         stats['A is not available in B\'s module'] += 1; continue
     tb = lines_of(r['mB'], r['sB'], r['eB'])
     short = r['A'].split('.')[-1]
-    if re.search(r'(?<![\w.])(?:[\w.]*\.)?' + re.escape(short) + r'(?![\w])', tb):
+    if not keep_mention and re.search(r'(?<![\w.])(?:[\w.]*\.)?' + re.escape(short) + r'(?![\w])', tb):
         stats['B already mentions A'] += 1; continue
     pt, tt = proof_tokens(tb)
-    if pt < 25:
-        stats['B\'s proof has fewer than 25 tokens'] += 1; continue
+    if pt < min_proof:
+        stats['B\'s proof is shorter than the minimum'] += 1; continue
     r['proof_tokens'], r['tokens'] = pt, tt
     cand.append(r)
 cand.sort(key=lambda r: -r['proof_tokens'])

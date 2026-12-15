@@ -16,6 +16,15 @@ golf.load_lib(cands)
 mods = sorted({l.split('\t')[0] for l in open(cands, encoding='utf-8') if l.strip()})
 
 
+def compile_trial(text):
+    wd = tempfile.mkdtemp(prefix='spectry_')
+    tp = os.path.join(wd, 'trial.lean')
+    open(tp, 'w', encoding='utf-8').write(text)
+    msgs, rc = golf.run_lean(tp)
+    finished = rc in (0, 1) and any(golf.SENTINEL in m.get('data', '') for m in msgs)
+    return msgs, finished
+
+
 def try_module(mod):
     path = os.path.join(src, *mod.split('.')) + '.lean'
     text = open(path, encoding='utf-8').read()
@@ -24,16 +33,26 @@ def try_module(mod):
     trial, variants = golf.build_trial(lines, lemmas, ['lib'])
     if not variants:
         return [(mod, '-', 'no variant (name not matched or nothing shorter)', 0, 'fail')]
-    wd = tempfile.mkdtemp(prefix='spectry_')
-    tp = os.path.join(wd, 'trial.lean')
-    open(tp, 'w', encoding='utf-8').write(trial)
-    msgs, rc = golf.run_lean(tp)
+    msgs, finished = compile_trial(trial)
     err = golf.errors_by_line(msgs)
-    finished = rc in (0, 1) and any(golf.SENTINEL in m.get('data', '') for m in msgs)
     res = []
     for v in variants:
         bad = any(v['first'] <= ln <= v['last'] for ln in err)
-        res.append((mod, lemmas[v['lemma']].name, v['kind'], v['saved'], 'PASS' if (finished and not bad) else ('fail' if finished else 'unfinished')))
+        verdict = 'PASS?' if (finished and not bad) else ('fail' if finished else 'unfinished')
+        if verdict == 'PASS?':
+            # a syntax error in a variant is reported where the parser gives up, which can be outside the variant's own lines (a `let x := ..` in the statement
+            # fools golf's search for the `:=` of the proof): compile the variant alone and demand a trial without any error
+            idx = v['lemma']
+            only = golf.variants_lib
+            golf.variants_lib = lambda L, kind=v['kind']: [x for x in only(L) if x[0] == kind]
+            try:
+                solo, vs = golf.build_trial(lines, lemmas, ['lib'], only={idx})
+            finally:
+                golf.variants_lib = only
+            m2, fin2 = compile_trial(solo)
+            errs = [m for m in m2 if m.get('severity') == 'error']
+            verdict = 'PASS' if (fin2 and not errs) else 'fail(solo)'
+        res.append((mod, lemmas[v['lemma']].name, v['kind'], v['saved'], verdict))
     return res
 
 
