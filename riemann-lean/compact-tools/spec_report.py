@@ -65,25 +65,35 @@ if os.path.exists(p):
         a, o, fr, same = (int(x) for x in f[8:12])
         rows.append(dict(B=B, mB=mB, sB=int(sB), eB=int(eB), A=A, mA=mA, sA=int(sA), eA=int(eA), assigned=a, open=o, free=fr, same=same))
 print(f'specialisation pairs: {len(rows)}; with open = free = 0: {sum(1 for r in rows if r["open"] == 0 and r["free"] == 0)}; same statement: {sum(r["same"] for r in rows)}')
-good = []
+emit = sys.argv[sys.argv.index('--emit') + 1] if '--emit' in sys.argv else None
+stats = collections.Counter()
+cand = []
 for r in rows:
-    if r['open'] or r['free'] or r['sB'] == 0 or r['sA'] == 0:
-        continue
-    ok = (r['mA'] == r['mB'] and r['sA'] < r['sB']) or (r['mA'] in reach(r['mB']))
-    if not ok:
-        continue
-    pt, tt = proof_tokens(lines_of(r['mB'], r['sB'], r['eB']))
+    if r['free'] > 1 or r['open'] > 2 or r['sB'] == 0 or r['sA'] == 0:
+        stats['too many open hypotheses / free arguments, or no source range'] += 1; continue
+    if not ((r['mA'] == r['mB'] and r['sA'] < r['sB']) or (r['mA'] in reach(r['mB']))):
+        stats['A is not available in B\'s module'] += 1; continue
+    tb = lines_of(r['mB'], r['sB'], r['eB'])
+    short = r['A'].split('.')[-1]
+    if re.search(r'(?<![\w.])(?:[\w.]*\.)?' + re.escape(short) + r'(?![\w])', tb):
+        stats['B already mentions A'] += 1; continue
+    pt, tt = proof_tokens(tb)
+    if pt < 25:
+        stats['B\'s proof has fewer than 25 tokens'] += 1; continue
     r['proof_tokens'], r['tokens'] = pt, tt
-    good.append(r)
-best = {}
-for r in good:                                   # per B keep the pair with the shortest A statement (the most general)
-    if r['B'] not in best or r['proof_tokens'] > best[r['B']]['proof_tokens']:
-        best[r['B']] = r
-cand = sorted(best.values(), key=lambda r: -r['proof_tokens'])
-sav = sum(max(0, r['proof_tokens'] - 8) for r in cand)
-print(f'usable pairs (A importable from B): {len(good)}; distinct B: {len(cand)}; estimated saving if every B became `:= A ..`: {sav} tokens')
+    cand.append(r)
+cand.sort(key=lambda r: -r['proof_tokens'])
+print('dropped: ' + '; '.join(f'{k}: {v}' for k, v in stats.items()))
+print(f'candidates (A available, B does not mention A, B proof >= 25 tokens, open <= 2, free <= 1): {len(cand)}; upper bound if each B proof became `A ..`: {sum(max(0, r["proof_tokens"] - 8) for r in cand)} tokens')
 for r in cand[:top]:
-    print(f"  B {r['B']} ({r['mB']}:{r['sB']}-{r['eB']}, proof {r['proof_tokens']} tokens)  <=  A {r['A']} ({r['mA']}:{r['sA']}-{r['eA']})  open={r['open']} same={r['same']}")
+    print(f"  B {r['B']} ({r['mB']}:{r['sB']}-{r['eB']}, proof {r['proof_tokens']} tokens)  <=  A {r['A']} ({r['mA']}:{r['sA']}-{r['eA']})  open={r['open']} free={r['free']}")
+if emit:                                   # the format of FuzzyMatch.lean's fuzzy_match.tsv that golf.py's `lib` variants read
+    with open(emit, 'w', encoding='utf-8') as fh:
+        by = collections.defaultdict(list)
+        for r in cand:
+            by[(r['mB'], r['B'], r['sB'], r['eB'], r['proof_tokens'])].append(r['A'])
+        for (m, b, s0, e0, pt), As in by.items():
+            fh.write(f"{m}\t{b}\t{s0}\t{e0}\t{pt}\t0\t{' '.join(As)}\n")
 p = os.path.join(spec, 'dup_defs.tsv')
 if os.path.exists(p):
     g = collections.defaultdict(list)
