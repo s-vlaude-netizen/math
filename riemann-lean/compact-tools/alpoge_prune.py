@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """alpoge_prune.py - delete the declarations that a theorem's proof terms never reach (and the modules that consist only of them).
 
-usage: python3 -I alpoge_prune.py CONES.tsv SRC_DIR OUT_ROOT --proj project-11 --lakefile LAKEFILE.toml [--keep KEEP.txt] [--keep-modules MODS.txt] [--no-extra-rules]
+usage: python3 -I alpoge_prune.py CONES.tsv SRC_DIR OUT_ROOT --proj project-11 --lakefile LAKEFILE.toml [--keep KEEP.txt] [--keep-modules MODS.txt] [--no-extra-rules] [--root MODULE]
 
 CONES.tsv   output of AlpogeCones.lean (records P reached declarations, D unreached declarations, E references between unreached declarations)
 SRC_DIR     the source tree that was compiled and the cones were computed on (its line numbers are the ones in CONES.tsv)
@@ -23,6 +23,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('cones'); ap.add_argument('src'); ap.add_argument('out')
 ap.add_argument('--proj', required=True); ap.add_argument('--lakefile', required=True)
 ap.add_argument('--keep'); ap.add_argument('--keep-modules'); ap.add_argument('--no-extra-rules', action='store_true')
+ap.add_argument('--root', help='module to start from: files that no import path from it reaches any more are not written (orphans)')
 a = ap.parse_args()
 
 P = {}; D = {}; E = collections.defaultdict(set)
@@ -72,7 +73,7 @@ if a.keep:
     for x in open(a.keep, encoding='utf-8'):
         if x.strip(): keep_with_deps(x.strip())
 if a.keep_modules: keepmods = {x.strip() for x in open(a.keep_modules, encoding='utf-8') if x.strip()}
-for p in tops:
+for p in sorted(tops):
     if D[p][0] in keepmods: keep_with_deps(p)
 
 # ---- attributes and kinds that can matter without leaving a trace in proof terms; names still written in the remaining text
@@ -86,12 +87,12 @@ def overlaps_reached(p):
     return any(not (l0 + n - 1 < x[0] or x[1] < l0) for x in rr.get(m, ()))
 if not a.no_extra_rules:
     n_attr = 0
-    for p in tops:
+    for p in sorted(tops):
         m, k, n, l0 = D[p]
         if p not in keep and ATTR.match(slice_text(m, l0, n)): keep_with_deps(p); n_attr += 1
     print('kept for attributes or kind: %d' % n_attr)
     removed_lines = collections.defaultdict(set)
-    for p in tops:
+    for p in sorted(tops):
         if not overlaps_reached(p): m, k, n, l0 = D[p]; removed_lines[m].update(range(l0, l0 + n))
     ment_mod = collections.defaultdict(set); ment_all = set(); dtoks = {}
     for m, t in mods.items():
@@ -99,7 +100,7 @@ if not a.no_extra_rules:
         for i, ln in enumerate(t.split('\n'), 1):
             if i not in rl:
                 f = TOK.findall(ln); ment_mod[m].update(f); ment_all.update(f)
-    for p in tops:
+    for p in sorted(tops):
         m, k, n, l0 = D[p]; dtoks[p] = set(TOK.findall(slice_text(m, l0, n)))
     ids_of = {p: {x.split('.')[-1] for x in members[p] if ID.fullmatch(x.split('.')[-1])} for p in tops}
     alive_all = {p.split('.')[-1] for p in P if not p.startswith('_private.')}
@@ -111,11 +112,11 @@ if not a.no_extra_rules:
             alive_mod[m].add(x)
             if not p.startswith('_private.'): alive_all.add(x)
         ment_mod[m] |= dtoks[p]; ment_all.update(dtoks[p])
-    for p in list(keep): mark_alive(p)
+    for p in sorted(keep): mark_alive(p)
     n_text = 0; changed = True
     while changed:
         changed = False
-        for p in tops:
+        for p in sorted(tops):
             if p in keep: continue
             m = D[p][0]
             for x in ids_of[p]:
@@ -128,11 +129,11 @@ if not a.no_extra_rules:
 
 # ---- what is removed
 PREFIX_IN = re.compile(r'^\s*(?:omit|open|set_option|include|variable|attribute|universe|local notation|local macro)\b.*\bin\s*$')
-rm = collections.defaultdict(list); skipped = 0
-for p in tops:
+rm = collections.defaultdict(list); skipped = 0; removed_names = []
+for p in sorted(tops):
     if p in keep: continue
     if overlaps_reached(p): skipped += 1; continue
-    m, k, n, l0 = D[p]; rm[m].append((l0, l0 + n - 1))
+    m, k, n, l0 = D[p]; rm[m].append((l0, l0 + n - 1)); removed_names.append((m, l0, l0 + n - 1, k, p))
 reached_mods = {m for m, v in rr.items() if v}
 dropped = {m for m in rm if m not in reached_mods and m not in keepmods}
 for m in list(dropped):
@@ -162,7 +163,7 @@ src_out = os.path.join(a.out, 'Arithmetic', a.proj, 'src')
 if os.path.exists(a.out): shutil.rmtree(a.out)
 os.makedirs(src_out)
 shutil.copy(a.lakefile, os.path.join(a.out, 'Arithmetic', a.proj, 'lakefile.toml'))
-rm_chars = rm_lines = n_rewritten = 0; tot_before = tot_after = 0
+rm_chars = rm_lines = n_rewritten = 0; tot_before = tot_after = 0; out_text = {}
 for m, t in mods.items():
     tot_before += len(t)
     if m in dropped: rm_lines += t.count('\n') + 1; rm_chars += len(t); continue
@@ -193,7 +194,18 @@ for m, t in mods.items():
             if key in have: continue
             have.add(key)
         new.append(ln)
-    t2 = '\n'.join(new)
+    out_text[m] = '\n'.join(new)
+orphans = []
+if a.root:
+    seen = {a.root}; todo = [a.root]
+    while todo:
+        x = todo.pop()
+        for ln in out_text[x].split('\n'):
+            mm = IMP.match(ln)
+            if mm and mm.group(3) in out_text and mm.group(3) not in seen: seen.add(mm.group(3)); todo.append(mm.group(3))
+    orphans = sorted(set(out_text) - seen)
+    for m in orphans: del out_text[m]
+for m, t2 in out_text.items():
     tot_after += len(t2)
     path = os.path.join(src_out, *m.split('.')) + '.lean'
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -201,6 +213,9 @@ for m, t in mods.items():
 print('declarations: unreached %d, outer %d (kept %d, skipped for overlap with a reached range %d); modules dropped %d; import lines rewritten %d' % (
     len(D), len(tops), len(keep), skipped, len(dropped), n_rewritten))
 print('removed %d lines, about %d characters of text; tree %d -> %d characters (%.2f %%); %d modules written' % (
-    rm_lines, rm_chars, tot_before, tot_after, 100 * (tot_before - tot_after) / tot_before, len(mods) - len(dropped)))
+    rm_lines, rm_chars, tot_before, tot_after, 100 * (tot_before - tot_after) / tot_before, len(out_text)))
 open(os.path.join(a.out, 'dropped_modules.txt'), 'w').write('\n'.join(sorted(dropped)) + '\n')
+open(os.path.join(a.out, 'orphan_modules.txt'), 'w').write(''.join(m + '\n' for m in orphans))
+open(os.path.join(a.out, 'removed_ranges.tsv'), 'w').write(''.join('%s\t%d\t%d\t%s\t%s\n' % t for t in sorted(removed_names)))
+if a.root: print('orphans (not reached from %s after the rewrite, not written): %d' % (a.root, len(orphans)))
 open(os.path.join(a.out, 'outer_of.tsv'), 'w').write(''.join('%s\t%s\n' % (p, top[p]) for p in sorted(D) if top[p] != p))
