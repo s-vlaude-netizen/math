@@ -1,0 +1,46 @@
+BUILD FAILED (see /root/lsernau/grh-lean/final-verify-readable-v2/build.log)
+error: src/Lib/Weil/Construction/Projections.lean:77:66: unsolved goals
+error: src/New/Filling/GlobalToLocal.lean:78:22: expected ';' or line break
+error: build failed
+build: ok (413 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+ac291ee3465b383d596c5be8dd1674584cb6d1c432505e20048bfa3e1fc7a6f0  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+1-nanoda-0.4.33-built-here kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 16:07:10
+con-ron: accepted 204704 declarations (--verified)
+con-leche: accepted 204704 declarations (--verified)
+build: ok (413 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+ac291ee3465b383d596c5be8dd1674584cb6d1c432505e20048bfa3e1fc7a6f0  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+checked 204701 declarations
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+build: ok (413 warning lines in the log)
+axioms of the five theorems: propext, Classical.choice, Quot.sound only
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+ac291ee3465b383d596c5be8dd1674584cb6d1c432505e20048bfa3e1fc7a6f0  comparator_solution_export.ndjson
+20eb99a04b40f6afe1b44931e7ee82b15208542517dc588ace9634acffc41694  comparator_challenge_export.ndjson
+6edf436ec099902b16121dd7cd193fc0a3c871e311d479ee053f5ac47596749b  comparator_solution_export.ndjson
+RESULT: the exports DIFFER from the reference
+KERNEL STAGES ACCEPTED the export of the further compacted tree: nanoda 0.4.33 and Lean's own kernel (lake comparator, with the statement comparison and the axiom check), con-ron, con-leche, lean4lean (each on the export file)
+1-nanoda-0.4.33-built-here kernel accepts the solution
+2-nanoda_bin-0.4.19-bundled kernel accepts the solution
+con-ron: accepted 204704 declarations (--verified)
+3-con-ron kernel accepts the solution
+con-leche: accepted 204704 declarations (--verified)
+4-con-leche kernel accepts the solution
+checked 204701 declarations
+5-lean4lean kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+== integrated comparator lake exit code 0 at 20:21:53
+COMPLETE COMPARATOR RUN ok: Your solution is okay! (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own kernel)
