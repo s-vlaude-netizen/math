@@ -1,0 +1,113 @@
+# kind	pattern or stem	replacement	note
+# Names that echo Mathlib's own terms stay as they are, so that a lemma about `IsHaarMeasure` still says so.
+exclude	(?i)(IsHaarMeasure|IsAddHaarMeasure|haarMeasure|addHaar|HaarChar|distribHaar|IsUnimodular)	-	Mathlib terms
+# A Hecke character is a character of the idele class group; a Hecke algebra is an algebra of double coset operators; a Tate twist is a twist by the cyclotomic character.
+phrase	HeckeChar	IdeleClassChar	Hecke character = idele class character (continuous circle-valued character of the ideles, trivial on principal ideles)
+phrase	heckeChar	ideleClassChar	same, lowerCamel
+phrase	heckeAlgebra	doubleCosetAlgebra	Hecke algebra = algebra of double coset operators
+phrase	HeckeAlgebra	DoubleCosetAlgebra	same, UpperCamel
+phrase	tateTwist	cyclotomicTwist	Tate twist = twist by powers of the cyclotomic character
+phrase	TateTwist	CyclotomicTwist	same, UpperCamel
+phrase	tateLattice	cyclotomicLattice	the lattice O(1): the group acts through the cyclotomic character
+word	gram	pairingMatrix	Gram matrix = matrix of the values of the pairing (inner product, hermitian form) on a basis
+word	artin	reciprocity	Artin map = reciprocity map (class field theory)
+word	haar	invariantMeasure	Haar measure = translation-invariant measure
+# Weyl: two unrelated uses. (1) elements that swap the isotropic vectors with their duals on the first l hyperbolic pairs (`weylElem`, doc: e_a -> p_a e*_a, e*_a -> e_a / conj p_a) are swap elements;
+# (2) the representation of GL_n on the Schur module of weight (kappa, e) and what is built from it (Gram matrix, norm, gauge, evaluation, kernel, dimension polynomial) is the highest-weight representation.
+phrase	weyl(Elem|Ratio|Law|On)	swap\1	Weyl group element of a hyperbolic basis = swap element
+phrase	floorWeyl	floorSwap	the Weyl element of floor l
+phrase	(?<![a-z])WeylRep	HighestWeightRep	
+phrase	weylRep	highestWeightRep	rep of GL_n on the Schur module of weight (kappa, e): det^e times the Schur matrix
+phrase	weyl(Gram|GramOver|NormSq|Gauge|Eval|Kernel|DimensionPoly)	highestWeightRep\1	
+phrase	conjWeylMatrix	conjHighestWeightMatrix	
+# A Kummer chart is a chart adapted to the tower of p-power roots of the element z (Kisin's Kummer tower): for every l there is a Galois element g with g z = [eps]^l z.
+phrase	KummerChart	RootTowerChart	Kummer chart = chart adapted to the tower of p-power roots of z (class doc: a chart plus a subgroup of index prime to p containing, for each l, a g with g z = [eps]^l z)
+phrase	kummerChart	rootTowerChart	same, lowerCamel
+phrase	kummer_chart	rootTower_chart	same, snake case (exists_kummer_chart)
+phrase	kummerSeq	nthPowerSeq	Kummer sequence = the exact sequence of the n-th power map on the multiplicative group
+# ==== round 2 (readable edition v2): Hecke, Weil, Tate, Hodge and part of Bessel. Every rule below was checked against the authors' doc comment of the declaration it renames. ====
+# Names that are standard for a different object stay: the Siegel-Weil formula, the Weil pairing of theta-group translations, and the objects of Tate's thesis (the namespace `Tate`, `tate_integral`, `tate_index_formula_norm`, `tate_eq_zero_of_chi_twist`).
+exclude	^(Tate|tate_integral|tate_index_formula_norm|tate_eq_zero_of_chi_twist)$	-	objects of Tate's thesis
+exclude	(?i)(siegel_weil|weil_pairing)	-	Siegel-Weil formula; Weil pairing of theta-group translations
+exclude	^heckeCount$	-	doc comment: the number e = floor((k+7m)/2), the point z of the pair linePair j none; the role of the number is not stated
+# ---- Hecke. Operator sense: a Hecke operator is the action of a double coset K g K (sum of pi(h) over the cosets hK inside KgK); a Hecke polynomial has these operators as coefficients. ----
+phrase	heckeCoset	doubleCosetOperator	doc: the Hecke operator of the double coset KgK (also heckeCosetFn and its lemmas)
+phrase	heckeGL	doubleCosetOperatorGL	doc: the j-th Hecke operator on a representation of GL_n(E_w), the action of the indicator function of basicDoubleCoset j
+phrase	heckeSplit	splitDoubleCosetOperator	doc: the Hecke operator T_{w,j} at a split place w, the operator of the double coset of diag(varpi 1_j, 1)
+phrase	heckeFun	convolutionAction	doc: for a function f on G the operator sum f(g) pi(g) over representatives of G/K, the action of f
+phrase	partialHecke	partialCosetOperator	doc: the sum of rho(g) over the lattices of partialCosets r j, the operator T^r_j
+phrase	heckeAction	doubleCosetAlgebraAction	doc: the O-algebra homomorphism from the Hecke algebra (double coset algebra) to the operators on forms
+phrase	heckeOnGood	doubleCosetAlgebraOnGood	doc: the action of the double coset algebra on the good forms of V
+phrase	heckeOperator	doubleCosetGenerator	doc: for x = (w,j) the element of the double coset algebra acting on level g forms by T_{w,j}
+phrase	tauHecke	tauDoubleCosetElem	doc: the element tau_{w,j} as a member of the double coset algebra of level K(N)
+phrase	trivialHecke	trivialDoubleCosetPoly	doc: the product of 1 - q^l X over 0 <= l < m, the Hecke polynomial of the trivial case
+phrase	heckeIsogeny	subspaceIsogeny	doc: for a subspace U of k_v^n of dimension r, an element built from basicCosetRep U (member of GU+); the isogeny belonging to the subspace
+phrase	heckeSum	subspaceIsogenySum	doc: the element tau_{v,j} of the group ring, the sum of heckeIsogeny over all j-dimensional subspaces U
+phrase	heckeTranslate	frameTranslate	doc: the translate of an analytic family by gamma: frame g gamma, same domain, complex structures and period maps
+phrase	heckeValueProd	twistedLValueProd	doc: product over the three pairs (nu,z) of linePair of lValueProd((nu theta^{+-1})^-1, z); theta is the twist
+phrase	IsRegularHecke	IsRegularAlgebraElem	doc: regularity of an element f of the double coset algebra: its support has separable characteristic polynomials
+phrase	IsNullHecke	IsNullAlgebraElem	doc: a regular element of the double coset algebra whose local terms sum to 0
+phrase	isNullHecke	isNullAlgebraElem	same, lowerCamel
+phrase	hasType_twisted_hecke	hasType_twisted_doubleCosetOperator	doc: a Frobenius-twisted Hecke operator has small elementary divisors
+# Character sense: a Hecke character is an idele class character (rule from round 1); its coefficient and its type follow.
+phrase	IsHeckeOfType	IsIdeleClassCharOfType	Hecke character of a given type = idele class character of that type
+phrase	isHeckeOfType	isIdeleClassCharOfType	same, lowerCamel
+phrase	heckeCoeff	ideleClassCharCoeff	doc: the function on finite places sending v outside S to the value of psi at the local idele of the uniformiser at v
+# Everything else with the word Hecke (heckePoly..., HasHeckePolyAt, heckeEigenvalues, iwahoriHeckeHom, HeckeSizes, hecke_transfer..., and snake-case lemma names) is about the double coset operators:
+word	hecke	doubleCoset	Hecke operator = double coset operator; Hecke polynomial = polynomial with double coset operators as coefficients
+# ---- Weil. The Weil representation is the oscillator representation; `pair`, `real`, `split`, `triple` say which pair of groups or which model. A Weil pair (s,m) is an element of the p-adic Galois group acting on the residue field as x -> x^(1/p^m). ----
+phrase	IsWeilPair	IsFrobeniusPowerPair	doc: s in G_p acts on the residue field of the integers of Qbar_p as x -> x^(1/p^m); m = 0 means inertia
+phrase	isWeilPair	isFrobeniusPowerPair	same, lowerCamel
+word	weil	oscillator	Weil representation = oscillator representation (doc of weilRep, pairWeil, realWeil, splitWeil, tripleWeil, liftWeilFin, weilOp, WeilData ...)
+# ---- Tate. The Tate module of the multiplicative group is the group of compatible systems of roots of unity (chi: Q -> A^x with chi(1) = 1); tateDual is the twisted dual Hom(L, O(1)). ----
+phrase	TateModule	RootsOfUnityModule	auto-generated instance name that spells the type
+phrase	tateModule	rootsOfUnityModule	doc: the Tate module of the multiplicative group: homomorphisms chi from Q to the units with chi(1) = 1
+phrase	tateGen	rootsOfUnityGen	doc: the section of the Tate module given by a chosen chi with chi(1/l) a root of the l-th cyclotomic polynomial
+phrase	tateAction	rootsOfUnityAction	doc: the action of the Tate module T on a coefficient M
+phrase	tateDual	cyclotomicDual	doc: the twisted dual L^v(1) = Hom(L, O(1)) on which the Galois group acts through the cyclotomic character
+phrase	tate_twist	cyclotomic_twist	Tate twist = cyclotomic twist (round 1), snake case
+# ---- Hodge. Three unrelated uses: (1) cohomology of a functor with values in exterior powers; (2) p-adic test pairs and the maps that detect weights of the p-adic cyclotomic character; (3) the filtration of B_dR by powers of the period t. ----
+phrase	HodgeTatePair	PadicFreeModulePair	doc: a pair (S, M) of a p-adic test S and the free module M = T^n over T = S[1/p]
+phrase	HasHodgeTateWeight	HasCyclotomicWeight	doc: (j(g) x rho(g)) y = chi(j(g))^(-u) y for all g, chi the p-adic cyclotomic character
+phrase	hasHodgeTateWeight	hasCyclotomicWeight	same, lowerCamel
+phrase	HodgeTate	CyclotomicWeight	IsHodgeTateFrame: N gP diag(chi(g)^k_i) = P; HodgeTateMap: maps of weight u under the cyclotomic character
+phrase	hodgeTate	cyclotomicWeight	same, lowerCamel
+phrase	HodgeTest	FreeModulePair	doc: a commutative k-algebra A and a finite index set i standing for the pair (A, M) with M = A^i
+phrase	HodgeH	ExteriorCohomology	doc: Ext^q from (A,M) -> N(A + M) to (A,M) -> exterior power of M, for a functor N
+phrase	HodgeCoeff	ExteriorCoeff	doc: the functor (A,M) -> exterior power of M, the coefficient of this cohomology
+phrase	hodgeCoeff	exteriorCoeff	same, lowerCamel
+phrase	hodge_(excision|vanishing_along_diagonal)	exteriorCohomology_\1	lemmas about that cohomology
+phrase	hodgeFil	tAdicFil	doc: the step t^n B_dR^+ of the filtration of B_dR, generated by the n-th power of the period t
+phrase	hodgeMatrix	tScaledMatrix	doc: for a square matrix W over B_dR^+ and integers k_i, the matrix W diag(t^k_i) over B_dR
+phrase	hodge_basis	tScaled_basis	bases and frames scaled by powers of t (hodgeMatrix)
+phrase	hodge_frame	tScaled_frame	same
+# ---- Bessel (part). The authors' Bessel function is a bounded measurable function F on a group that transforms by a character on a unipotent group U and by a unitary representation on a group H: an equivariant function; S = H.U is the group it is equivariant for. Names whose meaning the docs do not settle (besselGroup, ratBessel, besselFin, besselMeasure, besselPairHom, besselLatticeBasis, besselTangent, IsBessel, weylBesselEquiv, ...) stay. ----
+phrase	IsBesselFunction	IsEquivariantFunction	doc: F: G1 -> C^I bounded measurable, F(ny) = exp(sigma(n) - conj sigma(n)) F(y) for n in U, F(hy) = rep(h) F(y) for h in U(kappa)
+phrase	isBesselFunction	isEquivariantFunction	same, lowerCamel
+phrase	BesselSystem	EquivariantSystem	doc: a full and a cut Bessel function on G1 for an irreducible representation, with bounds
+phrase	besselSys	equivariantSys	projection of the system
+phrase	CutBessel	CutEquivariant	doc: a pair (F0, F) of a Bessel function and its cut (IsCutBessel)
+phrase	cutBessel	cutEquivariant	doc: the function equal to beta_c W_i on the level set and 0 elsewhere
+phrase	BesselCoord	EquivariantCoord	doc: tuples choosing for each infinite place one coordinate of the system
+phrase	besselCoord	equivariantCoord	same, lowerCamel
+phrase	besselFn	equivariantFn	doc: the product over infinite places of the i_v-th coordinate of the local function
+phrase	besselKernel	equivariantKernel	doc: the tensor W(y) x W(gamma^-1 y)^*
+phrase	besselCorrelation	equivariantCorrelation	doc: the tensor J(gamma) = integral of W(y) x W(gamma^-1 y)^*
+phrase	besselVector	equivariantVector	doc: the finite vector W(y) with coordinates chi_g(y a^-1)
+phrase	besselDegree	equivariantDegree	doc: the product over infinite places of the degrees of the local systems
+phrase	besselValueRep	equivariantValueRep	doc: the unitary matrix representation of U(kappa) on the values C^I
+phrase	besselSize	equivarianceSize	doc: the infimum of |sy| + 1 over s in the group S
+phrase	besselEnergy	equivarianceEnergy	doc: d1 = |S-bar| columnDim, S-bar the image of the group S
+phrase	besselGraph	equivarianceGraph	doc: the group S = HU as a graph (also its chart and measure)
+phrase	besselU0	frameFixingUnipotent	doc: the elements of U that fix every vector of the frame (e_1..e_rho, z)
+phrase	besselU(?![a-z0-9])	levelUnipotent	doc: the elements of the unitary group that are block upper triangular for the levels with identity diagonal blocks
+phrase	besselS(?![a-z])	equivarianceGroup	doc: the elements unitriangular on the frame; contains U and H (the group the function is equivariant for)
+phrase	BesselH(?![a-z])	FrameStabilizer	doc: the subgroup of the unitary group fixing every e_j, e*_j and z (toBesselH)
+phrase	besselH(?![a-z])	frameStabilizer	same, lowerCamel
+phrase	besselInvariantMeasure₀	frameFixingUnipotentMeasure	doc: the measure on U0, image of Lebesgue measure under unipotentOf
+phrase	besselInvariantMeasure	levelUnipotentMeasure	doc: the measure on U, image of dx du
+phrase	besselQuotMeasure	levelUnipotentQuotMeasure	doc: the measure that computes integrals over the quotient of G1 by U
+phrase	besselFrame	frameIndices	doc: the indices of the frame (e_1..e_rho, z) in the basis of the whole space
+phrase	BesselIndex	BasisIndex	doc: the index set of the basis of the whole space
+phrase	besselIndexEquiv	basisIndexEquiv	doc: the bijection from kappa + {0..2rho} to the basis indices
+phrase	besselCharMatrix	chainMatrix	doc: the chain matrix C of T with tr(Cu) = sigma(u) + conj sigma(u^-1)

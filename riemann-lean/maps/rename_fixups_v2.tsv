@@ -1,0 +1,7 @@
+# file<TAB>old text<TAB>new text; applied by apply_fixups.py after rename_consts.py and rename_docs.py (round 2 of the functional names: the readable v1 tree -> v2)
+# names inside `aesop (add simp [..])`, `grind [..]` and `simp [..]` lists are not references the .ilean file records (leftover_scan.py finds them)
+New/Lift/ExponentLattices.lean	grind [hodgeFil_anti.imp]	grind [tAdicFil_anti.imp]
+New/Selmer/FitTwists.lean	aesop (add simp [eigenPart, heckeOperator])	aesop (add simp [eigenPart, doubleCosetGenerator])
+Lib/LocalGL/Iwahori/SortedExponents.lean	aesop (add simp [iwahoriHeckeHom, apply_ite])	aesop (add simp [iwahoriDoubleCosetHom, apply_ite])
+Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure.lean	simp [unipotentBelow_eq_besselU]	simp [unipotentBelow_eq_levelUnipotent]
+Lib/PadicComparison/HodgeTate/GaloisTwist.lean	aesop (add simp [hodgeTateMap, restrictToPairs, comp_of])	aesop (add simp [cyclotomicWeightMap, restrictToPairs, comp_of])
