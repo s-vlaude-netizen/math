@@ -5,3 +5,6 @@ New/Selmer/FitTwists.lean	aesop (add simp [eigenPart, heckeOperator])	aesop (add
 Lib/LocalGL/Iwahori/SortedExponents.lean	aesop (add simp [iwahoriHeckeHom, apply_ite])	aesop (add simp [iwahoriDoubleCosetHom, apply_ite])
 Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure.lean	simp [unipotentBelow_eq_besselU]	simp [unipotentBelow_eq_levelUnipotent]
 Lib/PadicComparison/HodgeTate/GaloisTwist.lean	aesop (add simp [hodgeTateMap, restrictToPairs, comp_of])	aesop (add simp [cyclotomicWeightMap, restrictToPairs, comp_of])
+# Lib/Weil/Construction/Projections.lean: simp's ordered rewriting (`← mul_rotate`) compares constants by name, so after `WeilData` became `OscillatorData` the products came out in another
+# order and the fact `(y i).2 * idem S.conjClosure = 0` no longer matched; the general fact below does not depend on the order (found by the first v2 build, 2026-12-18)
+Lib/Weil/Construction/Projections.lean	show ∀ i, (y i).2 * idem S.conjClosure = 0 by aesop])).symm	show ∀ i a b, (y i).2 * a * (idem S.conjClosure * b) = 0 by intro i a b; rw [mul_mul_mul_comm]; simp [show (y i).2 * idem S.conjClosure = 0 by aesop]])).symm
